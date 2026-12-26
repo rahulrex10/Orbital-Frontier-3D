@@ -359,7 +359,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     side: T.BackSide, depthWrite: false, fog: false,
     uniforms: {
       top: { value: new T.Color(pal.skyTop) }, mid: { value: new T.Color(pal.skyMid) },
-      hor: { value: new T.Color(pal.fog).lerp(new T.Color(pal.horizon), 0.45) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
+      hor: { value: new T.Color(pal.fog).lerp(new T.Color(pal.horizon), 0.45) }, sunDir: { value: new T.Vector3(pal.sunDir[0], pal.sunDir[1] * (opts.sunLift || 1), pal.sunDir[2]).normalize() },
       sunCol: { value: new T.Color(pal.sun) },
       uTime: { value: 0 },
       moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
@@ -551,6 +551,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     tg.computeVertexNormals();
     const rockTex = track(rockDetailTexture());
     const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ map: rockTex, vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    terrain.material.color.setRGB(1, 0.96 + ((seed * 7) % 5) * 0.012, 0.93 + ((seed * 11) % 5) * 0.014); // per-mission ground mood tint
     terrain.receiveShadow = true;
     group.add(terrain);
     // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
@@ -886,6 +887,31 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     trim.position.set(cx, 1.9, cz); group.add(trim);
   }
   terrace(30, 28); terrace(-30, -28); terrace(-32, 26);
+  { // per-mission seeded layout: every mission plays a different arena
+    const keepClear = [[0, 20], [0, 14], [0, -14], [20, -6], [-20, 10], [8, 20], [30, -28], [-32, 6], [6, 34], [30, 28], [-30, -28], [-32, 26], [0, -38], [34, 20], [-34, 24], [0, -42], [-30, -30]];
+    const clearOf = (x, z, d) => keepClear.every(([kx, kz]) => Math.hypot(x - kx, z - kz) > d);
+    const spot = (minR, maxR, d) => {
+      for (let tries = 0; tries < 40; tries++) {
+        const a = rng() * Math.PI * 2, r = randRange(rng, minR, maxR);
+        const x = Math.cos(a) * r, z = Math.sin(a) * r;
+        if (clearOf(x, z, d)) return [x, z];
+      }
+      return null;
+    };
+    for (let i = 0; i < 2; i++) { const s = spot(27, 40, 11); if (s) terrace(s[0], s[1]); }
+    const nCover = 5 + (rng() * 3 | 0); // 5-7 tactical cover clusters, reshuffled every mission
+    for (let i = 0; i < nCover; i++) {
+      const s = spot(19, 43, 8); if (!s) continue;
+      const [x, z] = s;
+      const horiz = rng() > 0.5, len = randRange(rng, 4.5, 7.5), hgt = randRange(rng, 1.1, 1.7);
+      const stacked = rng() > 0.55;
+      block(x, z, horiz ? len : 1.4, horiz ? 1.4 : len, hgt, rng() > 0.4 ? coverMat : platMat, stacked ? hgt : null);
+      if (rng() > 0.45) { // perpendicular buddy block -> L-shaped corner cover
+        const off = len / 2 + 0.8;
+        block(horiz ? x + off : x, horiz ? z : z + off, horiz ? 1.4 : len * 0.55, horiz ? len * 0.55 : 1.4, hgt * randRange(rng, 0.8, 1.1), coverMat, null);
+      }
+    }
+  }
 
   // ---------- lamps + volumetric cones + lantern strings ----------
   const lampGlowMat = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: pal.horizon, emissiveIntensity: 2.6, envMapIntensity: 0.4 }));
@@ -1060,6 +1086,28 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       addBlob(x, z, 1.8, 0.3);
     }
     pulsers.push({ mat: crysMat, base: 1.1, amp: 0.35, speed: 1.7 });
+    { // floating crystal islets: a slow-turning ring above the fence line
+      const islets = new T.Group();
+      const isoGeo = track(new T.OctahedronGeometry(1));
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 + rng() * 0.3, r = randRange(rng, 62, 95);
+        const m = new T.Mesh(isoGeo, crysMat);
+        const sc = randRange(rng, 1.6, 4.2);
+        m.position.set(Math.cos(a) * r, randRange(rng, 13, 27), Math.sin(a) * r);
+        m.scale.set(sc * 0.8, sc * 1.7, sc * 0.8);
+        m.rotation.set(rng() * 0.4, rng() * 3, rng() * 0.4);
+        islets.add(m);
+      }
+      group.add(islets);
+      rotators.push({ obj: islets, axis: 'y', speed: 0.012 });
+    }
+  } else if (districtIdx % 3 === 1) {
+    // Nocturne archive slabs: tall dark vaults with lit windows ring the deck
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.85;
+      const x = Math.cos(a) * 45, z = Math.sin(a) * 45;
+      block(x, z, randRange(rng, 2.2, 3.2), randRange(rng, 2.2, 3.2), randRange(rng, 4.5, 7.5), bt, null);
+    }
   } else if (districtIdx % 3 === 0) {
     const pilMat = track(new T.MeshStandardMaterial({ color: 0xb07a48, roughness: 0.85, flatShading: true }));
     for (let i = 0; i < 8; i++) {
@@ -1070,6 +1118,12 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       circles.push({ x, z, r: 1.15, topY: 9 });
       addBlob(x, z, 2.8, 0.32);
     }
+    // Sunstone launch gantry: twin pylons + crossbeam over the gate road
+    block(-8.5, -44, 1.8, 1.8, 11, coverMat, null); block(8.5, -44, 1.8, 1.8, 11, coverMat, null);
+    const beam = new T.Mesh(track(new T.BoxGeometry(18.8, 1.3, 1.6)), platMat);
+    beam.position.set(0, 11.6, -44); beam.castShadow = true; group.add(beam);
+    const gantryLampM = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: 0xffb13c, emissiveIntensity: 2.2 }));
+    for (const sd of [-1, 1]) { const orb = new T.Mesh(track(new T.SphereGeometry(0.4, 10, 8)), gantryLampM); orb.position.set(sd * 8.5, 12.5, -44); group.add(orb); }
   }
 
   // ---------- north gate landmark (v1 Guardian GLB) + rotating halo ----------

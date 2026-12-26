@@ -81,6 +81,9 @@ export const ENEMIES = {
   drone:  { hp: 30,  speed: 5.2, dmg: 7,  score: 100, credits: 6,  radius: 0.7, height: 1.6 },
   walker: { hp: 95,  speed: 3.4, dmg: 13, score: 250, credits: 14, radius: 1.0, height: 2.4 },
   turret: { hp: 65,  speed: 0,   dmg: 9,  score: 200, credits: 12, radius: 0.8, height: 2.2 },
+  // district variants (same rigs, different tempo — see variantFor)
+  hunter: { hp: 22,  speed: 7.2, dmg: 6,  score: 120, credits: 8,  radius: 0.7, height: 1.6 },
+  siege:  { hp: 170, speed: 2.5, dmg: 18, score: 350, credits: 20, radius: 1.05, height: 2.4 },
   brute:  { hp: 650, speed: 2.6, dmg: 22, score: 1500, credits: 90, radius: 1.7, height: 4.2 },
   boss:   { hp: 1250, speed: 2.8, dmg: 26, score: 4000, credits: 260, radius: 2.0, height: 5.0 },
 };
@@ -101,6 +104,14 @@ export function threatForMission(missionIndex) {
     aggression: 1 + Math.min(0.32, i * 0.02),
     eliteChance: i < 6 ? 0 : Math.min(0.24, 0.05 + (i - 6) * 0.016),
   };
+}
+// District enemy variants, rolled per spawn: Lumen drones may roll fast
+// Hunters, Nocturne walkers may roll tanky Sieges — variety without new rigs.
+export function variantFor(district, kind, roll = 0.5) {
+  roll = finite(roll, 0.5);
+  if (district === 2 && kind === 'drone' && roll < 0.3) return 'hunter';
+  if (district === 1 && kind === 'walker' && roll < 0.3) return 'siege';
+  return kind;
 }
 // Validate untrusted save JSON into a known-good shape (corrupt/old saves
 // fall back per-field instead of crashing boot or poisoning stats with NaN).

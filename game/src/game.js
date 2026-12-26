@@ -16,7 +16,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { clamp, lerp, damp, angleLerp, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
+import { clamp, lerp, damp, angleLerp, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -284,19 +284,23 @@ function disposeModel(group) {
   });
 }
 function spawnEnemy(kind, x, z) {
+  const statKind = kind === 'hunter' ? 'drone' : kind === 'siege' ? 'walker' : kind; // variants reuse rigs/brains, override stats
   let model;
-  if (kind === 'drone') model = buildDrone();
-  else if (kind === 'walker') model = buildWalker();
-  else if (kind === 'turret') model = buildTurret();
-  else model = buildBrute(kind === 'boss');
+  if (statKind === 'drone') model = buildDrone();
+  else if (statKind === 'walker') model = buildWalker();
+  else if (statKind === 'turret') model = buildTurret();
+  else model = buildBrute(statKind === 'boss');
   model.group.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); const m = o.material; if (m.emissive) { m.userData.be = m.emissive.getHex(); m.userData.bi = m.emissiveIntensity ?? 1; } } });
-  const base = ENEMIES[kind] || ENEMIES.drone; // unknown kind: never throw mid-spawn
+  const base = ENEMIES[kind] || ENEMIES[statKind] || ENEMIES.drone; // variant stats win; unknown kind never throws
   const elite = kind !== 'boss' && kind !== 'brute' && Math.random() < threatNow.eliteChance;
-  const dmgMul = threatNow.dmgMul * (elite ? 1.35 : 1);
+  let dmgMul = threatNow.dmgMul * (elite ? 1.35 : 1);
+  if (ENEMIES[statKind]) dmgMul *= base.dmg / ENEMIES[statKind].dmg; // fold variant damage ratio in
   if (elite) model.group.scale.setScalar(1.12); // elites read bigger before they read harder
+  if (kind === 'hunter') model.group.scale.multiplyScalar(0.85); // variants read at a glance
+  else if (kind === 'siege') model.group.scale.multiplyScalar(1.15);
   const gy = world.groundHeight(x, z);
   const e = {
-    kind, model, mats: [], pos: V(x, gy, z), vel: V(), yaw: 0,
+    kind: statKind, variant: kind !== statKind ? kind : null, model, mats: [], pos: V(x, gy, z), vel: V(), yaw: 0,
     hp: Math.round(enemyHp(kind, missionIdx) * (elite ? 1.7 : 1)), maxHp: 0, radius: base.radius, height: base.height,
     elite, dmgMul,
     fireCd: randRange(Math.random, 1.2, 2.6) / threatNow.aggression, burstLeft: 0, burstT: 0,
@@ -306,17 +310,17 @@ function spawnEnemy(kind, x, z) {
     targetRelay: false, enraged: false, speed: base.speed * threatNow.speedMul * (elite ? 1.15 : 1),
     navPath: null, navIdx: 0, navT: Math.random() * 0.5, navTX: 1e9, navTZ: 1e9,
     prevYaw: 0, bank: 0,
-    centerY: kind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
+    centerY: statKind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
     animState: {},
   };
   e.maxHp = e.hp;
   model.group.traverse((o) => { if (o.isMesh && o.material && o.material.emissive) e.mats.push(o.material); });
   const blobSizes = { drone: [3.0, 0.22], walker: [3.4, 0.5], turret: [2.6, 0.5], brute: [6.2, 0.55], boss: [7.2, 0.55] };
-  const bs = blobSizes[kind] || [3, 0.4];
+  const bs = blobSizes[statKind] || [3, 0.4];
   e.blob = makeBlobShadow(bs[0], bs[1]);
   scene.add(e.blob);
   model.group.position.copy(e.pos);
-  if (kind === 'drone') model.group.position.y = e.pos.y + 2.6;
+  if (statKind === 'drone') model.group.position.y = e.pos.y + 2.6;
   scene.add(model.group);
   enemies.push(e);
   effects.burst(V(x, e.pos.y + e.centerY, z), { count: 14, colors: [0x8df3ff, 0xffb13c], speed: 5, life: 0.4, size: 5, grav: 0 });
@@ -374,9 +378,10 @@ function killEnemy(e, crit, hitPos) {
   e.dead = true; e.deadT = 0; e.hp = 0;
   run.kills++;
   const mult = run.combo >= 30 ? 3 : run.combo >= 15 ? 2 : run.combo >= 7 ? 1.5 : 1;
-  const pts = Math.round(ENEMIES[e.kind].score * mult * (crit ? 1.25 : 1) * (e.elite ? 1.5 : 1));
+  const est = ENEMIES[e.variant || e.kind] || ENEMIES[e.kind];
+  const pts = Math.round(est.score * mult * (crit ? 1.25 : 1) * (e.elite ? 1.5 : 1));
   run.score += pts;
-  const cred = Math.round(ENEMIES[e.kind].credits * (e.elite ? 1.5 : 1));
+  const cred = Math.round(est.credits * (e.elite ? 1.5 : 1));
   save.credits += cred; run.creditsEarned += cred; persist();
   hitmarker('kill');
   const c = enemyCenter(e, _v1).clone();
@@ -509,16 +514,18 @@ function loadMissionWorld(idx) {
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   const mission = MISSIONS[idx];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { incursion: !!mission.incursion });
+  const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
+  const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
+  world = buildWorld(scene, mission.district, templates, idx + 1, { incursion: !!mission.incursion, sunLift });
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
-  scene.fog = new T.FogExp2(pal.fog, pal.fogDensity); // atmospheric scattering: exponential haze
-  if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * 1.55; } // Vale Prime storm haze
+  scene.fog = new T.FogExp2(pal.fog, pal.fogDensity * fogMul); // atmospheric scattering: exponential haze
+  if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
-  sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
-  sunDirV.set(pal.sunDir[0], pal.sunDir[1], pal.sunDir[2]).normalize();
+  sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * sunLift * 2, pal.sunDir[2] * 2);
+  sunDirV.set(pal.sunDir[0], pal.sunDir[1] * sunLift, pal.sunDir[2]).normalize();
   sun.target.position.set(0, 0, 0);
   hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
   applyEnvironment(pal);
@@ -560,7 +567,7 @@ function spawnGroup(groupIdx) {
   const relayAvoid = ph.type === 'defend' && world.relay ? [[world.relay.x, world.relay.z]] : [];
   const pts = world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
   pts.forEach(([x, z], i) => {
-    const e = spawnEnemy(kind, x, z);
+    const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
   });
   if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }

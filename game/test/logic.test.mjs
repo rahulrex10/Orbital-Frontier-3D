@@ -2,7 +2,7 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
-import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, sanitizeSaveData } from '../src/tuning.js';
+import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, variantFor, sanitizeSaveData } from '../src/tuning.js';
 
 assert.equal(MISSIONS.length, 17, 'campaign must have 17 missions (two acts + incursion finale)');
 const KINDS = new Set(Object.keys(ENEMIES));
@@ -216,5 +216,14 @@ console.log('atmosphere/grade palette tests passed');
   assert.ok(Math.abs(b.vy) <= 80 && Math.abs(b.vx) <= 80);
   assert.equal(enemyHp('bogus-kind', NaN), 30);
   assert.equal(formatTime(NaN), '0:00');
+  // district enemy variants: tempo/stats differ, rolls stay in their districts
+  assert.equal(variantFor(2, 'drone', 0.1), 'hunter');
+  assert.equal(variantFor(2, 'drone', 0.9), 'drone');
+  assert.equal(variantFor(1, 'walker', 0.1), 'siege');
+  assert.equal(variantFor(1, 'walker', 0.9), 'walker');
+  assert.equal(variantFor(0, 'drone', 0.01), 'drone');
+  assert.equal(variantFor(2, 'turret', 0.01), 'turret');
+  assert.ok(ENEMIES.hunter.speed > ENEMIES.drone.speed && ENEMIES.hunter.hp < ENEMIES.drone.hp, 'hunter: faster, fragile');
+  assert.ok(ENEMIES.siege.hp > ENEMIES.walker.hp && ENEMIES.siege.speed < ENEMIES.walker.speed, 'siege: tanky, slow');
 }
 console.log('hardening tests passed');

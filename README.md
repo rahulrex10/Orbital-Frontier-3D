@@ -214,6 +214,26 @@ Also vendored for this pass: the `game-visuals`, `create-game-assets` and
   keep dropping wreckage around you, and the Magnetar wears a spinning
   gyroscope ring rig with a core light so it reads as its own machine.
 
+## Per-mission variance pass — no two missions share an arena
+
+Early builds reused one layout with palette swaps (the "flash level" feel).
+Missions now differ structurally, all procedurally from the mission seed:
+
+- **Seeded cover layouts:** every mission reshuffles 5–7 tactical cover
+  clusters (some standable, some L-shaped corners) plus 2 extra terraces,
+  kept clear of spawn/objective/relay points — stealth routes and sightlines
+  change per mission, and the nav grid + colliders follow automatically.
+- **Per-mission lighting mood:** sun elevation (low/noon/high) and fog
+  density cycle by mission, applied to the sky shader, shadow light and haze
+  together; terrain tint shifts subtly per mission seed.
+- **District set pieces:** Sunstone gains a launch gantry over the gate road;
+  Nocturne (previously flavorless) gains 8 lit archive-vault slabs; Lumen
+  gains a slow-turning ring of 16 floating crystal islets above the fence.
+- **District enemy variants:** Lumen drones roll 30% **Hunters** (smaller,
+  faster, fragile), Nocturne walkers roll 30% **Sieges** (bigger, tanky,
+  heavy-hitting) — same rigs/brains, distinct stats, silhouettes, damage
+  ratios and rewards (`variantFor` in `tuning.js`).
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
