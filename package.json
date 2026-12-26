@@ -9,7 +9,8 @@
     "test": "flutter test",
     "build:game": "node tools/build-game.mjs",
     "serve:game": "node tools/build-game.mjs && python3 tools/play-game.py",
-    "test:game": "node game/test/logic.test.mjs"
+    "test:game": "node game/test/logic.test.mjs",
+    "optimize:glb": "node tools/optimize-glb.mjs"
   },
   "dependencies": {
     "three": "0.180.0"

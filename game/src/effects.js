@@ -1,6 +1,7 @@
 // Pooled particles, energy bolts, shockwaves, melee arcs. PS2-style juice:
 // additive sparks, hit-stop-friendly bursts, screen-shake drivers live in game.
 import * as T from 'three';
+import { makeBody, stepBody } from './physics.js';
 
 const CAP = 2600;
 export class Effects {
@@ -65,6 +66,35 @@ export class Effects {
       const grp = new T.Group(); grp.add(core, halo); grp.visible = false; scene.add(grp);
       this.bolts.push({ grp, core, halo, active: false, vel: new T.Vector3(), life: 0, dmg: 0, fromPlayer: true, heavy: false, onHit: null, prev: new T.Vector3() });
     }
+    // --- voxel debris pool: instanced chunks on rigid bodies (destructibles crumble) ---
+    this.voxCap = 260;
+    this.voxMesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1),
+      new T.MeshStandardMaterial({ roughness: 0.75, metalness: 0.08, flatShading: true }), this.voxCap);
+    this.voxMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    this.voxMesh.castShadow = true;
+    this.voxMesh.frustumCulled = false;
+    scene.add(this.voxMesh);
+    this.vox = []; this._voxHead = 0;
+    this._voxDummy = new T.Object3D();
+    this._zeroM = new T.Matrix4().makeScale(0, 0, 0);
+    for (let i = 0; i < this.voxCap; i++) {
+      this.vox.push({ body: null, life: 0, maxLife: 1, size: 0.3, rx: 0, ry: 0, rz: 0, wx: 0, wy: 0, wz: 0 });
+      this.voxMesh.setMatrixAt(i, this._zeroM);
+      this.voxMesh.setColorAt(i, this._tmpC.setHex(0xffffff));
+    }
+    if (this.voxMesh.instanceColor) this.voxMesh.instanceColor.setUsage(T.DynamicDrawUsage);
+    // --- smoke sprite pool (Effekseer-style soft billboards) ---
+    const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+    { const sx = sc.getContext('2d'); const gg = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      gg.addColorStop(0, 'rgba(255,255,255,0.85)'); gg.addColorStop(0.55, 'rgba(255,255,255,0.38)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+      sx.fillStyle = gg; sx.fillRect(0, 0, 128, 128); }
+    this.smokes = []; this._smokeHead = 0;
+    const smokeTex = new T.CanvasTexture(sc);
+    for (let i = 0; i < 44; i++) {
+      const m = new T.SpriteMaterial({ map: smokeTex, transparent: true, opacity: 0, depthWrite: false });
+      const sp = new T.Sprite(m); sp.visible = false; scene.add(sp);
+      this.smokes.push({ sp, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, size: 2, end: 5, peak: 0.3 });
+    }
     this._up = new T.Vector3(0, 1, 0); this._dir = new T.Vector3();
   }
   spawnParticle(x, y, z, vx, vy, vz, life, size, colorHex, grav = 0, drag = 0) {
@@ -91,6 +121,7 @@ export class Effects {
   explosion(pos, scale = 1, color = 0xff9040) {
     this.burst(pos, { count: Math.round(38 * scale), colors: [color, 0xffd27a, 0xffffff, 0xff5020], speed: 11 * scale, life: 0.7, size: 7 * scale, grav: -5 });
     this.burst(pos, { count: Math.round(12 * scale), colors: [0x555566, 0x333340], speed: 4 * scale, life: 1.1, size: 11 * scale, grav: 2 });
+    this.smokePuff(pos, { count: Math.round(6 * scale), color: 0x6b5a48, size: 2.6 * scale, life: 1.5, spread: 1.6 * scale, peak: 0.34 });
     this.flashLight.position.copy(pos); this.flashLight.intensity = 60 * scale; this.flashLight.color.setHex(color);
     this.shockwave(pos, 4.5 * scale, color);
   }
@@ -98,6 +129,49 @@ export class Effects {
     for (let i = 0; i < n; i++)
       this.spawnParticle(pos.x + (Math.random() - 0.5) * 0.4, pos.y + Math.random() * 0.2, pos.z + (Math.random() - 0.5) * 0.4,
         (Math.random() - 0.5) * 1.4, 0.8 + Math.random(), (Math.random() - 0.5) * 1.4, 0.55, size, color, 1.5, 2);
+  }
+  // Voxel crumble: fill a box volume with chunks, then let physics take them.
+  voxelBurst(pos, { count = 26, colors = [0xc8a06a, 0x8a6a3e, 0xa8845a], box = 1.15, speed = 7, life = 1.6, up = 2.6 } = {}) {
+    const n = Math.max(2, Math.ceil(Math.cbrt(count)));
+    const chunk = box / n;
+    for (let ix = 0; ix < n; ix++) for (let iy = 0; iy < n; iy++) for (let iz = 0; iz < n; iz++) {
+      const i = this._voxHead; this._voxHead = (this._voxHead + 1) % this.voxCap;
+      const v = this.vox[i];
+      const ox = (ix / (n - 1) - 0.5) * box, oy = (iy / (n - 1) - 0.5) * box, oz = (iz / (n - 1) - 0.5) * box;
+      const px = pos.x + ox, py = Math.max(0.15, pos.y + oy), pz = pos.z + oz;
+      const ol = Math.hypot(ox, oy, oz) || 1;
+      const sp = speed * (0.35 + Math.random() * 0.75);
+      v.body = makeBody(px, py, pz, {
+        vx: (ox / ol) * sp + (Math.random() - 0.5) * 2.5,
+        vy: (oy / ol) * sp * 0.7 + up * Math.random() + 1.2,
+        vz: (oz / ol) * sp + (Math.random() - 0.5) * 2.5,
+        radius: chunk * 0.45, restitution: 0.38, friction: 2.6,
+      });
+      v.size = chunk * (0.85 + Math.random() * 0.35);
+      v.maxLife = v.life = life * (0.7 + Math.random() * 0.6);
+      v.rx = Math.random() * 6.3; v.ry = Math.random() * 6.3; v.rz = Math.random() * 6.3;
+      v.wx = (Math.random() - 0.5) * 11; v.wy = (Math.random() - 0.5) * 11; v.wz = (Math.random() - 0.5) * 11;
+      this.voxMesh.setColorAt(i, this._tmpC.setHex(colors[(Math.random() * colors.length) | 0]));
+    }
+    if (this.voxMesh.instanceColor) this.voxMesh.instanceColor.needsUpdate = true;
+  }
+  // Soft smoke billboards that grow, drift up and fade (explosions, impacts, landings).
+  smokePuff(pos, { count = 5, color = 0x8a7a66, size = 2.4, life = 1.1, spread = 1.3, up = 1.7, peak = 0.32 } = {}) {
+    for (let k = 0; k < count; k++) {
+      const i = this._smokeHead; this._smokeHead = (this._smokeHead + 1) % this.smokes.length;
+      const s = this.smokes[i];
+      s.sp.visible = true;
+      s.sp.position.set(pos.x + (Math.random() - 0.5) * spread, pos.y + Math.random() * 0.5, pos.z + (Math.random() - 0.5) * spread);
+      s.sp.material.color.setHex(color);
+      s.sp.material.rotation = Math.random() * 6.3;
+      s.size = size * (0.5 + Math.random() * 0.6);
+      s.end = s.size * (2.2 + Math.random() * 1.2);
+      s.vx = (Math.random() - 0.5) * 1.6; s.vz = (Math.random() - 0.5) * 1.6; s.vy = up * (0.5 + Math.random());
+      s.maxLife = s.life = life * (0.7 + Math.random() * 0.7);
+      s.peak = peak;
+      s.sp.scale.set(s.size, s.size, 1);
+      s.sp.material.opacity = 0;
+    }
   }
   shockwave(pos, maxR, color = 0xffc060) {
     const r = this.rings.find((x) => !x.mesh.visible) || this.rings[0];
@@ -170,6 +244,37 @@ export class Effects {
       b.grp.position.addScaledVector(b.vel, dt);
       if (onMove && onMove(b, b.prev, b.grp.position)) { b.active = false; b.grp.visible = false; continue; }
       if (b.life <= 0) { b.active = false; b.grp.visible = false; }
+    }
+    // voxel debris rigid-body simulation
+    let voxDirty = false;
+    for (let i = 0; i < this.voxCap; i++) {
+      const v = this.vox[i];
+      if (v.life <= 0) continue;
+      v.life -= dt;
+      if (v.life <= 0) { this.voxMesh.setMatrixAt(i, this._zeroM); voxDirty = true; continue; }
+      stepBody(v.body, dt, 0);
+      v.rx += v.wx * dt; v.ry += v.wy * dt; v.rz += v.wz * dt;
+      const d = this._voxDummy, b = v.body;
+      d.position.set(b.x, b.y, b.z);
+      d.rotation.set(v.rx, v.ry, v.rz);
+      d.scale.setScalar(Math.max(0.001, v.size * (v.life < 0.3 ? v.life / 0.3 : 1)));
+      d.updateMatrix();
+      this.voxMesh.setMatrixAt(i, d.matrix);
+      voxDirty = true;
+    }
+    if (voxDirty) this.voxMesh.instanceMatrix.needsUpdate = true;
+    // smoke sprites
+    for (const s of this.smokes) {
+      if (s.life <= 0) continue;
+      s.life -= dt;
+      if (s.life <= 0) { s.sp.visible = false; s.sp.material.opacity = 0; continue; }
+      const k = 1 - s.life / s.maxLife;
+      const dr = Math.exp(-1.4 * dt);
+      s.vx *= dr; s.vz *= dr; s.vy = s.vy * dr + 0.55 * dt;
+      s.sp.position.x += s.vx * dt; s.sp.position.y += s.vy * dt; s.sp.position.z += s.vz * dt;
+      const sc2 = s.size + (s.end - s.size) * k;
+      s.sp.scale.set(sc2, sc2, 1);
+      s.sp.material.opacity = s.peak * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85);
     }
   }
   clearBolts() { for (const b of this.bolts) { b.active = false; b.grp.visible = false; } }

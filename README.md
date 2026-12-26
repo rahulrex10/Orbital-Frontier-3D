@@ -97,6 +97,28 @@ The game prefers these Blender models for parked ships, gates, trees, pylons and
 towers (plus RiftShip/VXShip ambient flybys), and falls back to built-in procedural
 equivalents when the GLB hasn't been generated yet — so the game is identical either way.
 
+## Studio-stack upgrade — the 10-repo playbook, web edition
+
+The game stays a single Three.js/WebGL build (runs in browser + Android WebView), so each
+AAA-stack repo was adopted as its **web-native equivalent or a faithful reimplementation** —
+same algorithms, no Godot/C++ binaries vendored into the bundle:
+
+| Repo (concept) | What shipped here |
+|---|---|
+| WickedEngine — ray-traced studio look | PMREM IBL + shadow-mapped sun key + hemisphere fill + horizon **rim light** per district; **true planar reflections** in the plaza (mirrored Reflector under a wet overlay; PS2 mode disables it). Hardware RT isn't available in WebGL2 — planar + IBL is the web-feasible equivalent |
+| Jolt Physics — rigid bodies | `game/src/physics.js`: semi-implicit Euler bodies with substeps, restitution, ground friction and sleep, driving all debris |
+| Effekseer — particle FX | pooled additive GPU particles + new pooled **smoke billboards** (grow/drift/fade) and voxel bursts layered into every explosion |
+| Terrain3D — sculpted terrain | procedural **heightfield** (118×118) rising beyond the fence: ridged fBm hills, distant mountain ring, height/slope-blended vertex colors, instanced rocks + alien trees |
+| Voxel Tools — destructible world | crates/barrels/enemies **crumble into physics voxel chunks** (3×3×3 grids on rigid bodies, bounce/settle/sleep); smashed crates also free their nav cells |
+| Material Maker — procedural PBR | ground color/height/roughness now generated from **tileable seeded noise fields** (coherent shading, wet puddles where the wetness field is low) → Sobel normals, seamless at repeat |
+| Recast Navigation — NPC pathfinding | `game/src/nav.js`: clearance-grid **A\*** with corner-cut prevention + line-of-sight string pulling; walkers/brutes/boss steer along paths around cover (replans as the hero moves) |
+| ozz-animation — blended animation | `game/src/animation.js` PoseBlender: idle/run/air layers crossfade at different rates + attack envelope, driving the hero rig |
+| meshoptimizer — mesh compression | `npm run optimize:glb` (tools/optimize-glb.mjs) compresses `web/frontier.glb` 3.4 MB → **846 KB** (`frontier-opt.glb`, quantization + EXT_meshopt_compression); loader uses three's MeshoptDecoder |
+| FastNoise Lite — procedural noise | `game/src/noise.js`: seeded gradient noise (fbm/ridged) for terrain + tileable value-noise fBm for textures — deterministic worlds on every device |
+
+Pure systems (noise/nav/physics/animation) have no three.js imports and are covered by
+`npm run test:game`.
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no

@@ -5,6 +5,9 @@
 // when present; everything has a procedural fallback. Playable radius 58.
 import * as T from 'three';
 import { mulberry, randRange, clamp } from './tuning.js';
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
+import { FastNoiseLite } from './noise.js';
+import { GridNav } from './nav.js';
 
 export const ARENA_R = 58;
 
@@ -89,38 +92,50 @@ function normalFromHeight(heightCanvas, strength = 2, repeat) {
 function makeCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
 
 export function groundTextures(p) {
-  const rng = mulberry(7);
-  const heightC = makeCanvas(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1600; i++) { const g = 110 + rng() * 60 | 0; ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(rng() * w, rng() * h, 2 + rng() * 6, 2 + rng() * 6); }
-    ctx.strokeStyle = '#2c2c2c'; ctx.lineWidth = 6;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i * h / 4); ctx.lineTo(w, i * h / 4); ctx.stroke(); }
-    ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 1.5;
-    for (let i = 0; i <= 16; i++) { ctx.beginPath(); ctx.moveTo(i * w / 16, 0); ctx.lineTo(i * w / 16, h); ctx.stroke(); }
-  });
-  const map = canvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = p.ground; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) { ctx.fillStyle = rng() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.09)'; ctx.fillRect(rng() * w, rng() * h, 2 + rng() * 5, 2 + rng() * 5); }
-    ctx.strokeStyle = p.groundLine; ctx.lineWidth = 5;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i * h / 4); ctx.lineTo(w, i * h / 4); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1.5;
-    for (let i = 0; i <= 16; i++) { ctx.beginPath(); ctx.moveTo(i * w / 16, 0); ctx.lineTo(i * w / 16, h); ctx.stroke(); }
-  }, [22, 22]);
-  // roughness: mostly rough, dark wet patches = smooth/reflective puddles
-  const rough = canvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#c9c9c9'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26; i++) {
-      const x = rng() * w, y = rng() * h, r = 20 + rng() * 70;
-      const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-      g.addColorStop(0, 'rgba(60,60,60,0.85)'); g.addColorStop(1, 'rgba(60,60,60,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  // Material-Maker-style layering: tileable seeded noise fields drive color,
+  // height (-> normal) and roughness (wet puddles) coherently, then panel
+  // grout lines are stamped on top. Tileable => no seams at repeat 22.
+  const nCol = new FastNoiseLite(23), nHgt = new FastNoiseLite(7), nWet = new FastNoiseLite(41);
+  // parse palette hex into sRGB 0..1 (canvas bytes are sRGB — do NOT use
+  // THREE.Color here, its components are linear and would double-darken)
+  const rgb01 = (hex) => [parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255];
+  const base = rgb01(p.ground), lineC = rgb01(p.groundLine);
+  const cl01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const axisD = (u) => { const f = u * 4 - Math.floor(u * 4); return Math.min(f, 1 - f) / 4; };
+  const grout = (u, v) => { const d = Math.min(axisD(u), axisD(v)); return d < 0.008 ? 1 : d < 0.017 ? (0.017 - d) / 0.009 : 0; };
+  const pixelCanvas = (fn) => makeCanvas(512, 512, (ctx, w, h) => {
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, c = fn(x / w, y / h);
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
     }
-    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 5;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); }
-  }, [22, 22]);
-  rough.colorSpace = T.NoColorSpace;
-  const normal = normalFromHeight(heightC, 2.2, [22, 22]);
-  return { map, normalMap: normal, roughnessMap: rough };
+    ctx.putImageData(img, 0, 0);
+  });
+  const heightC = pixelCanvas((u, v) => {
+    let hgt = nHgt.tileFbm(u, v, { basePeriod: 6, octaves: 4 }) * 0.72 + nHgt.tileNoise(u, v, 64) * 0.42;
+    hgt *= 1 - grout(u, v) * 0.75;
+    const g = Math.round(cl01(hgt) * 255);
+    return [g, g, g];
+  });
+  const mapC = pixelCanvas((u, v) => {
+    const shade = 0.8 + 0.42 * nCol.tileFbm(u, v, { basePeriod: 5, octaves: 4 }) + 0.12 * (nCol.tileNoise(u, v, 72) - 0.5);
+    const gm = grout(u, v) * 0.85;
+    return [0, 1, 2].map((k) => Math.min(255, (base[k] * shade * (1 - gm) + lineC[k] * gm) * 255));
+  });
+  const roughC = pixelCanvas((u, v) => {
+    const wetN = nWet.tileFbm(u, v, { basePeriod: 3, octaves: 3 });
+    const wet = cl01((0.44 - wetN) / 0.16);
+    let g = 208 - wet * 155 + (nWet.tileNoise(u, v, 48) - 0.5) * 26 - grout(u, v) * 30;
+    g = Math.max(45, Math.min(235, g));
+    return [g, g, g];
+  });
+  const toTex = (c, srgb) => {
+    const t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(22, 22); t.anisotropy = 8;
+    if (srgb) t.colorSpace = T.SRGBColorSpace;
+    return t;
+  };
+  return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 2.4, [22, 22]), roughnessMap: toTex(roughC, false) };
 }
 
 // Trim-sheet atlas: one 1024 texture, four material quadrants (draw calls share one image)
@@ -224,6 +239,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const group = new T.Group(); scene.add(group);
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
+  let plazaMirror = null;
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
@@ -292,9 +308,13 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const ground = new T.Mesh(track(new T.CircleGeometry(95, 48)),
     track(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(0.7, 0.7), roughnessMap: gt.roughnessMap, roughness: 1.0, metalness: 0.04, envMapIntensity: 0.45 })));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; group.add(ground);
-  const plazaMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.ground).multiplyScalar(0.85), roughness: 0.16, metalness: 0.88, envMapIntensity: 1.5 }));
+  // True planar reflection: mirrored render target under a tinted wet overlay
+  // (hero, gates and lanterns reflect in the plaza like a rain-slick mirror).
+  plazaMirror = new Reflector(new T.CircleGeometry(13, 36), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x707a84 });
+  plazaMirror.rotation.x = -Math.PI / 2; plazaMirror.position.y = 0.155; group.add(plazaMirror);
+  const plazaMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.ground).multiplyScalar(0.8), roughness: 0.14, metalness: 0.65, envMapIntensity: 1.3, transparent: true, opacity: 0.52 }));
   const plaza = new T.Mesh(track(new T.CircleGeometry(13, 36)), plazaMat);
-  plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.17; plaza.receiveShadow = true; group.add(plaza);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.185; plaza.receiveShadow = true; group.add(plaza);
   const plazaRing = new T.Mesh(track(new T.RingGeometry(12.2, 12.7, 40)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.y = 0.19; group.add(plazaRing);
   const road = new T.Mesh(track(new T.RingGeometry(24, 31, 48)),
@@ -312,6 +332,85 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       track(new T.MeshBasicMaterial({ map: fenceTex, transparent: true, opacity: 0.3, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, color: 0x8fdfFF })));
     fence.position.y = 3.25; group.add(fence);
     rotators.push({ obj: fenceTex, axis: 'offsetX', speed: 0.06 });
+  }
+
+  // ---------- procedural terrain beyond the fence (heightfield + scatter) ----------
+  const terrainNoise = new FastNoiseLite(seed * 911 + districtIdx * 37 + 5);
+  const smooth01 = (a2, b2, x) => { const t = clamp((x - a2) / (b2 - a2), 0, 1); return t * t * (3 - 2 * t); };
+  function terrainHeight(x, z) {
+    const r = Math.hypot(x, z);
+    const mask = smooth01(62, 125, r);
+    if (mask <= 0) return 0;
+    const ridge = terrainNoise.ridged(x * 0.014 + 13.1, z * 0.014 + 7.7, { octaves: 4 });
+    const rolling = terrainNoise.fbm(x * 0.02 + 3.3, z * 0.02 + 9.1, { octaves: 3 });
+    let h = mask * (Math.pow(ridge, 1.6) * 42 + Math.max(0, rolling) * 9);
+    h += smooth01(170, 260, r) * terrainNoise.ridged(x * 0.008 + 31, z * 0.008 + 17, { octaves: 3 }) * 55;
+    return h;
+  }
+  {
+    const tg = track(new T.PlaneGeometry(560, 560, 118, 118));
+    tg.rotateX(-Math.PI / 2);
+    const posA = tg.attributes.position;
+    const cols = new Float32Array(posA.count * 3);
+    const cBase = new T.Color(pal.ground).multiplyScalar(0.72);
+    const cDark = new T.Color(pal.groundLine);
+    const cRock = new T.Color(0x5d6070), cPeak = new T.Color(0xd8dee8);
+    const tc = new T.Color();
+    for (let i = 0; i < posA.count; i++) {
+      const x = posA.getX(i), z = posA.getZ(i);
+      const h = terrainHeight(x, z);
+      posA.setY(i, h - 0.06);
+      const slope = Math.min(1, (Math.abs(terrainHeight(x + 3, z) - h) + Math.abs(terrainHeight(x, z + 3) - h)) * 0.35);
+      const patch = terrainNoise.fbm(x * 0.045, z * 0.045, { octaves: 3 }) * 0.5 + 0.5;
+      tc.copy(cBase).lerp(cDark, patch * 0.55).lerp(cRock, slope * 0.8).lerp(cPeak, smooth01(30, 55, h) * 0.45);
+      cols[i * 3] = tc.r; cols[i * 3 + 1] = tc.g; cols[i * 3 + 2] = tc.b;
+    }
+    tg.setAttribute('color', new T.BufferAttribute(cols, 3));
+    tg.computeVertexNormals();
+    const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    terrain.receiveShadow = true;
+    group.add(terrain);
+    // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
+    const dummy = new T.Object3D();
+    const rocks = new T.InstancedMesh(track(new T.IcosahedronGeometry(1, 0)),
+      track(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true })), 110);
+    let placed = 0, guard = 0;
+    while (placed < 110 && guard++ < 700) {
+      const a = rng() * Math.PI * 2, r = 68 + Math.pow(rng(), 0.7) * 190;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
+      if (h < 0.4) continue;
+      const sc = 0.7 + rng() * 2.8;
+      dummy.position.set(x, h + sc * 0.22, z);
+      dummy.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+      dummy.scale.set(sc, sc * (0.55 + rng() * 0.6), sc);
+      dummy.updateMatrix();
+      rocks.setMatrixAt(placed++, dummy.matrix);
+    }
+    rocks.count = placed; rocks.receiveShadow = true; group.add(rocks);
+    const TREES = 70;
+    const trunks = new T.InstancedMesh(track(new T.CylinderGeometry(0.16, 0.32, 2.8, 6)),
+      track(new T.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.95, flatShading: true })), TREES);
+    const canopies = new T.InstancedMesh(track(new T.IcosahedronGeometry(1.7, 1)),
+      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, metalness: 0.05, flatShading: true })), TREES);
+    const cTmp = new T.Color();
+    placed = 0; guard = 0;
+    while (placed < TREES && guard++ < 700) {
+      const a = rng() * Math.PI * 2, r = 66 + Math.pow(rng(), 0.8) * 130;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
+      if (h < 0.3) continue;
+      const s2 = 0.8 + rng() * 0.9;
+      dummy.rotation.set(0, rng() * Math.PI * 2, (rng() - 0.5) * 0.14);
+      dummy.position.set(x, h + 1.3 * s2, z); dummy.scale.set(s2, s2, s2); dummy.updateMatrix();
+      trunks.setMatrixAt(placed, dummy.matrix);
+      dummy.position.set(x, h + (2.8 + 1.1) * s2, z);
+      dummy.scale.set(s2, s2 * 0.78, s2); dummy.updateMatrix();
+      canopies.setMatrixAt(placed, dummy.matrix);
+      canopies.setColorAt(placed, cTmp.setHex(pal.canopy[(rng() * pal.canopy.length) | 0]).multiplyScalar(0.75 + rng() * 0.4));
+      placed++;
+    }
+    trunks.count = placed; canopies.count = placed;
+    if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
+    group.add(trunks, canopies);
   }
 
   // ---------- GPU ambient particles (petals / embers / motes) ----------
@@ -736,6 +835,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
     relay = { group: g, core: coreM, ring1, ring2, x, z, label };
+    nav.invalidate();
     return relay;
   }
   function removeRelay() {
@@ -743,6 +843,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     group.remove(relay.group);
     for (let i = circles.length - 1; i >= 0; i--) if (circles[i].relay) circles.splice(i, 1);
     relay = null;
+    nav.invalidate();
   }
   const beacons = [];
   for (let i = 0; i < 3; i++) {
@@ -835,13 +936,19 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       b.lampM.material.emissiveIntensity = 2.4 + Math.sin(t * 5) * 0.8;
     }
   }
+  const nav = new GridNav({ circles, boxes, bounds: ARENA_R + 6, cell: 2 });
+  function setReflections(on) {
+    if (plazaMirror) plazaMirror.visible = on;
+    plazaMat.opacity = on ? 0.52 : 0.94; // PS2 mode: mirror off, plain wet disc
+  }
   function dispose() {
+    if (plazaMirror) { plazaMirror.getRenderTarget().dispose(); plazaMirror.material.dispose(); }
     scene.remove(group);
     for (const d of disposables) { if (d.dispose) d.dispose(); }
     group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
   }
   return {
-    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints,
+    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints, nav, setReflections,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
     update, dispose, skyInfo: pal,

@@ -2,6 +2,7 @@
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildWorld, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -115,6 +116,9 @@ function applyEnvironment(pal) {
   if (_envRT) _envRT.dispose();
   _envRT = rt;
   scene.environment = rt.texture;
+  rim.color.setHex(pal.horizon);
+  rim.intensity = 0.55 + pal.sunI * 0.22;
+  rim.position.set(-pal.sunDir[0] * 1.6, pal.sunDir[1] * 0.9 + 18, -pal.sunDir[2] * 1.6);
   scene.environmentIntensity = 0.42;
 }
 
@@ -240,6 +244,7 @@ function spawnEnemy(kind, x, z) {
     hurtT: 0, flashT: 0, deadT: -1, charging: false, dead: false, removeMe: false,
     touchCd: 0, strafeDir: Math.random() > 0.5 ? 1 : -1, strafeT: randRange(Math.random, 2, 4),
     targetRelay: false, enraged: false, speed: base.speed,
+    navPath: null, navIdx: 0, navT: Math.random() * 0.5, navTX: 1e9, navTZ: 1e9,
     centerY: kind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
     animState: {},
   };
@@ -309,6 +314,7 @@ function killEnemy(e, crit, hitPos) {
   const c = enemyCenter(e, _v1).clone();
   const big = e.kind === 'brute' || e.kind === 'boss';
   effects.explosion(c, big ? 2.2 : e.kind === 'walker' ? 1.3 : 0.8, e.kind === 'turret' ? 0xffb13c : 0xff9040);
+  effects.voxelBurst(c, { count: big ? 42 : 22, colors: [0x4a5a7a, 0xc2612f, 0xe8dcc0, 0xff9040], box: big ? 2.3 : 1.4, speed: big ? 9 : 7 });
   audio.sfx(big ? 'explosion' : 'kill');
   shakeMag = Math.min(0.5, shakeMag + (big ? 0.35 : 0.08));
   if (big) { hitStopT = 0.14; for (let i = 0; i < 3; i++) pendingBooms.push({ t: 0.22 + i * 0.22, x: c.x + (Math.random() - 0.5) * 3, y: c.y + (Math.random() - 0.5) * 2, z: c.z + (Math.random() - 0.5) * 3, scale: 1.4 }); }
@@ -386,7 +392,10 @@ function damageProp(prop, dmg, hitPos, dir) {
   if (hitPos) effects.burst(hitPos, { count: 8, colors: prop.kind === 'barrel' ? [0xffb13c, 0xffffff] : [0xc8a06a, 0x8a6a3e], speed: 5, life: 0.4, size: 5, grav: -8 });
   if (prop.hp > 0) return;
   prop.alive = false; prop.mesh.visible = false;
+  if (world.nav) world.nav.invalidate();
   if (prop.kind === 'crate') {
+    effects.voxelBurst(V(prop.x, prop.y, prop.z), { count: 27, colors: [0xc8a06a, 0x8a6a3e, 0xa8845a], box: 1.15, speed: 6.5 });
+    effects.smokePuff(V(prop.x, prop.y, prop.z), { count: 3, color: 0xa8916f, size: 1.6, life: 0.8, peak: 0.26 });
     audio.sfx('land');
     if (Math.random() < 0.75) { const n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) spawnPickup('credit', prop.x, prop.y + 0.4, prop.z, 2 + (Math.random() * 3 | 0)); }
     if (Math.random() < 0.18) spawnPickup('health', prop.x, prop.y + 0.4, prop.z, 30);
@@ -397,6 +406,7 @@ function damageProp(prop, dmg, hitPos, dir) {
 function explodeBarrel(x, y, z, scale) {
   const c = V(x, y, z);
   effects.explosion(c, scale, 0xff6a2a);
+  effects.voxelBurst(c, { count: 20, colors: [0xff8c3c, 0x8a8f9c, 0x55483a], box: 1.3, speed: 9 });
   audio.sfx('explosion');
   shakeMag = Math.min(0.6, shakeMag + 0.3);
   for (const e of [...enemies]) {
@@ -431,6 +441,7 @@ function loadMissionWorld(idx) {
   if (world) world.dispose();
   const mission = MISSIONS[idx];
   world = buildWorld(scene, mission.district, templates, idx + 1);
+  world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.Fog(pal.fog, pal.fogNear, pal.fogFar);
   scene.background = new T.Color(pal.skyMid);
@@ -1107,6 +1118,22 @@ function enemyFireBolt(e, targetPos, { dmg, speed, color = 0xff5040, spread = 0.
   }
   audio.sfx('enemyShoot', { v: 0.8 });
 }
+// Recast-style steering: follow the smoothed A* path (replans when the goal
+// moves or the path is finished); null = direct steering fallback.
+function navSteerDir(e, tx, tz, dt) {
+  if (!world || !world.nav) return null;
+  e.navT -= dt;
+  const moved = Math.hypot(tx - e.navTX, tz - e.navTZ) > 3.5;
+  if (!e.navPath || (e.navT <= 0 && (moved || e.navIdx >= e.navPath.length - 1))) {
+    e.navPath = world.nav.findPath(e.pos.x, e.pos.z, tx, tz, e.radius * 0.8 + 0.3);
+    e.navIdx = 0; e.navT = 0.55 + Math.random() * 0.3; e.navTX = tx; e.navTZ = tz;
+  }
+  if (!e.navPath || e.navPath.length < 2) return null;
+  while (e.navIdx < e.navPath.length - 1 && Math.hypot(e.navPath[e.navIdx].x - e.pos.x, e.navPath[e.navIdx].z - e.pos.z) < 1.6) e.navIdx++;
+  const wp = e.navPath[e.navIdx];
+  const dx = wp.x - e.pos.x, dz = wp.z - e.pos.z, d = Math.hypot(dx, dz);
+  return d < 0.05 ? null : { x: dx / d, z: dz / d };
+}
 function updateEnemy(e, dt) {
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
   e.flashT = Math.max(0, e.flashT - dt * 6);
@@ -1172,7 +1199,7 @@ function updateEnemy(e, dt) {
     }
   } else if (e.kind === 'walker') {
     const want = e.targetRelay ? 9 : 8;
-    if (distGoal > want) { moveX = dx / distGoal; moveZ = dz / distGoal; speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
+    if (distGoal > want) { const nd = navSteerDir(e, goalX, goalZ, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = dx / distGoal; moveZ = dz / distGoal; } speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
     else faceToward(e, goalX, goalZ, dt, 7);
     // lunge when hero close and hero is goal
     if (!e.targetRelay && dh < 4.2 && e.attackCd <= 0 && hero.deadT < 0) {
@@ -1245,7 +1272,7 @@ function updateEnemy(e, dt) {
       if (e.stateT <= 0) { e.state = 'chase'; e.attackCd = 2.2; }
     } else {
       // chase
-      if (dh > 4.4) { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; speedNow = e.speed * enrageMul; }
+      if (dh > 4.4) { const nd = navSteerDir(e, hero.pos.x, hero.pos.z, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; } speedNow = e.speed * enrageMul; }
       faceToward(e, hero.pos.x, hero.pos.z, dt, 3.2);
       e.attack = 'idle'; e.attackT = -1;
       if (e.attackCd <= 0 && hero.deadT < 0) {
@@ -1682,6 +1709,7 @@ function applySettings() {
   tog('setScan', save.settings.scan, save.settings.scan ? 'ON' : 'OFF');
   tog('setBloom', save.settings.bloom, save.settings.bloom ? 'ON' : 'OFF');
   bloomOn = !!save.settings.bloom && !save.settings.ps2;
+  if (world) world.setReflections(!save.settings.ps2);
   persist();
 }
 function bindSettings() {
@@ -1881,15 +1909,18 @@ async function boot() {
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};
+  const makeLoader = () => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l; };
+  let gltf = null;
+  try { gltf = await makeLoader().loadAsync('frontier-opt.glb'); } catch (_) { /* no optimized pack — use raw */ }
   try {
-    const gltf = await new GLTFLoader().loadAsync('frontier.glb');
+    if (!gltf) gltf = await makeLoader().loadAsync('frontier.glb');
     for (const name of ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen']) {
       const o = gltf.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
   } catch (err) { console.warn('frontier.glb unavailable, procedural scenery only', err); }
   try { // Blender v2 pack (tools/models_v2.py) — optional, merged when generated
-    const gltf2 = await new GLTFLoader().loadAsync('frontier-v2.glb');
+    const gltf2 = await makeLoader().loadAsync('frontier-v2.glb');
     for (const name of ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower']) {
       const o = gltf2.scene.getObjectByName(name);
       if (o) templates[name] = o;
