@@ -1,11 +1,12 @@
 // Procedural enemy models with rigged pivots + procedural animation.
 // Forward is local +Z for every model.
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import * as T from 'three';
 import { clamp, lerp } from './tuning.js';
 
 const std = (c, rough = 0.6, metal = 0.35, emissive = 0x000000, ei = 1) =>
   new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, flatShading: true, emissive, emissiveIntensity: ei });
-function box(w, h, d, mat, x = 0, y = 0, z = 0) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = true; return m; }
+function box(w, h, d, mat, x = 0, y = 0, z = 0) { const m = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.06, Math.min(w, h, d) * 0.25)), mat); m.position.set(x, y, z); m.castShadow = true; return m; }
 function cyl(r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) { const m = new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; return m; }
 function grp(x = 0, y = 0, z = 0) { const g = new T.Group(); g.position.set(x, y, z); return g; }
 

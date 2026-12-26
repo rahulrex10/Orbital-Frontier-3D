@@ -22,8 +22,12 @@ await esbuild.build({
 copyFileSync(join(root, 'game', 'index.html'), join(out, 'index.html'));
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));
+// Meshoptimizer pack (web/frontier-opt.glb) preferred when generated —
+// the game loader also decodes EXT_meshopt_compression transparently.
+const glbOpt = join(root, 'web', 'frontier-opt.glb');
 const glb = join(root, 'web', 'frontier.glb');
-if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
+if (existsSync(glbOpt)) copyFileSync(glbOpt, join(out, 'frontier-opt.glb'));
+else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
 const glb2 = join(root, 'web', 'frontier-v2.glb');
 if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
 console.log('game/dist ready:', out);

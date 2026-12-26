@@ -2,6 +2,7 @@
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildWorld, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -14,7 +15,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { clamp, lerp, damp, angleLerp, TAU, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, falloff, formatTime } from './tuning.js';
+import { clamp, lerp, damp, angleLerp, TAU, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, falloff, formatTime, speedBlurDamp } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -73,11 +74,13 @@ const hemi = new T.HemisphereLight(0xbdd7ff, 0x8a5a3a, 0.85); scene.add(hemi);
 const sun = new T.DirectionalLight(0xffd9a0, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -70; sun.shadow.camera.right = 70; sun.shadow.camera.top = 70; sun.shadow.camera.bottom = -70;
-sun.shadow.camera.near = 10; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0006;
+sun.shadow.camera.left = -44; sun.shadow.camera.right = 44; sun.shadow.camera.top = 44; sun.shadow.camera.bottom = -44;
+sun.shadow.camera.near = 10; sun.shadow.camera.far = 240; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun); scene.add(sun.target);
+const sunDirV = new T.Vector3(-0.5, 0.75, 0.35).normalize(); // follows the player (threejs-materials-lighting)
 const rim = new T.DirectionalLight(0x7fd8ff, 0.9); rim.position.set(-40, 30, -50); scene.add(rim);
 const effects = new Effects(scene);
+if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { renderer, scene, camera }); // playtest probe
 
 // HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
 const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
@@ -115,12 +118,16 @@ function applyEnvironment(pal) {
   if (_envRT) _envRT.dispose();
   _envRT = rt;
   scene.environment = rt.texture;
+  rim.color.setHex(pal.horizon);
+  rim.intensity = 0.55 + pal.sunI * 0.22;
+  rim.position.set(-pal.sunDir[0] * 1.6, pal.sunDir[1] * 0.9 + 18, -pal.sunDir[2] * 1.6);
   scene.environmentIntensity = 0.42;
 }
 
+let perfScale = 1, perfAccT = 0, perfAccN = 0, perfWarmT = 0, perfEvalT = 3;
 function applyPixelRatio() {
   const ps2 = save.settings.ps2;
-  const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.75);
+  const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.75) * perfScale;
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
   sun.shadow.mapSize.set(ps2 ? 512 : 2048, ps2 ? 512 : 2048);
@@ -167,7 +174,15 @@ let world = null;
 let missionIdx = clamp(save.unlocked - 1, 0, 11);
 let enemies = [], pickups = [], pendingBooms = [];
 let camYaw = Math.PI, camPitch = -0.06, camDist = 7, fovKick = 0;
-let shakeMag = 0, hitStopT = 0, elapsed = 0;
+let camPush = 1; // smoothed collision push-in factor
+let shakeMag = 0, hitStopT = 0, hitStopScale = 1, frameRealDt = 0, elapsed = 0;
+// Hit-stop (game-feel): one owner; deadline only extends, slowest scale wins,
+// decay/restore run on real time so overlapping hits never re-speed the game.
+function triggerHitStop(dur, slow = 0.08) {
+  if (!(dur > 0)) return;
+  hitStopT = Math.max(hitStopT, dur);
+  hitStopScale = Math.min(hitStopScale, slow);
+}
 let lockedTarget = null;
 const run = {
   phaseIdx: 0, groupIdx: 0, groups: [], relayHp: 0, relayMax: 0, rescueIdx: 0,
@@ -240,6 +255,8 @@ function spawnEnemy(kind, x, z) {
     hurtT: 0, flashT: 0, deadT: -1, charging: false, dead: false, removeMe: false,
     touchCd: 0, strafeDir: Math.random() > 0.5 ? 1 : -1, strafeT: randRange(Math.random, 2, 4),
     targetRelay: false, enraged: false, speed: base.speed,
+    navPath: null, navIdx: 0, navT: Math.random() * 0.5, navTX: 1e9, navTZ: 1e9,
+    prevYaw: 0, bank: 0,
     centerY: kind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
     animState: {},
   };
@@ -276,6 +293,8 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   const coreR = e.kind === 'drone' ? 0.55 : e.kind === 'walker' ? 0.7 : e.kind === 'turret' ? 0.45 : e.kind === 'boss' ? 1.25 : 1.0;
   if (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR)) { dmg *= 2; crit = true; }
   if (e.state === 'stunned') dmg *= 1.5;
+  if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
+  if (opts.heavy) triggerHitStop(0.09, 0.08);   // heavy thump: large tier
   e.hp -= dmg;
   e.hurtT = 0.4; e.flashT = 1;
   // knockback (drones/walkers budge, brutes barely)
@@ -309,9 +328,11 @@ function killEnemy(e, crit, hitPos) {
   const c = enemyCenter(e, _v1).clone();
   const big = e.kind === 'brute' || e.kind === 'boss';
   effects.explosion(c, big ? 2.2 : e.kind === 'walker' ? 1.3 : 0.8, e.kind === 'turret' ? 0xffb13c : 0xff9040);
+  effects.voxelBurst(c, { count: big ? 42 : 22, colors: [0x4a5a7a, 0xc2612f, 0xe8dcc0, 0xff9040], box: big ? 2.3 : 1.4, speed: big ? 9 : 7 });
   audio.sfx(big ? 'explosion' : 'kill');
   shakeMag = Math.min(0.5, shakeMag + (big ? 0.35 : 0.08));
-  if (big) { hitStopT = 0.14; for (let i = 0; i < 3; i++) pendingBooms.push({ t: 0.22 + i * 0.22, x: c.x + (Math.random() - 0.5) * 3, y: c.y + (Math.random() - 0.5) * 2, z: c.z + (Math.random() - 0.5) * 3, scale: 1.4 }); }
+  if (!big) triggerHitStop(0.045, 0.18);
+  if (big) { triggerHitStop(e.kind === 'boss' ? 0.15 : 0.12, 0.06); for (let i = 0; i < 3; i++) pendingBooms.push({ t: 0.22 + i * 0.22, x: c.x + (Math.random() - 0.5) * 3, y: c.y + (Math.random() - 0.5) * 2, z: c.z + (Math.random() - 0.5) * 3, scale: 1.4 }); }
   // loot
   const nSh = big ? 8 : 3;
   for (let i = 0; i < nSh; i++) spawnPickup('credit', c.x, c.y, c.z, Math.ceil(cred / nSh));
@@ -386,7 +407,10 @@ function damageProp(prop, dmg, hitPos, dir) {
   if (hitPos) effects.burst(hitPos, { count: 8, colors: prop.kind === 'barrel' ? [0xffb13c, 0xffffff] : [0xc8a06a, 0x8a6a3e], speed: 5, life: 0.4, size: 5, grav: -8 });
   if (prop.hp > 0) return;
   prop.alive = false; prop.mesh.visible = false;
+  if (world.nav) world.nav.invalidate();
   if (prop.kind === 'crate') {
+    effects.voxelBurst(V(prop.x, prop.y, prop.z), { count: 27, colors: [0xc8a06a, 0x8a6a3e, 0xa8845a], box: 1.15, speed: 6.5 });
+    effects.smokePuff(V(prop.x, prop.y, prop.z), { count: 3, color: 0xa8916f, size: 1.6, life: 0.8, peak: 0.26 });
     audio.sfx('land');
     if (Math.random() < 0.75) { const n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) spawnPickup('credit', prop.x, prop.y + 0.4, prop.z, 2 + (Math.random() * 3 | 0)); }
     if (Math.random() < 0.18) spawnPickup('health', prop.x, prop.y + 0.4, prop.z, 30);
@@ -397,6 +421,7 @@ function damageProp(prop, dmg, hitPos, dir) {
 function explodeBarrel(x, y, z, scale) {
   const c = V(x, y, z);
   effects.explosion(c, scale, 0xff6a2a);
+  effects.voxelBurst(c, { count: 20, colors: [0xff8c3c, 0x8a8f9c, 0x55483a], box: 1.3, speed: 9 });
   audio.sfx('explosion');
   shakeMag = Math.min(0.6, shakeMag + 0.3);
   for (const e of [...enemies]) {
@@ -426,16 +451,18 @@ function updatePendingBooms(dt) {
 // ---------------- world / mission loading ----------------
 function loadMissionWorld(idx) {
   for (const e of [...enemies]) removeEnemy(e);
-  enemies = []; clearPickups(); effects.clearBolts(); pendingBooms = [];
+  enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   const mission = MISSIONS[idx];
   world = buildWorld(scene, mission.district, templates, idx + 1);
+  world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.Fog(pal.fog, pal.fogNear, pal.fogFar);
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
+  sunDirV.set(pal.sunDir[0], pal.sunDir[1], pal.sunDir[2]).normalize();
   sun.target.position.set(0, 0, 0);
   hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
   applyEnvironment(pal);
@@ -605,7 +632,7 @@ function updatePhase(dt) {
 }
 function restartPhase(silent = false) {
   for (const e of [...enemies]) removeEnemy(e);
-  enemies = []; clearPickups(); effects.clearBolts(); pendingBooms = [];
+  enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null;
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy; hero.heat = 0; hero.overheated = false;
   hero.deadT = -1; hero.vel.set(0, 0, 0);
@@ -795,7 +822,7 @@ function heavyImpact(pos, bolt) {
   effects.explosion(pos, 1.5, 0xffb13c);
   audio.sfx('heavyFire'); audio.sfx('explosion', { v: 0.7 });
   shakeMag = Math.min(0.6, shakeMag + 0.3);
-  hitStopT = Math.max(hitStopT, 0.06);
+  triggerHitStop(0.09, 0.08);
   for (const e of [...enemies]) {
     if (e.dead) continue;
     enemyCenter(e, _v2);
@@ -896,6 +923,7 @@ function updateHero(dt) {
     if (!hero.grounded) hero.airDashUsed = true;
     // keep vertical momentum a touch when dashing in air
     audio.sfx('dash');
+    if (hero.grounded) audio.screech(0.85); // tire bite on dash launch
     fovKick = 9;
     effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 12, colors: [0x63e6ff, 0xffffff], speed: 4, life: 0.35, size: 6, grav: 0 });
   }
@@ -926,6 +954,17 @@ function updateHero(dt) {
     hero.vel.z = hero.dashDir.z * 25 * (0.55 + 0.45 * k);
     if (!hero.grounded) hero.vel.y = Math.max(hero.vel.y, -1);
     effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.4, hero.pos.z), 0x63c8ff, 1, 5);
+    hero._trailT = (hero._trailT || 0) - dt;
+    if (hero._trailT <= 0) {
+      hero._trailT = 0.045;
+      effects.addTrailPoint(hero.pos.x, hero.pos.y, hero.pos.z, 0.85, 0x0a0a0d, 6);
+      { // wet-road tire spray behind the dash (plaza + ring road only)
+        const hr = Math.hypot(hero.pos.x, hero.pos.z);
+        if (hr < 13 || (hr > 23.5 && hr < 31.5)) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.15, hero.pos.z - Math.cos(hero.yaw) * 0.3), { count: 3, colors: [0xbfd9ec, 0x8fb6cc], speed: 3.5, life: 0.45, size: 3.5, grav: -11, dir: { x: -Math.sin(hero.yaw), y: 0.5, z: -Math.cos(hero.yaw) }, spread: 0.8 });
+      }
+      effects.smokePuff(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.25, hero.pos.z - Math.cos(hero.yaw) * 0.3),
+        { count: 1, color: 0x9a8d78, size: 1.5, life: 0.85, spread: 0.4, up: 1.1, peak: 0.3 });
+    }
   } else {
     const accel = hero.grounded ? 16 : 4.5;
     const tx = _moveDir.x * maxSpeed * clamp(moveLen, 0, 1);
@@ -942,7 +981,7 @@ function updateHero(dt) {
   const gh = world.groundHeight(hero.pos.x, hero.pos.z, hero.pos.y);
   if (hero.pos.y <= gh && hero.vel.y <= 0.5) {
     if (!wasGrounded) {
-      if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); shakeMag = Math.min(0.4, shakeMag + 0.08); }
+      if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); effects.smokePuff(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 6, color: 0xb09a78, size: 2.0, life: 1.0, spread: 1.4, peak: 0.32 }); shakeMag = Math.min(0.4, shakeMag + 0.08); }
       else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
       hero.jumps = 0; hero.airDashUsed = false;
       if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
@@ -1016,6 +1055,10 @@ function updateHero(dt) {
     if (Math.random() < dt * 6) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.08, hero.pos.z), 0xb8a888, 1, 4);
   }
   if (hero.jetT > 0 && hero.jetT < 0.9) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.2, hero.pos.y + 0.16, hero.pos.z - Math.cos(hero.yaw) * 0.2), { count: 2, colors: [0xff9a3c, 0xffd27a], speed: 2.5, life: 0.3, size: 5, grav: 3 });
+  if (hero.jetT > 0.4 && hero.grounded && hSpeed > 6) {
+    hero._trailT = (hero._trailT || 0) - dt;
+    if (hero._trailT <= 0) { hero._trailT = 0.05; effects.addTrailPoint(hero.pos.x, hero.pos.y, hero.pos.z, 0.7, 0x0a0a0d, 5); }
+  }
   if (hero.deadT >= 0) hero.deadT += dt;
 
   { // contact blob shadow tracks the ground under the hero
@@ -1030,12 +1073,42 @@ function updateHero(dt) {
   heroModel.group.position.copy(hero.pos);
   heroModel.group.rotation.y = hero.yaw;
   heroAimDir(); const aimPitch = Math.asin(clamp(_aimDir.y, -1, 1));
+  const _yawDelta = ((hero.yaw - (hero._prevYaw ?? hero.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  hero._prevYaw = hero.yaw;
+  const heroTurnRate = dt > 0 ? _yawDelta / dt : 0;
+  { // Night Shift stems: continuous jetpack engine + surface scuff, driven per frame
+    const jettingNow = hero.jetT > 0.4;
+    audio.setEngine({
+      level: hero.deadT >= 0 ? 0 : (jettingNow ? 0.15 : hero.dashT > 0 ? 0.11 : hSpeed > 1 ? 0.03 : 0.014),
+      rpm: jettingNow ? 0.9 : hero.dashT > 0 ? 0.62 : clamp(hSpeed / 18, 0, 0.45),
+      load: (jettingNow || hero.dashT > 0) ? 1 : clamp(hSpeed / 18, 0, 1),
+      boost: jettingNow ? clamp(hero.jetT, 0, 1) : 0,
+    });
+    const slipNow = hero.dashT > 0 ? 0.9 : (hero.grounded && hSpeed > 9 && Math.abs(heroTurnRate) > 2.4 ? clamp(Math.abs(heroTurnRate) / 4, 0, 1) : 0);
+    audio.setSurface({ speed: hSpeed, slip: slipNow, grounded: hero.grounded });
+    hero._screechCd = Math.max(0, (hero._screechCd || 0) - dt);
+    if (slipNow > 0.55 && hero._screechCd <= 0) { audio.screech(0.7); hero._screechCd = 1.4; }
+    if (world.rumbleStrips) { // front axle now, rear axle 1.9m/speed later (audio schedules both)
+      for (const st of world.rumbleStrips) {
+        st.cd = Math.max(0, st.cd - dt);
+        if (st.cd > 0 || !hero.grounded || hSpeed < 4.5 || hero.deadT >= 0) continue;
+        const dx = hero.pos.x - st.x, dz = hero.pos.z - st.z;
+        const tan = dx * st.tanX + dz * st.tanZ, rad = dx * st.radX + dz * st.radZ;
+        if (Math.abs(tan) < 2.4 && Math.abs(rad) < 3.4) {
+          st.cd = 1.4;
+          audio.rumbleStrip(clamp(hSpeed / 16, 0.35, 1.1), hSpeed);
+          if (save.settings.shake) shakeMag = Math.min(0.5, shakeMag + 0.06);
+        }
+      }
+    }
+  }
   heroModel.animate(dt, {
     speed: hSpeed, grounded: hero.grounded, vy: hero.vel.y,
     aiming: aiming || firing, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
     jetting: hero.jetT > 0.4, aimPitch: aiming ? -camPitch : 0,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
+    turnRate: heroTurnRate,
   });
   heroModel.group.updateMatrixWorld(true);
 }
@@ -1107,6 +1180,22 @@ function enemyFireBolt(e, targetPos, { dmg, speed, color = 0xff5040, spread = 0.
   }
   audio.sfx('enemyShoot', { v: 0.8 });
 }
+// Recast-style steering: follow the smoothed A* path (replans when the goal
+// moves or the path is finished); null = direct steering fallback.
+function navSteerDir(e, tx, tz, dt) {
+  if (!world || !world.nav) return null;
+  e.navT -= dt;
+  const moved = Math.hypot(tx - e.navTX, tz - e.navTZ) > 3.5;
+  if (!e.navPath || (e.navT <= 0 && (moved || e.navIdx >= e.navPath.length - 1))) {
+    e.navPath = world.nav.findPath(e.pos.x, e.pos.z, tx, tz, e.radius * 0.8 + 0.3);
+    e.navIdx = 0; e.navT = 0.55 + Math.random() * 0.3; e.navTX = tx; e.navTZ = tz;
+  }
+  if (!e.navPath || e.navPath.length < 2) return null;
+  while (e.navIdx < e.navPath.length - 1 && Math.hypot(e.navPath[e.navIdx].x - e.pos.x, e.navPath[e.navIdx].z - e.pos.z) < 1.6) e.navIdx++;
+  const wp = e.navPath[e.navIdx];
+  const dx = wp.x - e.pos.x, dz = wp.z - e.pos.z, d = Math.hypot(dx, dz);
+  return d < 0.05 ? null : { x: dx / d, z: dz / d };
+}
 function updateEnemy(e, dt) {
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
   e.flashT = Math.max(0, e.flashT - dt * 6);
@@ -1172,7 +1261,7 @@ function updateEnemy(e, dt) {
     }
   } else if (e.kind === 'walker') {
     const want = e.targetRelay ? 9 : 8;
-    if (distGoal > want) { moveX = dx / distGoal; moveZ = dz / distGoal; speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
+    if (distGoal > want) { const nd = navSteerDir(e, goalX, goalZ, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = dx / distGoal; moveZ = dz / distGoal; } speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
     else faceToward(e, goalX, goalZ, dt, 7);
     // lunge when hero close and hero is goal
     if (!e.targetRelay && dh < 4.2 && e.attackCd <= 0 && hero.deadT < 0) {
@@ -1233,6 +1322,12 @@ function updateEnemy(e, dt) {
       speedNow = 15 * enrageMul;
       moveX = e.chargeDirX; moveZ = e.chargeDirZ;
       effects.puff(_v1.set(e.pos.x, e.pos.y + 0.3, e.pos.z), 0xcfc4b0, 2, 6);
+      e._trailT = (e._trailT || 0) - dt;
+      if (e._trailT <= 0) {
+        e._trailT = 0.05;
+        effects.addTrailPoint(e.pos.x, e.pos.y + 0.1, e.pos.z, 2.4, 0x14100c, 7);
+        effects.smokePuff(_v1.set(e.pos.x, e.pos.y + 0.4, e.pos.z), { count: 2, color: 0xa8916f, size: 2.2, life: 1.1, spread: 1.6, peak: 0.34 });
+      }
       if (e.stateT <= 0 || Math.hypot(e.pos.x, e.pos.z) > ARENA_R - 3) {
         e.state = 'stunned'; e.stateT = 1.4; e.attack = 'idle'; e.attackT = -1;
         toast('💥 WARDEN STUNNED — HIT THE CORE!', 1600);
@@ -1245,7 +1340,7 @@ function updateEnemy(e, dt) {
       if (e.stateT <= 0) { e.state = 'chase'; e.attackCd = 2.2; }
     } else {
       // chase
-      if (dh > 4.4) { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; speedNow = e.speed * enrageMul; }
+      if (dh > 4.4) { const nd = navSteerDir(e, hero.pos.x, hero.pos.z, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; } speedNow = e.speed * enrageMul; }
       faceToward(e, hero.pos.x, hero.pos.z, dt, 3.2);
       e.attack = 'idle'; e.attackT = -1;
       if (e.attackCd <= 0 && hero.deadT < 0) {
@@ -1323,6 +1418,15 @@ function updateEnemy(e, dt) {
   // --- pose model
   e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0), e.pos.z);
   e.model.group.rotation.y = e.yaw;
+  { // body rolls into turns, linked to yaw rate (vehicle-style steering rig)
+    const dyA = ((e.yaw - (e.prevYaw ?? e.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    e.prevYaw = e.yaw;
+    const yawRate = dt > 0 ? dyA / dt : 0;
+    let bankT = e.kind === 'turret' ? 0 : clamp(yawRate * 0.09, -0.38, 0.38);
+    if (e.kind === 'drone') bankT += clamp((e.vel.x * Math.cos(e.yaw) - e.vel.z * Math.sin(e.yaw)) * 0.03, -0.3, 0.3);
+    e.bank = damp(e.bank || 0, bankT, 8, dt);
+    e.model.group.rotation.z = e.bank;
+  }
   const hSpeed = Math.hypot(e.vel.x, e.vel.z);
   const fwdComp = e.vel.x * Math.sin(e.yaw) + e.vel.z * Math.cos(e.yaw);
   const rightComp = e.vel.x * Math.cos(e.yaw) - e.vel.z * Math.sin(e.yaw);
@@ -1401,12 +1505,20 @@ function updateCamera(dt) {
       if (c.breakRef && !c.breakRef.alive) continue;
       if (_v2.y < (c.topY ?? 99) && Math.hypot(_v2.x - c.x, _v2.z - c.z) < c.r + 0.3) { hit = true; break; }
     }
+    if (!hit) for (const b of world.boxes) {
+      if (_v2.y < b.top + 0.15 && _v2.x > b.minX - 0.35 && _v2.x < b.maxX + 0.35 && _v2.z > b.minZ - 0.35 && _v2.z < b.maxZ + 0.35) { hit = true; break; }
+    }
     if (hit) { dist = Math.max(1.8, t * 0.85); break; }
+  }
+  { // pull in fast when blocked, ease back out slowly (no popping)
+    const pushT = dist / Math.max(camDist, 0.001);
+    camPush = damp(camPush, pushT, pushT < camPush ? 45 : 4.5, dt);
+    dist = Math.max(1.6, camDist * camPush);
   }
   _camPos.copy(_chest).addScaledVector(dir, -dist).addScaledVector(right, shoulder * (dist / camDist));
   _camPos.y = Math.max(_camPos.y, world.groundHeight(_camPos.x, _camPos.z, _camPos.y + 2) + 0.5, 0.5);
   // shake
-  shakeMag = Math.max(0, shakeMag - dt * 1.8);
+  shakeMag = Math.max(0, shakeMag - frameRealDt * 1.8); // trauma decays in real time, even mid hit-stop
   if (shakeMag > 0.003 && save.settings.shake) {
     const s = shakeMag * 0.35;
     _camPos.x += (Math.random() - 0.5) * s; _camPos.y += (Math.random() - 0.5) * s; _camPos.z += (Math.random() - 0.5) * s;
@@ -1682,6 +1794,7 @@ function applySettings() {
   tog('setScan', save.settings.scan, save.settings.scan ? 'ON' : 'OFF');
   tog('setBloom', save.settings.bloom, save.settings.bloom ? 'ON' : 'OFF');
   bloomOn = !!save.settings.bloom && !save.settings.ps2;
+  if (world) world.setReflections(!save.settings.ps2);
   persist();
 }
 function bindSettings() {
@@ -1810,9 +1923,27 @@ function frame(now) {
   let dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
   let timeScale = 1;
-  if (hitStopT > 0) { hitStopT -= dt; timeScale = 0.25; }
+  if (hitStopT > 0) { hitStopT -= dt; timeScale = hitStopScale; if (hitStopT <= 0) hitStopScale = 1; }
+  frameRealDt = dt;
   const gdt = dt * timeScale;
   elapsed += gdt;
+  { // adaptive resolution: after warmup, step pixels down under sustained
+    // GPU pressure, recover slowly (hysteresis prevents oscillation)
+    perfWarmT += dt;
+    if (!save.settings.ps2) {
+      if (perfWarmT > 3) { perfAccT += dt; perfAccN++; }
+      perfEvalT -= dt;
+      if (perfEvalT <= 0) {
+        perfEvalT = 2.5;
+        if (perfAccN >= 30) {
+          const avgFps = perfAccN / Math.max(perfAccT, 1e-4);
+          if (avgFps < 47 && perfScale > 0.56) { perfScale = Math.max(0.55, perfScale - 0.13); applyPixelRatio(); }
+          else if (avgFps > 58 && perfScale < 1) { perfScale = Math.min(1, perfScale + 0.07); applyPixelRatio(); }
+        }
+        perfAccT = 0; perfAccN = 0;
+      }
+    }
+  }
 
   if (state === 'playing') {
     input.poll(gdt);
@@ -1862,6 +1993,7 @@ function frame(now) {
     if (Math.random() < dt * 1.5) effects.spawnParticle(hero.pos.x + (Math.random() - 0.5) * 18, hero.pos.y + Math.random() * 5, hero.pos.z + (Math.random() - 0.5) * 18, 0, 0.7, 0, 2.2, 3.5, 0xffd9a0, 0.4, 0);
   } else {
     // paused / dead / results: gentle idles, no sim
+    audio.setEngine({ level: 0 }); audio.setSurface({ speed: 0, slip: 0, grounded: false });
     effects.update(dt * 0.2, null);
     if (state === 'results' || state === 'dead') updatePendingBooms(dt);
     updateDmgNumbers(dt);
@@ -1869,7 +2001,9 @@ function frame(now) {
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
   updateFlybys(dt);
-  const speedBlur = (hero.dashT > 0 || fovKick > 8.5) ? 0.9 : 0;
+  sun.position.set(hero.pos.x + sunDirV.x * 85, hero.pos.y + sunDirV.y * 85, hero.pos.z + sunDirV.z * 85);
+  sun.target.position.set(hero.pos.x, hero.pos.y, hero.pos.z);
+  const speedBlur = speedBlurDamp(Math.hypot(hero.vel.x, hero.vel.z), { dashing: hero.dashT > 0, boost: fovKick });
   afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
   if (bloomOn) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();
@@ -1881,15 +2015,24 @@ async function boot() {
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};
+  const loadMan = new T.LoadingManager();
+  loadMan.onProgress = (u, loaded, total) => {
+    const pc = total ? Math.round((loaded / total) * 100) : 0;
+    $('loadFill').style.width = `${35 + pc * 0.45}%`;
+    $('loadText').textContent = `LOADING DISTRICTS… ${pc}%`;
+  };
+  const makeLoader = () => { const l = new GLTFLoader(loadMan); l.setMeshoptDecoder(MeshoptDecoder); return l; };
+  let gltf = null;
+  try { gltf = await makeLoader().loadAsync('frontier-opt.glb'); } catch (_) { /* no optimized pack — use raw */ }
   try {
-    const gltf = await new GLTFLoader().loadAsync('frontier.glb');
+    if (!gltf) gltf = await makeLoader().loadAsync('frontier.glb');
     for (const name of ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen']) {
       const o = gltf.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
   } catch (err) { console.warn('frontier.glb unavailable, procedural scenery only', err); }
   try { // Blender v2 pack (tools/models_v2.py) — optional, merged when generated
-    const gltf2 = await new GLTFLoader().loadAsync('frontier-v2.glb');
+    const gltf2 = await makeLoader().loadAsync('frontier-v2.glb');
     for (const name of ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower']) {
       const o = gltf2.scene.getObjectByName(name);
       if (o) templates[name] = o;

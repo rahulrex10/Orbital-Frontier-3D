@@ -4,6 +4,8 @@
 // a pivot animated procedurally. Model forward is local +Z.
 import * as T from 'three';
 import { clamp, lerp } from './tuning.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { PoseBlender } from './animation.js';
 
 const paint = (c, rough = 0.42, metal = 0.15) =>
   new T.MeshPhysicalMaterial({ color: c, roughness: rough, metalness: metal, clearcoat: 0.85, clearcoatRoughness: 0.32, flatShading: true });
@@ -13,7 +15,8 @@ const glow = (c, e, ei = 2.2) =>
   new T.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.1, flatShading: true, emissive: e, emissiveIntensity: ei });
 
 function box(w, h, d, mat, x = 0, y = 0, z = 0) {
-  const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+  // beveled edges catch rim light instead of flat-shaded corners (mesh detail)
+  const m = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.05, Math.min(w, h, d) * 0.22)), mat);
   m.position.set(x, y, z); m.castShadow = true; return m;
 }
 function cyl(r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) {
@@ -164,7 +167,8 @@ export function buildHero() {
   const legL = leg(-1), legR = leg(1);
 
   root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  const P = { hips, torso, head, armL, armR, legL, legR, gun, muzzle, flash, nozzleTips, pack, scarf1, scarf2 };
+  const pose = new PoseBlender();
+  const P = { hips, torso, head, armL, armR, legL, legR, gun, muzzle, flash, nozzleTips, pack, scarf1, scarf2, pose };
   let runPhase = Math.random() * 6, t = 0, flashT = 0;
   // state: {speed, grounded, vy, aiming, firing, meleeT(-1 idle), dashing, hurtT, deadT(-1 alive), jetting, aimPitch, crouch, landT}
   function animate(dt, s) {
@@ -172,13 +176,16 @@ export function buildHero() {
     const sp = s.speed || 0;
     const speedN = clamp(sp / 8, 0, 1.4);
     runPhase += dt * (4 + sp * 1.35);
-    const swing = Math.sin(runPhase) * (0.25 + 0.55 * speedN);
     const grounded = s.grounded !== false;
     const air = !grounded;
     const landT = clamp(s.landT || 0, 0, 1);
+    const turnLean = clamp(s.turnRate || 0, -3.5, 3.5); // steering-linked body roll
+    // ozz-style blended locomotion layers (idle/run/air crossfade + attack env)
+    const blend = pose.update(dt, { speedNorm: speedN, grounded, attacking: s.meleeT >= 0 });
+    const swing = Math.sin(runPhase) * (0.22 + 0.62 * speedN) * (0.3 + 0.7 * blend.run);
 
-    const bob = grounded ? Math.abs(Math.sin(runPhase)) * 0.09 * speedN : 0;
-    const breathe = Math.sin(t * 2.1) * 0.012 * (1 - speedN);
+    const bob = grounded ? Math.abs(Math.sin(runPhase)) * 0.09 * speedN * (0.25 + 0.75 * blend.run) : 0;
+    const breathe = Math.sin(t * 2.1) * 0.012 * (1 - speedN) * (0.35 + 0.65 * blend.idle) * (1 - blend.air * 0.6);
     P.hips.position.y = 0.96 + bob + breathe - (s.crouch ? 0.22 : 0) - landT * 0.1;
     root.scale.set(1 + landT * 0.09, 1 - landT * 0.13, 1 + landT * 0.09); // landing squash
     let lean = 0.06 + speedN * 0.22 + (s.dashing ? 0.45 : 0);
@@ -186,7 +193,7 @@ export function buildHero() {
     if (s.deadT >= 0) lean = -0.2;
     P.torso.rotation.x = lean + (s.hurtT > 0 ? -0.35 * s.hurtT : 0);
     P.torso.rotation.y = (s.aiming ? -0.35 : 0) + Math.sin(runPhase) * 0.08 * speedN + (s.meleeT >= 0 ? Math.sin(s.meleeT * Math.PI) * -0.7 : 0);
-    P.torso.rotation.z = Math.sin(runPhase) * 0.05 * speedN;
+    P.torso.rotation.z = Math.sin(runPhase) * 0.05 * speedN - turnLean * 0.05;
 
     P.head.rotation.x = (s.aimPitch || 0) * 0.5 - lean * 0.55 + (s.hurtT > 0 ? -0.3 * s.hurtT : 0);
     P.head.rotation.y = s.aiming ? 0.3 : Math.sin(t * 0.7) * 0.06 * (1 - speedN);
@@ -194,15 +201,16 @@ export function buildHero() {
     // scarf flutter (lag + speed)
     const flutter = 0.45 + speedN * 0.7 + (s.jetting ? 0.5 : 0) + (air ? 0.3 : 0);
     P.scarf1.rotation.x = -flutter + Math.sin(t * 9) * 0.09 * (0.4 + speedN);
-    P.scarf1.rotation.z = Math.sin(t * 7.3) * 0.12 * (0.3 + speedN) + Math.sin(runPhase) * 0.1 * speedN;
+    P.scarf1.rotation.z = Math.sin(t * 7.3) * 0.12 * (0.3 + speedN) + Math.sin(runPhase) * 0.1 * speedN - turnLean * 0.07;
     P.scarf2.rotation.x = -0.35 - speedN * 0.4 + Math.sin(t * 11 + 1) * 0.14 * (0.4 + speedN);
 
     if (s.deadT >= 0) {
       P.legL.hip.rotation.x = 0.15; P.legR.hip.rotation.x = -0.1;
       P.legL.knee.rotation.x = 0.25; P.legR.knee.rotation.x = 0.4;
     } else if (air) {
-      P.legL.hip.rotation.x = lerp(P.legL.hip.rotation.x, -0.5, 0.15);
-      P.legR.hip.rotation.x = lerp(P.legR.hip.rotation.x, 0.35, 0.15);
+      const airK = 0.04 + 0.22 * blend.air;
+      P.legL.hip.rotation.x = lerp(P.legL.hip.rotation.x, -0.5, airK);
+      P.legR.hip.rotation.x = lerp(P.legR.hip.rotation.x, 0.35, airK);
       P.legL.hip.rotation.z = 0.16; P.legR.hip.rotation.z = -0.16;
       P.legL.knee.rotation.x = lerp(P.legL.knee.rotation.x, 0.7, 0.2);
       P.legR.knee.rotation.x = lerp(P.legR.knee.rotation.x, 0.45, 0.2);
@@ -229,9 +237,9 @@ export function buildHero() {
       P.armL.sh.rotation.x = aimX * 0.82 + 0.25;
       P.armL.sh.rotation.z = 0.55; P.armL.el.rotation.x = -0.55;
     } else if (air) {
-      P.armR.sh.rotation.x = lerp(P.armR.sh.rotation.x, -0.7, 0.12);
+      P.armR.sh.rotation.x = lerp(P.armR.sh.rotation.x, -0.7, 0.04 + 0.2 * blend.air);
       P.armR.sh.rotation.z = -0.5; P.armR.el.rotation.x = -0.4;
-      P.armL.sh.rotation.x = lerp(P.armL.sh.rotation.x, -0.4, 0.12);
+      P.armL.sh.rotation.x = lerp(P.armL.sh.rotation.x, -0.4, 0.04 + 0.2 * blend.air);
       P.armL.sh.rotation.z = 0.5; P.armL.el.rotation.x = -0.4;
     } else {
       P.armR.sh.rotation.x = -swing * 0.7 - 0.15;

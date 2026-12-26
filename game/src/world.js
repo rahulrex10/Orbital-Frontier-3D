@@ -5,6 +5,10 @@
 // when present; everything has a procedural fallback. Playable radius 58.
 import * as T from 'three';
 import { mulberry, randRange, clamp } from './tuning.js';
+import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
+import { FastNoiseLite } from './noise.js';
+import { GridNav } from './nav.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const ARENA_R = 58;
 
@@ -89,38 +93,89 @@ function normalFromHeight(heightCanvas, strength = 2, repeat) {
 function makeCanvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return c; }
 
 export function groundTextures(p) {
-  const rng = mulberry(7);
-  const heightC = makeCanvas(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1600; i++) { const g = 110 + rng() * 60 | 0; ctx.fillStyle = `rgb(${g},${g},${g})`; ctx.fillRect(rng() * w, rng() * h, 2 + rng() * 6, 2 + rng() * 6); }
-    ctx.strokeStyle = '#2c2c2c'; ctx.lineWidth = 6;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i * h / 4); ctx.lineTo(w, i * h / 4); ctx.stroke(); }
-    ctx.strokeStyle = '#4a4a4a'; ctx.lineWidth = 1.5;
-    for (let i = 0; i <= 16; i++) { ctx.beginPath(); ctx.moveTo(i * w / 16, 0); ctx.lineTo(i * w / 16, h); ctx.stroke(); }
-  });
-  const map = canvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = p.ground; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) { ctx.fillStyle = rng() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.09)'; ctx.fillRect(rng() * w, rng() * h, 2 + rng() * 5, 2 + rng() * 5); }
-    ctx.strokeStyle = p.groundLine; ctx.lineWidth = 5;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, i * h / 4); ctx.lineTo(w, i * h / 4); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1.5;
-    for (let i = 0; i <= 16; i++) { ctx.beginPath(); ctx.moveTo(i * w / 16, 0); ctx.lineTo(i * w / 16, h); ctx.stroke(); }
-  }, [22, 22]);
-  // roughness: mostly rough, dark wet patches = smooth/reflective puddles
-  const rough = canvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#c9c9c9'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 26; i++) {
-      const x = rng() * w, y = rng() * h, r = 20 + rng() * 70;
-      const g = ctx.createRadialGradient(x, y, 2, x, y, r);
-      g.addColorStop(0, 'rgba(60,60,60,0.85)'); g.addColorStop(1, 'rgba(60,60,60,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  // Material-Maker-style layering: tileable seeded noise fields drive color,
+  // height (-> normal) and roughness (wet puddles) coherently, then panel
+  // grout lines are stamped on top. Tileable => no seams at repeat 22.
+  const nCol = new FastNoiseLite(23), nHgt = new FastNoiseLite(7), nWet = new FastNoiseLite(41);
+  // parse palette hex into sRGB 0..1 (canvas bytes are sRGB — do NOT use
+  // THREE.Color here, its components are linear and would double-darken)
+  const rgb01 = (hex) => [parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255];
+  const base = rgb01(p.ground), lineC = rgb01(p.groundLine);
+  const cl01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const axisD = (u) => { const f = u * 4 - Math.floor(u * 4); return Math.min(f, 1 - f) / 4; };
+  const grout = (u, v) => { const d = Math.min(axisD(u), axisD(v)); return d < 0.008 ? 1 : d < 0.017 ? (0.017 - d) / 0.009 : 0; };
+  const pixelCanvas = (fn) => makeCanvas(512, 512, (ctx, w, h) => {
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, c = fn(x / w, y / h);
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
     }
-    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 5;
-    for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * w / 4, 0); ctx.lineTo(i * w / 4, h); ctx.stroke(); }
-  }, [22, 22]);
-  rough.colorSpace = T.NoColorSpace;
-  const normal = normalFromHeight(heightC, 2.2, [22, 22]);
-  return { map, normalMap: normal, roughnessMap: rough };
+    ctx.putImageData(img, 0, 0);
+  });
+  const heightC = pixelCanvas((u, v) => {
+    let hgt = nHgt.tileFbm(u, v, { basePeriod: 6, octaves: 4 }) * 0.72 + nHgt.tileNoise(u, v, 64) * 0.42;
+    hgt *= 1 - grout(u, v) * 0.75;
+    const g = Math.round(cl01(hgt) * 255);
+    return [g, g, g];
+  });
+  const mapC = pixelCanvas((u, v) => {
+    const shade = 0.8 + 0.42 * nCol.tileFbm(u, v, { basePeriod: 5, octaves: 4 }) + 0.12 * (nCol.tileNoise(u, v, 72) - 0.5);
+    const gm = grout(u, v) * 0.85;
+    return [0, 1, 2].map((k) => Math.min(255, (base[k] * shade * (1 - gm) + lineC[k] * gm) * 255));
+  });
+  const roughC = pixelCanvas((u, v) => {
+    const wetN = nWet.tileFbm(u, v, { basePeriod: 3, octaves: 3 });
+    const wet = cl01((0.44 - wetN) / 0.16);
+    let g = 208 - wet * 155 + (nWet.tileNoise(u, v, 48) - 0.5) * 26 - grout(u, v) * 30;
+    g = Math.max(45, Math.min(235, g));
+    return [g, g, g];
+  });
+  const toTex = (c, srgb) => {
+    const t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(22, 22); t.anisotropy = 8;
+    if (srgb) t.colorSpace = T.SRGBColorSpace;
+    return t;
+  };
+  return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 2.4, [22, 22]), roughnessMap: toTex(roughC, false) };
+}
+
+// Asphalt PBR set for the ring road: aggregate speckle + fBm cracks +
+// wet-puddle roughness, all from tileable seeded noise (texture mapping).
+export function asphaltTextures() {
+  const nA = new FastNoiseLite(97), nB = new FastNoiseLite(131);
+  const cl01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const crackOf = (u, v) => cl01(1 - Math.abs(nB.tileFbm(u, v, { basePeriod: 4, octaves: 3 }) - 0.5) / 0.035);
+  const pixelCanvas = (fn) => makeCanvas(512, 512, (ctx, w, h) => {
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, c = fn(x / w, y / h);
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+  const gray = (v) => { const g = Math.max(0, Math.min(255, Math.round(v))); return [g, g, g]; };
+  const heightC = pixelCanvas((u, v) => {
+    let hgt = 0.5 + (nA.tileNoise(u, v, 96) - 0.5) * 0.7 + (nA.tileFbm(u, v, { basePeriod: 8, octaves: 3 }) - 0.5) * 0.35;
+    return gray(cl01(hgt * (1 - crackOf(u, v) * 0.8)) * 255);
+  });
+  const mapC = pixelCanvas((u, v) => {
+    let g = 47 + (nA.tileFbm(u, v, { basePeriod: 6, octaves: 4 }) - 0.5) * 26 + (nA.tileNoise(u, v, 128) - 0.5) * 34;
+    g *= 1 - crackOf(u, v) * 0.75;
+    if (nB.tileNoise(u, v, 5) > 0.94) g += 26; // worn paint flecks
+    g = Math.max(14, Math.min(120, g));
+    return [g * 0.96, g, g * 1.12]; // cool night asphalt
+  });
+  const roughC = pixelCanvas((u, v) => {
+    const wet = cl01((0.46 - nB.tileFbm(u, v, { basePeriod: 3, octaves: 3 })) / 0.16);
+    return gray(205 - wet * 140 + (nA.tileNoise(u, v, 64) - 0.5) * 30);
+  });
+  const toTex = (c, srgb) => {
+    const t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 8;
+    if (srgb) t.colorSpace = T.SRGBColorSpace;
+    return t;
+  };
+  return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 1.7, [10, 10]), roughnessMap: toTex(roughC, false) };
 }
 
 // Trim-sheet atlas: one 1024 texture, four material quadrants (draw calls share one image)
@@ -224,6 +279,8 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const group = new T.Group(); scene.add(group);
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
+  let plazaMirror = null;
+  let skyMatRef = null;
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
@@ -242,19 +299,58 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       top: { value: new T.Color(pal.skyTop) }, mid: { value: new T.Color(pal.skyMid) },
       hor: { value: new T.Color(pal.horizon) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
       sunCol: { value: new T.Color(pal.sun) },
+      uTime: { value: 0 },
+      moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
+      cloudCov: { value: pal.moon ? 0.44 : 0.52 },
     },
     vertexShader: `varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir;
+    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir; uniform vec3 moonDir; uniform float uTime; uniform float cloudCov;
+      float hash21(vec2 p){ p = fract(p * vec2(234.34, 435.345)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
+      float vnoise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i); float b = hash21(i + vec2(1.0, 0.0)); float c = hash21(i + vec2(0.0, 1.0)); float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
+      float fbm2(vec2 p){ float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++){ s += a * vnoise(p); p *= 2.03; a *= 0.5; } return s / 0.9375; }
       void main(){
-        float h=clamp(vDir.y,-0.1,1.0);
-        vec3 c=mix(hor,mid,smoothstep(0.0,0.28,h));
-        c=mix(c,top,smoothstep(0.22,0.75,h));
-        float s=max(dot(vDir,sunDir),0.0);
-        c+=sunCol*(pow(s,180.0)*1.4+pow(s,8.0)*0.22);
-        gl_FragColor=vec4(c,1.0);
+        float h = clamp(vDir.y, -0.1, 1.0);
+        vec3 c = mix(hor, mid, smoothstep(0.0, 0.28, h));
+        c = mix(c, top, smoothstep(0.22, 0.75, h));
+        float s = max(dot(vDir, sunDir), 0.0);
+        c += sunCol * (pow(s, 180.0) * 1.4 + pow(s, 8.0) * 0.22);
+        // volumetric cloud slab: 6-step raymarch through y in [70,135],
+        // sunlit edges + moonlight glint reflected off the cloud plane
+        vec3 d = normalize(vDir);
+        if (d.y > 0.02) {
+          float tEnter = 70.0 / d.y;
+          float tExit = min(135.0 / d.y, 430.0);
+          vec2 wind = vec2(uTime * 0.006, uTime * 0.0022);
+          float sunLit = pow(max(dot(d, sunDir), 0.0), 3.0);
+          vec3 R = reflect(-d, vec3(0.0, 1.0, 0.0));
+          float moonGlint = pow(max(dot(R, moonDir), 0.0), 80.0);
+          float trans = 1.0;
+          vec3 scol = vec3(0.0);
+          float maxMask = 0.0;
+          for (int i = 0; i < 6; i++) {
+            float fr = (float(i) + 0.5) / 6.0;
+            float tt = mix(tEnter, tExit, fr);
+            vec3 p = d * tt;
+            float dens = fbm2(p.xz * 0.0042 + wind + vec2(float(i) * 0.31, float(i) * -0.17));
+            float mask = smoothstep(1.0 - cloudCov - 0.16, 1.06 - cloudCov + 0.14, dens);
+            float profile = sin(3.14159 * fr);
+            float sa = mask * profile * 0.42;
+            maxMask = max(maxMask, mask);
+            vec3 litCol = mix(hor * 0.42, hor * 1.25 + sunCol * 0.35, dens) + sunCol * sunLit * 0.55 * mask;
+            scol += trans * sa * litCol;
+            trans *= (1.0 - sa);
+          }
+          float horizonFade = smoothstep(0.02, 0.22, d.y);
+          c = c * mix(1.0, trans, horizonFade) + scol * horizonFade;
+          c += vec3(0.72, 0.8, 1.0) * moonGlint * maxMask * 0.4 * horizonFade;
+        }
+        gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,
   });
+  skyMatRef = skyMat;
   group.add(new T.Mesh(track(new T.SphereGeometry(420, 24, 14)), track(skyMat)));
   { // stars
     const n = 900, pos = new Float32Array(n * 3);
@@ -292,16 +388,57 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const ground = new T.Mesh(track(new T.CircleGeometry(95, 48)),
     track(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(0.7, 0.7), roughnessMap: gt.roughnessMap, roughness: 1.0, metalness: 0.04, envMapIntensity: 0.45 })));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; group.add(ground);
-  const plazaMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.ground).multiplyScalar(0.85), roughness: 0.16, metalness: 0.88, envMapIntensity: 1.5 }));
+  // True planar reflection: mirrored render target under a tinted wet overlay
+  // (hero, gates and lanterns reflect in the plaza like a rain-slick mirror).
+  plazaMirror = new Reflector(new T.CircleGeometry(13, 36), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x707a84 });
+  plazaMirror.rotation.x = -Math.PI / 2; plazaMirror.position.y = 0.155; group.add(plazaMirror);
+  const plazaMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.ground).multiplyScalar(0.8), roughness: 0.14, metalness: 0.65, envMapIntensity: 1.3, transparent: true, opacity: 0.52 }));
   const plaza = new T.Mesh(track(new T.CircleGeometry(13, 36)), plazaMat);
-  plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.17; plaza.receiveShadow = true; group.add(plaza);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.185; plaza.receiveShadow = true; group.add(plaza);
   const plazaRing = new T.Mesh(track(new T.RingGeometry(12.2, 12.7, 40)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.y = 0.19; group.add(plazaRing);
+  { // emissive runway lights ringing the plaza (one instanced draw)
+    const rl = new T.InstancedMesh(track(new T.SphereGeometry(0.09, 8, 6)),
+      track(new T.MeshStandardMaterial({ color: 0x180c02, emissive: pal.horizon, emissiveIntensity: 3.2, roughness: 0.4 })), 18);
+    const d0 = new T.Object3D();
+    for (let i = 0; i < 18; i++) {
+      const a2 = (i / 18) * Math.PI * 2;
+      d0.position.set(Math.cos(a2) * 13.9, 0.3, Math.sin(a2) * 13.9);
+      d0.updateMatrix(); rl.setMatrixAt(i, d0.matrix);
+    }
+    group.add(rl);
+  }
+  const atx = asphaltTextures();
+  track(atx.map); track(atx.normalMap); track(atx.roughnessMap);
   const road = new T.Mesh(track(new T.RingGeometry(24, 31, 48)),
-    track(new T.MeshStandardMaterial({ color: 0x23232c, roughness: 0.32, metalness: 0.55, envMapIntensity: 0.9 })));
+    track(new T.MeshStandardMaterial({ map: atx.map, normalMap: atx.normalMap, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: atx.roughnessMap, roughness: 1.0, metalness: 0.08, envMapIntensity: 1.0 })));
   road.rotation.x = -Math.PI / 2; road.position.y = 0.03; road.receiveShadow = true; group.add(road);
   const roadLine = new T.Mesh(track(new T.RingGeometry(27.3, 27.7, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   roadLine.rotation.x = -Math.PI / 2; roadLine.position.y = 0.05; group.add(roadLine);
+  // rumble bars: eight ridges across the lane (Night Shift foley, road.hpp) —
+  // crossing them fires the front/rear-axle impact pattern in game.js/audio.js
+  const rumbleStrips = [];
+  {
+    const bumps = new T.InstancedMesh(track(new RoundedBoxGeometry(0.2, 0.09, 6.0, 2, 0.04)),
+      track(new T.MeshStandardMaterial({ color: 0x9a7f26, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.5 })), 32);
+    const dB = new T.Object3D();
+    let bi = 0;
+    for (const deg of [45, 135, 225, 315]) {
+      const a = deg * Math.PI / 180;
+      const cx = Math.cos(a) * 27.5, cz = Math.sin(a) * 27.5;
+      const tanX = -Math.sin(a), tanZ = Math.cos(a), radX = Math.cos(a), radZ = Math.sin(a);
+      for (let k = 0; k < 8; k++) {
+        const off = (k - 3.5) * 0.52;
+        dB.position.set(cx + tanX * off, 0.075, cz + tanZ * off);
+        dB.rotation.set(0, Math.atan2(radX, radZ), 0);
+        dB.updateMatrix();
+        bumps.setMatrixAt(bi++, dB.matrix);
+      }
+      rumbleStrips.push({ x: cx, z: cz, tanX, tanZ, radX, radZ, cd: 0 });
+    }
+    bumps.receiveShadow = true;
+    group.add(bumps);
+  }
   { // boundary fence
     const fenceTex = track(canvasTex(128, 64, (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h); ctx.strokeStyle = 'rgba(120,220,255,0.9)'; ctx.lineWidth = 3;
@@ -314,10 +451,113 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     rotators.push({ obj: fenceTex, axis: 'offsetX', speed: 0.06 });
   }
 
+  // ---------- procedural terrain beyond the fence (heightfield + scatter) ----------
+  const terrainNoise = new FastNoiseLite(seed * 911 + districtIdx * 37 + 5);
+  const smooth01 = (a2, b2, x) => { const t = clamp((x - a2) / (b2 - a2), 0, 1); return t * t * (3 - 2 * t); };
+  function terrainHeight(x, z) {
+    const r = Math.hypot(x, z);
+    const mask = smooth01(62, 125, r);
+    if (mask <= 0) return 0;
+    const ridge = terrainNoise.ridged(x * 0.014 + 13.1, z * 0.014 + 7.7, { octaves: 4 });
+    const rolling = terrainNoise.fbm(x * 0.02 + 3.3, z * 0.02 + 9.1, { octaves: 3 });
+    let h = mask * (Math.pow(ridge, 1.6) * 42 + Math.max(0, rolling) * 9);
+    h += smooth01(170, 260, r) * terrainNoise.ridged(x * 0.008 + 31, z * 0.008 + 17, { octaves: 3 }) * 55;
+    return h;
+  }
+  {
+    const tg = track(new T.PlaneGeometry(560, 560, 118, 118));
+    tg.rotateX(-Math.PI / 2);
+    const posA = tg.attributes.position;
+    const cols = new Float32Array(posA.count * 3);
+    const cBase = new T.Color(pal.ground).multiplyScalar(0.72);
+    const cDark = new T.Color(pal.groundLine);
+    const cRock = new T.Color(0x5d6070), cPeak = new T.Color(0xd8dee8);
+    const tc = new T.Color();
+    for (let i = 0; i < posA.count; i++) {
+      const x = posA.getX(i), z = posA.getZ(i);
+      const h = terrainHeight(x, z);
+      posA.setY(i, h - 0.06);
+      const slope = Math.min(1, (Math.abs(terrainHeight(x + 3, z) - h) + Math.abs(terrainHeight(x, z + 3) - h)) * 0.35);
+      const patch = terrainNoise.fbm(x * 0.045, z * 0.045, { octaves: 3 }) * 0.5 + 0.5;
+      tc.copy(cBase).lerp(cDark, patch * 0.55).lerp(cRock, slope * 0.8).lerp(cPeak, smooth01(30, 55, h) * 0.45);
+      cols[i * 3] = tc.r; cols[i * 3 + 1] = tc.g; cols[i * 3 + 2] = tc.b;
+    }
+    tg.setAttribute('color', new T.BufferAttribute(cols, 3));
+    tg.computeVertexNormals();
+    const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    terrain.receiveShadow = true;
+    group.add(terrain);
+    // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
+    const dummy = new T.Object3D();
+    const rocks = new T.InstancedMesh(track(new T.IcosahedronGeometry(1, 0)),
+      track(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true })), 420);
+    let placed = 0, guard = 0;
+    while (placed < 420 && guard++ < 2600) {
+      const a = rng() * Math.PI * 2, r = 68 + Math.pow(rng(), 0.7) * 190;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
+      if (h < 0.4) continue;
+      const sc = 0.7 + rng() * 2.8;
+      dummy.position.set(x, h + sc * 0.22, z);
+      dummy.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+      dummy.scale.set(sc, sc * (0.55 + rng() * 0.6), sc);
+      dummy.updateMatrix();
+      rocks.setMatrixAt(placed++, dummy.matrix);
+    }
+    rocks.count = placed; rocks.receiveShadow = true; group.add(rocks);
+    const TREES = 850;
+    const trunks = new T.InstancedMesh(track(new T.CylinderGeometry(0.16, 0.32, 2.8, 6)),
+      track(new T.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.95, flatShading: true })), TREES);
+    const canopies = new T.InstancedMesh(track(new T.IcosahedronGeometry(1.7, 1)),
+      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, metalness: 0.05, flatShading: true })), TREES);
+    const cTmp = new T.Color();
+    placed = 0; guard = 0;
+    while (placed < TREES && guard++ < 5200) {
+      const a = rng() * Math.PI * 2, r = 66 + Math.pow(rng(), 0.8) * 130;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
+      if (h < 0.3) continue;
+      // grove clustering: trees gather where the clump field is high
+      const clump = terrainNoise.fbm(x * 0.018 + 51.7, z * 0.018 + 23.9, { octaves: 2 });
+      if (clump < -0.08 && rng() > 0.12) continue;
+      const s2 = 0.8 + rng() * 0.9;
+      dummy.rotation.set(0, rng() * Math.PI * 2, (rng() - 0.5) * 0.14);
+      dummy.position.set(x, h + 1.3 * s2, z); dummy.scale.set(s2, s2, s2); dummy.updateMatrix();
+      trunks.setMatrixAt(placed, dummy.matrix);
+      dummy.position.set(x, h + (2.8 + 1.1) * s2, z);
+      dummy.scale.set(s2, s2 * 0.78, s2); dummy.updateMatrix();
+      canopies.setMatrixAt(placed, dummy.matrix);
+      canopies.setColorAt(placed, cTmp.setHex(pal.canopy[(rng() * pal.canopy.length) | 0]).multiplyScalar(0.75 + rng() * 0.4));
+      placed++;
+    }
+    trunks.count = placed; canopies.count = placed;
+    if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
+    group.add(trunks, canopies);
+    // instanced grass tufts carpeting the slopes outside the fence
+    const TUFTS = 1400;
+    const tufts = new T.InstancedMesh(track(new T.ConeGeometry(0.09, 0.55, 5)),
+      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true })), TUFTS);
+    placed = 0; guard = 0;
+    while (placed < TUFTS && guard++ < 9000) {
+      const a = rng() * Math.PI * 2, r = 59 + Math.pow(rng(), 1.5) * 140;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const h = terrainHeight(x, z);
+      const sc = 0.7 + rng() * 1.3;
+      dummy.position.set(x, h + 0.26 * sc, z);
+      dummy.rotation.set((rng() - 0.5) * 0.35, rng() * Math.PI * 2, (rng() - 0.5) * 0.35);
+      dummy.scale.set(sc, sc, sc);
+      dummy.updateMatrix();
+      tufts.setMatrixAt(placed, dummy.matrix);
+      tufts.setColorAt(placed, cTmp.setHex(pal.canopy[(rng() * pal.canopy.length) | 0]).multiplyScalar(0.4 + rng() * 0.35));
+      placed++;
+    }
+    tufts.count = placed;
+    if (tufts.instanceColor) tufts.instanceColor.needsUpdate = true;
+    group.add(tufts);
+  }
+
   // ---------- GPU ambient particles (petals / embers / motes) ----------
   let ambientMat = null;
   {
-    const N = 650;
+    const N = 1100;
     const pos = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       const a = rng() * Math.PI * 2, r = Math.sqrt(rng()) * 62;
@@ -365,7 +605,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const lits = ['#ffb36b', '#c0a8ff', '#7df9e0'];
   const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng);
   track(bt.map); track(bt.emis); track(bt.normal); track(bt.rough);
-  const wallMat = track(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: bt.rough, emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 0.95, roughness: 1.0, metalness: 0.08, envMapIntensity: 0.5 }));
+  const wallMat = track(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: bt.rough, emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 1.0, metalness: 0.08, envMapIntensity: 0.5 }));
   const trimMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: new T.Color(pal.horizon), emissiveIntensity: 0.35, envMapIntensity: 0.9 }));
   function tower(x, z, w, d, h, collide = true) {
     const m = new T.Mesh(track(new T.BoxGeometry(w, h, d)), wallMat);
@@ -408,7 +648,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const coverMat = track(new T.MeshStandardMaterial({ map: panelTex, roughness: 0.6, metalness: 0.45, envMapIntensity: 0.6 }));
   const platMat = track(new T.MeshStandardMaterial({ map: stoneTex, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.4 }));
   function block(x, z, w, d, h, mat, platformTop = null) {
-    const m = new T.Mesh(track(new T.BoxGeometry(w, h, d)), mat);
+    const m = new T.Mesh(track(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.07, Math.min(w, h, d) * 0.18))), mat);
     m.position.set(x, h / 2, z); m.castShadow = true; m.receiveShadow = true; group.add(m);
     addBlob(x, z, Math.max(w, d) * 1.35, 0.3);
     boxes.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, top: h, h });
@@ -690,7 +930,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   for (const [x, z] of crateSpots) {
     const n = rng() > 0.45 ? 2 : 1;
     for (let i = 0; i < n; i++) {
-      const m = new T.Mesh(track(new T.BoxGeometry(1.15, 1.15, 1.15)), crateMat);
+      const m = new T.Mesh(track(new RoundedBoxGeometry(1.15, 1.15, 1.15, 3, 0.07)), crateMat);
       m.position.set(x + (i ? 0.4 : 0), 0.58 + (i ? 1.15 : 0), z + (i ? 0.3 : 0));
       m.rotation.y = rng() * 0.7; m.castShadow = true; m.receiveShadow = true; group.add(m);
       breakables.push({ mesh: m, x: m.position.x, z: m.position.z, y: m.position.y, hp: 22, alive: true, kind: 'crate' });
@@ -732,10 +972,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     const ring1 = new T.Mesh(track(new T.TorusGeometry(1.15, 0.09, 8, 28)), track(new T.MeshBasicMaterial({ color: 0x63e6ff })));
     ring1.position.y = 3.5; g.add(ring1);
     const ring2 = ring1.clone(); ring2.scale.setScalar(1.35); g.add(ring2);
-    const light = new T.PointLight(0x35c8ff, 18, 18, 1.8); light.position.y = 3.5; g.add(light);
+    const light = new T.PointLight(0x35c8ff, 60, 22, 2); light.position.y = 3.5; g.add(light); // physical falloff
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
     relay = { group: g, core: coreM, ring1, ring2, x, z, label };
+    nav.invalidate();
     return relay;
   }
   function removeRelay() {
@@ -743,6 +984,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     group.remove(relay.group);
     for (let i = circles.length - 1; i >= 0; i--) if (circles[i].relay) circles.splice(i, 1);
     relay = null;
+    nav.invalidate();
   }
   const beacons = [];
   for (let i = 0; i < 3; i++) {
@@ -807,6 +1049,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   function update(dt, t) {
     elapsed += dt;
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
+    if (skyMatRef) skyMatRef.uniforms.uTime.value = t; // drifting clouds
     for (const r of rotators) {
       if (!r.obj) continue;
       if (r.axis === 'offsetX') r.obj.offset.x = (elapsed * r.speed) % 1;
@@ -835,13 +1078,19 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       b.lampM.material.emissiveIntensity = 2.4 + Math.sin(t * 5) * 0.8;
     }
   }
+  const nav = new GridNav({ circles, boxes, bounds: ARENA_R + 6, cell: 2 });
+  function setReflections(on) {
+    if (plazaMirror) plazaMirror.visible = on;
+    plazaMat.opacity = on ? 0.52 : 0.94; // PS2 mode: mirror off, plain wet disc
+  }
   function dispose() {
+    if (plazaMirror) { plazaMirror.getRenderTarget().dispose(); plazaMirror.material.dispose(); }
     scene.remove(group);
     for (const d of disposables) { if (d.dispose) d.dispose(); }
     group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
   }
   return {
-    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints,
+    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints, nav, setReflections, rumbleStrips,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
     update, dispose, skyInfo: pal,

@@ -84,6 +84,15 @@ export function falloff(dist) {
   if (dist >= 48) return 0.6;
   return 1 - 0.4 * ((dist - 18) / 30);
 }
+// Motion-blur (afterimage) amount: speed-proportional streaking that ramps
+// up past sprint speed, full during dashes, strong on boost launches.
+export function speedBlurDamp(speed, { dashing = false, boost = 0 } = {}) {
+  let d = 0;
+  if (speed > 9) d = Math.min(0.45, (speed - 9) * 0.03);
+  if (dashing) d = Math.max(d, 0.9);
+  if (boost > 8.5) d = Math.max(d, 0.8);
+  return Math.min(0.92, d);
+}
 export function formatTime(sec) {
   const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
   return m + ':' + String(s).padStart(2, '0');
