@@ -1,0 +1,10 @@
+{
+  "name":"orbital-frontier-3d","version":"0.2.0","private":true,"type":"module",
+  "scripts":{
+    "scene":"esbuild scene/renderer.js --bundle --minify --outfile=web/engine.js",
+    "build":"npm run scene && flutter build web --no-web-resources-cdn --release --pwa-strategy=none",
+    "test":"flutter test"
+  },
+  "dependencies":{"three":"0.180.0"},
+  "devDependencies":{"esbuild":"0.25.10"}
+}
