@@ -65,124 +65,10 @@ def shell(c,x,y,z,w,d,h,r=(0,0,0),n=16):
     stack(c,(x,y,z),[(-h/2,w*.78,d*.8),(-h*.33,w,d),(h*.33,w,d),(h/2,w*.8,d*.8)],n,r)
 def plate(c,x,y,z,w,d,h,r=(0,0,0)):
     shell(c,x,y,z,w*1.414,d*1.414,h,r,4)
-base=joint('Root',(0,0,0),None)
-shell('ink',0,0,.904,.215,.145,.19)
-shell('steel',0,0,.976,.216,.16,.093)
-plate('trim',0,-.153,.98,.057,.024,.07)
-for k in [-1,1]:plate('ink',k*.21,-.03,.914,.059,.089,.134)
-finish(base)
-body=joint('Torso',(0,0,.98),base)
-stack('ink',(0,0,0),[(0,.18,.14),(.22,.222,.166),(.43,.317,.185),(.52,.24,.118)])
-stack('blue',(0,0,0),[(.145,.233,.182),(.403,.321,.207),(.5,.262,.147)])
-for k in [-1,1]:
-    plate('ivory',k*.158,0,.408,.134,.186,.161,(0,k*.16,0))
-    plate('orange',k*.168,-.178,.412,.101,.021,.048,(0,-k*.57,0))
-    plate('steel',k*.17,-.081,.149,.058,.08,.18)
-plate('ink',0,-.19,.313,.121,.044,.27)
-plate('steel',0,-.23,.309,.098,.025,.198)
-plate('orange',0,-.25,.32,.066,.01,.133,(0,.785,0))
-plate('glow',0,-.262,.321,.034,.01,.07,(0,.785,0))
-for y in [-.12,.12]:plate('trim',0,y,.49,.11,.08,.042)
-shell('lining',0,0,.521,.219,.204,.145)
-shell('scarf',0,0,.571,.233,.208,.129,(0,.14,0))
-# Back-mounted vector turbines, front lapels and split coat
-for k in (-1,1):
-    shell('steel',k*.158,-.227,.31,.079,.093,.39,(0,k*.2,0))
-    for z,w,h,c in [(.13,.073,.052,'glow'),(.16,.088,.064,'ink'),(.21,.086,.022,'trim'),(.336,.083,.222,'ruby'),(.443,.086,.045,'trim'),(.483,.061,.068,'steel')]:
-        shell(c,k*(.158+(z-.31)*.2),-.243,z,w,w,h,(0,k*.2,0))
-    for j in range(4):
-        plate('steel',k*(.15+.006*j),-.321,.28+.03*j,.044,.008,.014,(0,k*.2,0))
-    plate('ruby',k*.143,.16,.345,.091,.046,.32,(.04,k*.37,0))
-    plate('trim',k*.087,.204,.34,.012,.014,.256,(.04,k*.37,0))
-    for j in range(3):
-        plate('bronze',k*.166,.186,.226+j*.052,.017,.017,.021)
-    plate('ink',k*.245,-.04,.07,.04,.128,.22,(0,-k*.13,0))
-    shell('ruby',k*.181,-.119,-.088,.106,.066,.398,(-.31,-k*.28,0))
-    plate('trim',k*.221,-.178,-.24,.082,.022,.025,(-.31,-k*.28,0))
-plate('glow',0,.199,.382,.043,.019,.087,(0,.785,0))
-finish(body)
-head=joint('Head',(0,0,.58),body)
-stack('skin',(0,0,0),[(.016,.084,.09,0,.046),(.117,.167,.168),(.29,.159,.146),(.33,.1,.093)],10)
-shell('hair',0,-.039,.229,.194,.18,.277)
-for k in [-1,1]:
-    plate('eye',k*.067,.154,.164,.047,.009,.027,(0,-.17*k,-.26*k))
-    plate('ink',k*.061,.166,.164,.013,.009,.027)
-    plate('ink',k*.066,.164,.192,.055,.011,.02,(0,-.27*k,-.3*k))
-    shell('ink',k*.159,-.02,.134,.043,.069,.144)
-    plate('orange',k*.19,-.024,.145,.015,.046,.099)
-    plate('glow',k*.21,-.024,.155,.009,.025,.043)
-plate('lining',0,.145,.079,.036,.013,.009)
-# Swept locks, asymmetric fringe and single copper pin
-for j in range(13):
-    a=m.tau*j/13
-    x=.115*m.cos(a);y=.104*m.sin(a)
-    stack('streak' if j in (2,7,9) else 'hair',(x,y,.221),[
-        (-.038,.089,.076),(.088,.086,.091),
-        (.19+.058*m.sin(j*14),.002,.002,x*.77+.068,y*.84-.082)],5)
-for k in range(4):
-    stack('hair',(-.12+k*.061,.123,.21),[(-.092+.026*k,.001,.001,-.051,.063),(.07,.077,.06)],5)
-plate('trim',-.167,.065,.248,.025,.073,.018,(-.54,0,0))
-# A segmented respirator, swept luminous eye slit and twin radio vanes.
-stack('steel',(0,.09,0),[(.021,.064,.076),(.08,.136,.129),(.158,.158,.094)],16)
-shell('visor',0,.118,.18,.18,.098,.126,n=24)
-for k in (-1,1):
-    plate('glow',k*.077,.208,.179,.077,.012,.024,(0,-k*.22,-k*.265))
-    plate('bronze',k*.111,.181,.22,.081,.017,.018,(0,-k*.27,-k*.33))
-    plate('ruby',k*.135,.156,.11,.037,.038,.107,(0,k*.52,0))
-    stack('trim',(k*.181,-.04,.18),[(0,.021,.044),(.13,.022,.033,k*.02,-.041),(.203,.002,.004,k*.047,-.119)],6)
-    for j in range(3):
-        plate('ink',k*(.026+j*.019),.213-j*.005,.084,.005,.011,.049,(0,k*.21,-k*.2))
-plate('orange',0,.213,.146,.021,.01,.06,(0,.785,0))
-finish(head)
-parent=body
-for i in range(5):
-    part=joint('Tail'+str(i),(-.122,-.168,.576) if i==0 else (0,-.195,0),parent)
-    plate('scarf',0,-.098,0,.087-i*.007,.105,.025)
-    plate('orange',.066-i*.007,-.096,.015,.008,.102,.008)
-    finish(part)
-    parent=part
-for k,side in [(-1,'R'),(1,'L')]:
-    upper=joint('Shoulder'+side,(k*.303,0,.415),body)
-    shell('ink',0,0,-.149,.094,.097,.37)
-    shell('ivory',k*.025,0,-.023,.139,.158,.197,(0,k*.15,0))
-    shell('orange',k*.033,0,-.072,.141,.16,.036,(0,k*.15,0))
-    shell('blue',0,0,-.186,.104,.109,.105)
-    for j in range(3):
-        plate('ruby' if j<2 else 'trim',k*.149,.012,.054-j*.043,.02,.099,.038,(0,k*.22,0))
-    finish(upper)
-    arm=joint('Elbow'+side,(0,0,-.295),upper)
-    shell('steel',0,0,-.145,.106,.109,.265)
-    shell('ivory',0,0,-.148,.114,.113,.156)
-    shell('ink',0,.013,-.339,.085,.091,.175)
-    if side=='R':
-        plate('ink',-.086,.005,-.255,.071,.102,.446)
-        plate('orange',-.093,.007,-.243,.076,.108,.215)
-        plate('glow',-.165,0,-.221,.009,.045,.114)
-        plate('steel',-.086,0,-.457,.081,.102,.122)
-        plate('glow',-.086,0,-.521,.051,.057,.026)
-    else: shell('trim',0,0,-.23,.11,.115,.057)
-    finish(arm)
-    hip=joint('Hip'+side,(k*.126,0,.897),base)
-    stack('ink',(0,0,0),[(-.443,.086,.083),(-.293,.116,.14),(-.084,.132,.135),(.044,.104,.103)])
-    shell('blue',0,0,-.18,.135,.15,.16)
-    shell('orange',0,0,-.219,.136,.152,.029)
-    plate('steel',k*.077,0,-.162,.075,.129,.172)
-    finish(hip)
-    knee=joint('Knee'+side,(0,0,-.417),hip)
-    shell('ink',0,0,-.177,.101,.106,.44)
-    shell('ivory',0,0,-.209,.112,.125,.272)
-    shell('steel',0,.081,-.056,.106,.087,.153)
-    shell('orange',0,0,-.303,.117,.129,.047)
-    plate('ink',0,.056,-.403,.113,.199,.142)
-    plate('orange',0,.053,-.451,.116,.202,.045)
-    plate('glow',0,-.137,-.394,.058,.009,.021)
-    shell('ruby',0,.091,-.095,.092,.061,.14)
-    shell('steel',0,-.11,-.277,.077,.073,.284)
-    for j,col in enumerate(['glow','trim','ink']):
-        shell(col,0,-.124,-.418+j*.025,.069+j*.007,.067,.028)
-    for j in range(3):
-        plate('ink',0,.131,-.197-j*.03,.064,.014,.014)
-    finish(knee)
+import sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from pilot import build
+build(palette)
 
 # Gothic island in local metres. Front faces Blender -Y.
 palace=joint('Citadel',(46,0,0),None)
@@ -298,5 +184,44 @@ for i,(name,cloth,accent,hair) in enumerate([
             shell('khaki',0,-.019,.371,.216,.194,.116)
             shell('steel',0,.001,.019,.237,.197,.082)
     finish(face)
+# Salvage chest. Cross-braces, corner shoes, deck ribs and inset latches.
+chest=joint('Lockbox',(0,0,0),None)
+plate('carbon',0,0,0,.532,.532,1.05)
+for k in (-1,1):
+    for j in range(-2,3):
+        plate('arch' if j%2 else 'bronze',j*.19,k*.516,0,.092,.023,.91)
+        plate('bronze',k*.514,j*.19,0,.027,.091,.92)
+        plate('arch',j*.19,0,k*.522,.092,.48,.038)
+    for u in (-1,1):
+        plate('copper',0,k*.537,0,.061,.028,1.22,(0,u*.79,0))
+        plate('copper',k*.537,0,0,.028,.061,1.22,(u*.79,0,0))
+        plate('steel',k*.489,u*.489,0,.066,.066,1.084)
+        plate('steel',0,u*.482,k*.49,.51,.073,.15)
+        plate('steel',u*.482,0,k*.49,.073,.51,.15)
+        for v in (-1,1):
+            plate('silver',k*.489,u*.489,v*.476,.086,.086,.186)
+            shell('carbon',k*.491,u*.575,v*.476,.029,.029,.021,(m.pi/2,0,0),8)
+    plate('steel',0,k*.556,0,.138,.014,.225)
+    plate('lamp',0,k*.571,0,.068,.009,.033)
+finish(chest)
+# Radial proximity mine. Socket collars share the surface normal of each spike.
+mine=joint('Thorn',(0,0,0),None)
+stack('steel',(0,0,0),[(.75*m.sin(a),.75*m.cos(a),.75*m.cos(a))
+    for a in [i*m.pi/20 for i in range(-9,10)]],24)
+for i in range(14):
+    pole=i>=12
+    zenith=[0,m.pi][i-12] if pole else [.81,m.pi/2,m.pi-.81][i//4]
+    a=(i%4)*m.pi/2+(.785 if i//4==1 else 0)
+    tilt=(0,zenith,a)
+    stack('ink',(0,0,0),[(.636,.255,.255),(.738,.221,.221),(.818,.193,.193)],10,tilt)
+    stack('ruby',(0,0,0),[(.782,.187,.187),(.85,.19,.19),(.905,.154,.154)],10,tilt)
+    stack('lamp',(0,0,0),[(.839,.191,.191),(.856,.191,.191)],10,tilt)
+    stack('scarf',(0,0,0),[(.891,.15,.15),(1.31,.009,.009)],10,tilt)
+for i in range(4):
+    tilt=(0,m.pi/2,i*m.pi/2)
+    stack('graphite',(0,0,0),[(.65,.277,.277),(.8,.24,.24)],12,tilt)
+    stack('scarf',(0,0,0),[(.8,.192,.192),(.834,.161,.161)],12,tilt)
+    stack('lamp',(0,0,0),[(.827,.102,.102),(.855,.082,.082)],12,tilt)
+finish(mine)
 b.ops.wm.save_as_mainfile(filepath=os.path.abspath('blender/Wayfinder.blend'),compress=True)
 b.ops.export_scene.gltf(filepath=os.path.abspath('web/wayfinder.glb'),export_format='GLB',export_animations=False,export_apply=True)

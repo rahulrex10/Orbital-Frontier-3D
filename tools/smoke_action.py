@@ -35,7 +35,14 @@ with sync_playwright() as playwright:
     page.wait_for_function("!document.querySelector('#titleScreen').classList.contains('hidden')",
                            polling=250, timeout=120000)
     def snap(name, count=1):
-        page.evaluate('n=>step(n)', count)
+        # Headless software rendering is costly. Simulate intermediate frames
+        # at 50 ms, then submit the sampled frame through the actual renderer.
+        page.evaluate('''n=>{
+            const render=renderer.render;
+            renderer.render=()=>{};
+            try{step(n-1);}finally{renderer.render=render;}
+            step();
+        }''', count)
         stats = page.evaluate('renderer.info.render')
         assert stats['triangles']>0, stats
         print(name,stats,flush=True)
@@ -61,10 +68,22 @@ with sync_playwright() as playwright:
     snap('arena')
     assert 'hostiles' in page.locator('#objSub').inner_text()
     page.keyboard.down('w')
+    snap('run',6)
+    page.keyboard.up('w')
+    for i in range(3):
+        page.keyboard.press('e')
+        snap('sabre'+str(i),4 if i==0 else 8)
     page.keyboard.down('Space')
     page.keyboard.press('q')
     page.mouse.down()
-    snap('jet',6)
+    snap('jet',12)
     assert page.locator('#enText').inner_text() != '100'
+    page.mouse.up()
+    page.keyboard.up('Space')
+    page.keyboard.down('f')
+    snap('charge',12)
+    page.keyboard.up('f')
+    snap('pulse',3)
+    snap('land',16)
     browser.close()
 server.shutdown()

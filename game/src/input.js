@@ -99,6 +99,7 @@ export class Input {
     document.querySelectorAll('[data-btn]').forEach((el) => {
       const name = el.dataset.btn;
       const down = (e) => {
+        if(el.hasPointerCapture?.(e.pointerId)===false)el.setPointerCapture(e.pointerId);
         e.preventDefault(); el.classList.add('active');
         if (name === 'fire') this.fireHeld = true;
         else if (name === 'aim') { this._touchBtns.aim = !this._touchBtns.aim; if (this._touchBtns.aim) el.classList.add('toggled'); else el.classList.remove('toggled'); }
@@ -114,13 +115,14 @@ export class Input {
       el.addEventListener('pointerdown', down);
       el.addEventListener('pointerup', up);
       el.addEventListener('pointercancel', up);
-      el.addEventListener('pointerleave', up);
+      el.addEventListener('pointerleave', e=>{if(!el.hasPointerCapture(e.pointerId))up(e);});
       el.addEventListener('lostpointercapture', up);
     });
     // camera drag on canvas touches (right side handled naturally since buttons sit above)
     let lastT = null;
     this.canvas.addEventListener('touchstart', (e) => {
-      const t = e.touches[0]; if (t) lastT = { x: t.clientX, y: t.clientY, id: t.identifier };
+      if(lastT)return;
+      const t = e.changedTouches[0]; if (t) lastT = { x: t.clientX, y: t.clientY, id: t.identifier };
     }, { passive: true });
     this.canvas.addEventListener('touchmove', (e) => {
       if (!lastT) return;
@@ -132,8 +134,11 @@ export class Input {
         }
       }
     }, { passive: true });
-    this.canvas.addEventListener('touchend', () => { lastT = null; });
-    this.canvas.addEventListener('touchcancel', () => { lastT = null; });
+    const endLook=e=>{
+      if(lastT&&Array.from(e.changedTouches).some(t=>t.identifier===lastT.id))lastT=null;
+    };
+    this.canvas.addEventListener('touchend',endLook);
+    this.canvas.addEventListener('touchcancel',endLook);
   }
   requestLock() {
     if (this.isTouch) return;
@@ -157,7 +162,7 @@ export class Input {
     let gp = null;
     try { const pads = navigator.getGamepads ? navigator.getGamepads() : []; gp = pads && [...pads].find((p) => p && p.connected); } catch (_) { gp = null; }
     if (gp) {
-      const dz = (v) => { v = fin(v); return Math.abs(v) < 0.16 ? 0 : v; };
+      const dz=v=>Math.sign(fin(v))*Math.max(0,(Math.abs(fin(v))-.16)/.84);
       const gx = dz(gp.axes[0] || 0), gy = dz(gp.axes[1] || 0);
       if (gx || gy) { x = gx; y = -gy; }
       this.lookDX += dz(gp.axes[2] || 0) * dt * 3.2 * this.sensitivity;
@@ -166,6 +171,9 @@ export class Input {
       const edge = (i, name) => { if (B(i) && !this.padPrev[i]) this.pressed.add(name); this.padPrev[i] = B(i); };
       edge(0, 'jump'); edge(1, 'dash'); edge(2, 'melee'); edge(4, 'lock'); edge(9, 'pause');
       this.padFire = B(7); this.padAim = B(6); this.padHeavy = B(3); this.padJump = B(0);
+    }else{
+      this.padFire=this.padHeavy=this.padAim=this.padJump=false;
+      this.padPrev=[];
     }
     const len = Math.hypot(x, y);
     if (len > 1) { x /= len; y /= len; }

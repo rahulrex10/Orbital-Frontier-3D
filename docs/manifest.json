@@ -183,11 +183,11 @@
     "source": "wayfinder",
     "file": "Verrin.glb",
     "sizeXYZ_m": [
-      0.9509,
-      2.0225,
-      1.406
+      0.6997,
+      2.3161,
+      1.2418
     ],
-    "triangles": 64208
+    "triangles": 40396
   },
   "Citadel": {
     "source": "wayfinder",
@@ -248,6 +248,26 @@
       0.4657
     ],
     "triangles": 20166
+  },
+  "Lockbox": {
+    "source": "wayfinder",
+    "file": "Lockbox.glb",
+    "sizeXYZ_m": [
+      1.15,
+      1.138,
+      1.171
+    ],
+    "triangles": 20548
+  },
+  "Thorn": {
+    "source": "wayfinder",
+    "file": "Thorn.glb",
+    "sizeXYZ_m": [
+      1.9073,
+      2.62,
+      1.9073
+    ],
+    "triangles": 35420
   },
   "VXShip": {
     "source": "frontier-v2",

@@ -58,20 +58,53 @@ export function buildDrone() {
 export function buildWalker() {
   const root = new T.Group();
   const body = grp(0, 1.55, 0); root.add(body);
-  const hull = box(0.95, 0.62, 1.7, gunmetal, 0, 0.1, 0); body.add(hull);
-  body.add(box(1.02, 0.2, 0.8, rust, 0, 0.42, 0.2));
+  // Armour follows a series of cross sections along the spine (+Z).
+  // Leave dark gaps between the overlapping plates for the flexible ribs.
+  function shell(mat,rows){
+    const positions=[],indices=[],segments=16;
+    for(const [i,[z,w,h,y]] of rows.entries()){
+      for(let k=0;k<segments;k++){
+        const a=k*Math.PI*2/segments;
+        positions.push(w*Math.cos(a),y+h*Math.sin(a),z);
+        if(!i)continue;
+        const p=(i-1)*segments+k,q=(i-1)*segments+(k+1)%segments;
+        indices.push(p,q,p+segments,q,q+segments,p+segments);
+      }
+    }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geo.setIndex(indices);geo.computeVertexNormals();
+    const metal=mat.clone();metal.flatShading=false;
+    const model=new T.Mesh(geo,metal);model.castShadow=true;return model;
+  }
+  body.add(shell(darkmetal,[[-.98,0,0,.13],[-.83,.38,.33,.1],[-.55,.45,.38,.08],
+    [-.08,.33,.31,.11],[.39,.54,.49,.05],[.68,.5,.48,.05],[.96,.32,.31,.12],[1,0,0,.13]]));
+  for(let i=0;i<4;i++){
+    const plate=shell(i===2?rust:gunmetal,[[-.29,0,0,.31],[-.22,.44,.28,.24],
+      [-.13,.52,.38,.14],[.047,.48,.34,.13],[.09,.28,.23,.13],[.1,0,0,.11]]);
+    plate.position.z=-.56+.39*i;
+    plate.scale.setScalar(i===3?1.22:i===1?.85:1);
+    body.add(plate);
+  }
   const core = new T.Mesh(new T.OctahedronGeometry(0.26), coreMat());
   core.position.set(0, 0.62, 0.1); core.castShadow = true; body.add(core);
   // head
   const head = grp(0, 0.05, 0.95); body.add(head);
-  head.add(box(0.55, 0.42, 0.6, darkmetal, 0, 0, 0.15));
+  head.add(shell(gunmetal,[[-.28,0,0,.09],[-.14,.345,.39,.11],[.11,.38,.31,.13],
+    [.27,.32,.26,.08],[.39,.235,.18,0],[.62,.152,.106,-.071],[.64,0,0,-.076]]));
+  head.add(shell(darkmetal,[[.27,0,0,.09],[.36,.342,.158,.09],[.48,.24,.114,.079],[.5,0,0,.054]]));
+  const crest=shell(bone,[[-.32,0,0,.43],[.1,.2,.119,.374],[.34,.13,.083,.242],[.52,0,0,.143]]);
+  head.add(crest);
   const eye = new T.Mesh(new T.SphereGeometry(0.14, 10, 8), eyeMat());
-  eye.position.set(0, 0.08, 0.46); eye.scale.set(1.4, 0.6, 0.6); head.add(eye);
+  eye.position.set(0, .078, .485); eye.scale.set(1.76,.44,.42); head.add(eye);
   for (const s of [-1, 1]) {
-    const horn = cyl(0.01, 0.07, 0.5, bone, s * 0.3, 0.28, 0.05); horn.rotation.z = s * -0.7; horn.rotation.x = -0.4; head.add(horn);
+    const ear=shell(rust,[[-.69,0,0,.72],[-.34,.078,.14,.49],[-.07,.145,.19,.3],[.18,0,0,.17]]);
+    ear.position.x=s*.253;ear.rotation.y=-s*.4;head.add(ear);
+    const fang=cyl(.054,.003,.28,bone,s*.141,-.226,.49);
+    fang.rotation.x=.22;head.add(fang);
     const jaw = box(0.08, 0.08, 0.4, bone, s * 0.22, -0.24, 0.3); jaw.rotation.x = 0.25; head.add(jaw);
   }
-  const muzzle = new T.Object3D(); muzzle.position.set(0, -0.05, 0.55); head.add(muzzle);
+  const muzzle = new T.Object3D(); muzzle.position.set(0, -.067, .667); head.add(muzzle);
   // tail cannon
   const tail = grp(0, 0.35, -0.85); body.add(tail);
   tail.add(cyl(0.05, 0.09, 0.8, darkmetal, 0, 0.18, -0.3)).children;
@@ -80,10 +113,19 @@ export function buildWalker() {
   const legs = [];
   for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
     const hip = grp(sx * 0.42, -0.15, sz * 0.6); body.add(hip);
-    hip.add(box(0.2, 0.62, 0.24, darkmetal, sx * 0.08, -0.3, 0));
+    const thigh=cyl(.182,.1,.63,darkmetal,sx*.074,-.298,0);
+    thigh.rotation.z=sx*.17;hip.add(thigh);
+    const guard=shell(sz>0?bone:gunmetal,[[-.39,0,0,.055],[-.25,.13,.24,.08],
+      [-.016,.21,.31,.015],[.2,.16,.23,-.05],[.35,0,0,-.15]]);
+    guard.position.x=sx*.128;hip.add(guard);
+    const hub=cyl(.112,.112,.086,rust,sx*.314,0,0);hub.rotation.z=Math.PI/2;hip.add(hub);
     const knee = grp(sx * 0.12, -0.6, 0); hip.add(knee);
-    knee.add(box(0.15, 0.6, 0.17, gunmetal, 0, -0.28, 0));
-    knee.add(box(0.2, 0.1, 0.3, darkmetal, 0, -0.6, 0.08));
+    const joint=cyl(.115,.115,.24,gunmetal);
+    joint.rotation.z=Math.PI/2;knee.add(joint);
+    knee.add(cyl(.072,.101,.558,darkmetal,0,-.31,0));
+    knee.add(cyl(.115,.071,.27,gunmetal,0,-.231,0));
+    knee.add(cyl(.108,.108,.047,rust,0,-.454,0));
+    knee.add(box(.24,.15,.36,darkmetal,0,-.661,.074));
     legs.push({ hip, knee, phase: (sx < 0 ? 0 : Math.PI) + (sz < 0 ? Math.PI : 0) });
   }
   const P = { body, head, core, muzzle, eye, legs };
@@ -97,7 +139,7 @@ export function buildWalker() {
       L.hip.rotation.x = Math.sin(walk + L.phase) * amp;
       L.knee.rotation.x = Math.max(0, Math.sin(walk + L.phase + 1.1)) * amp * 0.9 + 0.12;
     });
-    body.position.y = 1.55 + Math.abs(Math.sin(walk)) * 0.07 * (amp > 0.05 ? 1 : 0) + Math.sin(t * 2) * 0.02;
+    body.position.y = 1.48 - Math.abs(Math.sin(walk)) * 0.048 * (amp > 0.05 ? 1 : 0) + Math.sin(t * 2) * 0.02;
     body.rotation.x = (s.aimPitch || 0) * 0.6 + amp * 0.05;
     head.rotation.x = (s.aimPitch || 0) * 0.8 + Math.sin(t * 1.7) * 0.05;
     core.rotation.y += dt * 2.4; core.rotation.x += dt * 0.7;

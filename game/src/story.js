@@ -23,7 +23,7 @@ export const MISSIONS = [
       ['VERRIN', 'Then we\'re fugitives. Both of us.'],
     ],
     phases: [
-      { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['drone', 3], ['drone', 3]] },
+      { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['walker', 1], ['drone', 2], ['drone', 3]], openingGuard:[0,5] },
       { type: 'reach', pos: [0, -38], text: 'Reach extraction at the north gate', marker: 'Extraction' },
       { type: 'crossing', text:'Fly the Kestrel out through three rings' },
     ],

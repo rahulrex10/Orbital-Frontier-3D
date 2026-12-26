@@ -135,7 +135,7 @@ export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
     s.volume !== undefined && (d.volume = clamp(finite(s.volume, d.volume), 0, 1));
     s.music !== undefined && (d.music = clamp(finite(s.music, d.music), 0, 1));
     s.sens !== undefined && (d.sens = clamp(finite(s.sens, d.sens), 0.2, 2.5));
-    for (const k of ['invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
+    for (const k of ['assist', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
       if (typeof s[k] === 'boolean') d[k] = s[k];
     }
   }

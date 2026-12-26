@@ -1309,7 +1309,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     const shipKeys = ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip'].filter((k) => T2[k]);
     shipKeys.slice(0, 3).forEach((k, i) => {
       const sh = T2[k].clone(true);
-      const a = 2.4 + i * 1.15;
+      const a = [2.4,3.55,.59][i];
       sh.position.set(Math.cos(a) * 17, k === 'VXShip' || k === 'RiftShip' ? 0.1 : 0.7, 16 + Math.sin(a) * 10);
       sh.scale.setScalar(k === 'VXShip' || k === 'RiftShip' ? 1.35 : 1.5);
       sh.rotation.y = -a + 1.2; sh.rotation.z = 0.06;
@@ -1320,7 +1320,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     });
     if (!shipKeys.length) for (let i = 0; i < 2; i++) {
       const sh = buildFighter(i ? 0x2fe0c0 : 0xff9a3c, true);
-      const a = 2.4 + i * 1.15;
+      const a = [2.4,3.55,.59][i];
       sh.position.set(Math.cos(a) * 17, 0, 16 + Math.sin(a) * 10);
       sh.rotation.y = -a + 1.2;
       sh.traverse((o) => { if (o.isMesh) o.castShadow = true; });
@@ -1364,24 +1364,29 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
   }
 
-  // ---------- crates (breakable) & barrels (explosive), trim-sheet materials ----------
-  const woodTex = track(regionTex(trimBase, 0.5, 0, 1, 1));
+  // Each chest owns its collider so the upper chest can fall independently.
   const hazTex = track(regionTex(trimBase, 0, 0, 3, 1));
-  const crateMat = track(new T.MeshStandardMaterial({ map: woodTex, roughness: 0.85, metalness: 0.02, envMapIntensity: 0.4 }));
   const crateSpots = [[-12, -20], [14, -14], [20, 18], [-20, 12], [4, 26], [-6, -30], [28, -6], [-28, -2], [10, 38], [-38, 8]];
   for (const [x, z] of crateSpots) {
     const n = rng() > 0.45 ? 2 : 1;
-    for (let i = 0; i < n; i++) {
-      const m = new T.Mesh(track(new RoundedBoxGeometry(1.15, 1.15, 1.15, 3, 0.07)), crateMat);
-      m.position.set(x + (i ? 0.4 : 0), 0.58 + (i ? 1.15 : 0), z + (i ? 0.3 : 0));
-      m.rotation.y = rng() * 0.7; m.castShadow = true; m.receiveShadow = true; group.add(m);
-      breakables.push({ mesh: m, x: m.position.x, z: m.position.z, y: m.position.y, hp: 22, alive: true, kind: 'crate' });
+    let support=null;
+    for(let i=0;i<n;i++){
+      const m=T2.Lockbox.clone();
+      m.position.set(x+i*.17,.58+i*1.15,z+i*.11);
+      m.rotation.y=rng()*.5;
+      m.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;});
+      group.add(m);
+      const {x:cx,y,z:cz}=m.position;
+      const prop={mesh:m,x:cx,y,z:cz,hp:22,alive:true,kind:'crate',support,vy:0};
+      const collider={x:cx,z:cz,r:.69,topY:y+.575,bottom:y-.58,breakRef:prop};
+      prop.collider=collider;
+      breakables.push(prop);circles.push(collider);
+      support=prop;
     }
-    circles.push({ x, z, r: 1.0, topY: 1.3, breakRef: breakables[breakables.length - 1] });
     addBlob(x, z, 2.4, 0.35);
   }
   const barrelMat = track(new T.MeshStandardMaterial({ map: hazTex, roughness: 0.45, metalness: 0.4, envMapIntensity: 0.7 }));
-  for (const [x, z] of [[-18, -16], [18, 14], [26, -18], [-26, 20], [0, 20]]) {
+  for (const [x, z] of [[-18, -16], [-15, -18], [18, 14], [16, 17], [26, -18], [-26, 20], [0, 20]]) {
     const m = new T.Mesh(track(new T.CylinderGeometry(0.48, 0.48, 1.25, 12)), barrelMat);
     m.position.set(x, 0.63, z); m.castShadow = true; group.add(m);
     barrels.push({ mesh: m, x, z, y: 0.7, hp: 14, alive: true, kind: 'barrel' });
@@ -1492,6 +1497,14 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   let elapsed = 0;
   function update(dt, t) {
     elapsed += dt;
+    for(const p of breakables){
+      if(!p.alive||!p.support||p.support.alive)continue;
+      p.vy-=dt*24;
+      p.y=Math.max(.58,p.y+dt*p.vy);
+      p.mesh.position.y=p.y;
+      p.collider.bottom=p.y-.58;p.collider.topY=p.y+.575;
+      if(p.y<=.58){p.support=null;nav.invalidate();}
+    }
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
     for (const c of valleyClouds) { c.sp.position.x += c.drift * dt; if (c.sp.position.x > 340) c.sp.position.x -= 680; }
     for (const m of valleyMists) { m.position.x += m.userData.drift * dt; if (m.position.x > 320) m.position.x -= 640; }

@@ -1,6 +1,7 @@
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
+import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildWorld, buildFighter, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
@@ -32,7 +33,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: !("ontouchstart" in window), ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
+    settings: { volume: 0.8, music: 0.5, sens: 1, assist: true, invert: false, shake: true, shadows: !("ontouchstart" in window), ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
 }
@@ -195,7 +196,7 @@ scene.add(heroModel.group);
 const hero = {
   model: heroModel, pos: V(0, 0, 16), vel: V(), yaw: Math.PI, grounded: true,
   hp: 100, energy: 100, heat: 0, overheated: false, lastFireT: -9,
-  fireCd: 0, meleeT: -1, meleeCd: 0, meleeHitDone: true,
+  fireCd: 0, meleeT: -1, meleeCd: 0, buffer: 0,
   dashT: 0, dashDir: V(), charges: 1, chargeT: 0, iframesT: 0, hurtT: 0,
   jumps: 0, coyoteT: 0, airDashUsed: false, jetT: 0, jumpCutDone: false, landT: 0, jumpBufferT: 0,
   charge: 0, deadT: -1, stats: playerStats(save),
@@ -525,6 +526,7 @@ function damageProp(prop, dmg, hitPos, dir) {
   prop.hp -= dmg;
   if (hitPos) effects.burst(hitPos, { count: 8, colors: prop.kind === 'barrel' ? [0xffb13c, 0xffffff] : [0xc8a06a, 0x8a6a3e], speed: 5, life: 0.4, size: 5, grav: -8 });
   if (prop.hp > 0) return;
+  if (prop.kind==='barrel'){prime(pendingBooms,prop,.03);return;}
   prop.alive = false; prop.mesh.visible = false;
   if (world.nav) world.nav.invalidate();
   if (prop.kind === 'crate') {
@@ -533,8 +535,6 @@ function damageProp(prop, dmg, hitPos, dir) {
     audio.sfx('land');
     if (Math.random() < 0.75) { const n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) spawnPickup('credit', prop.x, prop.y + 0.4, prop.z, 2 + (Math.random() * 3 | 0)); }
     if (Math.random() < 0.18) spawnPickup('health', prop.x, prop.y + 0.4, prop.z, 30);
-  } else {
-    pendingBooms.push({ t: 0.03, x: prop.x, y: prop.y, z: prop.z, scale: 1.5, barrel: prop });
   }
 }
 function explodeBarrel(x, y, z, scale) {
@@ -543,24 +543,13 @@ function explodeBarrel(x, y, z, scale) {
   effects.voxelBurst(c, { count: 20, colors: [0xff8c3c, 0x8a8f9c, 0x55483a], box: 1.3, speed: 9 });
   audio.sfx('explosion');
   shakeMag = Math.min(0.6, shakeMag + 0.3);
-  for (const e of [...enemies]) {
-    if (e.dead) continue;
-    const d = V(e.pos.x - x, 0, e.pos.z - z).length();
-    if (d < 5.5 * scale) { _v1.set(e.pos.x, e.pos.y + e.centerY, e.pos.z).sub(c).normalize(); damageEnemy(e, 110 * (1 - d / (6 * scale)) + 30, V(e.pos.x, e.pos.y + e.centerY, e.pos.z), _v1, { knock: 8 }); }
-  }
-  const dh = Math.hypot(hero.pos.x - x, hero.pos.z - z);
-  if (dh < 4.5 * scale && hero.deadT < 0) damageHero(26, c);
-  for (const prop of [...world.barrels, ...world.breakables]) {
-    if (!prop.alive || prop.kind !== 'barrel') continue;
-    if (Math.hypot(prop.x - x, prop.z - z) < 5.5) pendingBooms.push({ t: 0.14, x: prop.x, y: prop.y, z: prop.z, scale: 1.4, barrel: prop });
-  }
-  for (const prop of world.breakables) if (prop.alive && Math.hypot(prop.x - x, prop.z - z) < 4) damageProp(prop, 999, null);
+  blast(c,5.5*scale,132,true);
 }
 function updatePendingBooms(dt) {
   for (let i = pendingBooms.length - 1; i >= 0; i--) {
     const b = pendingBooms[i]; b.t -= dt;
     if (b.t <= 0) {
-      if (b.barrel) { if (b.barrel.alive) { b.barrel.alive = false; b.barrel.mesh.visible = false; explodeBarrel(b.x, b.y, b.z, b.scale || 1.5); } }
+      if (b.barrel) { if (b.barrel.alive) { b.barrel.alive = false; b.barrel.mesh.visible = false; world.nav?.invalidate(); explodeBarrel(b.x, b.y, b.z, b.scale || 1.5); } }
       else { effects.explosion(V(b.x, b.y, b.z), b.scale || 1.4, 0xffa040); audio.sfx('explosion'); }
       pendingBooms.splice(i, 1);
     }
@@ -592,13 +581,14 @@ function loadMissionWorld(idx) {
   applyEnvironment(pal);
 }
 function resetHero(pos) {
+  resetCombat();
   hero.pos.copy(pos); hero.vel.set(0, 0, 0);
   hero.stats = playerStats(save);
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy;
   hero.heat = 0; hero.overheated = false; hero.charges = hero.stats.dashCharges; hero.chargeT = 0;
   hero.deadT = -1; hero.dashT = 0; hero.iframesT = 0; hero.hurtT = 0; hero.meleeT = -1; hero.charge = 0;
   hero.yaw = Math.PI; hero.grounded = true; hero.jumps = 0; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
-  camYaw = Math.PI; camPitch = -0.06; camDist = 7;
+  camYaw = Math.PI; camPitch = -0.06; camDist = 3.68; camPush=1;
 }
 // ---------------- phases ----------------
 function currentObjectivePos() {
@@ -626,11 +616,12 @@ function spawnGroup(groupIdx) {
   if (groupIdx >= groups.length) return;
   const [kind, count] = groups[groupIdx];
   const relayAvoid = ph.type === 'defend' && world.relay ? [[world.relay.x, world.relay.z]] : [];
-  const pts = world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
+  const pts=groupIdx===0&&ph.openingGuard?[ph.openingGuard]:world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
   pts.forEach(([x, z], i) => {
     const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
   });
+  if(!groupIdx&&ph.openingGuard)toast(input.isTouch?'Tap MELEE three times as the guard closes':'Tap E three times as the guard closes',2400);
   if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }
 }
 function startPhase(idx) {
@@ -647,8 +638,8 @@ function startPhase(idx) {
   if (ph.type === 'crossing') {
     launchCourse(false);
   } else if (ph.type === 'wave') {
-    setObjective('INTERCEPT', ph.text, enemiesLeftText());
     run.groups = ph.groups; spawnGroup(0);
+    setObjective('INTERCEPT', ph.text, enemiesLeftText());
   } else if (ph.type === 'reach') {
     marker.position.set(ph.pos[0], world.groundHeight(ph.pos[0], ph.pos[1]) + 2.4, ph.pos[1]);
     marker.visible = true;
@@ -784,6 +775,7 @@ function updatePhase(dt) {
   }
 }
 function restartPhase(silent = false) {
+  resetCombat();
   runToken++; // invalidate any pending restart/death/outro timers from the old phase
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
@@ -904,115 +896,148 @@ function damageHero(dmg, fromPos) {
 }
 
 // ---------------- combat helpers ----------------
-const _s1 = new T.Vector3(), _s2 = new T.Vector3(), _s3 = new T.Vector3();
-function segPointDist(a, b, p) {
-  _s1.subVectors(b, a); _s2.subVectors(p, a);
-  const len2 = _s1.lengthSq();
-  const t = len2 > 0 ? clamp(_s2.dot(_s1) / len2, 0, 1) : 0;
-  _s3.copy(a).addScaledVector(_s1, t);
-  return _s3.distanceTo(p);
+const recoil=new Recoil();
+let assisted=null;
+const struck=new Set(), lastTip=V(), lastGuard=V();
+function resetCombat(){
+  recoil.reset();assisted=null;struck.clear();
+  Object.assign(hero,{fireCd:0,meleeCd:0,charge:0,buffer:0,stepDist:0,landT:0,jumpBufferT:0,
+    iframesT:0,lastFireT:-9,airDashUsed:false,_prevYaw:undefined});
+  for(const prop of world.barrels)prop.primed=false;
 }
-function boltHitWorld(pos) {
-  if (pos.y < world.groundHeight(pos.x, pos.z, pos.y + 2) + 0.06) return true;
-  for (const c of world.circles) {
-    if (c.breakRef && !c.breakRef.alive) continue;
-    if (pos.y < (c.topY ?? 99) && Math.hypot(pos.x - c.x, pos.z - c.z) < c.r) return true;
+function onBoltMove(bolt,prev,pos){
+  const wall=cover(prev,pos,world);
+  let first=wall.t,victim=null;
+  if(bolt.fromPlayer){
+    for(const e of enemies){
+      if(e.dead)continue;
+      const t=sphere(prev,pos,enemyCenter(e,_v2),e.hitR+(bolt.heavy?.28:.065));
+      if(t<first){first=t;victim=e;}
+    }
+  }else{
+    const parry=hero.meleeT>=.14&&hero.meleeT<=.59 &&
+      (hero.combo===2||bolt.vel.x*Math.sin(hero.yaw)+bolt.vel.z*Math.cos(hero.yaw)<0);
+    const t=cylinder(prev,pos,hero.pos,parry?1.45:.47,hero.pos.y+1.87,hero.pos.y+.03);
+    if(t<first){first=t;victim=parry?'parry':'pilot';}
   }
-  return false;
-}
-function onBoltMove(bolt, prev, pos) {
-  if (bolt.fromPlayer) {
-    // sample segment at 3 points for fast bolts
-    for (let s = 0; s <= 1; s += 0.5) {
-      _v1.lerpVectors(prev, pos, s);
-      // enemies
-      for (const e of enemies) {
-        if (e.dead) continue;
-        enemyCenter(e, _v2);
-        if (segPointDist(prev, pos, _v2) < e.hitR + (bolt.heavy ? 0.5 : 0.15)) {
-          const hitPos = _v1.clone();
-          _v3.subVectors(pos, prev).normalize();
-          if (bolt.heavy) { heavyImpact(pos, bolt); }
-          else { run.hits++; damageEnemy(e, bolt.dmg * falloff(_v1.distanceTo(hero.pos)), hitPos, _v3); }
-          return true;
-        }
-      }
-      if (!bolt.heavy) {
-        for (const prop of [...world.breakables, ...world.barrels]) {
-          if (!prop.alive) continue;
-          _v2.set(prop.x, prop.y, prop.z);
-          if (_v1.distanceTo(_v2) < 0.85) {
-            run.hits++; _v3.subVectors(pos, prev).normalize();
-            damageProp(prop, bolt.dmg, _v1.clone(), _v3);
-            return true;
-          }
-        }
-      }
-      if (boltHitWorld(_v1)) {
-        if (bolt.heavy) heavyImpact(_v1, bolt);
-        else effects.sparks(_v1, null, 6);
-        return true;
-      }
-      if (s >= 1) break;
-    }
-    if (bolt.life <= 0 && bolt.heavy) { heavyImpact(pos, bolt); return true; }
-    return false;
-  } else {
-    // enemy bolt vs hero / relay / world
-    if (world.relay && _v4.set(world.relay.x, 3.4, world.relay.z).distanceTo(pos) < 1.5) {
-      run.relayHp -= bolt.dmg * 1.5;
-      effects.sparks(pos, null, 8);
-      audio.sfx('hit', { v: 0.8 });
-      return true;
-    }
-    // hero capsule approx via segment-to-segment-ish sampling
-    const feetY = hero.pos.y;
-    for (let s = 0; s <= 1.01; s += 0.34) {
-      _v1.lerpVectors(prev, pos, s);
-      if (_v1.y > feetY + 0.15 && _v1.y < feetY + 1.85 && Math.hypot(_v1.x - hero.pos.x, _v1.z - hero.pos.z) < 0.62) {
-        if (hero.deadT < 0) { damageHero(bolt.dmg, prev); effects.sparks(_v1, null, 8); }
-        return true;
-      }
-    }
-    if (boltHitWorld(pos)) { effects.sparks(pos, null, 4); return true; }
+  if(first>1){
+    if(bolt.heavy&&bolt.life<=0){heavyImpact(pos.clone(),bolt);return true;}
     return false;
   }
+  const hit=prev.clone().lerp(pos,first);
+  if(victim==='parry'){
+    effects.sparks(hit,null,18);audio.sfx('hit');hero.energy=Math.min(hero.stats.maxEnergy,hero.energy+4);
+  }else if(victim==='pilot'){
+    if(hero.deadT<0)damageHero(bolt.dmg,prev);
+    effects.sparks(hit,null,8);
+  }else if(!bolt.fromPlayer){
+    if(wall.object?.relay){run.relayHp-=bolt.dmg*1.5;audio.sfx('hit');}
+    effects.sparks(hit,null,6);
+  }else if(bolt.heavy){
+    heavyImpact(hit,bolt);
+  }else if(victim){
+    run.hits++;
+    // The exterior hull is hit first. Test the same ray against the weak point.
+    const core=enemyCorePos(victim,V());
+    const end=hit.clone().addScaledVector(bolt.vel.clone().normalize(),victim.hitR*2);
+    const crit=sphere(prev,end,core,Math.min(victim.hitR*.44,.65))<=1;
+    damageEnemy(victim,bolt.dmg*falloff(hit.distanceTo(hero.pos)),hit,bolt.vel.clone().normalize(),{forceCrit:crit});
+  }else if(wall.object?.breakRef){
+    run.hits++;damageProp(wall.object.breakRef,bolt.dmg,hit);
+  }else effects.sparks(hit,null,8);
+  return true;
 }
-function heavyImpact(pos, bolt) {
-  const R = hero.stats.heavyRadius;
-  effects.explosion(pos, 1.5, 0xffb13c);
-  audio.sfx('heavyFire'); audio.sfx('explosion', { v: 0.7 });
-  shakeMag = Math.min(0.6, shakeMag + 0.3);
-  triggerHitStop(0.09, 0.08);
-  for (const e of [...enemies]) {
-    if (e.dead) continue;
-    enemyCenter(e, _v2);
-    const d = _v2.distanceTo(pos);
-    if (d < R + 1) {
-      _v3.subVectors(_v2, pos); _v3.y *= 0.4; _v3.normalize();
-      run.hits++;
-      damageEnemy(e, bolt.dmg * (1 - (d / (R + 1)) * 0.45), _v2.clone(), _v3, { knock: 10, knockUp: 5 });
-    }
+function blast(pos,radius,damage,barrel){
+  let connected=false;
+  function pressure(p,r){
+    const d=pos.distanceTo(p);
+    if(d>=r)return 0;
+    // Start just outside the impact plane. A blast cannot cross a solid wall.
+    const start=pos.clone().lerp(p,Math.min(1,.015/Math.max(d,.001)));
+    if(cover(start,p,world,null,true).t<1)return 0;
+    return 1-d/r;
   }
-  for (const prop of world.breakables) if (prop.alive && Math.hypot(prop.x - pos.x, prop.z - pos.z) < R) damageProp(prop, 999, null);
-  for (const prop of world.barrels) if (prop.alive && Math.hypot(prop.x - pos.x, prop.z - pos.z) < R + 1) pendingBooms.push({ t: 0.08, x: prop.x, y: prop.y, z: prop.z, scale: 1.4, barrel: prop });
-  const dh = Math.hypot(hero.pos.x - pos.x, hero.pos.z - pos.z);
-  if (dh < R * 0.7) damageHero(14, pos);
+  for(const e of [...enemies]){
+    if(e.dead)continue;
+    const p=enemyCenter(e,V()),power=pressure(p,radius+e.hitR);
+    if(!power)continue;
+    connected=true;
+    damageEnemy(e,damage*(.25+.75*power),p,p.clone().sub(pos).normalize(),{knock:13*power});
+  }
+  for(const prop of [...world.barrels,...world.breakables]){
+    if(!prop.alive)continue;
+    const at=V(prop.x,prop.y,prop.z),power=pressure(at,barrel?5.5:radius+1);
+    if(!power)continue;
+    connected=true;
+    if(prop.kind==='barrel')prime(pendingBooms,prop,.055+.14*(1-power));
+    else damageProp(prop,damage*power,at);
+  }
+  const chest=hero.pos.clone();chest.y++;
+  const force=pressure(chest,radius*.86);
+  if(force&&hero.deadT<0&&hero.iframesT<=0){
+    damageHero(Math.ceil((barrel?32:18)*force),pos);
+    hero.vel.addScaledVector(chest.sub(pos).normalize(),force*11);
+    hero.vel.y=Math.max(hero.vel.y,force*5);
+  }
+  if(!barrel&&connected)run.hits++;
 }
-function tryMelee() {
-  hero.combo = hero.chain > 0 ? (hero.combo+1)%3 : 0;
-  hero.chain = .86;
-  hero.meleeT = 0; hero.meleeCd = hero.combo===2?.54:.31; hero.meleeHitDone = false;
+function heavyImpact(pos,bolt){
+  effects.explosion(pos,1.5,0xffb13c);
+  audio.sfx('explosion',{v:.85});
+  shakeMag=Math.min(.6,shakeMag+.3);
+  triggerHitStop(.075,.1);
+  blast(pos,hero.stats.heavyRadius,bolt.dmg,false);
+}
+function tryMelee(){
+  hero.combo=hero.chain>0?(hero.combo+1)%3:0;
+  hero.chain=.92;hero.buffer=0;hero.charge=0;
+  hero.meleeT=0;hero.meleeCd=hero.combo===2?.55:.36;
+  struck.clear();
+  const chest=hero.pos.clone();chest.y+=1.17;
+  const dir=V(Math.sin(camYaw),0,Math.cos(camYaw));
+  const near=acquire(chest,dir,chest,enemies,world,1.4,lockedTarget,3.9);
+  hero.slashYaw=near?Math.atan2(near.pos.x-hero.pos.x,near.pos.z-hero.pos.z):camYaw;
   audio.sfx('melee');
-  effects.slash(hero.pos, hero.yaw);
-  _v1.set(Math.sin(hero.yaw), 0, Math.cos(hero.yaw));
-  effects.burst(_v1.multiplyScalar(1.6).add(hero.pos), { count: 6, colors: [0x7df9ff], speed: 3, life: 0.25, size: 5, grav: 0 });
+}
+function sweepBlade(){
+  const tip=heroModel.parts.tip.getWorldPosition(V()),guard=heroModel.parts.guard.getWorldPosition(V());
+  if(hero.meleeT>=.13&&hero.meleeT<=.77){
+    const chest=hero.pos.clone();chest.y+=1.25;
+    const finisher=hero.combo===2;
+    const slices=Math.max(1,Math.ceil(lastTip.distanceTo(tip)/.22));
+    const a=V(),b=V();
+    function contact(target,p,r){
+      if(struck.has(target)||cover(chest,p,world,target).t<=1)return false;
+      for(let i=0;i<=slices;i++){
+        a.lerpVectors(lastGuard,guard,i/slices);b.lerpVectors(lastTip,tip,i/slices);
+        if(sphere(a,b,p,r+.19)<=1){struck.add(target);return true;}
+      }
+      return false;
+    }
+    for(const e of [...enemies]){
+      if(e.dead)continue;
+      const p=enemyCenter(e,V());
+      if(!contact(e,p,e.hitR))continue;
+      damageEnemy(e,[27,34,54][hero.combo],p,p.clone().sub(chest).normalize(),{knock:finisher?17:4});
+      triggerHitStop(finisher?.081:.034,.11);
+    }
+    for(const prop of [...world.breakables,...world.barrels]){
+      const p=V(prop.x,prop.y,prop.z);
+      if(prop.alive&&contact(prop,p,.83))damageProp(prop,36,p);
+    }
+    for(let i=0;i<slices;i++){
+      b.lerpVectors(lastTip,tip,i/slices);
+      effects.spawnParticle(b.x,b.y,b.z,0,.2,0,.12,6,0x76f6ff,0,0);
+    }
+  }
+  lastTip.copy(tip);lastGuard.copy(guard);
 }
 
 // ---------------- hero update ----------------
 const _aimDir = new T.Vector3(), _moveDir = new T.Vector3(), _camPos = new T.Vector3(), _chest = new T.Vector3();
 function heroAimDir() {
-  return _aimDir.set(Math.sin(camYaw) * Math.cos(camPitch), Math.sin(camPitch), Math.cos(camYaw) * Math.cos(camPitch));
+  const yaw=camYaw+recoil.x, pitch=camPitch+recoil.y;
+  return _aimDir.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
 }
 function updateHero(dt) {
   const st = hero.stats;
@@ -1022,28 +1047,11 @@ function updateHero(dt) {
   hero.landT = Math.max(0, hero.landT - dt * 3.4);
   hero.jumpBufferT = Math.max(0, hero.jumpBufferT - dt);
   if (hero.meleeCd < 0) hero.meleeCd = 0;
-  if (hero.meleeT >= 0) {
-    hero.meleeT += dt / (hero.combo===2?.5:.3);
-    if (!hero.meleeHitDone && hero.meleeT > 0.3) {
-      hero.meleeHitDone = true;
-      const fx = Math.sin(hero.yaw), fz = Math.cos(hero.yaw);
-      for (const e of [...enemies]) {
-        if (e.dead) continue;
-        const dx = e.pos.x - hero.pos.x, dz = e.pos.z - hero.pos.z;
-        const d = Math.hypot(dx, dz);
-        if (Math.abs(hero.pos.y + 1 - e.pos.y - e.centerY) < 2.25 + e.radius &&
-            d < (hero.combo===2 ? 4 : 2.7) + e.radius && (hero.combo===2 || d < 0.8 || (dx * fx + dz * fz) / d > 0.15)) {
-          _v1.set(e.pos.x, e.pos.y + e.centerY, e.pos.z);
-          _v2.set(dx, 0.2, dz).normalize();
-          run.hits++;
-          damageEnemy(e, [20,26,46][hero.combo], _v1.clone(), _v2, { knock: hero.combo===2 ? 18 : 9 });
-        }
-      }
-      for (const prop of [...world.breakables, ...world.barrels]) {
-        if (prop.alive && Math.hypot(prop.x - hero.pos.x, prop.z - hero.pos.z) < 2.4) damageProp(prop, 30, V(prop.x, prop.y, prop.z));
-      }
-    }
-    if (hero.meleeT >= 1) hero.meleeT = -1;
+  recoil.step(dt);
+  hero.buffer=Math.max(0,hero.buffer-dt);
+  if(hero.meleeT>=0){
+    hero.meleeT+=dt/(hero.combo===2?.55:.36);
+    if(hero.meleeT>=1)hero.meleeT=-1;
   }
   if (hero.deadT >= 0) {
     hero.deadT += dt;
@@ -1063,9 +1071,8 @@ function updateHero(dt) {
     if (hero.chargeT >= st.dashRecharge) { hero.chargeT = 0; hero.charges++; }
   } else hero.chargeT = 0;
   // heat
-  if (elapsed - hero.lastFireT > 0.28 && !hero.overheated) hero.heat = Math.max(0, hero.heat - dt * 38);
-  if (hero.overheated && hero.heat <= 30) hero.overheated = false;
-
+  vent(hero,dt,elapsed-hero.lastFireT);
+  const oldX=hero.pos.x,oldZ=hero.pos.z;
   const aiming = input.aim;
   // --- movement basis (camera-relative)
   const fwd = _v1.set(Math.sin(camYaw), 0, Math.cos(camYaw));
@@ -1076,8 +1083,8 @@ function updateHero(dt) {
   const moveLen = _moveDir.length();
   const hasMove = moveLen > 0.08;
   if (hasMove) _moveDir.normalize();
-  const speedMul = st.speedMul * (aiming ? 0.55 : 1);
-  const maxSpeed = (hero.flight ? 13.4 : 7.4) * speedMul;
+  const speedMul=st.speedMul*(input.keys.has("KeyC")?.32:aiming?.55:1);
+
 
   // --- dash
   if (input.pressed.has('dash') && hero.charges > 0 && hero.deadT < 0 && (!hero.grounded ? !hero.airDashUsed : true)) {
@@ -1092,7 +1099,7 @@ function updateHero(dt) {
     fovKick = 9;
     effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 12, colors: [0x63e6ff, 0xffffff], speed: 4, life: 0.35, size: 6, grav: 0 });
   }
-  if (hero.dashT > 0) hero.dashT -= dt;
+
 
   // --- jump / jetpack (double jump)
   if (input.pressed.has('jump')) hero.jumpBufferT = 0.13;
@@ -1110,14 +1117,11 @@ function updateHero(dt) {
   if (!input.jumpHeld && hero.vel.y > 3.5 && !hero.jumpCutDone && hero.jumps > 0) { hero.vel.y *= 0.55; hero.jumpCutDone = true; }
 
   // --- melee
-  if (input.pressed.has('melee') && hero.meleeCd <= 0 && hero.deadT < 0) tryMelee();
+  if(input.pressed.has('melee'))hero.buffer=.175;
+  if(hero.buffer>0 && hero.meleeCd<=0)tryMelee();
 
   // --- horizontal velocity
   if (hero.dashT > 0) {
-    const k = hero.dashT / 0.22;
-    hero.vel.x = hero.dashDir.x * 25 * (0.55 + 0.45 * k);
-    hero.vel.z = hero.dashDir.z * 25 * (0.55 + 0.45 * k);
-    if (!hero.grounded) hero.vel.y = Math.max(hero.vel.y, -1);
     effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.4, hero.pos.z), 0x63c8ff, 1, 5);
     hero._trailT = (hero._trailT || 0) - dt;
     if (hero._trailT <= 0) {
@@ -1130,40 +1134,51 @@ function updateHero(dt) {
       effects.smokePuff(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.25, hero.pos.z - Math.cos(hero.yaw) * 0.3),
         { count: 1, color: 0x9a8d78, size: 1.5, life: 0.85, spread: 0.4, up: 1.1, peak: 0.3 });
     }
-  } else {
-    const accel = hero.grounded ? 16 : 4.5;
-    const tx = _moveDir.x * maxSpeed * clamp(moveLen, 0, 1);
-    const tz = _moveDir.z * maxSpeed * clamp(moveLen, 0, 1);
-    const blend = 1 - Math.exp(-accel * dt);
-    hero.vel.x += (tx - hero.vel.x) * blend;
-    hero.vel.z += (tz - hero.vel.z) * blend;
   }
-  // --- gravity & integrate
-  // Hold after takeoff to vector thrust. Gravity resumes immediately on release.
-  hero.flight = input.jumpHeld && !hero.grounded && hero.energy>0 && (hero.vel.y<5 || hero.jumps===2 || hero.flight);
-  if (hero.flight) {
-    hero.jetT=1;
-    hero.energy=Math.max(0, hero.energy-30*dt);
-    const climb=clamp((12-hero.pos.y)*2,-5,6.5);
-    hero.vel.y=damp(hero.vel.y,climb,7,dt);
-  } else hero.vel.y -= 24 * dt;
-  const wasGrounded = hero.grounded;
-  const prevVy = hero.vel.y;
-  hero.pos.addScaledVector(hero.vel, dt);
-  const gh = world.groundHeight(hero.pos.x, hero.pos.z, hero.pos.y);
-  if (hero.pos.y <= gh && hero.vel.y <= 0.5) {
-    if (!wasGrounded) {
-      if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); effects.smokePuff(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 6, color: 0xb09a78, size: 2.0, life: 1.0, spread: 1.4, peak: 0.32 }); shakeMag = Math.min(0.4, shakeMag + 0.08); }
-      else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
-      hero.jumps = 0; hero.airDashUsed = false;
-      if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
+  // Keep each collision step below a quarter metre even during a dash.
+  const slices=Math.max(1,Math.ceil(dt*120)),h=dt/slices;
+  for(let i=0;i<slices;i++){
+    const wasGrounded=hero.grounded;
+    hero.flight=input.jumpHeld&&!hero.grounded&&hero.energy>0&&(hero.vel.y<5||hero.jumps===2||hero.flight);
+    if(hero.dashT>0){
+      const burstSpeed=25*(.55+.45*hero.dashT/.22);
+      hero.vel.x=hero.dashDir.x*burstSpeed;
+      hero.vel.z=hero.dashDir.z*burstSpeed;
+      if(!wasGrounded)hero.vel.y=Math.max(hero.vel.y,-1);
+      hero.dashT=Math.max(0,hero.dashT-h);
+    }else{
+      const maxSpeed=(hero.flight?13.4:7.4)*speedMul;
+      const accel=hero.grounded?(hasMove?14:19):hero.flight?6:4.5;
+      const speed=hasMove?maxSpeed*Math.min(moveLen,1):0;
+      hero.vel.x=damp(hero.vel.x,_moveDir.x*speed,accel,h);
+      hero.vel.z=damp(hero.vel.z,_moveDir.z*speed,accel,h);
+      if(hero.meleeT>=0&&hero.meleeT<.36){
+        hero.vel.x=damp(hero.vel.x,Math.sin(hero.slashYaw)*5,32,h);
+        hero.vel.z=damp(hero.vel.z,Math.cos(hero.slashYaw)*5,32,h);
+      }
     }
-    hero.pos.y = gh; hero.vel.y = 0; hero.grounded = true; hero.coyoteT = 0.12;
-  } else if (hero.pos.y > gh + 0.03) {
-    if (wasGrounded) hero.coyoteT = 0.12;
-    hero.grounded = false;
+    if(hero.flight){
+      hero.jetT=1;
+      hero.energy=Math.max(0,hero.energy-30*h);
+      hero.vel.y=damp(hero.vel.y,clamp((12-hero.pos.y)*2,-5,6.5),7,h);
+    }else hero.vel.y-=24*h;
+    const prevVy=hero.vel.y;
+    hero.pos.addScaledVector(hero.vel,h);
+    world.resolveXZ(hero.pos,.45,hero.pos.y);
+    const gh=world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y);
+    if(hero.pos.y<=gh&&hero.vel.y<=.5){
+      if (!wasGrounded) {
+        if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); effects.smokePuff(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 6, color: 0xb09a78, size: 2.0, life: 1.0, spread: 1.4, peak: 0.32 }); shakeMag = Math.min(0.4, shakeMag + 0.08); }
+        else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
+        hero.jumps = 0; hero.airDashUsed = false;
+        if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
+      }
+      hero.pos.y = gh; hero.vel.y = 0; hero.grounded = true; hero.coyoteT = 0.12;
+    } else if (hero.pos.y > gh + 0.03) {
+      if (wasGrounded) hero.coyoteT = 0.12;
+      hero.grounded = false;
+    }
   }
-  world.resolveXZ(hero.pos, 0.45, hero.pos.y);
   // booster pads: launch along pad direction with dash physics + energy refill
   if (hero.grounded && hero.deadT < 0) {
     for (const pad of world.boostPads) {
@@ -1186,24 +1201,27 @@ function updateHero(dt) {
 
   // --- facing
   let desiredYaw = hero.yaw;
-  if (lockedTarget && !lockedTarget.dead) {
+  if(hero.meleeT>=0)desiredYaw=hero.slashYaw;
+  else if (lockedTarget && !lockedTarget.dead) {
     desiredYaw = Math.atan2(lockedTarget.pos.x - hero.pos.x, lockedTarget.pos.z - hero.pos.z);
-  } else if (aiming || input.fireHeld || input.padFire) {
+  } else if (aiming || input.fireHeld || input.padFire || input.heavyHeld || input.padHeavy || hero.charge>0) {
     desiredYaw = Math.atan2(Math.sin(camYaw), Math.cos(camYaw));
   } else if (hasMove) {
     desiredYaw = Math.atan2(_moveDir.x, _moveDir.z);
   }
-  const turnRate = (aiming || input.fireHeld) ? 16 : 10;
+  const turnRate=hero.meleeT>=0?29:(aiming||input.fireHeld||input.padFire)?19:12;
   hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-turnRate * dt));
 
   // --- fire blaster
   const firing = (input.fireHeld || input.padFire) && hero.deadT < 0 && hero.meleeT < 0;
-  if (firing && hero.fireCd <= 0 && !hero.overheated) {
-    hero.fireCd = 1 / st.fireRate;
+  const shoot=firing&&hero.fireCd<=0&&!hero.overheated&&!input.heavyHeld&&!input.padHeavy&&!hero.charge;
+  let pulse=0;
+  if(shoot){
+    hero.fireCd=1/st.fireRate+(elapsed-hero.lastFireT<.24?Math.max(-dt,hero.fireCd):0);
     hero.lastFireT = elapsed;
     hero.heat += 6.2;
     if (hero.heat >= 100) { hero.heat = 100; hero.overheated = true; audio.sfx('overheat'); toast('⚠ BLASTER OVERHEATED — VENTING', 1200); }
-    fireBlaster(aiming);
+
   }
   // --- heavy pulse charge
   const heavyHeld = input.heavyHeld || input.padHeavy;
@@ -1214,16 +1232,20 @@ function updateHero(dt) {
     effects.spawnParticle(_v1.x, _v1.y, _v1.z, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, 0.25, 5 + hero.charge * 5, 0xffb13c, 0, 0);
   } else if (hero.charge > 0) {
     const c = hero.charge; hero.charge = 0;
-    if (c >= 0.25 && hero.energy >= 15) {
+    if (c >= 0.25 && hero.energy >= 15+c*25) {
       hero.energy = Math.max(0, hero.energy - (15 + c * 25));
-      fireHeavy(c);
+      pulse=c;
     } else if (c >= 0.25) { audio.sfx('overheat'); toast('NOT ENOUGH ENERGY FOR PULSE', 1100); }
   }
 
   // --- footsteps / jet particles
-  const hSpeed = Math.hypot(hero.vel.x, hero.vel.z);
-  if (hero.grounded && hSpeed > 2.5) {
-    if (Math.random() < dt * hSpeed * 0.9) { audio.sfx('step'); }
+  const dx=hero.pos.x-oldX,dz=hero.pos.z-oldZ;
+  const distance=Math.hypot(dx,dz);
+  const hSpeed=distance/Math.max(dt,.0001);
+  if(hero.grounded&&hSpeed>.5&&hero.dashT<=0){
+    hero.stepDist+=distance;
+    const stride=lerp(.825,1.825,T.MathUtils.smoothstep(hSpeed,1.6,7.4));
+    if(hero.stepDist>=stride){audio.sfx('step');hero.stepDist%=stride;}
     if (Math.random() < dt * 6) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.08, hero.pos.z), 0xb8a888, 1, 4);
   }
   if (hero.jetT > 0 && hero.jetT < 0.9) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.2, hero.pos.y + 0.16, hero.pos.z - Math.cos(hero.yaw) * 0.2), { count: 2, colors: [0xff9a3c, 0xffd27a], speed: 2.5, life: 0.3, size: 5, grav: 3 });
@@ -1275,65 +1297,67 @@ function updateHero(dt) {
     }
   }
   heroModel.animate(dt, {
-    speed: hSpeed, grounded: hero.grounded, vy: hero.vel.y,
-    aiming: aiming || firing, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
+    speed:hSpeed,grounded:hero.grounded,vy:hero.vel.y,distance,kick:recoil.kick,fireNow:shoot||pulse>0,
+    forward:distance?(dx*Math.sin(hero.yaw)+dz*Math.cos(hero.yaw))/distance:1,
+    sideways:distance?(dx*Math.cos(hero.yaw)-dz*Math.sin(hero.yaw))/distance:0,
+    aiming: aiming || firing || hero.charge>0 || elapsed-hero.lastFireT<.17, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
-    jetting: hero.jetT > 0.4, aimPitch: -camPitch,
+    jetting: hero.jetT > 0.4, aimPitch,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
     turnRate: heroTurnRate, combo:hero.combo,
   });
   heroModel.group.updateMatrixWorld(true);
+  if(hero.meleeT>=0)sweepBlade();
+  if(shoot||pulse>0)fireWeapon(aiming,pulse);
 }
-function fireBlaster(aiming) {
-  const st = hero.stats;
-  heroModel.parts.muzzle.getWorldPosition(_v1);
-  // aim point: locked target chest, else camera ray convergence
-  _v2.copy(hero.pos); _v2.y += 1.45;
-  let targetPoint;
-  if (lockedTarget && !lockedTarget.dead) {
-    targetPoint = enemyCenter(lockedTarget, _v3);
-    // slight lead for drones
-    if (lockedTarget.kind === 'drone') { targetPoint.addScaledVector(lockedTarget.vel, 0.12); }
-  } else {
-    const dir = heroAimDir();
-    targetPoint = _v3.copy(camera.position).addScaledVector(dir, 70);
-    targetPoint.y += 0; // keep level with crosshair
-    // soft aim assist: snap to enemy near ray
-    let best = null, bestScore = 0.06;
-    for (const e of enemies) {
-      if (e.dead) continue;
-      enemyCenter(e, _v4);
-      const d = _v4.distanceTo(targetPoint);
-      const hd = Math.hypot(e.pos.x - hero.pos.x, e.pos.z - hero.pos.z);
-      if (hd < 55) { const score = d / Math.max(6, hd); if (score < bestScore) { bestScore = score; best = e; } }
+function fireWeapon(aiming,charge){
+  const heavy=charge>0,st=hero.stats,speed=heavy?46:82;
+  const chest=hero.pos.clone();chest.y+=1.47;
+  const muzzle=heroModel.parts.muzzle.getWorldPosition(V());
+  const from=cover(chest,muzzle,world).t<=1?chest:muzzle;
+  const ray=heroAimDir().clone();
+  const far=hero.pos.clone();far.y+=1.62;
+  far.addScaledVector(ray,24);
+  const eye=camera.position.clone();
+  const sight=far.sub(eye).normalize();
+  const end=eye.clone().addScaledVector(sight,90);
+  const obstacle=cover(eye,end,world);
+  const point=eye.clone().lerp(end,Math.min(1,obstacle.t));
+  const cone=(aiming?.079:.048)*(input.isTouch||input.padFire?1.55:1);
+  assisted=save.settings.assist?acquire(eye,sight,from,enemies,world,cone,assisted):null;
+  const lock=lockedTarget&&!lockedTarget.dead&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
+  const target=lock?lockedTarget:assisted;
+  let dir=point.sub(from).normalize();
+  if(dir.dot(ray)<.12)dir=ray;
+  if(target){
+    const center=enemyCenter(target,V());
+    const next=lead(from,center,target.vel,speed);
+    const desired=(cover(from,next,world).t>1?next:center).sub(from).normalize();
+    if(lock)dir=desired;
+    else {
+      // Converge from the muzzle at the target's depth, then pull part-way.
+      const depth=sight.dot(center.sub(eye));
+      dir.copy(eye).addScaledVector(sight,depth).sub(from).normalize();
+      dir.lerp(desired,aiming?.88:.72).normalize();
     }
-    if (best && aiming) targetPoint = enemyCenter(best, _v3);
+    dir.y+=recoil.y*(lock?.17:.44);
+    dir.addScaledVector(V(Math.cos(camYaw),0,-Math.sin(camYaw)),recoil.x*.5);
   }
-  _v4.subVectors(targetPoint, _v1).normalize();
-  // hipfire spread
-  const spread = aiming || lockedTarget ? 0.004 : 0.022;
-  _v4.x += (Math.random() - 0.5) * 2 * spread; _v4.y += (Math.random() - 0.5) * 2 * spread; _v4.z += (Math.random() - 0.5) * 2 * spread;
-  _v4.normalize();
-  const dmg = st.blasterDmg * (aiming ? 1.1 : 1);
-  effects.fireBolt(_v1, _v4, 62, { color: 0x63e6ff, dmg, fromPlayer: true, len: 1.7 });
+  const motion=Math.min(1,hero.vel.length()/8);
+  const spread=(aiming?.0019:.005)*(1+motion+2.1*recoil.bloom);
+  const theta=Math.random()*TAU,r=spread*Math.sqrt(Math.random());
+  dir.addScaledVector(V(Math.cos(camYaw),0,-Math.sin(camYaw)),r*Math.cos(theta));
+  dir.y+=r*Math.sin(theta);dir.normalize();
+  const dmg=heavy?st.heavyDmg*(.45+.55*charge):st.blasterDmg*(aiming?1.1:1);
+  const color=heavy?0xffb13c:0x63e6ff;
+  const bolt=effects.fireBolt(from,dir,speed,{color,dmg,fromPlayer:true,heavy,len:heavy?2.2:1.55});
+  if(!bolt)return;
   run.shots++;
-  audio.sfx('shoot');
-  effects.flashLight.position.copy(_v1); effects.flashLight.intensity = 7; effects.flashLight.color.setHex(0x63c8ff);
-  fovKick = Math.max(fovKick, aiming ? 0 : 1.2);
-  shakeMag = Math.min(0.3, shakeMag + (aiming ? 0.012 : 0.03));
-}
-function fireHeavy(chargeT) {
-  const st = hero.stats;
-  heroModel.parts.muzzle.getWorldPosition(_v1);
-  let targetPoint;
-  if (lockedTarget && !lockedTarget.dead) targetPoint = enemyCenter(lockedTarget, _v3);
-  else { const dir = heroAimDir(); targetPoint = _v3.copy(camera.position).addScaledVector(dir, 60); }
-  _v4.subVectors(targetPoint, _v1).normalize();
-  const dmg = st.heavyDmg * (0.45 + 0.55 * chargeT);
-  effects.fireBolt(_v1, _v4, 46, { color: 0xffb13c, dmg, fromPlayer: true, heavy: true, len: 2.2 });
-  run.shots++;
-  audio.sfx('heavyFire');
-  shakeMag = Math.min(0.5, shakeMag + 0.14);
+  recoil.fire(aiming,heavy);
+  audio.sfx(heavy?'heavyFire':'shoot');
+  effects.flashLight.position.copy(from);effects.flashLight.intensity=heavy?19:6;effects.flashLight.color.setHex(color);
+  effects.burst(from,{count:heavy?10:4,colors:[color,0xffffff],dir,speed:4,life:.065,size:4,grav:0});
+  shakeMag=Math.min(.4,shakeMag+(heavy?.13:aiming?.006:.018));
 }
 
 // ---------------- enemies update ----------------
@@ -1372,7 +1396,7 @@ function updateEnemy(e, dt) {
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
   e.flashT = Math.max(0, e.flashT - dt * 6);
   for (const m of e.mats) {
-    if (e.flashT > 0) { m.emissive.setHex(0xff3820); m.emissiveIntensity = 0.85 * e.flashT + (m.userData.bi || 0) * (1 - e.flashT); }
+    if (e.flashT > 0) { m.emissive.setHex(0xff3820); m.emissiveIntensity = 0.31 * e.flashT + (m.userData.bi || 0) * (1 - e.flashT); }
     else if (m.emissive.getHex() === 0xff3820) { m.emissive.setHex(m.userData.be ?? 0); m.emissiveIntensity = m.userData.bi ?? 1; }
   }
   if (e.blob) {
@@ -1589,7 +1613,7 @@ function updateEnemy(e, dt) {
         effects.shockwave(V(e.pos.x, e.pos.y + 0.3, e.pos.z), 5.2, 0xff8c3c);
         effects.burst(V(e.pos.x, e.pos.y + 0.4, e.pos.z), { count: 26, colors: [0xffb13c, 0xc8a06a, 0xffffff], speed: 8, life: 0.6, size: 6, grav: -9 });
         shakeMag = Math.min(0.65, shakeMag + 0.3);
-        if (dh < 4.6 && hero.pos.y - e.pos.y < 2.2 && hero.deadT < 0) {
+        if (dh < 4.6 && Math.abs(hero.pos.y-e.pos.y)<2.2 && cover(enemyCenter(e,V()),V(hero.pos.x,hero.pos.y+1,hero.pos.z),world).t>1 && hero.deadT < 0) {
           damageHero(24 * e.dmgMul, e.pos);
           hero.vel.y = Math.max(hero.vel.y, 7);
           hero.vel.x += (hero.pos.x - e.pos.x) / Math.max(1, dh) * 9;
@@ -1631,11 +1655,20 @@ function updateEnemy(e, dt) {
     const sd = Math.hypot(sx, sz), min = e.radius + o.radius + 0.3;
     if (sd > 0.01 && sd < min) { e.pos.x += (sx / sd) * (min - sd) * 0.5; e.pos.z += (sz / sd) * (min - sd) * 0.5; }
   }
-  // contact damage (walker lunge / brute proximity handled by slam; small touch)
-  if (e.kind === 'walker' && dh < e.radius + 0.85 && e.touchCd <= 0 && hero.deadT < 0) {
-    e.touchCd = 1.1; damageHero(12 * e.dmgMul, e.pos);
+  // A pilot above the gun-beast can fly over it. Check current positions
+  // after separation and allow a well-timed counter to interrupt the lunge.
+  const reach=hero.pos.y<e.pos.y+e.height && hero.pos.y+1.87>e.pos.y &&
+    Math.hypot(hero.pos.x-e.pos.x,hero.pos.z-e.pos.z)<e.radius+.86 &&
+    cover(enemyCenter(e,V()),V(hero.pos.x,hero.pos.y+1,hero.pos.z),world).t>1;
+  if (e.kind==='walker' && reach && e.touchCd<=0 && hero.deadT<0){
+    e.touchCd=1.1;
+    const facing=(e.pos.x-hero.pos.x)*Math.sin(hero.yaw)+(e.pos.z-hero.pos.z)*Math.cos(hero.yaw);
+    if(hero.meleeT>=.1 && hero.meleeT<=.59 && (hero.combo===2||facing>0)){
+      e.vel.x+=Math.sin(hero.yaw)*6;e.vel.z+=Math.cos(hero.yaw)*6;
+      e.stateT=0;effects.sparks(enemyCenter(e,V()),null,12);
+    }else damageHero(12*e.dmgMul,e.pos);
   }
-  if ((e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && dh < e.radius + 0.9 && e.touchCd <= 0 && hero.deadT < 0) {
+  if ((e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && reach && e.touchCd <= 0 && hero.deadT < 0) {
     e.touchCd = 0.9; damageHero(20 * e.dmgMul, e.pos);
   }
   // --- pose model
@@ -1666,19 +1699,8 @@ function updateEnemy(e, dt) {
 // ---------------- lock-on ----------------
 function toggleLock() {
   if (lockedTarget && !lockedTarget.dead) { lockedTarget = null; audio.sfx('uiBack'); return; }
-  let best = null, bestScore = Infinity;
-  const dir = heroAimDir();
-  for (const e of enemies) {
-    if (e.dead) continue;
-    enemyCenter(e, _v1);
-    const toE = _v2.subVectors(_v1, hero.pos); _v2.y += 0;
-    const dist = toE.length(); if (dist > 46 || dist < 1) continue;
-    toE.normalize();
-    const dot = toE.dot(dir);
-    if (dot < 0.35) continue;
-    const score = (1 - dot) * 100 + dist * 0.4;
-    if (score < bestScore) { bestScore = score; best = e; }
-  }
+  const source=hero.pos.clone();source.y+=1.47;
+  const best=acquire(source,heroAimDir(),source,enemies,world,.92,null,46);
   if (best) { lockedTarget = best; audio.sfx('lock'); }
   else toast('NO TARGET IN SIGHT', 900);
 }
@@ -1687,7 +1709,8 @@ function updateLock(dt) {
   if (!lockedTarget || lockedTarget.dead) { el.style.display = 'none'; if (lockedTarget && lockedTarget.dead) lockedTarget = null; return; }
   enemyCenter(lockedTarget, _v1);
   const dist = _v1.distanceTo(hero.pos);
-  if (dist > 52) { lockedTarget = null; el.style.display = 'none'; return; }
+  const source=hero.pos.clone();source.y+=1.47;
+  if (dist>52||cover(source,_v1,world).t<=1) { lockedTarget = null; el.style.display = 'none'; return; }
   _v1.project(camera);
   if (_v1.z > 1) { el.style.display = 'none'; return; }
   el.style.display = 'block';
@@ -1713,8 +1736,8 @@ function updateCamera(dt) {
   const dir = heroAimDir();
   const right = _v1.crossVectors(dir, new T.Vector3(0, 1, 0)).normalize();
   _chest.set(hero.pos.x, hero.pos.y + 1.62, hero.pos.z);
-  const shoulder = aiming ? .79 : .53;
-  const wantDist = aiming ? 2.7 : hero.flight ? 5.6 : 4.35;
+  const shoulder = aiming ? .83 : .67;
+  const wantDist = aiming ? 2.72 : hero.flight ? 4.57 : 3.68;
   camDist = damp(camDist, wantDist, 10, dt);
   // collision: shorten distance if ray hits ground/colliders
   let dist = camDist;
@@ -1757,7 +1780,8 @@ function updateCamera(dt) {
   // crosshair spread states
   const ch = $('crosshair');
   ch.classList.toggle('aiming', aiming);
-  ch.classList.toggle('spread', !aiming && (input.fireHeld || input.padFire));
+  ch.style.transform='translate(-50%,-50%) scale('+((aiming?.68:1)+recoil.bloom*.52)+')';
+  ch.classList.toggle('tracking',!!(assisted&&!assisted.dead&&elapsed-hero.lastFireT<.19));
 }
 
 // ---------------- HUD ----------------
@@ -2072,6 +2096,7 @@ function applySettings() {
   $('musicVal').textContent = Math.round(save.settings.music * 100);
   $('sensVal').textContent = save.settings.sens.toFixed(1);
   const tog = (id, on, label) => { const el = $(id); el.classList.toggle('on', on); if (label) el.textContent = label; };
+  tog('setAssist',save.settings.assist,save.settings.assist?'ON':'OFF');
   tog('setInvert', save.settings.invert, save.settings.invert ? 'ON' : 'OFF');
   tog('setShake', save.settings.shake, save.settings.shake ? 'ON' : 'OFF');
   tog('setShadows', save.settings.shadows, save.settings.shadows ? 'ON' : 'OFF');
@@ -2087,9 +2112,9 @@ function bindSettings() {
   $('setVolume').addEventListener('input', (e) => { save.settings.volume = e.target.value / 100; audio.init(); applySettings(); });
   $('setMusic').addEventListener('input', (e) => { save.settings.music = e.target.value / 100; audio.init(); applySettings(); });
   $('setSens').addEventListener('input', (e) => { save.settings.sens = e.target.value / 100; applySettings(); });
-  const flipMap = { setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
+  const flipMap = { setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
+  flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -2269,7 +2294,7 @@ function frame(now) {
     if (lockedTarget && !lockedTarget.dead) {
       camYaw -= input.lookDX * 0.25; camPitch -= input.lookDY * 0.25;
     } else {
-      camYaw -= input.lookDX; camPitch -= input.lookDY;
+      const factor=input.aim?.57:1; camYaw-=input.lookDX*factor; camPitch-=input.lookDY*factor;
     }
     if (input.pressed.has('pause')) { openPause(); }
     else {
@@ -2309,13 +2334,13 @@ function frame(now) {
   } else if (state === 'title' || state === 'brief' || state === 'shop' || state === 'missions' || state === 'help' || state === 'settings') {
     // menu orbit camera around idle hero
     menuAngle += dt * .42;
-    const az=.29+.15*Math.sin(menuAngle), radius=1.84;
+    const az=.26+.095*Math.sin(menuAngle), radius=1.99;
     const cx=hero.pos.x+Math.sin(az)*radius, cz=hero.pos.z+Math.cos(az)*radius;
     camera.position.set(cx,hero.pos.y+1.24+.08*Math.sin(menuAngle),cz);
-    camera.lookAt(hero.pos.x-.43*camera.aspect,hero.pos.y+1.25,hero.pos.z);
+    camera.lookAt(hero.pos.x-.41*camera.aspect,hero.pos.y+1.21,hero.pos.z);
     heroModel.group.position.copy(hero.pos);
     heroModel.group.rotation.y = .04;
-    heroModel.animate(dt, { speed: 0, grounded: true, deadT: -1, aiming: false });
+    heroModel.animate(dt, { speed: 0, grounded: true, deadT: -1, aiming: false,showcase:true });
     effects.update(dt, null);
     if (world) world.update(dt, elapsed);
     updateDmgNumbers(dt);
@@ -2376,6 +2401,7 @@ async function boot() {
   equipPilot(heroModel, actors.scene.getObjectByName('Root'));
   for(const name of ['Jora','Cael','Lira','Astronomer','Taro'])cast[name.toUpperCase()]=actors.scene.getObjectByName(name);
   templates.Citadel = actors.scene.getObjectByName('Citadel');
+  for(const name of ['Thorn','Lockbox'])templates[name]=actors.scene.getObjectByName(name);
   for(const obj of foundry.scene.children) templates[obj.name]=obj;
   initFlybys();
   $('loadFill').style.width = '80%';

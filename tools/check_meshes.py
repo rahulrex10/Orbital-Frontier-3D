@@ -26,7 +26,7 @@ print(f'{len(names)} models, {total:,} triangles, zero image textures')
 # Every shipped pack must have non-empty geometry under each named root.
 packs = {
     'frontier-v2': 'VXShip RiftShip OrbitalGate BlossomTree LanternPylon SkyTower',
-    'wayfinder': 'Root Jora Lira Cael Taro Astronomer Citadel',
+    'wayfinder': 'Root Jora Lira Cael Taro Astronomer Citadel Lockbox Thorn',
     'foundry': ('Kestrel Firewing Nightjar Freighter Bulwark Dreadnought Shuttle Wisp '
                 'Heart MeridianRing EquatorRing PolarRing FinKit Plating Railguns '
                 'TwinBoost MissileRack FluxCell')
@@ -51,5 +51,5 @@ for pack, required in packs.items():
             bones={n['name'] for n in descendants(index)}
             for part in ('Hip','Knee','Shoulder','Elbow'):
                 assert {part+'L',part+'R'}<=bones
-            assert {'Head','Torso',*(f'Tail{i}' for i in range(5))}<=bones
+            assert {'Head','Torso','Sidearm','Sabre',*(f'Tail{i}' for i in range(5))}<=bones
     print(pack,len(roots),'drawable roots')

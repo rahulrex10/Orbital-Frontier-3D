@@ -101,9 +101,47 @@ export function skyway(assets, env, route){
   const escort=model(route%2?'Shuttle':'Freighter',0,0,0,1.36);
   escort.rotation.y=Math.PI/2;
   const bolts=[],laser=keep(new T.CylinderGeometry(.088,.076,3.2,8).rotateX(Math.PI/2)),red=plain(0xff3c38);
+  const mines=sim.mines.map(m=>model('Thorn',m.x,m.y,m.s));
+  const shockShape=keep(new T.TorusGeometry(1,.031,6,48));
+  const flashShape=keep(new T.SphereGeometry(1,14,10));
+  const shardShape=keep(new T.OctahedronGeometry(1));
+  const hot=plain(new T.Color(4,1.52,.18));
+  const sparks=keep(new T.InstancedMesh(shardShape,hot,16*18));
+  sparks.frustumCulled=false;scene.add(sparks);
+  const flashes=[];
+  function drawBursts(){
+    let count=0;
+    while(flashes.length<sim.bursts.length){
+      const glow=plain(new T.Color(3,1.1,.26),{transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+      flashes.push([mesh(shockShape,glow,0,0,0),mesh(flashShape,glow,0,0,0)]);
+    }
+    flashes.forEach(([ring,core],i)=>{
+      const p=sim.bursts[i];ring.visible=core.visible=!!p;
+      if(!p)return;
+      const f=p.age/.6;
+      ring.position.set(p.x,p.y,-p.s);core.position.copy(ring.position);
+      ring.scale.setScalar((.3+2.45*Math.sqrt(f))*p.size);
+      ring.material.opacity=(1-f)**2;
+      core.scale.setScalar(p.size*Math.max(0,1-2.8*f));
+      for(let k=0;k<18;k++){
+        const a=k*2.39996,z=(k-8.5)/9,r=Math.sqrt(1-z*z);
+        dummy.position.set(r*Math.cos(a),r*Math.sin(a),z).multiplyScalar(p.size*(.42+f*(2+k%4))).add(ring.position);
+        dummy.lookAt(ring.position);
+        const w=p.size*.072*(1-f);
+        dummy.scale.set(w,w,w*4);
+        dummy.updateMatrix();sparks.setMatrixAt(count++,dummy.matrix);
+      }
+    });
+    sparks.count=count;sparks.instanceMatrix.needsUpdate=true;
+  }
   function draw(renderer,aspect){
     const {x,y,s,t,vx,vy}=sim;
     for(const o of landmarks)o.visible=(-o.position.z-s)<211;
+    drawBursts();
+    mines.forEach((o,i)=>{
+      const m=sim.mines[i];o.visible=m.alive&&m.s-s<134&&m.s>s-6;
+      o.rotation.set(t*.75,i+t*.94,.37);
+    });
     craft.position.set(x,y,-s);
     craft.rotation.set(vy*.022,Math.PI/2-vx*.016,-vx*.031,'ZXY');
     exhaust.position.set(x-vx*.042,y-vy*.069,-s+2.78);

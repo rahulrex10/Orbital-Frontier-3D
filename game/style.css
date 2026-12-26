@@ -207,7 +207,7 @@ button { font-family:inherit; cursor:pointer; }
 #crosshair .l { top:50%; left:0; height:2px; width:11px; margin-top:-1px; }
 #crosshair .r { top:50%; right:0; height:2px; width:11px; margin-top:-1px; }
 #crosshair .dot { left:50%; top:50%; width:3px; height:3px; margin:-1.5px; border-radius:50%; }
-#crosshair.spread { transform:translate(-50%,-50%) scale(1.5); }
+#crosshair.tracking .ch { background:#ffd480; box-shadow:0 0 6px #fa8a15; }
 #crosshair.aiming { transform:translate(-50%,-50%) scale(.72); }
 #hitmarker { position:absolute; left:50%; top:50%; width:34px; height:34px; transform:translate(-50%,-50%) rotate(45deg); opacity:0; }
 #hitmarker i { position:absolute; background:#fff; box-shadow:0 0 6px #ffb13c; }

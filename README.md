@@ -1,12 +1,14 @@
 # Orbital Frontier 3D · Shattered Orbit
 
-Play as courier Verrin across 18 missions. Run, fly with a jetpack, fire the blaster or chain three melee hits. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
+Play as courier Verrin across 18 missions. Run, fly with twin boot jets, fire the blaster or chain three sabre cuts. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
 
-![Third-person Kestrel flight](docs/crossing.jpg)
+![Verrin in flight, rendered from the game model in Blender](docs/verrin.png)
 
-[Gameplay clip](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [31-model import guide](docs/MESHES.md) · [Dimensions and triangle counts](docs/manifest.json)
+[Game title screen](docs/verrin-title.jpg) · [Opening sword fight](docs/sabre.jpg) · [Staged combat clip](docs/verrin-combat.mp4) · [Kestrel flight](docs/crossing.jpg)
 
-The clip uses fixed 50 ms simulation frames recorded in Chromium. It is silent and does not measure device performance. The Android app packages the same Three.js game in a local WebView.
+[Gameplay clip](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [33-model import guide](docs/MESHES.md) · [Dimensions and triangle counts](docs/manifest.json)
+
+The silent clips use 50 ms simulation frames recorded in Chromium. This is a simulation capture, so the video frame rate cannot predict phone performance. The combat clip shows a development encounter with an extra high-health guard and drone. The shipped opening uses a revised guard model, a wider sabre sweep and a single guard before the drones. The Android app packages the same Three.js game in a local WebView.
 
 ## Play it
 
@@ -30,14 +32,14 @@ settings) saves to `localStorage`.
 
 | Action | Keyboard + mouse | Gamepad | Touch |
 |---|---|---|---|
-| Move | WASD (camera-relative) | Left stick | Left virtual stick |
+| Move | WASD, hold C to walk | Left stick, tilt lightly to walk | Left stick, drag a short distance to walk |
 | Camera | Mouse (click game to lock); hold RMB-drag works too | Right stick | Drag right side |
 | Fire blaster | LMB | RT | FIRE |
 | Aim (shoulder cam) | RMB | LT | AIM (toggle) |
-| Jump / jetpack boost | Space, hold to fly | Hold A | Hold JET |
+| Jump / boot jets | Space, hold to fly | Hold A | Hold JET |
 | Dash (i-frames) | Shift | B | DASH |
 | Lock-on | Q / Tab / middle-click | LB | LOCK |
-| Melee strike | E | X | MELEE |
+| Sabre cut or parry | E | X | MELEE |
 | Pulse cannon | Hold F, release to fire | Hold Y | Hold PULSE |
 | Pause | Esc / P | Start | ❚❚ button |
 
@@ -45,9 +47,14 @@ In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick.
 
 ![Verrin using the jetpack](docs/jet.jpg)
 
-Combat tips: lock-on glues the reticle and your shots home in; aim for glowing cores
-(walkers, brutes, bosses) for 2× damage; dash *through* enemy fire — you're
-untouchable mid-dash; red barrels explode and chain; smash crates for credits.
+### Combat in 0.5
+
+- **Sword** · Close the gap and tap melee three times. The first two cuts sweep opposite diagonals and the finisher spins. An input up to 175 ms before recovery ends is buffered. The game tests the moving blade against each target once per swing. Cut into an incoming shot to parry it and recover four energy. A timed cut also interrupts a Walker lunge.
+- **Blaster** · Aim down sights for lower sensitivity and less kick. Fire in bursts to control climb and let the weapon cool. The gold reticle indicates assisted fire. You can turn off soft targeting under Settings → Aim assist. Manual lock remains available. Cover breaks the lock and can stop a shot at the barrel.
+- **Pulse** · Hold for up to 0.6 seconds, then release. A full charge costs 40 energy. Blast damage falls with distance, including elevation. Solid cover blocks the blast. Stand back from explosive barrels. Shoot the bottom of a crate stack to drop the upper box.
+- **Kestrel** · Shoot a red Thorn mine to set off others within 6.5 metres. Moons intercept bolts. Contact deflects the fighter and can cost 23 hull. The moons remain intact.
+
+The pilot is an articulated 40,396-triangle Blender model. Its motion comes from the game at runtime. The GLB contains joint pivots with rigid mesh parts. See [the mesh guide](docs/MESHES.md) for the import convention.
 
 ## The campaign
 
@@ -259,7 +266,7 @@ network) that now serves the new game from `game/dist`.
   `cd mobile && ./gradlew assembleDebug` → `mobile/app/build/outputs/apk/debug/app-debug.apk`.
 
 Touch controls (stick, camera drag, FIRE/AIM/JET/DASH/MELEE/PULSE/LOCK) appear
-automatically on touch devices. The APK bundles the whole game (about 7 MB in the 0.4 debug build) — no downloads.
+automatically on touch devices. The APK bundles the whole game (about 7 MB in the 0.5 debug build) — no downloads.
 
 ## Settings worth knowing
 
