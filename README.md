@@ -64,6 +64,39 @@ gun-beasts that lunge), **Sentry Turrets** (burst-fire), and **Warden brutes/bos
 (slam shockwaves, telegraphed charges you can bait into a stun, boss-only cannon
 barrages, enrage phases).
 
+## Graphics v2 — what's under the hood
+
+All real-time 3D, no AI-generated images anywhere. Techniques implemented in-engine:
+
+- **PBR materials** — canvas-generated color + roughness + Sobel **normal maps** for ground/buildings; metalness/roughness tuned per surface (wet plaza is glossy metal-dark, roads semi-gloss)
+- **Image-based lighting** — a PMREM environment is generated from each district's sky (gradient dome + HDR sun) and lights every PBR surface
+- **Emissive + HDR bloom** — lanterns, cores, engine glow and boost chevrons exceed bloom threshold and bleed light (UnrealBloom, toggleable)
+- **Volumetric light cones** — additive gradient cones under lamps/gates sell dusty light shafts
+- **Planar-reflection look** — the plaza/road use low roughness + high env intensity so the sky and lanterns smear across the wet ground
+- **GPU particles** — 650 shader-driven petals/embers/motes drift over the arena (position computed in the vertex shader, zero CPU cost)
+- **Contact shadows** — real shadow-mapped sun shadows **plus** blob AO shadows under hero, enemies, trees, towers and props (they ground everything even in PS2 mode)
+- **Clearcoat paint** — hero jacket/hair/ship paint uses physical clearcoat materials
+- **Motion/speed blur** — afterimage pass kicks in on dashes and boost pads, with FOV stretch
+- **Optimization set** — frustum culling (engine), instanced lantern strings, pooled bolts/particles/damage numbers, trim-sheet texture atlas, tree-shaken esbuild bundle, synthesized audio, seeded procedural districts (whole arenas from a number)
+- **Physics & movement** — camera-relative acceleration curves, coyote time, jump buffering, variable jump height, jetpack double-jump, i-frame dashes, knockback, landing squash, step-up platforms, circle/AABB colliders
+
+### Blender assets (`tools/models_v2.py`)
+
+A complete Blender 4.x Python script builds the stylish v2 set — **VXShip** (ivory/orange
+hero ship), **RiftShip** (gunmetal/crimson enemy interceptor), **OrbitalGate** (torii-style
+lantern gate), **BlossomTree**, **LanternPylon**, **SkyTower** — with Principled PBR
+materials (clearcoat paint, emissive windows/lanterns/engine glow). Run it in Blender:
+
+```sh
+blender -b -t 4 --python-exit-code 1 -P tools/models_v2.py
+# writes blender/FrontierV2.blend + web/frontier-v2.glb
+npm run build:game   # bundle picks up frontier-v2.glb automatically
+```
+
+The game prefers these Blender models for parked ships, gates, trees, pylons and skyline
+towers (plus RiftShip/VXShip ambient flybys), and falls back to built-in procedural
+equivalents when the GLB hasn't been generated yet — so the game is identical either way.
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
@@ -88,7 +121,7 @@ for period-authentic chunk). M mutes.
 
 - `game/src/game.js` — renderer, third-person camera, combat, enemy AI, missions, HUD, menus, saves.
 - `game/src/hero.js`, `game/src/enemies.js` — articulated low-poly models with procedural animation (run cycles, jetpack, melee swings, boss telegraphs…).
-- `game/src/world.js` — three districts, sky/fog/planet, canvas-generated PS2-style textures, colliders, terraces, breakable crates, explosive barrels; reuses this repo's Blender GLB (`web/frontier.glb`) for district skylines, parked ships, the gate landmark and the moon.
+- `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
 - `game/src/story.js` / `tuning.js` — the 12-mission campaign and pure game math (logic-tested).

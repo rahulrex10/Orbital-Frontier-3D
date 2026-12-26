@@ -24,4 +24,6 @@ copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));
 const glb = join(root, 'web', 'frontier.glb');
 if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
+const glb2 = join(root, 'web', 'frontier-v2.glb');
+if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
 console.log('game/dist ready:', out);

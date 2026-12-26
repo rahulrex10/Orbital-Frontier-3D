@@ -2,7 +2,12 @@
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { buildWorld, ARENA_R, PALETTES } from './world.js';
+import { buildWorld, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass.js';
 import { buildHero } from './hero.js';
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import { Effects } from './effects.js';
@@ -23,7 +28,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: true, ps2: false, scan: true },
+    settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: true, ps2: false, scan: true, bloom: true },
     started: false,
   };
 }
@@ -74,10 +79,50 @@ scene.add(sun); scene.add(sun.target);
 const rim = new T.DirectionalLight(0x7fd8ff, 0.9); rim.position.set(-40, 30, -50); scene.add(rim);
 const effects = new Effects(scene);
 
+// HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
+const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new T.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.65, 0.82);
+composer.addPass(bloomPass);
+const afterimagePass = new AfterimagePass(0);
+composer.addPass(afterimagePass);
+composer.addPass(new OutputPass());
+let bloomOn = true;
+// Image-based lighting: PMREM environment generated from each district sky.
+const pmrem = new T.PMREMGenerator(renderer);
+let _envRT = null;
+function applyEnvironment(pal) {
+  const envScene = new T.Scene();
+  const gradC = document.createElement('canvas'); gradC.width = 64; gradC.height = 256;
+  const gtx = gradC.getContext('2d');
+  const grad = gtx.createLinearGradient(0, 0, 0, 256);
+  const cTop = '#' + new T.Color(pal.skyTop).getHexString(), cMid = '#' + new T.Color(pal.skyMid).getHexString(), cHor = '#' + new T.Color(pal.horizon).getHexString();
+  grad.addColorStop(0, cTop); grad.addColorStop(0.45, cMid); grad.addColorStop(0.62, cHor); grad.addColorStop(0.72, cMid); grad.addColorStop(1, '#0a0c18');
+  gtx.fillStyle = grad; gtx.fillRect(0, 0, 64, 256);
+  const skyTex = new T.CanvasTexture(gradC); skyTex.colorSpace = T.SRGBColorSpace;
+  const dome = new T.Mesh(new T.SphereGeometry(50, 16, 12), new T.MeshBasicMaterial({ map: skyTex, side: T.BackSide }));
+  envScene.add(dome);
+  const sunCol = new T.Color(pal.sun);
+  const sunMat = new T.MeshBasicMaterial();
+  sunMat.color.setRGB(sunCol.r * 6, sunCol.g * 6, sunCol.b * 6);
+  const sunBall = new T.Mesh(new T.SphereGeometry(5, 10, 8), sunMat);
+  sunBall.position.set(pal.sunDir[0] * 0.8, pal.sunDir[1] * 0.8, pal.sunDir[2] * 0.8);
+  envScene.add(sunBall);
+  const groundDisc = new T.Mesh(new T.CircleGeometry(45, 16), new T.MeshBasicMaterial({ color: new T.Color(pal.hemiGnd) }));
+  groundDisc.rotation.x = -Math.PI / 2; groundDisc.position.y = -6;
+  envScene.add(groundDisc);
+  const rt = pmrem.fromScene(envScene, 0.04);
+  if (_envRT) _envRT.dispose();
+  _envRT = rt;
+  scene.environment = rt.texture;
+  scene.environmentIntensity = 0.42;
+}
+
 function applyPixelRatio() {
   const ps2 = save.settings.ps2;
   const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.75);
   renderer.setPixelRatio(pr);
+  composer.setPixelRatio(pr);
   sun.shadow.mapSize.set(ps2 ? 512 : 2048, ps2 ? 512 : 2048);
   if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
   resize();
@@ -85,6 +130,7 @@ function applyPixelRatio() {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
+  composer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -97,10 +143,12 @@ const hero = {
   hp: 100, energy: 100, heat: 0, overheated: false, lastFireT: -9,
   fireCd: 0, meleeT: -1, meleeCd: 0, meleeHitDone: true,
   dashT: 0, dashDir: V(), charges: 1, chargeT: 0, iframesT: 0, hurtT: 0,
-  jumps: 0, coyoteT: 0, airDashUsed: false, jetT: 0, jumpCutDone: false,
+  jumps: 0, coyoteT: 0, airDashUsed: false, jetT: 0, jumpCutDone: false, landT: 0, jumpBufferT: 0,
   charge: 0, deadT: -1, stats: playerStats(save),
 };
 const SPAWN = V(0, 0, 20);
+const heroBlob = makeBlobShadow(2.7, 0.55);
+scene.add(heroBlob);
 
 // objective marker (gold diamond + light pillar)
 const marker = new T.Group();
@@ -197,6 +245,10 @@ function spawnEnemy(kind, x, z) {
   };
   e.maxHp = e.hp;
   model.group.traverse((o) => { if (o.isMesh && o.material && o.material.emissive) e.mats.push(o.material); });
+  const blobSizes = { drone: [3.0, 0.22], walker: [3.4, 0.5], turret: [2.6, 0.5], brute: [6.2, 0.55], boss: [7.2, 0.55] };
+  const bs = blobSizes[kind] || [3, 0.4];
+  e.blob = makeBlobShadow(bs[0], bs[1]);
+  scene.add(e.blob);
   model.group.position.copy(e.pos);
   if (kind === 'drone') model.group.position.y = e.pos.y + 2.6;
   scene.add(model.group);
@@ -206,6 +258,7 @@ function spawnEnemy(kind, x, z) {
 }
 function removeEnemy(e) {
   scene.remove(e.model.group); disposeModel(e.model.group);
+  if (e.blob) { scene.remove(e.blob); e.blob.material.dispose(); }
   const i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1);
   if (lockedTarget === e) lockedTarget = null;
   if (run.bossRef === e) { /* keep ref for phase logic */ }
@@ -385,6 +438,7 @@ function loadMissionWorld(idx) {
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
   sun.target.position.set(0, 0, 0);
   hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
+  applyEnvironment(pal);
 }
 function resetHero(pos) {
   hero.pos.copy(pos); hero.vel.set(0, 0, 0);
@@ -774,6 +828,8 @@ function updateHero(dt) {
   const st = hero.stats;
   hero.fireCd -= dt; hero.meleeCd -= dt; hero.iframesT -= dt; hero.hurtT = Math.max(0, hero.hurtT - dt * 2.4);
   hero.coyoteT -= dt; hero.jetT = Math.max(0, hero.jetT - dt * 2);
+  hero.landT = Math.max(0, hero.landT - dt * 3.4);
+  hero.jumpBufferT = Math.max(0, hero.jumpBufferT - dt);
   if (hero.meleeCd < 0) hero.meleeCd = 0;
   if (hero.meleeT >= 0) {
     hero.meleeT += dt / 0.32;
@@ -846,13 +902,14 @@ function updateHero(dt) {
   if (hero.dashT > 0) hero.dashT -= dt;
 
   // --- jump / jetpack (double jump)
-  if (input.pressed.has('jump') && hero.deadT < 0) {
+  if (input.pressed.has('jump')) hero.jumpBufferT = 0.13;
+  if (hero.jumpBufferT > 0 && hero.deadT < 0) {
     if (hero.grounded || hero.coyoteT > 0) {
-      hero.vel.y = 8.9; hero.grounded = false; hero.jumps = 1; hero.coyoteT = 0; hero.jumpCutDone = false;
+      hero.vel.y = 8.9; hero.grounded = false; hero.jumps = 1; hero.coyoteT = 0; hero.jumpCutDone = false; hero.jumpBufferT = 0;
       audio.sfx('jump');
       effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 5);
     } else if (hero.jumps < 2) {
-      hero.vel.y = Math.max(hero.vel.y, 8.0); hero.jumps = 2; hero.jetT = 1; hero.jumpCutDone = false;
+      hero.vel.y = Math.max(hero.vel.y, 8.0); hero.jumps = 2; hero.jetT = 1; hero.jumpCutDone = false; hero.jumpBufferT = 0;
       audio.sfx('jet');
       effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.2, hero.pos.z), { count: 14, colors: [0xff9a3c, 0x63e6ff], speed: 5, life: 0.35, size: 6, grav: 2 });
     }
@@ -888,6 +945,7 @@ function updateHero(dt) {
       if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); shakeMag = Math.min(0.4, shakeMag + 0.08); }
       else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
       hero.jumps = 0; hero.airDashUsed = false;
+      if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
     }
     hero.pos.y = gh; hero.vel.y = 0; hero.grounded = true; hero.coyoteT = 0.12;
   } else if (hero.pos.y > gh + 0.03) {
@@ -895,6 +953,25 @@ function updateHero(dt) {
     hero.grounded = false;
   }
   world.resolveXZ(hero.pos, 0.45, hero.pos.y);
+  // booster pads: launch along pad direction with dash physics + energy refill
+  if (hero.grounded && hero.deadT < 0) {
+    for (const pad of world.boostPads) {
+      if (pad.cd > 0) continue;
+      if (Math.hypot(hero.pos.x - pad.x, hero.pos.z - pad.z) < 2.0) {
+        pad.cd = 1.4;
+        hero.dashT = 0.34;
+        hero.dashDir.set(pad.dirX, 0, pad.dirZ);
+        hero.iframesT = Math.max(hero.iframesT, 0.35);
+        hero.vel.y = Math.max(hero.vel.y, 4.2);
+        hero.grounded = false; hero.jumps = 1;
+        hero.energy = clamp(hero.energy + 25, 0, hero.stats.maxEnergy);
+        fovKick = 13;
+        audio.sfx('jet'); audio.sfx('dash');
+        effects.burst(_v1.set(pad.x, 0.4, pad.z), { count: 20, colors: [0xffb13c, 0xff8c2e, 0xffffff], speed: 6, life: 0.45, size: 6, grav: -2 });
+        if (!run.boostSeen) { run.boostSeen = true; toast('⚡ BOOST PAD — +ENERGY', 1800); }
+      }
+    }
+  }
 
   // --- facing
   let desiredYaw = hero.yaw;
@@ -941,6 +1018,14 @@ function updateHero(dt) {
   if (hero.jetT > 0 && hero.jetT < 0.9) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.2, hero.pos.y + 0.16, hero.pos.z - Math.cos(hero.yaw) * 0.2), { count: 2, colors: [0xff9a3c, 0xffd27a], speed: 2.5, life: 0.3, size: 5, grav: 3 });
   if (hero.deadT >= 0) hero.deadT += dt;
 
+  { // contact blob shadow tracks the ground under the hero
+    const bgy = world.groundHeight(hero.pos.x, hero.pos.z, 999);
+    const hover = Math.max(0, hero.pos.y - bgy);
+    heroBlob.position.set(hero.pos.x, bgy + 0.06, hero.pos.z);
+    const bs = 2.7 * (1 + hover * 0.14);
+    heroBlob.scale.set(bs, bs, 1);
+    heroBlob.material.opacity = clamp(0.55 - hover * 0.07, 0.12, 0.55);
+  }
   // --- apply to model
   heroModel.group.position.copy(hero.pos);
   heroModel.group.rotation.y = hero.yaw;
@@ -950,7 +1035,7 @@ function updateHero(dt) {
     aiming: aiming || firing, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
     jetting: hero.jetT > 0.4, aimPitch: aiming ? -camPitch : 0,
-    crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y,
+    crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
   });
   heroModel.group.updateMatrixWorld(true);
 }
@@ -1028,6 +1113,11 @@ function updateEnemy(e, dt) {
   for (const m of e.mats) {
     if (e.flashT > 0) { m.emissive.setHex(0xff3820); m.emissiveIntensity = 0.85 * e.flashT + (m.userData.bi || 0) * (1 - e.flashT); }
     else if (m.emissive.getHex() === 0xff3820) { m.emissive.setHex(m.userData.be ?? 0); m.emissiveIntensity = m.userData.bi ?? 1; }
+  }
+  if (e.blob) {
+    const bgy = world.groundHeight(e.pos.x, e.pos.z, 999);
+    e.blob.position.set(e.pos.x, bgy + 0.05, e.pos.z);
+    if (e.kind === 'drone') e.blob.material.opacity = 0.2;
   }
   if (e.dead) {
     e.deadT += dt;
@@ -1590,14 +1680,17 @@ function applySettings() {
   tog('setShadows', save.settings.shadows, save.settings.shadows ? 'ON' : 'OFF');
   tog('setPs2', save.settings.ps2, save.settings.ps2 ? 'ON' : 'OFF');
   tog('setScan', save.settings.scan, save.settings.scan ? 'ON' : 'OFF');
+  tog('setBloom', save.settings.bloom, save.settings.bloom ? 'ON' : 'OFF');
+  bloomOn = !!save.settings.bloom && !save.settings.ps2;
   persist();
 }
 function bindSettings() {
   $('setVolume').addEventListener('input', (e) => { save.settings.volume = e.target.value / 100; audio.init(); applySettings(); });
   $('setMusic').addEventListener('input', (e) => { save.settings.music = e.target.value / 100; audio.init(); applySettings(); });
   $('setSens').addEventListener('input', (e) => { save.settings.sens = e.target.value / 100; applySettings(); });
-  const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); save.settings[key === 'setInvert' ? 'invert' : key === 'setShake' ? 'shake' : key === 'setShadows' ? 'shadows' : key === 'setPs2' ? 'ps2' : 'scan'] = !save.settings[key === 'setInvert' ? 'invert' : key === 'setShake' ? 'shake' : key === 'setShadows' ? 'shadows' : key === 'setPs2' ? 'ps2' : 'scan']; applySettings(); if (after) after(); });
-  flip('setInvert'); flip('setShake'); flip('setScan');
+  const flipMap = { setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom' };
+  const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
+  flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -1677,6 +1770,38 @@ function bindUI() {
   document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'playing') openPause(); });
 }
 
+// ---------------- ambient flyby ships ----------------
+const flybys = [];
+function initFlybys() {
+  if (!templates) return;
+  const makers = [];
+  if (templates.RiftShip) makers.push(['RiftShip', 2.1], ['RiftShip', 1.7]);
+  if (templates.VXShip) makers.push(['VXShip', 1.9]);
+  if (!makers.length && templates.Patrol) makers.push(['Patrol', 1.8]);
+  makers.forEach(([key, sc], i) => {
+    const mesh = templates[key].clone(true);
+    mesh.scale.setScalar(sc);
+    mesh.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+    scene.add(mesh);
+    flybys.push({ mesh, angle: i * 2.2, radius: 72 + i * 13, height: 25 + i * 5, speed: 0.045 + i * 0.012, dir: i % 2 ? -1 : 1 });
+  });
+}
+const _fbNext = new T.Vector3();
+function updateFlybys(dt) {
+  for (const f of flybys) {
+    f.angle += dt * f.speed * f.dir;
+    const x = Math.cos(f.angle) * f.radius, z = Math.sin(f.angle) * f.radius;
+    const y = f.height + Math.sin(f.angle * 3 + f.radius) * 2.2;
+    f.mesh.position.set(x, y, z);
+    const a2 = f.angle + 0.05 * f.dir;
+    _fbNext.set(Math.cos(a2) * f.radius, y, Math.sin(a2) * f.radius);
+    f.mesh.lookAt(_fbNext);
+    f.mesh.rotateY(-Math.PI / 2); // ship nose is +X in glTF space
+    f.mesh.rotateZ(f.dir * 0.28); // banking
+    if (Math.random() < dt * 14) effects.spawnParticle(x, y, z, 0, -0.5, 0, 0.5, 5, 0xffb13c, 0.5, 1);
+  }
+}
+
 // ---------------- main loop ----------------
 let lastT = performance.now();
 let menuAngle = 0;
@@ -1743,7 +1868,10 @@ function frame(now) {
   }
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
-  renderer.render(scene, camera);
+  updateFlybys(dt);
+  const speedBlur = (hero.dashT > 0 || fovKick > 8.5) ? 0.9 : 0;
+  afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
+  if (bloomOn) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();
 }
 
@@ -1752,17 +1880,23 @@ async function boot() {
   bindUI(); bindSettings(); applySettings(); applyPixelRatio(); resize();
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
+  templates = {};
   try {
     const gltf = await new GLTFLoader().loadAsync('frontier.glb');
-    templates = {};
     for (const name of ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen']) {
       const o = gltf.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
-  } catch (err) {
-    console.warn('GLB unavailable, using procedural scenery', err);
-    templates = null;
-  }
+  } catch (err) { console.warn('frontier.glb unavailable, procedural scenery only', err); }
+  try { // Blender v2 pack (tools/models_v2.py) — optional, merged when generated
+    const gltf2 = await new GLTFLoader().loadAsync('frontier-v2.glb');
+    for (const name of ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower']) {
+      const o = gltf2.scene.getObjectByName(name);
+      if (o) templates[name] = o;
+    }
+    if (templates.VXShip || templates.RiftShip) console.log('Blender v2 assets loaded');
+  } catch (_) { /* v2 pack not generated yet — procedural equivalents are built in */ }
+  initFlybys();
   $('loadFill').style.width = '80%';
   $('loadText').textContent = 'ARMING BLASTER…';
   loadMenuScene();

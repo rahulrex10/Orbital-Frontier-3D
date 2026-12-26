@@ -9,10 +9,10 @@ function box(w, h, d, mat, x = 0, y = 0, z = 0) { const m = new T.Mesh(new T.Box
 function cyl(r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) { const m = new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; return m; }
 function grp(x = 0, y = 0, z = 0) { const g = new T.Group(); g.position.set(x, y, z); return g; }
 
-const gunmetal = std(0x3a4152, 0.5, 0.55);
+const gunmetal = std(0x4a5a7a, 0.42, 0.55);
 const darkmetal = std(0x22262f, 0.55, 0.5);
-const bone = std(0xcfc4a8, 0.7, 0.1);
-const rust = std(0x8a4a2b, 0.75, 0.25);
+const bone = std(0xe8dcc0, 0.65, 0.12);
+const rust = std(0xc2612f, 0.6, 0.3);
 const eyeMat = () => new T.MeshStandardMaterial({ color: 0x220505, roughness: 0.3, metalness: 0.2, emissive: 0xff2a1e, emissiveIntensity: 2.4, flatShading: true });
 const coreMat = () => new T.MeshStandardMaterial({ color: 0x241003, roughness: 0.3, metalness: 0.2, emissive: 0xff8c1e, emissiveIntensity: 2.6, flatShading: true });
 
