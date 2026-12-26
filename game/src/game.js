@@ -74,11 +74,13 @@ const hemi = new T.HemisphereLight(0xbdd7ff, 0x8a5a3a, 0.85); scene.add(hemi);
 const sun = new T.DirectionalLight(0xffd9a0, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -70; sun.shadow.camera.right = 70; sun.shadow.camera.top = 70; sun.shadow.camera.bottom = -70;
-sun.shadow.camera.near = 10; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0006;
+sun.shadow.camera.left = -44; sun.shadow.camera.right = 44; sun.shadow.camera.top = 44; sun.shadow.camera.bottom = -44;
+sun.shadow.camera.near = 10; sun.shadow.camera.far = 240; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun); scene.add(sun.target);
+const sunDirV = new T.Vector3(-0.5, 0.75, 0.35).normalize(); // follows the player (threejs-materials-lighting)
 const rim = new T.DirectionalLight(0x7fd8ff, 0.9); rim.position.set(-40, 30, -50); scene.add(rim);
 const effects = new Effects(scene);
+if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { renderer, scene, camera }); // playtest probe
 
 // HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
 const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
@@ -122,9 +124,10 @@ function applyEnvironment(pal) {
   scene.environmentIntensity = 0.42;
 }
 
+let perfScale = 1, perfAccT = 0, perfAccN = 0, perfWarmT = 0, perfEvalT = 3;
 function applyPixelRatio() {
   const ps2 = save.settings.ps2;
-  const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.75);
+  const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.75) * perfScale;
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
   sun.shadow.mapSize.set(ps2 ? 512 : 2048, ps2 ? 512 : 2048);
@@ -171,7 +174,15 @@ let world = null;
 let missionIdx = clamp(save.unlocked - 1, 0, 11);
 let enemies = [], pickups = [], pendingBooms = [];
 let camYaw = Math.PI, camPitch = -0.06, camDist = 7, fovKick = 0;
-let shakeMag = 0, hitStopT = 0, elapsed = 0;
+let camPush = 1; // smoothed collision push-in factor
+let shakeMag = 0, hitStopT = 0, hitStopScale = 1, frameRealDt = 0, elapsed = 0;
+// Hit-stop (game-feel): one owner; deadline only extends, slowest scale wins,
+// decay/restore run on real time so overlapping hits never re-speed the game.
+function triggerHitStop(dur, slow = 0.08) {
+  if (!(dur > 0)) return;
+  hitStopT = Math.max(hitStopT, dur);
+  hitStopScale = Math.min(hitStopScale, slow);
+}
 let lockedTarget = null;
 const run = {
   phaseIdx: 0, groupIdx: 0, groups: [], relayHp: 0, relayMax: 0, rescueIdx: 0,
@@ -282,6 +293,8 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   const coreR = e.kind === 'drone' ? 0.55 : e.kind === 'walker' ? 0.7 : e.kind === 'turret' ? 0.45 : e.kind === 'boss' ? 1.25 : 1.0;
   if (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR)) { dmg *= 2; crit = true; }
   if (e.state === 'stunned') dmg *= 1.5;
+  if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
+  if (opts.heavy) triggerHitStop(0.09, 0.08);   // heavy thump: large tier
   e.hp -= dmg;
   e.hurtT = 0.4; e.flashT = 1;
   // knockback (drones/walkers budge, brutes barely)
@@ -318,7 +331,8 @@ function killEnemy(e, crit, hitPos) {
   effects.voxelBurst(c, { count: big ? 42 : 22, colors: [0x4a5a7a, 0xc2612f, 0xe8dcc0, 0xff9040], box: big ? 2.3 : 1.4, speed: big ? 9 : 7 });
   audio.sfx(big ? 'explosion' : 'kill');
   shakeMag = Math.min(0.5, shakeMag + (big ? 0.35 : 0.08));
-  if (big) { hitStopT = 0.14; for (let i = 0; i < 3; i++) pendingBooms.push({ t: 0.22 + i * 0.22, x: c.x + (Math.random() - 0.5) * 3, y: c.y + (Math.random() - 0.5) * 2, z: c.z + (Math.random() - 0.5) * 3, scale: 1.4 }); }
+  if (!big) triggerHitStop(0.045, 0.18);
+  if (big) { triggerHitStop(e.kind === 'boss' ? 0.15 : 0.12, 0.06); for (let i = 0; i < 3; i++) pendingBooms.push({ t: 0.22 + i * 0.22, x: c.x + (Math.random() - 0.5) * 3, y: c.y + (Math.random() - 0.5) * 2, z: c.z + (Math.random() - 0.5) * 3, scale: 1.4 }); }
   // loot
   const nSh = big ? 8 : 3;
   for (let i = 0; i < nSh; i++) spawnPickup('credit', c.x, c.y, c.z, Math.ceil(cred / nSh));
@@ -448,6 +462,7 @@ function loadMissionWorld(idx) {
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
+  sunDirV.set(pal.sunDir[0], pal.sunDir[1], pal.sunDir[2]).normalize();
   sun.target.position.set(0, 0, 0);
   hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
   applyEnvironment(pal);
@@ -807,7 +822,7 @@ function heavyImpact(pos, bolt) {
   effects.explosion(pos, 1.5, 0xffb13c);
   audio.sfx('heavyFire'); audio.sfx('explosion', { v: 0.7 });
   shakeMag = Math.min(0.6, shakeMag + 0.3);
-  hitStopT = Math.max(hitStopT, 0.06);
+  triggerHitStop(0.09, 0.08);
   for (const e of [...enemies]) {
     if (e.dead) continue;
     enemyCenter(e, _v2);
@@ -1459,12 +1474,20 @@ function updateCamera(dt) {
       if (c.breakRef && !c.breakRef.alive) continue;
       if (_v2.y < (c.topY ?? 99) && Math.hypot(_v2.x - c.x, _v2.z - c.z) < c.r + 0.3) { hit = true; break; }
     }
+    if (!hit) for (const b of world.boxes) {
+      if (_v2.y < b.top + 0.15 && _v2.x > b.minX - 0.35 && _v2.x < b.maxX + 0.35 && _v2.z > b.minZ - 0.35 && _v2.z < b.maxZ + 0.35) { hit = true; break; }
+    }
     if (hit) { dist = Math.max(1.8, t * 0.85); break; }
+  }
+  { // pull in fast when blocked, ease back out slowly (no popping)
+    const pushT = dist / Math.max(camDist, 0.001);
+    camPush = damp(camPush, pushT, pushT < camPush ? 45 : 4.5, dt);
+    dist = Math.max(1.6, camDist * camPush);
   }
   _camPos.copy(_chest).addScaledVector(dir, -dist).addScaledVector(right, shoulder * (dist / camDist));
   _camPos.y = Math.max(_camPos.y, world.groundHeight(_camPos.x, _camPos.z, _camPos.y + 2) + 0.5, 0.5);
   // shake
-  shakeMag = Math.max(0, shakeMag - dt * 1.8);
+  shakeMag = Math.max(0, shakeMag - frameRealDt * 1.8); // trauma decays in real time, even mid hit-stop
   if (shakeMag > 0.003 && save.settings.shake) {
     const s = shakeMag * 0.35;
     _camPos.x += (Math.random() - 0.5) * s; _camPos.y += (Math.random() - 0.5) * s; _camPos.z += (Math.random() - 0.5) * s;
@@ -1869,9 +1892,27 @@ function frame(now) {
   let dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
   let timeScale = 1;
-  if (hitStopT > 0) { hitStopT -= dt; timeScale = 0.25; }
+  if (hitStopT > 0) { hitStopT -= dt; timeScale = hitStopScale; if (hitStopT <= 0) hitStopScale = 1; }
+  frameRealDt = dt;
   const gdt = dt * timeScale;
   elapsed += gdt;
+  { // adaptive resolution: after warmup, step pixels down under sustained
+    // GPU pressure, recover slowly (hysteresis prevents oscillation)
+    perfWarmT += dt;
+    if (!save.settings.ps2) {
+      if (perfWarmT > 3) { perfAccT += dt; perfAccN++; }
+      perfEvalT -= dt;
+      if (perfEvalT <= 0) {
+        perfEvalT = 2.5;
+        if (perfAccN >= 30) {
+          const avgFps = perfAccN / Math.max(perfAccT, 1e-4);
+          if (avgFps < 47 && perfScale > 0.56) { perfScale = Math.max(0.55, perfScale - 0.13); applyPixelRatio(); }
+          else if (avgFps > 58 && perfScale < 1) { perfScale = Math.min(1, perfScale + 0.07); applyPixelRatio(); }
+        }
+        perfAccT = 0; perfAccN = 0;
+      }
+    }
+  }
 
   if (state === 'playing') {
     input.poll(gdt);
@@ -1928,6 +1969,8 @@ function frame(now) {
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
   updateFlybys(dt);
+  sun.position.set(hero.pos.x + sunDirV.x * 85, hero.pos.y + sunDirV.y * 85, hero.pos.z + sunDirV.z * 85);
+  sun.target.position.set(hero.pos.x, hero.pos.y, hero.pos.z);
   const speedBlur = speedBlurDamp(Math.hypot(hero.vel.x, hero.vel.z), { dashing: hero.dashT > 0, boost: fovKick });
   afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
   if (bloomOn) composer.render(); else renderer.render(scene, camera);
@@ -1940,7 +1983,13 @@ async function boot() {
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};
-  const makeLoader = () => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l; };
+  const loadMan = new T.LoadingManager();
+  loadMan.onProgress = (u, loaded, total) => {
+    const pc = total ? Math.round((loaded / total) * 100) : 0;
+    $('loadFill').style.width = `${35 + pc * 0.45}%`;
+    $('loadText').textContent = `LOADING DISTRICTS… ${pc}%`;
+  };
+  const makeLoader = () => { const l = new GLTFLoader(loadMan); l.setMeshoptDecoder(MeshoptDecoder); return l; };
   let gltf = null;
   try { gltf = await makeLoader().loadAsync('frontier-opt.glb'); } catch (_) { /* no optimized pack — use raw */ }
   try {
