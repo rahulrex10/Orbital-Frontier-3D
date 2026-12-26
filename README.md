@@ -251,9 +251,9 @@ Missions now differ structurally, all procedurally from the mission seed:
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
 network) that now serves the new game from `game/dist`.
 
-- **CI (one-time):** copy `tools/ci/build-game.yml` to `.github/workflows/build-game.yml`
-  and push — the **Build game + APK** Action then uploads `orbital-frontier-3d-apk`
-  (debug APK) and `orbital-frontier-3d-web` artifacts on every push.
+- **CI:** the **Build game + APK** workflow runs on pushes and pull requests targeting
+  `main`, and uploads `orbital-frontier-3d-apk` (debug APK) and
+  `orbital-frontier-3d-web` artifacts.
 - **Locally:** `npm run build:game`, then with JDK 17 + Android SDK 35:
   `cd mobile && ./gradlew assembleDebug` → `mobile/app/build/outputs/apk/debug/app-debug.apk`.
 
