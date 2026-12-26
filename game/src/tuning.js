@@ -1,16 +1,25 @@
 // Pure tuning helpers + upgrade/rank rules. No DOM, no three.js — node-testable.
-export const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-export const lerp = (a, b, t) => a + (b - a) * t;
-export const damp = (a, b, lambda, dt) => lerp(a, b, 1 - Math.exp(-lambda * dt));
+// NaN/Infinity firewall: a single poisoned value (corrupt save, bad touch
+// delta, div-by-zero in a collider) must never propagate into game state.
+export const finite = (v, fb = 0) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
+export const clamp = (v, a, b) => { v = finite(v, a); return v < a ? a : v > b ? b : v; };
+export const lerp = (a, b, t) => finite(a) + (finite(b) - finite(a)) * clamp(finite(t), 0, 1);
+export const damp = (a, b, lambda, dt) => {
+  a = finite(a); b = finite(b); lambda = finite(lambda, 0); dt = clamp(finite(dt), 0, 0.25);
+  if (dt <= 0 || lambda <= 0) return a;
+  return lerp(a, b, 1 - Math.exp(-lambda * dt));
+};
 export const TAU = Math.PI * 2;
 
 export function angleLerp(a, b, t) {
+  a = finite(a); b = finite(b); t = clamp(finite(t), 0, 1);
   let d = (b - a) % TAU;
   if (d > Math.PI) d -= TAU;
   if (d < -Math.PI) d += TAU;
   return a + d * t;
 }
 export function angleDelta(a, b) {
+  a = finite(a); b = finite(b);
   let d = (b - a) % TAU;
   if (d > Math.PI) d -= TAU;
   if (d < -Math.PI) d += TAU;
@@ -38,7 +47,8 @@ export function upgradeCost(track, level) {
   return Math.round(u.base * Math.pow(u.growth, level) / 5) * 5;
 }
 export function playerStats(save) {
-  const u = (k) => clamp((save.upgrades && save.upgrades[k]) || 0, 0, 5);
+  save = save && typeof save === 'object' ? save : {};
+  const u = (k) => clamp(Math.round(finite(save.upgrades && save.upgrades[k])), 0, 5);
   return {
     maxHp: 100 + 20 * u('hp'),
     blasterDmg: 9 * (1 + 0.15 * u('dmg')),
@@ -75,11 +85,54 @@ export const ENEMIES = {
   boss:   { hp: 1250, speed: 2.8, dmg: 26, score: 4000, credits: 260, radius: 2.0, height: 5.0 },
 };
 export function enemyHp(kind, missionIndex) {
-  const b = ENEMIES[kind].hp;
-  return Math.round(b * (1 + missionIndex * 0.09));
+  const base = ENEMIES[kind];
+  const b = base ? base.hp : 30; // unknown kind must never throw mid-spawn
+  const i = clamp(finite(missionIndex), 0, 40);
+  return Math.max(1, Math.round(b * (1 + i * 0.09)));
+}
+// Progressive threat curve (the "toughens as you progress" ramp): damage,
+// speed and fire-rate pressure grow with mission index but are all capped so
+// late missions stay beatable with maxed upgrades — hard, never impossible.
+export function threatForMission(missionIndex) {
+  const i = clamp(finite(missionIndex), 0, 40);
+  return {
+    dmgMul: 1 + Math.min(0.38, i * 0.024),
+    speedMul: 1 + Math.min(0.14, i * 0.009),
+    aggression: 1 + Math.min(0.32, i * 0.02),
+    eliteChance: i < 6 ? 0 : Math.min(0.24, 0.05 + (i - 6) * 0.016),
+  };
+}
+// Validate untrusted save JSON into a known-good shape (corrupt/old saves
+// fall back per-field instead of crashing boot or poisoning stats with NaN).
+export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
+  const out = JSON.parse(JSON.stringify(dflt));
+  if (!raw || typeof raw !== 'object') return out;
+  out.unlocked = clamp(Math.round(finite(raw.unlocked, 1)), 1, Math.max(1, Math.floor(finite(maxUnlocked, 16))));
+  out.credits = clamp(Math.floor(finite(raw.credits)), 0, 999999);
+  out.started = raw.started === true;
+  if (raw.upgrades && typeof raw.upgrades === 'object') {
+    for (const k of Object.keys(UPGRADES)) out.upgrades[k] = clamp(Math.round(finite(raw.upgrades[k])), 0, UPGRADES[k].max);
+  }
+  if (raw.ranks && typeof raw.ranks === 'object') {
+    for (const [k, v] of Object.entries(raw.ranks)) if (['S', 'A', 'B', 'C'].includes(v)) out.ranks[k] = v;
+  }
+  if (raw.best && typeof raw.best === 'object') {
+    for (const [k, v] of Object.entries(raw.best)) { const n = finite(v); if (n > 0) out.best[k] = Math.floor(n); }
+  }
+  if (raw.settings && typeof raw.settings === 'object') {
+    const s = raw.settings, d = out.settings;
+    s.volume !== undefined && (d.volume = clamp(finite(s.volume, d.volume), 0, 1));
+    s.music !== undefined && (d.music = clamp(finite(s.music, d.music), 0, 1));
+    s.sens !== undefined && (d.sens = clamp(finite(s.sens, d.sens), 0.2, 2.5));
+    for (const k of ['invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
+      if (typeof s[k] === 'boolean') d[k] = s[k];
+    }
+  }
+  return out;
 }
 // Damage falloff with range for the blaster (full up close, 60% at 45m).
 export function falloff(dist) {
+  dist = finite(dist, 999);
   if (dist <= 18) return 1;
   if (dist >= 48) return 0.6;
   return 1 - 0.4 * ((dist - 18) / 30);
@@ -87,6 +140,7 @@ export function falloff(dist) {
 // Motion-blur (afterimage) amount: speed-proportional streaking that ramps
 // up past sprint speed, full during dashes, strong on boost launches.
 export function speedBlurDamp(speed, { dashing = false, boost = 0 } = {}) {
+  speed = finite(speed); boost = finite(boost);
   let d = 0;
   if (speed > 9) d = Math.min(0.45, (speed - 9) * 0.03);
   if (dashing) d = Math.max(d, 0.9);
@@ -94,6 +148,7 @@ export function speedBlurDamp(speed, { dashing = false, boost = 0 } = {}) {
   return Math.min(0.92, d);
 }
 export function formatTime(sec) {
+  sec = Math.max(0, finite(sec));
   const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
   return m + ':' + String(s).padStart(2, '0');
 }

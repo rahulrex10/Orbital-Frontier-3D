@@ -658,6 +658,43 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     }
   }
 
+  // ---------- sky-shard ring + crystal clusters (seeded far-field dressing) ----------
+  {
+    const dummy = new T.Object3D();
+    // floating rock shards beyond the fence give the horizon parallax while flying
+    const shardGeo = track(new T.ConeGeometry(1, 1, 5));
+    const shardMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.hemiGnd).lerp(new T.Color(0x8a7a9a), 0.5), roughness: 1, metalness: 0.05, flatShading: true, envMapIntensity: 0.4 }));
+    const shards = new T.InstancedMesh(shardGeo, shardMat, 60);
+    for (let i = 0; i < 60; i++) {
+      const a = rng() * Math.PI * 2, r = 135 + rng() * 170;
+      const sx = 6 + rng() * 14, sy = 9 + rng() * 22;
+      dummy.position.set(Math.cos(a) * r, 38 + rng() * 85, Math.sin(a) * r);
+      dummy.rotation.set((rng() - 0.5) * 0.9, rng() * Math.PI, (rng() - 0.5) * 0.9 + Math.PI); // mostly inverted cones
+      dummy.scale.set(sx, sy, sx * (0.7 + rng() * 0.6));
+      dummy.updateMatrix();
+      shards.setMatrixAt(i, dummy.matrix);
+    }
+    shards.instanceMatrix.needsUpdate = true;
+    group.add(shards);
+
+    // emissive crystal clusters ringing the arena edge (district horizon hue)
+    const crysGeo = track(new T.OctahedronGeometry(1));
+    const crysMat = track(new T.MeshStandardMaterial({ color: 0x0a1420, emissive: pal.horizon, emissiveIntensity: 1.15, roughness: 0.25, metalness: 0.1, flatShading: true, envMapIntensity: 1.0 }));
+    const crystals = new T.InstancedMesh(crysGeo, crysMat, 90);
+    for (let i = 0; i < 90; i++) {
+      const a = rng() * Math.PI * 2, r = 49 + rng() * 8;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const s = 0.5 + rng() * 1.5;
+      dummy.position.set(x, terrainHeight(x, z) + s * 1.1, z);
+      dummy.rotation.set((rng() - 0.5) * 0.7, rng() * Math.PI, (rng() - 0.5) * 0.7);
+      dummy.scale.set(s * 0.55, s * 2.1, s * 0.55);
+      dummy.updateMatrix();
+      crystals.setMatrixAt(i, dummy.matrix);
+    }
+    crystals.instanceMatrix.needsUpdate = true;
+    group.add(crystals);
+  }
+
   // ---------- GPU ambient particles (petals / embers / motes) ----------
   let ambientMat = null;
   {
@@ -1133,9 +1170,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       const dx = pos.x - c.x, dz = pos.z - c.z;
       const rr = c.r + radius;
       const d2 = dx * dx + dz * dz;
-      if (d2 < rr * rr && d2 > 1e-6) {
-        const d = Math.sqrt(d2);
-        pos.x = c.x + (dx / d) * rr; pos.z = c.z + (dz / d) * rr;
+      if (d2 < rr * rr) {
+        if (d2 > 1e-6) {
+          const d = Math.sqrt(d2);
+          pos.x = c.x + (dx / d) * rr; pos.z = c.z + (dz / d) * rr;
+        } else { pos.x = c.x + rr; pos.z = c.z; } // exactly on centre: deterministic push-out, never NaN/stuck
       }
     }
     for (const b of boxes) {

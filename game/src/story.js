@@ -1,4 +1,4 @@
-// Campaign data: 12 missions adapted from assets/story.json (Orbital Frontier
+// Campaign data: 16 missions in two acts, adapted from assets/story.json (Orbital Frontier
 // "The Hollow Gate"). Dialogue is trimmed for radio/cutscene delivery.
 export const DISTRICTS = [
   { name: 'SUNSTONE', sub: 'Lower terraces & launch yard', sky: 0 },
@@ -237,6 +237,85 @@ export const MISSIONS = [
     phases: [
       { type: 'wave', text: 'Clear the rebuilt terrace', groups: [['drone', 6], ['walker', 2], ['turret', 2]] },
       { type: 'boss', kind: 'boss', name: 'THE HOLLOW WARDEN', text: 'Destroy the Hollow Warden' },
+    ],
+  },
+  {
+    title: 'Blank Spots on the Chart', district: 2, reward: 650,
+    brief: 'The chart is full of blank spots — and now something is flying out of them. Chart the unmapped spur beyond the observatory and hold it.',
+    intro: [
+      ['LIRA', 'Flight plan says nowhere. Good. That\'s where we\'re going.'],
+      ['VERRIN', 'Three roads are open. This spur was never on any of them.'],
+      ['ASTRONOMER / TRANSLATION', 'You kept the roads open. Now walk where roads end.'],
+      ['TARO', 'Look — it flies now. Even the blank spots fly.'],
+      ['VERRIN', 'Then we chart them. All of them.'],
+    ],
+    outro: [
+      ['LIRA', 'Spur charted. But Verrin — something answered the beacon.'],
+      ['VERRIN', 'Something below the archive. I heard it sing.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Drive off the spur sentries', groups: [['drone', 6], ['walker', 2], ['drone', 5]] },
+      { type: 'reach', pos: [0, -42], text: 'Reach the spur observatory and plant the chart beacon', marker: 'Observatory' },
+      { type: 'wave', text: 'Hold the spur while the chart uploads', groups: [['turret', 2], ['drone', 6], ['walker', 2]] },
+    ],
+  },
+  {
+    title: 'The Choir Below', district: 1, reward: 720,
+    brief: 'A signal is singing up from the archive vaults — the erased branch, still running. Hold the archive relay while Lira pulls the original recording.',
+    intro: [
+      ['LIRA / RADIO', 'That\'s not noise. That\'s a loop. Voices, layered. The erased branch kept singing.'],
+      ['VERRIN', 'Then we record it before the Wardens bury it again.'],
+      ['JORA / RETURN', 'Both records held. Whatever sings below, the city hears it this time.'],
+      ['CAEL', 'I\'ll hold the north vault door. Sing loud, Lira.'],
+    ],
+    outro: [
+      ['LIRA', 'Got it. The whole song — every voice they cut.'],
+      ['VERRIN', 'Then the last road is the one below.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Silence the vault sentries', groups: [['turret', 2], ['drone', 5], ['walker', 2]] },
+      { type: 'defend', text: 'Hold the archive relay while Lira records the Choir', targetName: 'Archive Relay', hp: 520, groups: [['drone', 6], ['walker', 2], ['drone', 6]] },
+      { type: 'boss', kind: 'brute', name: 'CHOIR WARDEN', text: 'Break the Choir Warden guarding the vault' },
+    ],
+  },
+  {
+    title: 'Three Roads, Rebuilt', district: 0, reward: 800,
+    brief: 'The lower settlements are moving home — but the road back is guarded by old Wardens. Escort the three shelters home and clear the keeper automaton.',
+    intro: [
+      ['JORA', 'The terraces again. Every shelter that fled now flies home.'],
+      ['VERRIN', 'Three roads. I\'ll walk the middle one myself.'],
+      ['LIRA', 'Shelters Alpha to Charlie, all airborne. Keep the lane open, keeper.'],
+      ['TARO', 'It flies now, Verrin. All of it flies now.'],
+    ],
+    outro: [
+      ['JORA', 'Home. All three settlements. Because someone kept the roads open.'],
+      ['VERRIN', 'One blank spot left. The Choir\'s door.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Clear the homecoming lane', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
+      { type: 'rescue', text: 'Guide each shelter home', points: [[30, -28], [-32, 6], [6, 34]] },
+      { type: 'boss', kind: 'brute', name: 'ROADKEEPER', text: 'Destroy the Roadkeeper blocking the middle road' },
+    ],
+  },
+  {
+    title: 'The Last Blank Spot', district: 2, reward: 1000,
+    brief: 'Below the observatory spur, the Hollow Gate opens its last door. Everything the city erased is singing behind it. End the song — or set it free.',
+    intro: [
+      ['ASTRONOMER / TRANSLATION', 'The last blank spot. You kept the other roads open. Enter, and close none of them.'],
+      ['VERRIN', 'The record belongs to what happened. All of it. Even this.'],
+      ['LIRA / RADIO', 'I\'ve got every voice on the chart now. Bring us home, Verrin.'],
+      ['JORA / PUBLIC CHANNEL', 'Whatever is behind that door — the city hears it. Together.'],
+    ],
+    outro: [
+      ['LIRA', 'The Choir is quiet. Every voice on the chart, Verrin. Every single one.'],
+      ['VERRIN', 'Then the map is finished. No more blank spots.'],
+      ['TARO', 'Look. It flies now. All of it flies now.'],
+      ['JORA', 'The gates hold. All three roads open — and open beneath, too.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Break through the Choir\'s outer wardens', groups: [['drone', 6], ['turret', 2], ['walker', 3]] },
+      { type: 'reach', pos: [-30, -30], text: 'Step through the last gate', marker: 'The Last Gate' },
+      { type: 'boss', kind: 'boss', name: 'THE HOLLOW CHOIR', text: 'Face the Hollow Choir — set every voice free' },
     ],
   },
 ];

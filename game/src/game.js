@@ -16,7 +16,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { clamp, lerp, damp, angleLerp, TAU, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, falloff, formatTime, speedBlurDamp } from './tuning.js';
+import { clamp, lerp, damp, angleLerp, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -35,18 +35,18 @@ function defaultSave() {
   };
 }
 let save = defaultSave();
-try { const raw = localStorage.getItem(SAVE_KEY); if (raw) save = { ...defaultSave(), ...JSON.parse(raw), settings: { ...defaultSave().settings, ...(JSON.parse(raw).settings || {}) } }; } catch (_) { /* fresh */ }
+try { const raw = localStorage.getItem(SAVE_KEY); if (raw) save = sanitizeSaveData(JSON.parse(raw), defaultSave(), MISSIONS.length); } catch (_) { /* fresh/corrupt save: defaults */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) { /* private mode */ } }
 
 // ---------------- DOM helpers ----------------
-function show(el, on = true) { el.classList.toggle('hidden', !on); }
+function show(el, on = true) { if (el) el.classList.toggle('hidden', !on); }
 function toast(msg, dur = 2400) {
-  const t = $('toast'); t.textContent = msg; show(t, true);
+  const t = $('toast'); if (!t) return; t.textContent = msg; show(t, true);
   clearTimeout(toast._t); toast._t = setTimeout(() => show(t, false), dur);
 }
 let bannerTimer = null;
 function banner(title, sub = '', dur = 2300) {
-  const b = $('banner'); $('bannerTitle').textContent = title; $('bannerSub').textContent = sub;
+  const b = $('banner'); if (!b) return; $('bannerTitle').textContent = title; $('bannerSub').textContent = sub;
   show(b, true);
   const el = $('bannerTitle'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   clearTimeout(bannerTimer); bannerTimer = setTimeout(() => show(b, false), dur);
@@ -171,11 +171,19 @@ function applyPixelRatio() {
 }
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
+  if (!(w > 0) || !(h > 0)) return; // mobile chrome can report 0x0 mid-rotate
   renderer.setSize(w, h, false);
   composer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
+// A lost WebGL context (GPU reset / too many contexts) must not leave a black
+// screen — tell the player and recover with a reload.
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  toast('⚠ GRAPHICS CONTEXT LOST — RELOADING…', 4000);
+  setTimeout(() => location.reload(), 1600);
+}, false);
 
 // ---------------- hero ----------------
 const heroModel = buildHero();
@@ -206,7 +214,9 @@ const marker = new T.Group();
 let state = 'loading'; // title|brief|shop|settings|help|missions|cutscene|playing|paused|dead|results
 let templates = null;
 let world = null;
-let missionIdx = clamp(save.unlocked - 1, 0, 11);
+let missionIdx = clamp(save.unlocked - 1, 0, MISSIONS.length - 1);
+let threatNow = threatForMission(missionIdx); // progressive difficulty curve (tuning.js)
+let runToken = 0; // generation counter: stale async timers compare against it and no-op
 let enemies = [], pickups = [], pendingBooms = [];
 let camYaw = Math.PI, camPitch = -0.06, camDist = 7, fovKick = 0;
 let camPush = 1; // smoothed collision push-in factor
@@ -280,16 +290,20 @@ function spawnEnemy(kind, x, z) {
   else if (kind === 'turret') model = buildTurret();
   else model = buildBrute(kind === 'boss');
   model.group.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); const m = o.material; if (m.emissive) { m.userData.be = m.emissive.getHex(); m.userData.bi = m.emissiveIntensity ?? 1; } } });
-  const base = ENEMIES[kind];
+  const base = ENEMIES[kind] || ENEMIES.drone; // unknown kind: never throw mid-spawn
+  const elite = kind !== 'boss' && kind !== 'brute' && Math.random() < threatNow.eliteChance;
+  const dmgMul = threatNow.dmgMul * (elite ? 1.35 : 1);
+  if (elite) model.group.scale.setScalar(1.12); // elites read bigger before they read harder
   const gy = world.groundHeight(x, z);
   const e = {
     kind, model, mats: [], pos: V(x, gy, z), vel: V(), yaw: 0,
-    hp: enemyHp(kind, missionIdx), maxHp: 0, radius: base.radius, height: base.height,
-    fireCd: randRange(Math.random, 1.2, 2.6), burstLeft: 0, burstT: 0,
+    hp: Math.round(enemyHp(kind, missionIdx) * (elite ? 1.7 : 1)), maxHp: 0, radius: base.radius, height: base.height,
+    elite, dmgMul,
+    fireCd: randRange(Math.random, 1.2, 2.6) / threatNow.aggression, burstLeft: 0, burstT: 0,
     state: 'chase', stateT: 0, attackCd: randRange(Math.random, 1.5, 3), attack: 'idle', attackT: -1,
     hurtT: 0, flashT: 0, deadT: -1, charging: false, dead: false, removeMe: false,
     touchCd: 0, strafeDir: Math.random() > 0.5 ? 1 : -1, strafeT: randRange(Math.random, 2, 4),
-    targetRelay: false, enraged: false, speed: base.speed,
+    targetRelay: false, enraged: false, speed: base.speed * threatNow.speedMul * (elite ? 1.15 : 1),
     navPath: null, navIdx: 0, navT: Math.random() * 0.5, navTX: 1e9, navTZ: 1e9,
     prevYaw: 0, bank: 0,
     centerY: kind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
@@ -349,15 +363,19 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
     banner('WARDEN ENRAGED', e.kind === 'boss' ? 'Core exposed — finish it!' : '', 1600);
     audio.sfx('boss');
     effects.shockwave(V(e.pos.x, e.pos.y + 0.3, e.pos.z), 7, 0xff5030);
+  } else if ((e.kind === 'boss' || e.kind === 'brute') && !e.enraged2 && e.hp < e.maxHp * 0.25) {
+    e.enraged2 = true; e.speed *= 1.18; run.bossBarks.delete('25');
+    banner('CORE CRITICAL', 'It\'s desperate — stay mobile!', 1600);
+    effects.shockwave(V(e.pos.x, e.pos.y + 0.3, e.pos.z), 6, 0xffb13c);
   }
 }
 function killEnemy(e, crit, hitPos) {
   e.dead = true; e.deadT = 0; e.hp = 0;
   run.kills++;
   const mult = run.combo >= 30 ? 3 : run.combo >= 15 ? 2 : run.combo >= 7 ? 1.5 : 1;
-  const pts = Math.round(ENEMIES[e.kind].score * mult * (crit ? 1.25 : 1));
+  const pts = Math.round(ENEMIES[e.kind].score * mult * (crit ? 1.25 : 1) * (e.elite ? 1.5 : 1));
   run.score += pts;
-  const cred = ENEMIES[e.kind].credits;
+  const cred = Math.round(ENEMIES[e.kind].credits * (e.elite ? 1.5 : 1));
   save.credits += cred; run.creditsEarned += cred; persist();
   hitmarker('kill');
   const c = enemyCenter(e, _v1).clone();
@@ -491,6 +509,7 @@ function loadMissionWorld(idx) {
   if (world) world.dispose();
   const mission = MISSIONS[idx];
   world = buildWorld(scene, mission.district, templates, idx + 1);
+  threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity); // atmospheric scattering: exponential haze
@@ -632,7 +651,8 @@ function updatePhase(dt) {
     if (run.relayHp <= 0) {
       banner('RELAY DESTROYED', 'Systems rebooting the phase…', 2000);
       audio.sfx('defeat');
-      setTimeout(() => { if (state === 'playing') restartPhase(true); }, 900);
+      const tok = runToken; // if the player restarts/quits first, this timer is stale
+      setTimeout(() => { if (state === 'playing' && tok === runToken) restartPhase(true); }, 900);
       run.relayHp = 99999; // guard re-entry
       return;
     }
@@ -666,6 +686,7 @@ function updatePhase(dt) {
   }
 }
 function restartPhase(silent = false) {
+  runToken++; // invalidate any pending restart/death/outro timers from the old phase
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null;
@@ -682,6 +703,7 @@ function restartPhase(silent = false) {
 
 // ---------------- mission flow ----------------
 function startMission(idx, skipCutscene = false) {
+  runToken++;
   missionIdx = idx;
   loadMissionWorld(idx);
   resetHero(SPAWN.clone());
@@ -720,7 +742,7 @@ function missionComplete() {
   run.creditsEarned += m.reward + rankBonus;
   const prevRank = save.ranks[missionIdx];
   if (!prevRank || RANK_ORDER[rank] > RANK_ORDER[prevRank]) save.ranks[missionIdx] = rank;
-  save.unlocked = clamp(Math.max(save.unlocked, missionIdx + 2), 1, 12);
+  save.unlocked = clamp(Math.max(save.unlocked, missionIdx + 2), 1, MISSIONS.length);
   save.started = true;
   persist();
   audio.sfx('victory');
@@ -728,7 +750,7 @@ function missionComplete() {
   state = 'results';
   // fanfare bursts
   for (let i = 0; i < 5; i++) pendingBooms.push({ t: i * 0.18, x: hero.pos.x + (Math.random() - 0.5) * 8, y: hero.pos.y + 2 + Math.random() * 3, z: hero.pos.z + (Math.random() - 0.5) * 8, scale: 0.9, firework: true });
-  $('resKicker').textContent = missionIdx === 11 ? '★ CAMPAIGN COMPLETE — THE HOLLOW GATE IS OPEN ★' : 'MISSION COMPLETE';
+  $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — THE HOLLOW CHOIR IS FREE ★' : 'MISSION COMPLETE';
   $('resTitleText').textContent = 'Mission ' + (missionIdx + 1) + ' — ' + m.title;
   $('resRank').textContent = rank;
   $('resStats').innerHTML =
@@ -739,12 +761,13 @@ function missionComplete() {
     '<div><span>Damage taken</span><b>' + Math.round(run.damageTaken) + '</b></div>' +
     '<div><span>Deaths</span><b>' + run.deaths + '</b></div>';
   $('resCredits').textContent = '+' + run.creditsEarned + ' ◈ SALVAGE CREDITS (incl. ●' + rank + ' bonus ' + rankBonus + ')';
-  $('btnNextMission').style.display = missionIdx < 11 ? '' : 'none';
+  $('btnNextMission').style.display = missionIdx < MISSIONS.length - 1 ? '' : 'none';
   show($('hud'), false); updateTouchVisibility();
   show($('resultScreen'), true);
-  if (m.outro && m.outro.length) setTimeout(() => { if (state === 'results') playCutscene(m.outro, () => { state = 'results'; show($('cutscene'), false); show($('resultScreen'), true); }); }, 600);
+  if (m.outro && m.outro.length) { const tok = runToken; setTimeout(() => { if (state === 'results' && tok === runToken) playCutscene(m.outro, () => { state = 'results'; show($('cutscene'), false); show($('resultScreen'), true); }); }, 600); }
 }
 function failMissionToTitle() {
+  runToken++;
   input.exitLock();
   state = 'title';
   show($('deadScreen'), false); show($('hud'), false);
@@ -769,8 +792,9 @@ function damageHero(dmg, fromPos) {
     audio.sfx('defeat');
     effects.explosion(_v1.set(hero.pos.x, hero.pos.y + 1.2, hero.pos.z), 1.2, 0xff5040);
     input.exitLock();
+    const tok = runToken;
     setTimeout(() => {
-      if (hero.deadT >= 0 && state === 'playing') {
+      if (tok === runToken && hero.deadT >= 0 && state === 'playing') {
         state = 'dead'; show($('deadScreen'), true); updateTouchVisibility();
       }
     }, 1250);
@@ -1285,14 +1309,14 @@ function updateEnemy(e, dt) {
     if (e.chargeWarn > 0) {
       e.chargeWarn -= dt; e.charging = true;
       if (e.chargeWarn <= 0) {
-        e.chargeWarn = 0; e.fireCd = randRange(Math.random, 1.7, 2.6) / enrageMul;
+        e.chargeWarn = 0; e.fireCd = randRange(Math.random, 1.7, 2.6) / (enrageMul * threatNow.aggression);
         _v2.set(hero.pos.x + hero.vel.x * 0.18, hero.pos.y + 1.25, hero.pos.z + hero.vel.z * 0.18);
-        enemyFireBolt(e, _v2, { dmg: ENEMIES.drone.dmg + missionIdx * 0.35, speed: 27, spread: 0.06 });
+        enemyFireBolt(e, _v2, { dmg: ENEMIES.drone.dmg * e.dmgMul, speed: 27, spread: 0.06 });
       }
     }
     if (e.targetRelay && e.fireCd <= 0 && distGoal < 30) {
       if (!e.chargeWarn) e.chargeWarn = 0.5;
-      if (e.chargeWarn > 0) { e.chargeWarn -= dt; e.charging = true; if (e.chargeWarn <= 0) { e.chargeWarn = 0; e.fireCd = 2.2; enemyFireBolt(e, _v2.set(goalX, 3.3, goalZ), { dmg: 16, speed: 26, spread: 0.03 }); } }
+      if (e.chargeWarn > 0) { e.chargeWarn -= dt; e.charging = true; if (e.chargeWarn <= 0) { e.chargeWarn = 0; e.fireCd = 2.2 / threatNow.aggression; enemyFireBolt(e, _v2.set(goalX, 3.3, goalZ), { dmg: 16 * e.dmgMul, speed: 26, spread: 0.03 }); } }
     }
   } else if (e.kind === 'walker') {
     const want = e.targetRelay ? 9 : 8;
@@ -1312,10 +1336,10 @@ function updateEnemy(e, dt) {
       if (e.chargeWarn > 0) {
         e.chargeWarn -= dt; e.charging = true;
         if (e.chargeWarn <= 0) {
-          e.chargeWarn = 0; e.fireCd = randRange(Math.random, 2.2, 3) / enrageMul;
+          e.chargeWarn = 0; e.fireCd = randRange(Math.random, 2.2, 3) / (enrageMul * threatNow.aggression);
           const ty = e.targetRelay ? 3.3 : hero.pos.y + 1.2;
           _v2.set(goalX, ty, goalZ);
-          enemyFireBolt(e, _v2, { dmg: ENEMIES.walker.dmg, speed: 25, spread: 0.045, count: missionIdx > 6 ? 2 : 1 });
+          enemyFireBolt(e, _v2, { dmg: ENEMIES.walker.dmg * e.dmgMul, speed: 25, spread: 0.045, count: (missionIdx > 6 || e.elite) ? 2 : 1 });
           e.animState.aimPitch = 0.15;
         }
       }
@@ -1334,8 +1358,8 @@ function updateEnemy(e, dt) {
       if (e.burstT <= 0) {
         e.burstT = 0.14; e.burstLeft--;
         _v2.set(hero.pos.x + hero.vel.x * 0.12, hero.pos.y + 1.2, hero.pos.z + hero.vel.z * 0.12);
-        enemyFireBolt(e, _v2, { dmg: ENEMIES.turret.dmg, speed: 30, spread: 0.035 });
-        if (e.burstLeft <= 0) e.fireCd = randRange(Math.random, 2.4, 3.2);
+        enemyFireBolt(e, _v2, { dmg: ENEMIES.turret.dmg * e.dmgMul, speed: 30, spread: 0.035 });
+        if (e.burstLeft <= 0) e.fireCd = randRange(Math.random, 2.4, 3.2) / threatNow.aggression;
       }
     }
     const dy = (hero.pos.y + 1.2) - (e.pos.y + 1.7);
@@ -1402,7 +1426,7 @@ function updateEnemy(e, dt) {
         effects.burst(V(e.pos.x, e.pos.y + 0.4, e.pos.z), { count: 26, colors: [0xffb13c, 0xc8a06a, 0xffffff], speed: 8, life: 0.6, size: 6, grav: -9 });
         shakeMag = Math.min(0.65, shakeMag + 0.3);
         if (dh < 4.6 && hero.pos.y - e.pos.y < 2.2 && hero.deadT < 0) {
-          damageHero(24, e.pos);
+          damageHero(24 * e.dmgMul, e.pos);
           hero.vel.y = Math.max(hero.vel.y, 7);
           hero.vel.x += (hero.pos.x - e.pos.x) / Math.max(1, dh) * 9;
           hero.vel.z += (hero.pos.z - e.pos.z) / Math.max(1, dh) * 9;
@@ -1416,7 +1440,7 @@ function updateEnemy(e, dt) {
       if (e.attackT >= 0.7 && !e.shootDone) {
         e.shootDone = true;
         _v2.set(hero.pos.x, hero.pos.y + 1.2, hero.pos.z);
-        enemyFireBolt(e, _v2, { dmg: 15, speed: 32, spread: 0.02, count: 3 });
+        enemyFireBolt(e, _v2, { dmg: 15 * e.dmgMul, speed: 32, spread: e.enraged ? 0.05 : 0.02, count: 3 });
         // side bolts handled by spread approx
         audio.sfx('heavyFire', { v: 0.5 });
       }
@@ -1445,10 +1469,10 @@ function updateEnemy(e, dt) {
   }
   // contact damage (walker lunge / brute proximity handled by slam; small touch)
   if (e.kind === 'walker' && dh < e.radius + 0.85 && e.touchCd <= 0 && hero.deadT < 0) {
-    e.touchCd = 1.1; damageHero(12, e.pos);
+    e.touchCd = 1.1; damageHero(12 * e.dmgMul, e.pos);
   }
   if ((e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && dh < e.radius + 0.9 && e.touchCd <= 0 && hero.deadT < 0) {
-    e.touchCd = 0.9; damageHero(20, e.pos);
+    e.touchCd = 0.9; damageHero(20 * e.dmgMul, e.pos);
   }
   // --- pose model
   e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0), e.pos.z);
@@ -1694,9 +1718,18 @@ function csStartLine() {
     : name.startsWith('CAEL') ? 'radial-gradient(circle at 35% 30%, #ffd0b8, #c75a2a 75%)'
     : name.startsWith('ASTRO') ? 'radial-gradient(circle at 35% 30%, #b8f3ff, #1e8fa8 75%)'
     : 'radial-gradient(circle at 35% 30%, #ffe9bb, #ffb13c 70%)';
-  cs.chars = 0; cs.t = 0; cs.full = text;
+  cs.chars = 0; cs.t = 0; cs.holdT = 0; cs.full = text;
+  { // storyboard panel transitions: box cuts in, portrait pops (CSS keyframes)
+    const box = $('csBox'); box.classList.remove('shotIn'); void box.offsetWidth; box.classList.add('shotIn');
+    const pf = $('csPortrait'); pf.classList.remove('popIn'); void pf.offsetWidth; pf.classList.add('popIn');
+  }
+  renderCsPips();
   $('csText').textContent = '';
   audio.sfx('ui');
+}
+function renderCsPips() {
+  const el = $('csPips'); if (!el || !cs) return;
+  el.innerHTML = cs.lines.map((_, i) => '<i class="' + (i < cs.i ? 'done' : i === cs.i ? 'now' : '') + '"></i>').join('');
 }
 function csAdvance() {
   if (!cs) return;
@@ -1710,18 +1743,36 @@ function csAdvance() {
   }
   csStartLine();
 }
+// Storyboard shots: each dialogue line is a film panel — the camera performs a
+// move (orbit / dolly / crane / low angle / drift, chosen by speaker) and the
+// hero turns to face the lens, so scenes read as animation, not a text card.
+const CS_SHOTS = [
+  (t) => ({ az: 2.2 + t * 0.14, r: 6.4 - Math.min(1.2, t * 0.25), y: 2.0 }),
+  (t) => ({ az: 0.7 + Math.min(0.5, t * 0.12), r: 9.0 - Math.min(3.6, t * 0.7), y: 1.6 }),
+  (t) => ({ az: 2.8, r: 7.2, y: 1.1 + Math.min(2.6, t * 0.45) }),
+  (t) => ({ az: -0.9 + t * 0.06, r: 5.6, y: 0.75 }),
+  (t) => ({ az: 1.6 + Math.sin(t * 0.5) * 0.35, r: 8.0, y: 2.6 }),
+];
+function csShotFor(lineIdx) {
+  const name = (cs.lines[lineIdx] && cs.lines[lineIdx][0]) || '';
+  let h = lineIdx * 7 + 3;
+  for (let i = 0; i < name.length; i++) h += name.charCodeAt(i);
+  return CS_SHOTS[((h % CS_SHOTS.length) + CS_SHOTS.length) % CS_SHOTS.length];
+}
 function updateCutscene(dt) {
   if (!cs) return;
-  cs.t += dt;
+  cs.t += dt; cs.holdT = (cs.holdT || 0) + dt;
   const target = Math.min(cs.full.length, Math.floor(cs.t * 42));
   if (target > cs.chars) { cs.chars = target; $('csText').textContent = cs.full.slice(0, cs.chars); }
-  // cinematic slow orbit around hero
-  const a = elapsed * 0.16 + 2.2;
-  const cx = hero.pos.x + Math.sin(a) * 6.2, cz = hero.pos.z + Math.cos(a) * 6.2;
-  camera.position.set(cx, hero.pos.y + 2.1 + Math.sin(elapsed * 0.3) * 0.5, cz);
+  const s = csShotFor(cs.i)(cs.t);
+  const cx = hero.pos.x + Math.sin(s.az) * s.r, cz = hero.pos.z + Math.cos(s.az) * s.r;
+  camera.position.set(cx, hero.pos.y + s.y + Math.sin(elapsed * 0.4) * 0.12, cz);
   camera.lookAt(hero.pos.x, hero.pos.y + 1.35, hero.pos.z);
+  heroModel.group.rotation.y = Math.atan2(cx - hero.pos.x, cz - hero.pos.z); // face the lens
   heroModel.animate(dt, { speed: 0, grounded: true, aiming: false, deadT: -1 });
-  if (input.pressed.has('confirm')) csAdvance();
+  if (input.pressed.has('confirm')) { cs.holdT = 0; csAdvance(); return; }
+  // auto-play panels: after the line finishes typing, hold one beat, then cut
+  if (cs.chars >= cs.full.length && cs.holdT > cs.full.length / 42 + 2.0) csAdvance();
 }
 
 // ---------------- screens / menus ----------------
@@ -1740,13 +1791,14 @@ function updateTouchVisibility() {
   if (!input.isTouch) $('btnPauseTouch').style.display = 'none';
 }
 function refreshTitle() {
-  $('titleProgress').textContent = save.unlocked >= 12 && save.ranks[11] ? 'CAMPAIGN COMPLETE ★' : 'MISSION ' + clamp(save.unlocked, 1, 12) + ' OF 12';
+  const MC = MISSIONS.length;
+  $('titleProgress').textContent = save.unlocked >= MC && save.ranks[MC - 1] ? 'CAMPAIGN COMPLETE ★' : 'MISSION ' + clamp(save.unlocked, 1, MC) + ' OF ' + MC;
   $('titleCredits').textContent = '◈ ' + save.credits + ' CREDITS';
-  $('continueLabel').textContent = save.started ? 'CONTINUE — MISSION ' + clamp(save.unlocked, 1, 12) : 'NEW GAME';
-  $('saveNote').textContent = save.started ? 'PILOT RECORD: ' + Object.keys(save.ranks).length + '/12 MISSIONS RANKED' : 'NEW PILOT RECORD';
+  $('continueLabel').textContent = save.started ? 'CONTINUE — MISSION ' + clamp(save.unlocked, 1, MC) : 'NEW GAME';
+  $('saveNote').textContent = save.started ? 'PILOT RECORD: ' + Object.keys(save.ranks).length + '/' + MC + ' MISSIONS RANKED' : 'NEW PILOT RECORD';
 }
 function loadMenuScene(fixedIdx) {
-  const idx = fixedIdx !== undefined ? fixedIdx : clamp(save.unlocked - 1, 0, 11);
+  const idx = fixedIdx !== undefined ? fixedIdx : clamp(save.unlocked - 1, 0, MISSIONS.length - 1);
   missionIdx = idx;
   loadMissionWorld(idx);
   resetHero(V(0, 0, 12));
@@ -1882,7 +1934,7 @@ function bindUI() {
   // keep Space from re-triggering focused buttons during gameplay
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
   const click = (id, fn) => $(id).addEventListener('click', () => { audio.init(); fn(); });
-  click('btnContinue', () => { audio.sfx('ui'); const idx = clamp(save.unlocked - 1, 0, 11); openBrief(save.started ? idx : 0); });
+  click('btnContinue', () => { audio.sfx('ui'); const idx = clamp(save.unlocked - 1, 0, MISSIONS.length - 1); openBrief(save.started ? idx : 0); });
   click('btnMissions', () => { audio.sfx('ui'); state = 'missions'; renderMissionGrid(); showScreen($('missionScreen')); });
   click('btnMissionBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   click('btnShop', () => { audio.sfx('ui'); state = 'shop'; renderShop(); showScreen($('shopScreen')); });
@@ -1898,7 +1950,7 @@ function bindUI() {
   click('btnQuitTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   click('btnRespawn', () => { audio.sfx('ui'); show($('deadScreen'), false); state = 'playing'; showScreen(null); show($('hud'), true); restartPhase(); input.requestLock(); });
   click('btnDeadQuit', () => { audio.sfx('uiBack'); failMissionToTitle(); });
-  click('btnNextMission', () => { audio.sfx('ui'); openBrief(clamp(missionIdx + 1, 0, 11)); });
+  click('btnNextMission', () => { audio.sfx('ui'); openBrief(clamp(missionIdx + 1, 0, MISSIONS.length - 1)); });
   click('btnReplay', () => { audio.sfx('ui'); startMission(missionIdx, true); });
   click('btnResTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   $('btnSkipCut').addEventListener('click', (e) => { e.stopPropagation(); audio.init(); if (cs) { cs.chars = cs.full.length; cs.i = cs.lines.length - 1; csAdvance(); } });
@@ -1962,11 +2014,24 @@ function updateFlybys(dt) {
 }
 
 // ---------------- main loop ----------------
+// Exception isolation: one bad system (or one bad enemy) must never freeze the
+// loop or soft-lock the mission — log (throttled) and keep simulating.
+const _stepWarned = {};
+function safeStep(name, fn) {
+  try { fn(); } catch (err) {
+    const now = performance.now();
+    if (!_stepWarned[name] || now - _stepWarned[name] > 5000) { _stepWarned[name] = now; console.warn('[safeStep]', name, err); }
+  }
+}
+function finiteOrReset(v, fb) {
+  if (!Number.isFinite(v.x) || !Number.isFinite(v.y) || !Number.isFinite(v.z)) { v.copy(fb); return true; }
+  return false;
+}
 let lastT = performance.now();
 let menuAngle = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  let dt = Math.min(0.05, (now - lastT) / 1000);
+  let dt = clamp(finite((now - lastT) / 1000, 1 / 60), 0, 0.05); // clock hiccups / tab-switch: never negative or huge
   lastT = now;
   let timeScale = 1;
   if (hitStopT > 0) { hitStopT -= dt; timeScale = hitStopScale; if (hitStopT <= 0) hitStopScale = 1; }
@@ -2003,13 +2068,23 @@ function frame(now) {
     else {
       if (input.pressed.has('lock')) toggleLock();
       if (input.pressed.has('mute')) { const m = !audio.muted; audio.setMuted(m); toast(m ? '🔇 MUTED (M)' : '🔊 SOUND ON'); }
-      updateHero(gdt);
-      for (const e of [...enemies]) updateEnemy(e, gdt);
+      safeStep('hero', () => updateHero(gdt));
+      for (const e of [...enemies]) safeStep('enemy:' + e.kind, () => updateEnemy(e, gdt));
       for (let i = enemies.length - 1; i >= 0; i--) if (enemies[i].removeMe) removeEnemy(enemies[i]);
-      effects.update(gdt, onBoltMove);
-      updatePickups(gdt);
-      updatePendingBooms(gdt);
-      updatePhase(gdt);
+      // NaN watchdog: a poisoned transform can never strand the player/enemies
+      if (finiteOrReset(hero.pos, run.phaseStartPos)) {
+        hero.vel.set(0, 0, 0);
+        hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
+      }
+      if (!Number.isFinite(hero.vel.x) || !Number.isFinite(hero.vel.y) || !Number.isFinite(hero.vel.z)) hero.vel.set(0, 0, 0);
+      for (const e of enemies) {
+        if (!Number.isFinite(e.pos.x) || !Number.isFinite(e.pos.z)) e.pos.set(hero.pos.x + 5, e.pos.y, hero.pos.z + 5);
+        if (!Number.isFinite(e.vel.x) || !Number.isFinite(e.vel.z)) e.vel.set(0, 0, 0);
+      }
+      safeStep('effects', () => effects.update(gdt, onBoltMove));
+      safeStep('pickups', () => updatePickups(gdt));
+      safeStep('booms', () => updatePendingBooms(gdt));
+      safeStep('phase', () => updatePhase(gdt));
       if (run.comboT > 0) { run.comboT -= gdt; if (run.comboT <= 0) run.combo = 0; }
       updateCamera(gdt);
       updateLock(gdt);
