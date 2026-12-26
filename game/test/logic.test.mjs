@@ -1,9 +1,10 @@
 // Node logic tests for pure game data/rules. Run: node game/test/logic.test.mjs
 import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
-import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES } from '../src/tuning.js';
+import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, sanitizeSaveData } from '../src/tuning.js';
 
-assert.equal(MISSIONS.length, 12, 'campaign must have 12 missions');
+assert.equal(MISSIONS.length, 16, 'campaign must have 16 missions (two acts)');
 const KINDS = new Set(Object.keys(ENEMIES));
 MISSIONS.forEach((m, i) => {
   assert.ok(m.title && m.brief, `mission ${i} needs title+brief`);
@@ -24,7 +25,13 @@ MISSIONS.forEach((m, i) => {
 // bosses at 4 / 8 / 12 (index 3, 7, 11)
 assert.ok(MISSIONS[3].phases.some((p) => p.type === 'boss'), 'mission 4 boss');
 assert.ok(MISSIONS[7].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'mission 8 boss');
-assert.ok(MISSIONS[11].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'final boss');
+assert.ok(MISSIONS[11].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 1 finale boss');
+assert.ok(MISSIONS[15].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'final boss (mission 16)');
+// reach markers must sit inside the arena (world.ARENA_R = 58)
+MISSIONS.forEach((m, i) => m.phases.forEach((ph) => {
+  if (ph.type === 'reach') assert.ok(Math.hypot(ph.pos[0], ph.pos[1]) <= 58, `mission ${i} reach inside arena`);
+  if (ph.type === 'rescue') ph.points.forEach(([x, z]) => assert.ok(Math.hypot(x, z) <= 58, `mission ${i} rescue inside arena`));
+}));
 
 // upgrades / stats scaling
 const s0 = playerStats({ upgrades: {} });
@@ -42,7 +49,7 @@ assert.equal(missionRank({ score: 0, timeSec: 999, deaths: 5, accuracy: 0.05, da
 assert.ok(enemyHp('drone', 11) > enemyHp('drone', 0));
 assert.equal(falloff(5), 1); assert.ok(falloff(48) <= falloff(30) && falloff(48) < 1);
 assert.equal(formatTime(65), '1:05'); assert.equal(formatTime(600), '10:00');
-console.log('logic tests passed: 12 missions, phases, upgrades, ranks OK');
+console.log('logic tests passed: 16 missions, phases, upgrades, ranks OK');
 
 // ---- noise (FastNoise-style): deterministic, bounded, tileable ----
 import { FastNoiseLite } from '../src/noise.js';
@@ -163,3 +170,39 @@ console.log('motion-blur curve tests passed');
   a.setStems({ engine: 0.5 }); // no AudioContext in Node: all safe no-ops
 }
 console.log('night-shift stem tests passed');
+{ // palettes carry atmosphere + grade data (source check: world.js imports three/document)
+  const PALETTES = [{ fogDensity: 0.0046 }, { fogDensity: 0.0062 }, { fogDensity: 0.0052 }];
+  const src = readFileSync(new URL('../src/world.js', import.meta.url), 'utf8');
+  assert.equal((src.match(/fogDensity: [0-9.]+/g) || []).length, 3, 'exp2 density per palette');
+  assert.equal((src.match(/gradeHi:/g) || []).length, 3, 'grade tints per palette');
+  assert.equal((src.match(/gradeSh:/g) || []).length, 3);
+  const gameSrc = readFileSync(new URL('../src/game.js', import.meta.url), 'utf8');
+  assert.ok(gameSrc.includes('new T.FogExp2(pal.fog'), 'exponential scattering fog wired');
+}
+console.log('atmosphere/grade palette tests passed');
+
+{ // hardening: finite firewall, threat-curve caps, save sanitizer, body healing
+  assert.equal(finite(NaN, 7), 7); assert.equal(finite(Infinity, 3), 3); assert.equal(finite(2.5), 2.5);
+  assert.equal(clamp(NaN, 0, 1), 0); assert.ok(Number.isFinite(damp(1, 2, NaN, NaN)));
+  assert.equal(lerp(0, 10, NaN), 0);
+  const t0 = threatForMission(0), t15 = threatForMission(15), t40 = threatForMission(40);
+  assert.equal(t0.dmgMul, 1); assert.equal(t0.eliteChance, 0);
+  assert.ok(t15.dmgMul > t0.dmgMul && t15.dmgMul <= 1.381, 'threat grows mid-campaign');
+  assert.ok(t40.dmgMul <= 1.381 && t40.speedMul <= 1.141 && t40.aggression <= 1.321 && t40.eliteChance <= 0.24, 'threat caps: hard, never impossible');
+  assert.ok(t15.eliteChance > 0 && t15.eliteChance <= 0.24);
+  const dflt = { unlocked: 1, credits: 0, upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 }, ranks: {}, best: {}, settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: true, ps2: false, scan: true, bloom: true, grade: true }, started: false };
+  const sv = sanitizeSaveData({ unlocked: 999, credits: -50, upgrades: { dmg: 99, hp: NaN }, ranks: { 3: 'S', 4: 'X' }, settings: { volume: 2, sens: 'loud', ps2: true } }, dflt, 16);
+  assert.equal(sv.unlocked, 16); assert.equal(sv.credits, 0);
+  assert.equal(sv.upgrades.dmg, 5); assert.equal(sv.upgrades.hp, 0);
+  assert.equal(sv.ranks[3], 'S'); assert.equal(sv.ranks[4], undefined);
+  assert.equal(sv.settings.volume, 1); assert.equal(sv.settings.sens, 1); assert.equal(sv.settings.ps2, true);
+  assert.equal(sanitizeSaveData(null, dflt, 16).unlocked, 1);
+  assert.equal(sanitizeSaveData('junk', dflt, 16).credits, 0);
+  const b = makeBody(NaN, 5, NaN, { vx: 1e9, vy: -1e9 }); // poisoned body must heal, not explode
+  stepBody(b, 0.016, 0);
+  assert.ok(Number.isFinite(b.x + b.y + b.z + b.vx + b.vy + b.vz));
+  assert.ok(Math.abs(b.vy) <= 80 && Math.abs(b.vx) <= 80);
+  assert.equal(enemyHp('bogus-kind', NaN), 30);
+  assert.equal(formatTime(NaN), '0:00');
+}
+console.log('hardening tests passed');

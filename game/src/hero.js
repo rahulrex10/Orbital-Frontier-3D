@@ -7,8 +7,31 @@ import { clamp, lerp } from './tuning.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PoseBlender } from './animation.js';
 
+// Scratched-paint roughness texture: bright streaks = worn, rougher paint.
+let _scratchTex = null;
+function scratchTexture() {
+  if (_scratchTex) return _scratchTex;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#a8a8a8'; ctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 300; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, l = 4 + Math.random() * 28, a = Math.random() * Math.PI;
+    ctx.strokeStyle = `rgba(232,232,232,${0.10 + Math.random() * 0.22})`;
+    ctx.lineWidth = 0.7 + Math.random() * 1.1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); ctx.stroke();
+  }
+  for (let i = 0; i < 36; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, r = 8 + Math.random() * 26;
+    const gr = ctx.createRadialGradient(x, y, 1, x, y, r);
+    gr.addColorStop(0, 'rgba(220,220,220,0.16)'); gr.addColorStop(1, 'rgba(220,220,220,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  _scratchTex = new T.CanvasTexture(c);
+  _scratchTex.wrapS = _scratchTex.wrapT = T.RepeatWrapping;
+  return _scratchTex;
+}
 const paint = (c, rough = 0.42, metal = 0.15) =>
-  new T.MeshPhysicalMaterial({ color: c, roughness: rough, metalness: metal, clearcoat: 0.85, clearcoatRoughness: 0.32, flatShading: true });
+  new T.MeshPhysicalMaterial({ color: c, roughness: rough, roughnessMap: scratchTexture(), metalness: metal, clearcoat: 0.85, clearcoatRoughness: 0.32, flatShading: true });
 const matte = (c, rough = 0.85) =>
   new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0.05, flatShading: true });
 const glow = (c, e, ei = 2.2) =>

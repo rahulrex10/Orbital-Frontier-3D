@@ -9,10 +9,10 @@ const SQRT2 = Math.SQRT2;
 
 export class GridNav {
   constructor({ circles = [], boxes = [], bounds = 64, cell = 2 } = {}) {
-    this.circles = circles;     // live refs: {x,z,r,breakRef?}
-    this.boxes = boxes;         // live refs: {minX,maxX,minZ,maxZ}
-    this.bounds = bounds;
-    this.cell = cell;
+    this.circles = Array.isArray(circles) ? circles : []; // live refs: {x,z,r,breakRef?}
+    this.boxes = Array.isArray(boxes) ? boxes : [];       // live refs: {minX,maxX,minZ,maxZ}
+    this.bounds = Number.isFinite(bounds) && bounds > 4 ? bounds : 64;
+    this.cell = Number.isFinite(cell) && cell > 0.25 ? cell : 2;
     this.nx = Math.floor((bounds * 2) / cell) + 1;
     this.nz = this.nx;
     this._clearCache = null; // lazily built per-cell clearance (see walkable)
@@ -33,8 +33,10 @@ export class GridNav {
   // Signed distance (meters) from point to nearest obstacle surface:
   // positive = clear space, negative = inside an obstacle.
   clearance(x, z) {
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return -Infinity; // poisoned point: treat as blocked
     let m = Infinity;
     for (const c of this.circles) {
+      if (!c || !Number.isFinite(c.x) || !Number.isFinite(c.z) || !Number.isFinite(c.r)) continue;
       if (c.breakRef && !c.breakRef.alive) continue; // smashed props free the cell
       const d = Math.hypot(x - c.x, z - c.z) - c.r;
       if (d < m) m = d;
@@ -80,6 +82,7 @@ export class GridNav {
   }
 
   hasLineOfSight(ax, az, bx, bz, agentR) {
+    if (![ax, az, bx, bz].every(Number.isFinite)) return false;
     const dist = Math.hypot(bx - ax, bz - az);
     const steps = Math.max(1, Math.ceil(dist / 0.8));
     for (let s = 1; s < steps; s++) {
@@ -90,6 +93,8 @@ export class GridNav {
   }
 
   findPath(sx, sz, tx, tz, agentR = 0.6, maxExpand = 2600) {
+    if (![sx, sz, tx, tz].every(Number.isFinite)) return null; // caller falls back to direct steering
+    if (!Number.isFinite(agentR) || agentR < 0) agentR = 0.6;
     const { nx, nz } = this;
     let [si, sj] = this.worldToCell(sx, sz);
     let [ti, tj] = this.worldToCell(tx, tz);

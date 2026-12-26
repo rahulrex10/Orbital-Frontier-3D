@@ -15,7 +15,9 @@ then one discipline for the task at hand.
 |---|---|---|
 | Renderer, loop, resize, resolution budget | `threejs-scene-setup` | `performance-optimization` |
 | Materials, lights, shadows, IBL, tone mapping | `threejs-materials-lighting` | `shader-programming` |
-| GLB ships/districts, meshoptimizer packs, clip playback | `threejs-gltf-loading` | `create-game-assets` (upstream, not vendored) |
+| GLB ships/districts, meshoptimizer packs, clip playback | `threejs-gltf-loading` | `create-game-assets` |
+| Lookdev prompts: sky, atmosphere, volumetric light, grade | `game-visuals` | `shader-programming` / `threejs-materials-lighting` |
+| Shooter structure (aim/fire/heat, enemy roles) | `fps-shooter` | `game-ai` / `camera-systems` |
 | Third-person camera, collision push-in, shake hooks | `camera-systems` | `game-feel` |
 | Juice: hit-stop tiers, squash, knockback, trauma shake | `game-feel` | `camera-systems` |
 | Enemy steering/AI states | `game-ai` | `physics-tuning` |

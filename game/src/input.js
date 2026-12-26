@@ -1,4 +1,5 @@
 // Unified input: keyboard + pointer-lock mouse + gamepad + touch.
+const fin = (v, fb = 0) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
 // Game polls each frame: input.poll(dt) -> reads axes/flags -> input.postUpdate() clears edges.
 export class Input {
   constructor(canvas) {
@@ -36,7 +37,11 @@ export class Input {
       this.keys.delete(e.code);
       if (e.code === 'KeyF') this.heavyHeld = false;
     });
-    window.addEventListener('blur', () => { this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false; });
+    window.addEventListener('blur', () => {
+      this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
+      this._dragLook = false; this._stick.id = null; this._stick.x = 0; this._stick.y = 0;
+      this._touchBtns = {}; this.padFire = false; this.padAim = false; this.padHeavy = false; this.padJump = false;
+    });
   }
   _bindMouse() {
     document.addEventListener('pointerlockchange', () => {
@@ -44,12 +49,13 @@ export class Input {
       if (!this.locked) { this.fireHeld = false; this.aimHeld = false; }
     });
     window.addEventListener('mousemove', (e) => {
+      const mx = fin(e.movementX), my = fin(e.movementY); // some touch browsers report undefined
       if (this.locked) {
-        this.lookDX += e.movementX * 0.0022 * this.sensitivity;
-        this.lookDY += e.movementY * 0.0022 * this.sensitivity * (this.invertY ? -1 : 1);
+        this.lookDX += mx * 0.0022 * this.sensitivity;
+        this.lookDY += my * 0.0022 * this.sensitivity * (this.invertY ? -1 : 1);
       } else if (this._dragLook) {
-        this.lookDX += e.movementX * 0.0035 * this.sensitivity;
-        this.lookDY += e.movementY * 0.0035 * this.sensitivity * (this.invertY ? -1 : 1);
+        this.lookDX += mx * 0.0035 * this.sensitivity;
+        this.lookDY += my * 0.0035 * this.sensitivity * (this.invertY ? -1 : 1);
       }
     });
     this.canvas.addEventListener('mousedown', (e) => {
@@ -71,7 +77,8 @@ export class Input {
       const R = 52;
       const setKnob = (dx, dy) => { if (knob) knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; };
       base.addEventListener('pointerdown', (e) => {
-        this._stick.id = e.pointerId; base.setPointerCapture(e.pointerId);
+        this._stick.id = e.pointerId;
+        try { base.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone: move/up still tracked */ }
         const r = base.getBoundingClientRect();
         this._stick.cx = r.left + r.width / 2; this._stick.cy = r.top + r.height / 2;
         e.preventDefault();
@@ -86,6 +93,7 @@ export class Input {
       });
       const end = (e) => { if (this._stick.id === e.pointerId) { this._stick.id = null; this._stick.x = 0; this._stick.y = 0; setKnob(0, 0); } };
       base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end);
+      base.addEventListener('lostpointercapture', end);
     }
     // touch buttons (data-btn="fire|aim|jump|dash|melee|heavy|lock")
     document.querySelectorAll('[data-btn]').forEach((el) => {
@@ -107,6 +115,7 @@ export class Input {
       el.addEventListener('pointerup', up);
       el.addEventListener('pointercancel', up);
       el.addEventListener('pointerleave', up);
+      el.addEventListener('lostpointercapture', up);
     });
     // camera drag on canvas touches (right side handled naturally since buttons sit above)
     let lastT = null;
@@ -124,6 +133,7 @@ export class Input {
       }
     }, { passive: true });
     this.canvas.addEventListener('touchend', () => { lastT = null; });
+    this.canvas.addEventListener('touchcancel', () => { lastT = null; });
   }
   requestLock() {
     if (this.isTouch) return;
@@ -141,13 +151,13 @@ export class Input {
     if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) y -= 1;
     // (Q = lock-on, E = melee; camera rotation is mouse / right-stick / touch drag)
     // stick
-    const sx = this._stick.x, sy = -this._stick.y;
+    const sx = fin(this._stick.x), sy = -fin(this._stick.y);
     if (sx * sx + sy * sy > 0.01) { x = sx; y = sy; }
     // gamepad
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    const gp = pads && [...pads].find((p) => p && p.connected);
+    let gp = null;
+    try { const pads = navigator.getGamepads ? navigator.getGamepads() : []; gp = pads && [...pads].find((p) => p && p.connected); } catch (_) { gp = null; }
     if (gp) {
-      const dz = (v) => Math.abs(v) < 0.16 ? 0 : v;
+      const dz = (v) => { v = fin(v); return Math.abs(v) < 0.16 ? 0 : v; };
       const gx = dz(gp.axes[0] || 0), gy = dz(gp.axes[1] || 0);
       if (gx || gy) { x = gx; y = -gy; }
       this.lookDX += dz(gp.axes[2] || 0) * dt * 3.2 * this.sensitivity;

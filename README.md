@@ -2,7 +2,7 @@
 
 A PS2-era (2009-style) **third-person 3D action game**: you run, jump, jetpack and dash
 behind scout pilot **Verrin** across the Sunstone terraces, the Nocturne archive and the
-Lumen Sky crystal platforms — blaster in hand — through a **12-mission story campaign**
+Lumen Sky crystal platforms — blaster in hand — through a **16-mission story campaign** (two acts)
 with cutscenes, lock-on shooting, pulse-cannon strikes, boss Wardens, salvage credits
 and permanent upgrades. Think chunky low-poly 3D, over-the-shoulder aiming, radar,
 combo counters and letterboxed dialogue: that whole generation, rebuilt as a modern
@@ -137,6 +137,63 @@ Pure systems (noise/nav/physics/animation) have no three.js imports and are cove
 **Bonus (steering rigging):** the hero's torso roll and scarf lag are driven by actual yaw rate,
 and every enemy body **banks into turns** proportional to its turning speed — the rig follows the steering.
 
+## Atmosphere & filmic grade pass — jet + neon-city prompts, gap-filled
+
+Two community prompt lists (a flight/"Top Gun" set and a hard-surface neon-city set)
+were audited against what the game already shipped; only the genuine gaps were built,
+one at a time, each verified by tests/build/preview:
+
+| Prompt idea | Already shipped | New gap-fill in this pass |
+|---|---|---|
+| Procedural terrain, forests, real jet | Heightfield + instanced scatter; flybys from Blender GLBs | **Procedural fighter jet** (`buildFighter` in `world.js`: clearcoat hull, glass canopy, twin engines, swept wings) used for parked/flyby ships whenever no GLB template is present |
+| PBR rock/snow/paint | Noise-field PBR ground/asphalt; clearcoat hero paint | **Rock-detail texture** (strata + fBm grain) multiplied into terrain vertex colours; sharper **snowline** on a taller, jagged **peak ring** (up to ~155 m); hero/enemy paint gained a **scratched-paint roughness map** |
+| Atmospheric scattering | Gradient sky shader + linear fog | **Exponential `FogExp2` haze** per district, colour-matched to the sky horizon so distant peaks fade into the sky; Sunstone's sun lowered toward a physical ~26° sky |
+| Volumetric clouds to fly through | Raymarched cloud slab in the sky | **44 drifting valley cloud billboards + 5 mist sheets** over the hills at flyby altitude — you can dive through them |
+| GPU particles (missile smoke/sparks) | Pooled GPU particles, smoke, trail ribbon | Heavy bolts are now **missiles**: smoke puffs + ember/spark trails; normal bolts leave a faint tracer wake |
+| Motion blur + colour grading at speed | Speed-proportional afterimage blur, ACES tone mapping | **Filmic grade pass**: per-district split-tone, contrast, lifted blacks, vignette, animated grain, and **speed-scaled chromatic aberration** (toggleable in Settings, auto-off in PS2 mode) |
+| Soft shadows | PCF shadow map, ±44 m player-following frustum | **PCFSoftShadowMap** for softer contact edges |
+| Hard-surface city / wet reflections / bloom | Instancing, planar plaza reflections, HDR bloom, emissive windows | Covered previously — no duplicate work |
+
+Also vendored for this pass: the `game-visuals`, `create-game-assets` and
+`fps-shooter` skills from `awesome-gamedev-agent-skills` (see `.agents/skills/`).
+
+## Act II, difficulty ramp & hardening pass
+
+- **Longer campaign:** 4 new missions (13–16, "Blank Spots on the Chart" →
+  "The Last Blank Spot") continue the story past the Hollow Warden into the
+  Hollow Choir arc, mixing wave/reach/defend/rescue/boss phases — roughly a
+  third more playtime, with the finale boss rebalanced for maxed upgrades.
+- **Progressive toughness (`threatForMission` in `tuning.js`):** enemy damage
+  (+2.4%/mission), speed and fire-rate pressure grow with mission index but
+  are all **capped** (hard, never impossible). From mission 7, **elite**
+  variants (bigger, +70% HP, +35% damage, 1.5× rewards) roll into spawns;
+  bosses gain a second enrage below 25% HP. Skill mapping: `game-ai`
+  (perceive→decide→steer layering kept), `fps-shooter`, `game-feel`.
+- **Animated storyboards:** cutscenes are now film panels, not text cards —
+  each line gets a camera shot (orbit/dolly/crane/low-angle/drift by speaker),
+  the hero turns to face the lens, the dialogue box cuts in with a portrait
+  pop, progress pips track the scene, and lines **auto-play** (hold a beat,
+  then cut) with click/Enter/Skip still available. All animation is the live
+  3D scene — no pictures, and nothing blocks gameplay for long.
+- **Exception handling everywhere (`game-feel`/`physics-tuning`/`input-systems`
+  skills):** a `finite()` firewall in the pure math so NaN/Infinity from a
+  corrupt save, bad touch delta or div-by-zero collider can never poison game
+  state; `sanitizeSaveData` validates loaded saves per-field; debris bodies
+  heal poisoned state and cap velocity (CCD-lite, no tunnelling); nav returns
+  null/false on non-finite input so steering falls back instead of crashing;
+  touch/gamepad handlers guard pointer-capture/getGamepads failures and clear
+  held inputs on blur/cancel; the frame loop isolates each system and each
+  enemy with throttled `safeStep` logging plus a NaN-transform watchdog, so a
+  single fault can never freeze the loop or soft-lock a mission; lost WebGL
+  contexts surface a reload notice instead of a black screen.
+- **Race-condition guards:** a per-run generation token invalidates stale
+  timers (relay-restart, death screen, outro cutscene) whenever the mission
+  or phase restarts, so an old timer can never resurrect the wrong phase.
+  Colliders push dead-centre entities out deterministically (no NaN, no stuck).
+- **Environment:** seeded sky-shard ring (60 instanced floating rocks with
+  parallax beyond the fence) and 90 emissive crystal clusters in the district
+  horizon hue ring the arena — visual depth with zero collider/perf cost.
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
@@ -169,7 +226,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 - `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
-- `game/src/story.js` / `tuning.js` — the 12-mission campaign and pure game math (logic-tested).
+- `game/src/story.js` / `tuning.js` — the 16-mission campaign and pure game math (logic-tested).
 - `game/src/input.js` — keyboard/mouse, gamepad and touch through one poll API.
 - `tools/build-game.mjs` bundles everything with esbuild into `game/dist/`.
 
