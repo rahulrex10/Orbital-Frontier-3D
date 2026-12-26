@@ -265,3 +265,52 @@ button { font-family:inherit; cursor:pointer; }
   #btnPauseTouch { top:104px; }
 }
 @media (max-width: 1050px) { #bottomRight { display:none; } }
+
+/* Keep the live character and skyline clear of menu controls. */
+@media (orientation:landscape) {
+  #titleScreen {background:linear-gradient(90deg,#050817ef, #090f23bd 29%,transparent 62%);padding:6vh 0 4vh 6vw;align-items:flex-start;justify-content:center;gap:3vh}
+  .titleTop {text-align:left;padding:0}
+  .logo {font-size:min(12vh,8vw);margin:1vh 0}
+  .logoKicker {font-size:max(10px,1.65vh);letter-spacing:.27em}
+  .logoSub {font-size:3vh;letter-spacing:.29em}
+  .titleMeta {justify-content:flex-start;font-size:max(10px,1.72vh)}
+  .menuList {width:min(36vw,380px);margin:0;padding:0}
+  .menuList .menuBtn {padding:0 1.4vw;height:7.2vh;min-height:0;margin:0 0 .7vh;font-size:max(13px,2.38vh);border-radius:3px;transform:skewX(-5deg)}
+  .menuList .menuBtn small, .titleFoot {display:none}
+}
+@media (orientation:landscape) and (pointer:coarse) {
+ #touchBtns {bottom:6px;right:10px;transform:scale(.92);transform-origin:right bottom}
+ #stickBase {bottom:26px;left:24px;width:112px;height:112px}
+ #topLeft {left:15px;top:12px;max-width:46vw;transform-origin:left top;transform:scale(.82)}
+ #topRight {right:10px;top:10px;transform-origin:right top;transform:scale(.7)}
+ #bottomLeft {top:auto;bottom:12px;left:155px;transform:scale(.72);transform-origin:left bottom;width:260px}
+ #btnPauseTouch {right:110px;top:10px}
+ #radioBox {bottom:95px;max-width:39vw;padding:4px;pointer-events:none}
+ #radioPortrait {display:none}
+ #radioText {font-size:13px}
+ #radioName {font-size:10px}
+ .tbtn[data-btn=lock] {bottom:167px;right:161px}
+ .tbtn[data-btn=melee] {bottom:164px;right:99px}
+ .tbtn[data-btn=heavy] {bottom:38px;right:176px}
+ .tbtn.fire {bottom:36px}
+ .tbtn.dash {bottom:142px}
+ #banner {font-size:12px;pointer-events:none}
+ #bannerTitle {font-size:24px}
+ #bannerSub {font-size:13px}
+}
+#prompt:empty,#csPortrait,#csHint {display:none}
+#csBox {bottom:6.5vh;width:75vw;padding:1.8vh 2.3vw}
+#csText {min-height:0;font-size:clamp(15px,3.8vh,23px)}
+.csBar {height:6vh}
+#btnSkipCut {top:8vh;bottom:auto}
+#btnPauseTouch {right:157px}
+.inFlight #hud > :not(#btnPauseTouch),.inFlight .tbtn:not(.dash):not(.fire){display:none!important}
+#routeHUD {position:absolute;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #0c162f;letter-spacing:.1em;font-weight: bold}
+#routeCount,#routeMeter {position:absolute;left:3vw;top:4vh;font-size:clamp(16px,3.6vh,30px)}
+#routeMeter {top:9vh;color:#ffdc9e;font-size:clamp(12px,2.6vh,18px);white-space:pre}
+#routeGuide,#routeHUD small {position:absolute;left:50%;top:17vh;transform:translateX(-50%);font-size:clamp(15px,3vh,24px)}
+#routeHUD small {top:auto;bottom:3vh;max-width:55vw;text-align:center;font-size:clamp(10px,2vh,15px)}
+#shopScreen {background:linear-gradient(90deg,#141e40aa,#080e20aa 38%,#090d20f5 42%)}
+#shopGrid {width:59%;margin-left:auto;margin-right:0;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:6px 18px 24px}
+#benchTitle {position:absolute;bottom:12%;left:0;width:40%;text-align:center;text-transform:uppercase;color:#ffd684;font-size:clamp(16px,3.3vh,30px);letter-spacing:3px}
+@media(orientation:portrait){#shopGrid{width:100%}#benchTitle{display:none}}

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#070b1d">
+<link rel="icon" href="favicon.png">
 <title>Orbital Frontier 3D — Shattered Orbit</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +15,11 @@
   <div id="dmgVignette"></div>
   <div id="loading"><div class="loadInner"><div class="loadLogo">ORBITAL FRONTIER <span>3D</span></div><div class="loadBar"><i id="loadFill"></i></div><div id="loadText">ASSEMBLING THE FLEET…</div></div></div>
 
+  <div id="routeHUD" class="hidden">
+    <b id="routeCount"></b><span id="routeMeter"></span>
+    <strong id="routeGuide"></strong>
+    <small>STEER THROUGH THREE RINGS  ·  FIRE TO INTERCEPT  ·  DASH TO BOOST</small>
+  </div>
   <!-- ================= HUD ================= -->
   <div id="hud" class="hidden">
     <div id="topLeft">
@@ -71,7 +77,7 @@
       <button class="tbtn small" data-btn="melee">MELEE</button>
       <button class="tbtn small" data-btn="heavy">PULSE</button>
       <button class="tbtn aim" data-btn="aim">AIM</button>
-      <button class="tbtn" data-btn="jump">JUMP</button>
+      <button class="tbtn jump" data-btn="jump">JET</button>
       <button class="tbtn dash" data-btn="dash">DASH</button>
       <button class="tbtn fire" data-btn="fire">FIRE</button>
     </div>
@@ -90,14 +96,15 @@
   <!-- ================= title ================= -->
   <div id="titleScreen" class="screen hidden">
     <div class="titleTop">
-      <div class="logoKicker">A THIRD-PERSON ACTION CAMPAIGN · LOW-POLY 3D · EST. 2009 ENERGY</div>
+      <div class="logoKicker">THE HOLLOW GATE   /   ACT I + II</div>
       <h1 class="logo">ORBITAL<br>FRONTIER <span>3D</span></h1>
       <div class="logoSub">— SHATTERED ORBIT —</div>
-      <div class="titleMeta"><span id="titleProgress">MISSION 1 OF 12</span><span id="titleCredits">◈ 0 CREDITS</span></div>
+      <div class="titleMeta"><span id="titleProgress">MISSION 1 OF 18</span><span id="titleCredits">◈ 0 CREDITS</span></div>
     </div>
     <nav class="menuList">
       <button class="menuBtn primary" id="btnContinue"><b>▶</b><span id="continueLabel">NEW GAME</span><small>Start the campaign</small></button>
-      <button class="menuBtn" id="btnMissions"><b>◆</b>MISSION SELECT<small>12 operations · Sunstone / Nocturne / Lumen Sky</small></button>
+      <button class="menuBtn" id="btnCrossing"><b>✦</b>KESTREL FLIGHT<small>Run the outer corridor</small></button>
+      <button class="menuBtn" id="btnMissions"><b>◆</b>MISSION SELECT<small>18 operations · Sunstone / Nocturne / Lumen Sky</small></button>
       <button class="menuBtn" id="btnShop"><b>⬢</b>HANGAR UPGRADES<small>Spend salvage credits on Verrin's gear</small></button>
       <button class="menuBtn" id="btnSettings"><b>⚙</b>SETTINGS<small>Camera · sound · PS2 mode</small></button>
       <button class="menuBtn" id="btnHelp"><b>?</b>HOW TO PLAY<small>Controls for keyboard, gamepad &amp; touch</small></button>
@@ -127,7 +134,7 @@
   <div id="shopScreen" class="screen panelScreen hidden">
     <div class="panelHead"><h2>HANGAR — UPGRADES</h2><div class="shopRight"><span id="shopCredits">◈ 0</span><button class="backBtn" id="btnShopBack">◂ BACK</button></div></div>
     <p class="panelNote">Earn credits from KOs, smashed crates and mission ranks. Every upgrade is permanent.</p>
-    <div id="shopGrid"></div>
+    <div id="benchTitle"></div><div id="shopGrid"></div>
   </div>
 
   <!-- ================= settings ================= -->
@@ -154,7 +161,7 @@
     <div class="helpGrid">
       <div class="helpCol"><h4>KEYBOARD + MOUSE</h4>
         <div><b>W A S D</b> Move rel. to camera</div><div><b>MOUSE</b> Camera (click to lock)</div>
-        <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE ×2</b> Jump → jetpack boost</div>
+        <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE ×2</b> Jump · hold for jet flight</div>
         <div><b>SHIFT</b> Dash (invincible frames)</div><div><b>Q / TAB / MMB</b> Lock-on toggle</div>
         <div><b>E</b> Melee strike · <b>F hold/release</b> Pulse cannon</div>
         <div><b>ESC / P</b> Pause</div></div>

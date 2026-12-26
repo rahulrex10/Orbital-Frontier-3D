@@ -468,6 +468,23 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     group.add(moon); rotators.push({ obj: moon, axis: 'y', speed: 0.02 });
   }
 
+  if(T2.Citadel){
+    const palace=T2.Citadel.clone();
+    palace.position.set(16,33,-115);
+    palace.scale.setScalar(2.45);
+    group.add(palace);
+    const heart=new T.Group();
+    heart.position.set(0,10,-46);
+    heart.scale.setScalar(1.73);
+    for (const [i,key] of ['Heart','MeridianRing','PolarRing','EquatorRing'].entries()){
+      const part=T2[key].clone();
+      part.position.set(0,0,0);
+      part.rotation.set(i*.71,i*.43,Math.PI/2);
+      heart.add(part);
+      rotators.push({obj:part,axis:i===0?'z':i%2?'x':'y',speed:.24+i*.23});
+    }
+    group.add(heart);
+  }
   // ---------- ground (PBR trio) + wet plaza/road ----------
   const trimBase = track(trimSheetTexture());
   const gt = groundTextures(pal);
@@ -477,7 +494,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; group.add(ground);
   // True planar reflection: mirrored render target under a tinted wet overlay
   // (hero, gates and lanterns reflect in the plaza like a rain-slick mirror).
-  plazaMirror = new Reflector(new T.CircleGeometry(13, 36), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: 0x707a84 });
+  plazaMirror = new Reflector(new T.CircleGeometry(13, 36), { clipBias: 0.003, textureWidth: 512, textureHeight: 512, color: 0x707a84 });
   plazaMirror.rotation.x = -Math.PI / 2; plazaMirror.position.y = 0.155; group.add(plazaMirror);
   const plazaMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.ground).multiplyScalar(0.8), roughness: 0.14, metalness: 0.65, envMapIntensity: 1.3, transparent: true, opacity: 0.52 }));
   const plaza = new T.Mesh(track(new T.CircleGeometry(13, 36)), plazaMat);
@@ -831,7 +848,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
           vA = smoothstep(0.0, 2.5, p.y) * smoothstep(18.0, 12.0, p.y);
           vS = aSeed;
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          gl_PointSize = aSize * (150.0 / max(1.0, -mv.z));
+          gl_PointSize = min(7.0, aSize * (36.0 / max(1.0, -mv.z)));
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `uniform vec3 uColor; varying float vA; varying float vS;
@@ -958,7 +975,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     let bulbY = 3.7;
     if (T2.LanternPylon) {
       const p = T2.LanternPylon.clone(true);
-      p.position.set(x, 0, z); p.rotation.y = -a + Math.PI / 2; p.scale.setScalar(0.85);
+      p.position.set(x, 0, z); p.rotation.y = -a + Math.PI / 2; p.scale.setScalar(0.56);
       p.traverse((o) => { if (o.isMesh) o.castShadow = true; });
       group.add(p);
       bulbY = 3.4;

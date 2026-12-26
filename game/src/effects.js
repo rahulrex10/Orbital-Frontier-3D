@@ -26,11 +26,13 @@ export class Effects {
       vertexShader: `attribute vec3 aColor; attribute float aSize; attribute float aAlpha;
         varying vec3 vC; varying float vA;
         void main(){ vC=aColor; vA=aAlpha; vec4 mv=modelViewMatrix*vec4(position,1.0);
-        gl_PointSize=aSize*(240.0/max(1.0,-mv.z)); gl_Position=projectionMatrix*mv; }`,
+        gl_PointSize=min(18.0,aSize*(21.0/max(1.0,-mv.z))); gl_Position=projectionMatrix*mv; }`,
       fragmentShader: `varying vec3 vC; varying float vA;
         void main(){ vec2 uv=gl_PointCoord-0.5; float d=length(uv);
         float a=smoothstep(0.5,0.08,d)*vA; if(a<0.01) discard;
-        gl_FragColor=vec4(vC,a); #include <colorspace_fragment> }`,
+        gl_FragColor=vec4(vC,a);
+        #include <colorspace_fragment>
+        }`,
     });
     this.points = new T.Points(g, mat);
     this.points.frustumCulled = false;

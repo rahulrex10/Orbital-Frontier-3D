@@ -1,15 +1,12 @@
 # Orbital Frontier 3D · Shattered Orbit
 
-A PS2-era (2009-style) **third-person 3D action game**: you run, jump, jetpack and dash
-behind scout pilot **Verrin** across the Sunstone terraces, the Nocturne archive and the
-Lumen Sky crystal platforms — blaster in hand — through a **18-mission story campaign** (two acts)
-with cutscenes, lock-on shooting, pulse-cannon strikes, boss Wardens, salvage credits
-and permanent upgrades. Think chunky low-poly 3D, over-the-shoulder aiming, radar,
-combo counters and letterboxed dialogue: that whole generation, rebuilt as a modern
-web game with zero external assets (every mesh, sound and texture is generated in code
-or comes from this repo's own Blender models).
+Play as courier Verrin across 18 missions. Run, fly with a jetpack, fire the blaster or chain three melee hits. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
 
-![Orbital Frontier 3D title](docs/home.png) *(legacy flight-game screenshot; the new action game is in `game/`)*
+![Third-person Kestrel flight](docs/crossing.jpg)
+
+[Gameplay clip](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [31-model import guide](docs/MESHES.md) · [Dimensions and triangle counts](docs/manifest.json)
+
+The clip uses fixed 50 ms simulation frames recorded in Chromium. It is silent and does not measure device performance. The Android app packages the same Three.js game in a local WebView.
 
 ## Play it
 
@@ -37,12 +34,16 @@ settings) saves to `localStorage`.
 | Camera | Mouse (click game to lock); hold RMB-drag works too | Right stick | Drag right side |
 | Fire blaster | LMB | RT | FIRE |
 | Aim (shoulder cam) | RMB | LT | AIM (toggle) |
-| Jump / jetpack boost | Space, Space again mid-air | A | JUMP |
+| Jump / jetpack boost | Space, hold to fly | Hold A | Hold JET |
 | Dash (i-frames) | Shift | B | DASH |
 | Lock-on | Q / Tab / middle-click | LB | LOCK |
 | Melee strike | E | X | MELEE |
 | Pulse cannon | Hold F, release to fire | Hold Y | Hold PULSE |
 | Pause | Esc / P | Start | ❚❚ button |
+
+In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick. The ship advances automatically. Hold fire to intercept approaching craft. Dash spends boost energy and briefly shields the hull. Stay inside at least three rings and survive to the end. Close approaches to moons bend the route. The corridor uses softened gravity, drag and assisted steering at 120 Hz.
+
+![Verrin using the jetpack](docs/jet.jpg)
 
 Combat tips: lock-on glues the reticle and your shots home in; aim for glowing cores
 (walkers, brutes, bosses) for 2× damage; dash *through* enemy fire — you're
@@ -50,7 +51,7 @@ untouchable mid-dash; red barrels explode and chain; smash crates for credits.
 
 ## The campaign
 
-12 operations adapted from the original *Hollow Gate* story (`assets/story.json`):
+The first 12 operations are adapted from the original *Hollow Gate* story (`assets/story.json`):
 escape the observatory, escort Atlas, defend relays and shelters, rescue terrace
 crews, and face the Relay Warden, Gate Sentinel, Cael's Warden Prime and finally the
 **Hollow Warden**. Each mission has an intro/outro cutscene, multi-objective phases
@@ -95,7 +96,7 @@ npm run build:game   # bundle picks up frontier-v2.glb automatically
 
 The game prefers these Blender models for parked ships, gates, trees, pylons and skyline
 towers (plus RiftShip/VXShip ambient flybys), and falls back to built-in procedural
-equivalents when the GLB hasn't been generated yet — so the game is identical either way.
+equivalents when the GLB hasn't been generated yet — regenerate the GLB to see the authored designs.
 
 ## Studio-stack upgrade — the 10-repo playbook, web edition
 
@@ -112,7 +113,7 @@ same algorithms, no Godot/C++ binaries vendored into the bundle:
 | Voxel Tools — destructible world | crates/barrels/enemies **crumble into physics voxel chunks** (3×3×3 grids on rigid bodies, bounce/settle/sleep); smashed crates also free their nav cells |
 | Material Maker — procedural PBR | ground color/height/roughness now generated from **tileable seeded noise fields** (coherent shading, wet puddles where the wetness field is low) → Sobel normals, seamless at repeat |
 | Recast Navigation — NPC pathfinding | `game/src/nav.js`: clearance-grid **A\*** with corner-cut prevention + line-of-sight string pulling; walkers/brutes/boss steer along paths around cover (replans as the hero moves) |
-| ozz-animation — blended animation | `game/src/animation.js` PoseBlender: idle/run/air layers crossfade at different rates + attack envelope, driving the hero rig |
+| ozz-animation — blended animation | `game/src/animation.js` PoseBlender: idle/run/air layers crossfade at different rates + attack envelope, used by the legacy procedural rig. The current pilot uses damped joint transforms in `wayfinder.js` |
 | meshoptimizer — mesh compression | `npm run optimize:glb` (tools/optimize-glb.mjs) compresses `web/frontier.glb` 3.4 MB → **846 KB** (`frontier-opt.glb`, quantization + EXT_meshopt_compression); loader uses three's MeshoptDecoder |
 | FastNoise Lite — procedural noise | `game/src/noise.js`: seeded gradient noise (fbm/ridged) for terrain + tileable value-noise fBm for textures — deterministic worlds on every device |
 
@@ -257,8 +258,8 @@ network) that now serves the new game from `game/dist`.
 - **Locally:** `npm run build:game`, then with JDK 17 + Android SDK 35:
   `cd mobile && ./gradlew assembleDebug` → `mobile/app/build/outputs/apk/debug/app-debug.apk`.
 
-Touch controls (stick, camera drag, FIRE/AIM/JUMP/DASH/MELEE/PULSE/LOCK) appear
-automatically on touch devices. The APK bundles the whole game (~4 MB) — no downloads.
+Touch controls (stick, camera drag, FIRE/AIM/JET/DASH/MELEE/PULSE/LOCK) appear
+automatically on touch devices. The APK bundles the whole game (about 7 MB in the 0.4 debug build) — no downloads.
 
 ## Settings worth knowing
 
@@ -274,7 +275,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 ## How it's built
 
 - `game/src/game.js` — renderer, third-person camera, combat, enemy AI, missions, HUD, menus, saves.
-- `game/src/hero.js`, `game/src/enemies.js` — articulated low-poly models with procedural animation (run cycles, jetpack, melee swings, boss telegraphs…).
+- `game/src/wayfinder.js`, `game/src/enemies.js` — articulated models with procedural animation (run cycles, jetpack, melee swings, boss telegraphs…).
 - `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
@@ -282,8 +283,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 - `game/src/input.js` — keyboard/mouse, gamepad and touch through one poll API.
 - `tools/build-game.mjs` bundles everything with esbuild into `game/dist/`.
 
-Performance: object pooling everywhere (bolts, particles, damage numbers), one
-shadow-casting light, capped pixel ratio — comfortably 60 fps on modest hardware.
+Touch devices default to a lower pixel density cap, with bloom, sun shadows and plaza reflections off. Use the settings menu to switch on bloom or sun shadows. Actual frame rate depends on GPU and WebView support.
 
 ## Legacy: the original flight prototype
 

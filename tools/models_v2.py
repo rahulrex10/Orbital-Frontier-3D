@@ -85,7 +85,7 @@ def finish(o, material, root, bevel=.03):
     if bevel:
         mod = o.modifiers.new('Edge soft', 'BEVEL')
         mod.width = bevel
-        mod.segments = 1
+        mod.segments = 3
         o.modifiers.new('Plate normals', 'WEIGHTED_NORMAL')
     ORIGINALS.append(o)
     return o
@@ -133,6 +133,13 @@ def build_vx_ship(root):
     box(root, (.4, 0, 1.52), (1.9, .78, .14), hero_orange, bevel=.05)          # spine stripe
     ball(root, (.75, 0, 1.5), (.95, .48, .42), cockpit)                        # canopy
     for sd in (-1, 1):
+        for j in range(4):
+            box(root, (-1.72 + j*.24, sd*1.12, 1.21), (.115,.42,.09), hero_navy, rot=(0,0,-sd*.26))
+        box(root, (-1.25, sd*2.62, 1.18), (1.85,.22,.74), hero_navy, rot=(sd*.62,.39,-sd*.29))
+        for j in range(3):
+            cyl(root, (-2.02-j*.17, sd*.78, 1.05), .366,.366,.065, gate_gold, rot=(0,m.pi/2,0),verts=24)
+        cyl(root, (.18,sd*2.78,1.02),.19,.075,2.7,hero_navy,rot=(0,m.pi/2,0),verts=16)
+        cyl(root, (1.56,sd*2.78,1.02),.066,.048,.14,engine_glow,rot=(0,m.pi/2,0))
         wing = box(root, (-.7, sd * 1.75, .95), (2.3, 2.5, .16), ivory, rot=(0, 0, sd * -.28), bevel=.06)
         box(root, (-1.55, sd * 2.95, .95), (.85, .5, .2), hero_orange, rot=(0, 0, sd * -.28), bevel=.05)
         eng = cyl(root, (-1.9, sd * .78, 1.05), .34, .3, 1.35, hero_navy, rot=(0, m.pi / 2, 0), verts=14)
@@ -249,11 +256,17 @@ for name, fn, loc in builders:
     b.context.view_layer.update()
     print(name, 'children:', len(root.children), flush=True)
 
+# Preserve the editable parts. Bake modifiers and batch by model for the mobile export.
 b.ops.wm.save_as_mainfile(filepath=os.path.abspath('blender/FrontierV2.blend'), compress=True)
-b.ops.object.select_all(action='DESELECT')
-for r in models:
-    r.select_set(True)
+for root in models:
+    b.ops.object.select_all(action='DESELECT')
+    parts=list(root.children)
+    assert parts, root.name
+    for obj in parts:
+        obj.select_set(True)
+    b.context.view_layer.objects.active=parts[0]
+    b.ops.object.convert(target='MESH')
+    b.ops.object.join()
+    b.context.object.name=root.name+'Hull'
 b.ops.export_scene.gltf(filepath=os.path.abspath('web/frontier-v2.glb'),
-                        export_format='GLB', use_selection=True,
-                        export_yup=True, export_apply=False)
-print('Wrote web/frontier-v2.glb and blender/FrontierV2.blend', flush=True)
+                        export_format='GLB', export_yup=True, export_animations=False)

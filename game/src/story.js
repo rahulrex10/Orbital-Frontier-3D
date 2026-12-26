@@ -25,6 +25,7 @@ export const MISSIONS = [
     phases: [
       { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['drone', 3], ['drone', 3]] },
       { type: 'reach', pos: [0, -38], text: 'Reach extraction at the north gate', marker: 'Extraction' },
+      { type: 'crossing', text:'Fly the Kestrel out through three rings' },
     ],
   },
   {
@@ -173,6 +174,7 @@ export const MISSIONS = [
     ],
     phases: [
       { type: 'wave', text: 'Clear the observatory approach', groups: [['drone', 6], ['drone', 4], ['walker', 2]] },
+      { type: 'crossing', text:'Chart a passage around the moons' },
       { type: 'reach', pos: [0, -42], text: 'Reach the crystal observatory', marker: 'Observatory' },
       { type: 'wave', text: 'Incoming — hold the approach', groups: [['drone', 6], ['turret', 2]] },
     ],

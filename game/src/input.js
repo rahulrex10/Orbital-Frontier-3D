@@ -164,8 +164,8 @@ export class Input {
       this.lookDY += dz(gp.axes[3] || 0) * dt * 2.4 * this.sensitivity * (this.invertY ? -1 : 1);
       const B = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
       const edge = (i, name) => { if (B(i) && !this.padPrev[i]) this.pressed.add(name); this.padPrev[i] = B(i); };
-      edge(0, 'jump'); edge(2, 'dash'); edge(1, 'melee'); edge(3, 'heavytap'); edge(4, 'lock'); edge(9, 'pause');
-      this.padFire = B(7); this.padAim = B(6); this.padHeavy = B(5); this.padJump = B(0);
+      edge(0, 'jump'); edge(1, 'dash'); edge(2, 'melee'); edge(4, 'lock'); edge(9, 'pause');
+      this.padFire = B(7); this.padAim = B(6); this.padHeavy = B(3); this.padJump = B(0);
     }
     const len = Math.hypot(x, y);
     if (len > 1) { x /= len; y /= len; }

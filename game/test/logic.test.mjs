@@ -12,7 +12,7 @@ MISSIONS.forEach((m, i) => {
   assert.ok(Array.isArray(m.phases) && m.phases.length >= 2, `mission ${i} phases`);
   assert.ok(Array.isArray(m.intro) && m.intro.length >= 3, `mission ${i} intro lines`);
   for (const ph of m.phases) {
-    assert.ok(['wave', 'reach', 'defend', 'rescue', 'boss'].includes(ph.type), `mission ${i} phase type ${ph.type}`);
+    assert.ok(['wave', 'reach', 'defend', 'rescue', 'boss', 'crossing'].includes(ph.type), `mission ${i} phase type ${ph.type}`);
     if (ph.groups) for (const [kind, count] of ph.groups) {
       assert.ok(KINDS.has(kind), `mission ${i} spawn kind ${kind}`);
       assert.ok(Number.isInteger(count) && count >= 1 && count <= 8, `mission ${i} group size`);
@@ -229,3 +229,34 @@ console.log('atmosphere/grade palette tests passed');
   assert.ok(ENEMIES.siege.hp > ENEMIES.walker.hp && ENEMIES.siege.speed < ENEMIES.walker.speed, 'siege: tanky, slow');
 }
 console.log('hardening tests passed');
+
+// Exercise the same fixed-step flight model used by the browser and WebView.
+import { Crossing } from '../src/crossing.js';
+for (const route of [0,8]) {
+  assert.ok(MISSIONS[route].phases.some(p=>p.type==='crossing'));
+  for (const fps of [30,60,120]) {
+    const flight=new Crossing(route);
+    for (let i=0;i<25*fps&&!flight.done;i++){
+      const gate=flight.gates.find(g=>g.s>flight.s)||flight.gates.at(-1);
+      const x=Math.tanh(gate.x-flight.x-.2*flight.vx);
+      const y=Math.tanh(gate.y-flight.y-.2*flight.vy);
+      flight.advance(1/fps,x,y,true,false);
+    }
+    assert.equal(flight.captured,9);
+    assert.equal(flight.kills,8);
+    assert.ok(flight.won&&flight.hull>0);
+  }
+}
+const boosted=new Crossing();
+boosted.advance(.05,0,0,false,true);
+assert.ok(boosted.speed>24 && boosted.cells<75);
+const before=boosted.hull;
+boosted.damage(15);
+assert.equal(boosted.hull,before);
+boosted.advance(.8,0,0,false,false);
+boosted.damage(15);
+assert.equal(boosted.hull,before-15);
+const missed=new Crossing();
+for(let i=0;i<600&&!missed.done;i++)missed.advance(.05,1,1,false,false);
+assert.ok(missed.done&&!missed.won);
+console.log('Kestrel flight tests passed');

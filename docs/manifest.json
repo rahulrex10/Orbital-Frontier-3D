@@ -1,0 +1,312 @@
+{
+  "Kestrel": {
+    "source": "foundry",
+    "file": "Kestrel.glb",
+    "sizeXYZ_m": [
+      5.9808,
+      1.271,
+      6.64
+    ],
+    "triangles": 9848
+  },
+  "Firewing": {
+    "source": "foundry",
+    "file": "Firewing.glb",
+    "sizeXYZ_m": [
+      5.9808,
+      1.8313,
+      6.64
+    ],
+    "triangles": 11008
+  },
+  "Nightjar": {
+    "source": "foundry",
+    "file": "Nightjar.glb",
+    "sizeXYZ_m": [
+      5.9808,
+      1.8313,
+      6.64
+    ],
+    "triangles": 11008
+  },
+  "Freighter": {
+    "source": "foundry",
+    "file": "Freighter.glb",
+    "sizeXYZ_m": [
+      8.8996,
+      2.608,
+      3.78
+    ],
+    "triangles": 22172
+  },
+  "Bulwark": {
+    "source": "foundry",
+    "file": "Bulwark.glb",
+    "sizeXYZ_m": [
+      7.1596,
+      2.83,
+      3.78
+    ],
+    "triangles": 15788
+  },
+  "Dreadnought": {
+    "source": "foundry",
+    "file": "Dreadnought.glb",
+    "sizeXYZ_m": [
+      13.6296,
+      3.3514,
+      5.46
+    ],
+    "triangles": 16804
+  },
+  "Shuttle": {
+    "source": "foundry",
+    "file": "Shuttle.glb",
+    "sizeXYZ_m": [
+      5.8996,
+      2.5695,
+      3.78
+    ],
+    "triangles": 14396
+  },
+  "Wisp": {
+    "source": "foundry",
+    "file": "Wisp.glb",
+    "sizeXYZ_m": [
+      1.484,
+      0.7891,
+      0.9979
+    ],
+    "triangles": 1396
+  },
+  "Heart": {
+    "source": "foundry",
+    "file": "Heart.glb",
+    "sizeXYZ_m": [
+      5.4,
+      1.9936,
+      2.1
+    ],
+    "triangles": 1940
+  },
+  "MeridianRing": {
+    "source": "foundry",
+    "file": "MeridianRing.glb",
+    "sizeXYZ_m": [
+      0.386,
+      4.6024,
+      4.6024
+    ],
+    "triangles": 19008
+  },
+  "EquatorRing": {
+    "source": "foundry",
+    "file": "EquatorRing.glb",
+    "sizeXYZ_m": [
+      7.4389,
+      3.1015,
+      7.4389
+    ],
+    "triangles": 19008
+  },
+  "PolarRing": {
+    "source": "foundry",
+    "file": "PolarRing.glb",
+    "sizeXYZ_m": [
+      6.4663,
+      3.5674,
+      5.793
+    ],
+    "triangles": 19008
+  },
+  "FinKit": {
+    "source": "foundry",
+    "file": "FinKit.glb",
+    "sizeXYZ_m": [
+      1.68,
+      0.301,
+      1.8392
+    ],
+    "triangles": 624
+  },
+  "Plating": {
+    "source": "foundry",
+    "file": "Plating.glb",
+    "sizeXYZ_m": [
+      1.68,
+      0.301,
+      1.8392
+    ],
+    "triangles": 624
+  },
+  "Railguns": {
+    "source": "foundry",
+    "file": "Railguns.glb",
+    "sizeXYZ_m": [
+      2.42,
+      0.52,
+      1.54
+    ],
+    "triangles": 904
+  },
+  "TwinBoost": {
+    "source": "foundry",
+    "file": "TwinBoost.glb",
+    "sizeXYZ_m": [
+      1.3273,
+      1.02,
+      2.26
+    ],
+    "triangles": 9432
+  },
+  "MissileRack": {
+    "source": "foundry",
+    "file": "MissileRack.glb",
+    "sizeXYZ_m": [
+      1.5085,
+      0.708,
+      1.188
+    ],
+    "triangles": 1888
+  },
+  "FluxCell": {
+    "source": "foundry",
+    "file": "FluxCell.glb",
+    "sizeXYZ_m": [
+      1.7697,
+      1.36,
+      1.36
+    ],
+    "triangles": 4716
+  },
+  "Verrin": {
+    "source": "wayfinder",
+    "file": "Verrin.glb",
+    "sizeXYZ_m": [
+      0.9509,
+      2.0225,
+      1.406
+    ],
+    "triangles": 64208
+  },
+  "Citadel": {
+    "source": "wayfinder",
+    "file": "Citadel.glb",
+    "sizeXYZ_m": [
+      53.3673,
+      28.4,
+      7.9975
+    ],
+    "triangles": 33904
+  },
+  "Jora": {
+    "source": "wayfinder",
+    "file": "Jora.glb",
+    "sizeXYZ_m": [
+      0.973,
+      1.98,
+      0.5767
+    ],
+    "triangles": 20714
+  },
+  "Cael": {
+    "source": "wayfinder",
+    "file": "Cael.glb",
+    "sizeXYZ_m": [
+      1.0059,
+      1.9405,
+      0.4535
+    ],
+    "triangles": 21144
+  },
+  "Lira": {
+    "source": "wayfinder",
+    "file": "Lira.glb",
+    "sizeXYZ_m": [
+      0.8754,
+      1.9075,
+      0.4535
+    ],
+    "triangles": 20666
+  },
+  "Astronomer": {
+    "source": "wayfinder",
+    "file": "Astronomer.glb",
+    "sizeXYZ_m": [
+      0.973,
+      1.8855,
+      0.5717
+    ],
+    "triangles": 15852
+  },
+  "Taro": {
+    "source": "wayfinder",
+    "file": "Taro.glb",
+    "sizeXYZ_m": [
+      1.0059,
+      1.9605,
+      0.4657
+    ],
+    "triangles": 20166
+  },
+  "VXShip": {
+    "source": "frontier-v2",
+    "file": "VXShip.glb",
+    "sizeXYZ_m": [
+      5.325,
+      1.9159,
+      6.5888
+    ],
+    "triangles": 8192
+  },
+  "RiftShip": {
+    "source": "frontier-v2",
+    "file": "RiftShip.glb",
+    "sizeXYZ_m": [
+      4.93,
+      1.7657,
+      6.7429
+    ],
+    "triangles": 2144
+  },
+  "OrbitalGate": {
+    "source": "frontier-v2",
+    "file": "OrbitalGate.glb",
+    "sizeXYZ_m": [
+      9.1446,
+      8.46,
+      2.38
+    ],
+    "triangles": 5688
+  },
+  "BlossomTree": {
+    "source": "frontier-v2",
+    "file": "BlossomTree.glb",
+    "sizeXYZ_m": [
+      5.3893,
+      6.4602,
+      4.4897
+    ],
+    "triangles": 1400
+  },
+  "LanternPylon": {
+    "source": "frontier-v2",
+    "file": "LanternPylon.glb",
+    "sizeXYZ_m": [
+      1.4109,
+      5.02,
+      1.4743
+    ],
+    "triangles": 2716
+  },
+  "SkyTower": {
+    "source": "frontier-v2",
+    "file": "SkyTower.glb",
+    "sizeXYZ_m": [
+      9.1568,
+      17.1,
+      9.1568
+    ],
+    "triangles": 2380
+  }
+}

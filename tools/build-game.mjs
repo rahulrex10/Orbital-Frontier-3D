@@ -31,3 +31,7 @@ else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
 const glb2 = join(root, 'web', 'frontier-v2.glb');
 if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
 console.log('game/dist ready:', out);
+for (const name of ['wayfinder.glb','foundry.glb','THREE-LICENSE.txt','favicon.png']) {
+  copyFileSync(join(root,'web',name),join(out,name));
+}
+copyFileSync(join(root,'assets','OFL.txt'),join(out,'OFL.txt'));
