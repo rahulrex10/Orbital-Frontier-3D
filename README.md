@@ -4,6 +4,8 @@ A landscape flight game built around coasting past a moving moon. Explore three 
 
 ![Orbital Frontier main menu](docs/home.png)
 
+[Watch Orbit Practice](docs/orbit.mp4) · 7.4 seconds of gameplay, captured at a fixed 15 frames per second. The pilot coasts past the moon, steers, boosts and brakes. This clip shows simulation time and does not benchmark device performance.
+
 ## Play locally
 
 Use Flutter 3.32.8 with Dart 3.8, Node.js 22 or newer, npm and Python 3. From the repository root run
