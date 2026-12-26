@@ -1,10 +1,20 @@
 {
-  "name":"orbital-frontier-3d","version":"0.2.0","private":true,"type":"module",
-  "scripts":{
-    "scene":"esbuild scene/renderer.js --bundle --minify --outfile=web/engine.js",
-    "build":"npm run scene && flutter build web --no-web-resources-cdn --release --pwa-strategy=none",
-    "test":"flutter test"
+  "name": "orbital-frontier-3d",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scene": "esbuild scene/renderer.js --bundle --minify --outfile=web/engine.js",
+    "build": "npm run scene && flutter build web --no-web-resources-cdn --release --pwa-strategy=none",
+    "test": "flutter test",
+    "build:game": "node tools/build-game.mjs",
+    "serve:game": "node tools/build-game.mjs && python3 tools/play-game.py",
+    "test:game": "node game/test/logic.test.mjs"
   },
-  "dependencies":{"three":"0.180.0"},
-  "devDependencies":{"esbuild":"0.25.10"}
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
 }

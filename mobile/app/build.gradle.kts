@@ -9,20 +9,20 @@ android {
         applicationId = "io.orbital.frontier"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    sourceSets["main"].assets.srcDir("../../build/web")
+    sourceSets["main"].assets.srcDir("../../game/dist")
 }
 tasks.named("preBuild") {
     doFirst {
-        check(file("../../build/web/frontier.glb").isFile && file("../../build/web/main.dart.js").isFile) {
-            "Build the Flutter web bundle with npm run build first"
+        check(file("../../game/dist/frontier.glb").isFile && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
+            "Build the game bundle with npm run build:game first"
         }
     }
 }
