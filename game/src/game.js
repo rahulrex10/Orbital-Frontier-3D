@@ -346,7 +346,7 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   const coreR = e.kind === 'drone' ? 0.55 : e.kind === 'walker' ? 0.7 : e.kind === 'turret' ? 0.45 : e.kind === 'boss' ? 1.25 : 1.0;
   if (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR)) { dmg *= 2; crit = true; }
   if (e.state === 'stunned') dmg *= 1.5;
-  if (e.shieldT > 0) { dmg *= 0.3; if (hitPos) effects.sparks(hitPos, null, 10); } // Magnetar polarity shield
+  if (e.shieldT > 0) { dmg *= 0.3; if (hitPos) effects.sparks(hitPos, null, 10); } // Skyshackle polarity shield
   if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
   if (opts.heavy) triggerHitStop(0.09, 0.08);   // heavy thump: large tier
   e.hp -= dmg;
@@ -610,8 +610,8 @@ function startPhase(idx) {
     const gx = clamp(hero.pos.x * -0.4, -12, 12), gz = -26;
     const boss = spawnEnemy(ph.kind, gx === 0 ? 0 : gx, gz);
     run.bossRef = boss; run.bossBarks.clear();
-    boss.magnetar = !!ph.magnetar; // M-9, THE MAGNETAR: magnetic robo-boss (mission 17 finale)
-    if (boss.magnetar) {
+    boss.skyshackle = !!ph.skyshackle; // S-9 Vayan, the Skyshackle: masked machine-priest boss (mission 17, not the finale)
+    if (boss.skyshackle) {
       boss.magCd = 4; boss.model.group.scale.setScalar(1.18);
       const gear = new T.Group();
       const ringM = new T.MeshStandardMaterial({ color: 0x2a3542, emissive: 0x35c8ff, emissiveIntensity: 1.6, metalness: 0.85, roughness: 0.3 });
@@ -628,7 +628,7 @@ function startPhase(idx) {
     show($('bossWrap'), true);
     banner(ph.name, ph.text, 2600);
     audio.sfx('boss');
-    radio('LIRA / RADIO', ph.magnetar ? 'Magnetic signature — a machine that OWNS metal! Its shield eats shots, and the pull drags you in. DASH to break free!' : 'Warden-class signature! Core is the weak point — keep moving!', 3.4);
+    radio('LIRA / RADIO', ph.skyshackle ? 'Magnetic signature — a machine that OWNS metal! Its shield eats shots, and the pull drags you in. DASH to break free!' : 'Warden-class signature! Core is the weak point — keep moving!', 3.4);
   }
   hero.grounded = true;
 }
@@ -786,7 +786,7 @@ function missionComplete() {
   state = 'results';
   // fanfare bursts
   for (let i = 0; i < 5; i++) pendingBooms.push({ t: i * 0.18, x: hero.pos.x + (Math.random() - 0.5) * 8, y: hero.pos.y + 2 + Math.random() * 3, z: hero.pos.z + (Math.random() - 0.5) * 8, scale: 0.9, firework: true });
-  $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — THE CHOIR SINGS, THE SKY HOLDS ★' : 'MISSION COMPLETE';
+  $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — EVERY ROAD OPEN ★' : 'MISSION COMPLETE';
   $('resTitleText').textContent = 'Mission ' + (missionIdx + 1) + ' — ' + m.title;
   $('resRank').textContent = rank;
   $('resStats').innerHTML =
@@ -1408,7 +1408,7 @@ function updateEnemy(e, dt) {
       if (Math.random() < dt * 24) effects.spawnParticle(e.pos.x + (Math.random() - 0.5) * 3.4, e.pos.y + e.centerY + (Math.random() - 0.5) * 2.5, e.pos.z + (Math.random() - 0.5) * 3.4, 0, 0.4, 0, 0.5, 4, 0x66ccff, 0, 1);
       if (e.shieldT <= 0) { e.shieldT = 0; effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 4, 0x66ccff); }
     }
-    if (e.magnetar) {
+    if (e.skyshackle) {
       if (e.magRings) { e.magRings.rotation.x += dt * 0.9; e.magRings.rotation.y += dt * 1.35; }
       e.skyCd = (e.skyCd ?? 11) - dt / threatNow.aggression;
       if (e.skyCd <= 0) {
@@ -1474,7 +1474,7 @@ function updateEnemy(e, dt) {
       if (dh > 4.4) { const nd = navSteerDir(e, hero.pos.x, hero.pos.z, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; } speedNow = e.speed * enrageMul; }
       faceToward(e, hero.pos.x, hero.pos.z, dt, 3.2);
       e.attack = 'idle'; e.attackT = -1;
-      if (e.magnetar) {
+      if (e.skyshackle) {
         e.magCd = (e.magCd ?? 5) - dt / threatNow.aggression;
         if (e.magCd <= 0 && hero.deadT < 0) {
           e.magFlip = !e.magFlip;
@@ -1527,7 +1527,7 @@ function updateEnemy(e, dt) {
       if (e.attackT >= 0.7 && !e.shootDone) {
         e.shootDone = true;
         _v2.set(hero.pos.x, hero.pos.y + 1.2, hero.pos.z);
-        enemyFireBolt(e, _v2, { dmg: 15 * e.dmgMul, speed: 32, spread: e.magnetar ? 0.09 : (e.enraged ? 0.05 : 0.02), count: e.magnetar ? 5 : 3 });
+        enemyFireBolt(e, _v2, { dmg: 15 * e.dmgMul, speed: 32, spread: e.skyshackle ? 0.09 : (e.enraged ? 0.05 : 0.02), count: e.skyshackle ? 5 : 3 });
         // side bolts handled by spread approx
         audio.sfx('heavyFire', { v: 0.5 });
       }

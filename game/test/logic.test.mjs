@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
 import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, variantFor, sanitizeSaveData } from '../src/tuning.js';
 
-assert.equal(MISSIONS.length, 17, 'campaign must have 17 missions (two acts + incursion finale)');
+assert.equal(MISSIONS.length, 18, 'campaign must have 18 missions (canonical 12 + Act II + incursion + finale)');
 const KINDS = new Set(Object.keys(ENEMIES));
 MISSIONS.forEach((m, i) => {
   assert.ok(m.title && m.brief, `mission ${i} needs title+brief`);
@@ -27,7 +27,9 @@ assert.ok(MISSIONS[3].phases.some((p) => p.type === 'boss'), 'mission 4 boss');
 assert.ok(MISSIONS[7].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'mission 8 boss');
 assert.ok(MISSIONS[11].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 1 finale boss');
 assert.ok(MISSIONS[15].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 2 boss: the Hollow Choir (mission 16)');
-assert.ok(MISSIONS[16].phases.some((p) => p.type === 'boss' && p.kind === 'boss' && p.magnetar), 'final boss: M-9 THE MAGNETAR (mission 17)');
+assert.ok(MISSIONS[16].phases.some((p) => p.type === 'boss' && p.kind === 'boss' && p.skyshackle), 'mission 17 boss: S-9 VAYAN, THE SKYSHACKLE (not the finale)');
+assert.ok(MISSIONS[17].phases.some((p) => p.type === 'boss' && p.kind === 'boss' && p.name === 'THE HOLLOW WARDEN'), 'true final boss: the Hollow Warden (mission 18)');
+assert.ok(!MISSIONS[17].phases.some((p) => p.skyshackle), 'finale mission holds no Skyshackle rematch');
 assert.equal(MISSIONS[16].incursion, true, 'mission 17 loads incursion chapter assets');
 assert.equal(MISSIONS[16].phases.length, 4, 'incursion is a full 4-phase chapter mission');
 assert.deepEqual(MISSIONS[16].phases.map((p) => p.type), ['wave', 'reach', 'defend', 'boss']);
@@ -61,7 +63,7 @@ assert.equal(missionRank({ score: 0, timeSec: 999, deaths: 5, accuracy: 0.05, da
 assert.ok(enemyHp('drone', 11) > enemyHp('drone', 0));
 assert.equal(falloff(5), 1); assert.ok(falloff(48) <= falloff(30) && falloff(48) < 1);
 assert.equal(formatTime(65), '1:05'); assert.equal(formatTime(600), '10:00');
-console.log('logic tests passed: 17 missions, phases, upgrades, ranks OK');
+console.log('logic tests passed: 18 missions, phases, upgrades, ranks OK');
 
 // ---- noise (FastNoise-style): deterministic, bounded, tileable ----
 import { FastNoiseLite } from '../src/noise.js';
