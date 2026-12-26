@@ -2,6 +2,7 @@ name: Build game + APK
 
 # Runs on main, on PRs targeting main (same-repo PRs use this file from the
 # PR branch, so the APK artifact is available before merging), and manually.
+
 on:
   push:
     branches: [main]
@@ -50,11 +51,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      # setup-android@v3 defaulted `packages` to 'tools platform-tools', but
+      # Google has removed the deprecated `tools` package from the SDK
+      # repository, so sdkmanager fails with "Failed to find package 'tools'"
+      # and the apk job dies before building. v4 defaults to platform-tools
+      # only; pin it explicitly so this cannot regress.
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
       - name: Install Android SDK 35
-        run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         working-directory: mobile
         run: ./gradlew assembleDebug --no-daemon

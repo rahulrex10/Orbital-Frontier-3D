@@ -21,7 +21,9 @@ android {
 }
 tasks.named("preBuild") {
     doFirst {
-        check(file("../../game/dist/frontier.glb").isFile && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
+        // The web build ships the meshoptimized pack when present (the game
+        // loader prefers it and falls back to the raw GLB) — accept either.
+        check((file("../../game/dist/frontier-opt.glb").isFile || file("../../game/dist/frontier.glb").isFile) && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
             "Build the game bundle with npm run build:game first"
         }
     }
