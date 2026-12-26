@@ -509,11 +509,12 @@ function loadMissionWorld(idx) {
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   const mission = MISSIONS[idx];
-  world = buildWorld(scene, mission.district, templates, idx + 1);
+  world = buildWorld(scene, mission.district, templates, idx + 1, { incursion: !!mission.incursion });
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity); // atmospheric scattering: exponential haze
+  if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * 1.55; } // Vale Prime storm haze
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
@@ -565,7 +566,7 @@ function spawnGroup(groupIdx) {
   if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }
 }
 function startPhase(idx) {
-  run.phaseIdx = idx; run.groupIdx = 0; run.rescueIdx = 0;
+  run.phaseIdx = idx; run.groupIdx = 0; run.rescueIdx = 0; run.surgeFired = false;
   run.phaseStartPos.copy(hero.pos);
   const m = MISSIONS[missionIdx];
   const ph = m.phases[idx];
@@ -603,7 +604,19 @@ function startPhase(idx) {
     const boss = spawnEnemy(ph.kind, gx === 0 ? 0 : gx, gz);
     run.bossRef = boss; run.bossBarks.clear();
     boss.magnetar = !!ph.magnetar; // M-9, THE MAGNETAR: magnetic robo-boss (mission 17 finale)
-    if (boss.magnetar) { boss.magCd = 4; boss.model.group.scale.setScalar(1.18); }
+    if (boss.magnetar) {
+      boss.magCd = 4; boss.model.group.scale.setScalar(1.18);
+      const gear = new T.Group();
+      const ringM = new T.MeshStandardMaterial({ color: 0x2a3542, emissive: 0x35c8ff, emissiveIntensity: 1.6, metalness: 0.85, roughness: 0.3 });
+      const r1 = new T.Mesh(new T.TorusGeometry(2.7, 0.13, 10, 40), ringM);
+      const r2 = new T.Mesh(new T.TorusGeometry(3.3, 0.09, 10, 40), ringM);
+      r2.rotation.x = Math.PI / 2.4;
+      gear.add(r1, r2);
+      gear.position.y = boss.centerY;
+      gear.add(new T.PointLight(0x66ccff, 40, 20, 2));
+      boss.model.group.add(gear);
+      boss.magRings = gear;
+    }
     $('bossName').textContent = ph.name;
     show($('bossWrap'), true);
     banner(ph.name, ph.text, 2600);
@@ -651,6 +664,19 @@ function updatePhase(dt) {
   } else if (ph.type === 'defend') {
     $('objSub').textContent = enemiesLeftText() + '  ·  Relay hull ' + Math.max(0, Math.ceil(run.relayHp)) + '/' + run.relayMax;
     $('targetBarFill').style.width = clamp(run.relayHp / run.relayMax * 100, 0, 100) + '%';
+    if (ph.surge && !run.surgeFired && run.relayMax > 0 && run.relayHp < run.relayMax * 0.55) {
+      // scripted incursion beat: the collapsing sky throws a wreckage surge at the Core
+      run.surgeFired = true;
+      banner('⚠ INCURSION SURGE', 'The core is being pulled — hold!', 2000);
+      radio('LIRA / RADIO', 'Surge wave inbound! The sky is falling on the Core — hold the ring, Verrin!', 3.6);
+      audio.sfx('boss');
+      shakeMag = Math.min(0.6, shakeMag + 0.35);
+      for (const [x, z] of world.spawnPoints(5, 16, 40, [[hero.pos.x, hero.pos.z]])) spawnEnemy(Math.random() < 0.3 ? 'walker' : 'drone', x, z);
+      for (let i = 0; i < 5; i++) {
+        const a = Math.random() * TAU, r = 12 + Math.random() * 20;
+        pendingBooms.push({ t: 0.15 * i, x: Math.cos(a) * r, y: 2, z: Math.sin(a) * r, scale: 1.3 });
+      }
+    }
     if (run.relayHp <= 0) {
       banner('RELAY DESTROYED', 'Systems rebooting the phase…', 2000);
       audio.sfx('defeat');
@@ -1374,6 +1400,21 @@ function updateEnemy(e, dt) {
       e.shieldT -= dt;
       if (Math.random() < dt * 24) effects.spawnParticle(e.pos.x + (Math.random() - 0.5) * 3.4, e.pos.y + e.centerY + (Math.random() - 0.5) * 2.5, e.pos.z + (Math.random() - 0.5) * 3.4, 0, 0.4, 0, 0.5, 4, 0x66ccff, 0, 1);
       if (e.shieldT <= 0) { e.shieldT = 0; effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 4, 0x66ccff); }
+    }
+    if (e.magnetar) {
+      if (e.magRings) { e.magRings.rotation.x += dt * 0.9; e.magRings.rotation.y += dt * 1.35; }
+      e.skyCd = (e.skyCd ?? 11) - dt / threatNow.aggression;
+      if (e.skyCd <= 0) {
+        // the collapsing sky keeps dropping wreckage around you — visual threat, dodged by moving
+        e.skyCd = randRange(Math.random, 11, 15);
+        toast('☄ SKY COLLAPSE — WATCH THE FALL!', 1300);
+        shakeMag = Math.min(0.55, shakeMag + 0.18);
+        for (let i = 0; i < 3; i++) {
+          const a = Math.random() * TAU, r = 9 + Math.random() * 9;
+          const bx = hero.pos.x + Math.cos(a) * r, bz = hero.pos.z + Math.sin(a) * r;
+          pendingBooms.push({ t: i * 0.22, x: bx, y: world.groundHeight(bx, bz, 999) + 1.6, z: bz, scale: 1.35 });
+        }
+      }
     }
     if (e.state === 'chargeTele') {
       e.stateT -= dt; faceToward(e, hero.pos.x, hero.pos.z, dt, 3);

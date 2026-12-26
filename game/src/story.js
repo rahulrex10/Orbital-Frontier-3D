@@ -322,7 +322,7 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'When the Sky Falls In', district: 2, reward: 1200,
+    title: 'When the Sky Falls In', district: 2, reward: 1200, incursion: true,
     brief: 'Incursion on Vale Prime: its magnetosphere — the shield that holds its sky up — is collapsing into the core, and every piece of metal on the planet is being pulled upward. Hold the Shield Core, break the MAGNETAR\'s grip, and give a whole planet its sky back.',
     intro: [
       ['LIRA', 'Vale Prime, orbital approach. Their sky is raining upward — ships, towers, everything metal.'],
@@ -340,7 +340,8 @@ export const MISSIONS = [
     ],
     phases: [
       { type: 'wave', text: 'Fight through the infalling wreckage above Vale Prime', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
-      { type: 'defend', text: 'Hold the Shield Core while the magnetosphere re-inflates', targetName: 'Shield Core', hp: 600, groups: [['drone', 6], ['walker', 3], ['drone', 6]] },
+      { type: 'reach', pos: [-20, 10], text: 'Reach the Shield Core console and restart it', marker: 'Shield Core' },
+      { type: 'defend', text: 'Hold the Shield Core while the magnetosphere re-inflates', targetName: 'Shield Core', hp: 600, surge: true, groups: [['drone', 6], ['walker', 3], ['drone', 6]] },
       { type: 'boss', kind: 'boss', name: 'M-9, THE MAGNETAR', text: 'Break the Magnetar — the machine holding Vale Prime\'s sky hostage', magnetar: true },
     ],
   },

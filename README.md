@@ -203,6 +203,16 @@ Also vendored for this pass: the `game-visuals`, `create-game-assets` and
   that owns metal: a polarity shield that eats 70% of damage, a telegraphed
   magnetic pull you break by dashing, and 5-bolt shard storms. Every freed
   voice in the chorus ties the finale back to missions 1–16.
+- **Incursion chapter build (assets/logic):** mission 17 is a full chapter,
+  not a reskin — a 4-phase structure (wreckage wave → reach the Shield Core
+  console → 600 HP Core defend with a scripted **Incursion Surge** event at
+  55% integrity → Magnetar) in its own environment: Vale Prime's gas-band
+  limb filling the northern horizon, two shattered magnetosphere rings, a
+  pulsing shield dome over the arena, 420 streaking wreckage points and 36
+  tumbling chunks being pulled skyward, basalt monolith cover with live
+  colliders, and denser storm haze. During the boss, sky-collapse strikes
+  keep dropping wreckage around you, and the Magnetar wears a spinning
+  gyroscope ring rig with a core light so it reads as its own machine.
 
 ## Android APK
 

@@ -28,6 +28,13 @@ assert.ok(MISSIONS[7].phases.some((p) => p.type === 'boss' && p.kind === 'boss')
 assert.ok(MISSIONS[11].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 1 finale boss');
 assert.ok(MISSIONS[15].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 2 boss: the Hollow Choir (mission 16)');
 assert.ok(MISSIONS[16].phases.some((p) => p.type === 'boss' && p.kind === 'boss' && p.magnetar), 'final boss: M-9 THE MAGNETAR (mission 17)');
+assert.equal(MISSIONS[16].incursion, true, 'mission 17 loads incursion chapter assets');
+assert.equal(MISSIONS[16].phases.length, 4, 'incursion is a full 4-phase chapter mission');
+assert.deepEqual(MISSIONS[16].phases.map((p) => p.type), ['wave', 'reach', 'defend', 'boss']);
+assert.ok(MISSIONS[16].phases.some((p) => p.type === 'defend' && p.surge), 'incursion surge event scripted mid-defend');
+// reach console must match the defend relay spot: game.js picks spots[(missionIdx + phaseIdx) % 4]
+const _spots = [[0, -14], [20, -6], [-20, 10], [8, 20]];
+assert.deepEqual(MISSIONS[16].phases[1].pos, _spots[(16 + 2) % 4], 'console reached where the Core then stands');
 assert.ok(MISSIONS[16].phases.some((p) => p.type === 'defend' && p.hp >= 600), 'incursion: hold the Shield Core (mission 17)');
 // plot chain: the incursion is foreshadowed in Act II, never dropped in cold
 assert.ok(MISSIONS[13].outro.some((l) => l[1].includes('sister verse')), 'incursion foreshadowed in mission 14 outro');
