@@ -332,14 +332,16 @@ export function buildFighter(accent = 0xff9a3c, legs = false) {
   return g;
 }
 
-export function buildWorld(scene, districtIdx, templates, seed = 11) {
+export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) {
   const pal = PALETTES[districtIdx % 3];
+  const incursion = !!opts.incursion; // mission-17 chapter set dressing (Vale Prime collapse)
   const rng = mulberry(seed * 131 + districtIdx * 17 + 3);
   const group = new T.Group(); scene.add(group);
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
   let plazaMirror = null;
-  const valleyClouds = [], valleyMists = [];
+  const valleyClouds = [], valleyMists = [], incursionDyn = [];
+  const incursionDummy = new T.Object3D();
   let skyMatRef = null;
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
@@ -656,6 +658,86 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       group.add(mm);
       valleyMists.push(mm);
     }
+  }
+
+  // ---------- incursion chapter: Vale Prime collapse (mission 17 only) ----------
+  if (incursion) {
+    // Vale Prime itself: gas-band limb filling the northern horizon, slow spin
+    const pn = new FastNoiseLite(909);
+    const planetCanvas = makeCanvas(512, 256, (ctx, w, h) => {
+      const img = ctx.createImageData(w, h);
+      const cA = [16, 90, 110], cB = [64, 44, 120], cC = [30, 160, 170];
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const u = x / w, v = y / h;
+        const band = 0.5 + 0.5 * Math.sin(v * 22 + pn.tileFbm(u, v, { basePeriod: 4, octaves: 3 }) * 6);
+        const swirl = pn.tileFbm(u, v, { basePeriod: 3, octaves: 4 });
+        let r = cA[0] + (cB[0] - cA[0]) * band, g = cA[1] + (cB[1] - cA[1]) * band, b = cA[2] + (cB[2] - cA[2]) * band;
+        const mixAmt = Math.max(0, swirl - 0.35);
+        r += (cC[0] - r) * mixAmt; g += (cC[1] - g) * mixAmt; b += (cC[2] - b) * mixAmt;
+        const i = (y * w + x) * 4;
+        img.data[i] = r; img.data[i + 1] = g; img.data[i + 2] = b; img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    });
+    const planetTex = track(new T.CanvasTexture(planetCanvas)); planetTex.colorSpace = T.SRGBColorSpace;
+    const valePrime = new T.Mesh(track(new T.SphereGeometry(205, 36, 24)), track(new T.MeshBasicMaterial({ map: planetTex, fog: false })));
+    valePrime.position.set(0, -95, -310);
+    group.add(valePrime);
+    incursionDyn.push({ kind: 'spin', obj: valePrime, sp: 0.008 });
+    const halo = new T.Mesh(track(new T.SphereGeometry(216, 32, 20)), track(new T.MeshBasicMaterial({ color: 0x3fc8e8, transparent: true, opacity: 0.10, side: T.BackSide, blending: T.AdditiveBlending, depthWrite: false, fog: false })));
+    halo.position.copy(valePrime.position);
+    group.add(halo);
+    // shattered magnetosphere rings arcing around the planet
+    for (const [rr, tube, arc, tiltX, tiltZ, sp] of [[228, 2.4, 4.3, 1.15, 0.3, 0.02], [246, 1.6, 3.4, 1.45, -0.5, -0.014]]) {
+      const ring = new T.Mesh(track(new T.TorusGeometry(rr, tube, 8, 72, arc)), track(new T.MeshBasicMaterial({ color: 0x6fd8ff, transparent: true, opacity: 0.75, fog: false })));
+      ring.position.copy(valePrime.position);
+      ring.rotation.set(tiltX, 0, tiltZ);
+      group.add(ring);
+      incursionDyn.push({ kind: 'ring', obj: ring, sp });
+    }
+    // the magnetosphere dome over the arena — the shield being restored
+    const domeMat = track(new T.MeshBasicMaterial({ color: 0x66ccff, transparent: true, opacity: 0.07, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, fog: false }));
+    const dome = new T.Mesh(track(new T.SphereGeometry(57, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2)), domeMat);
+    dome.renderOrder = 6;
+    group.add(dome);
+    incursionDyn.push({ kind: 'dome', mat: domeMat });
+    // metal wreckage being pulled UP into the collapsing sky (streaking points)
+    const DN = 420;
+    const dPos = new Float32Array(DN * 3);
+    const dSeeds = [];
+    for (let i = 0; i < DN; i++) dSeeds.push({ a: rng() * Math.PI * 2, r: 58 + rng() * 130, y: rng() * 120, sp: 7 + rng() * 13 });
+    const dGeo = track(new T.BufferGeometry());
+    dGeo.setAttribute('position', new T.BufferAttribute(dPos, 3));
+    const debris = new T.Points(dGeo, track(new T.PointsMaterial({ color: 0xffc98a, size: 1.5, sizeAttenuation: true, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false, fog: false })));
+    debris.renderOrder = 5; debris.frustumCulled = false;
+    group.add(debris);
+    incursionDyn.push({ kind: 'debris', geo: dGeo, seeds: dSeeds });
+    // tumbling wreckage chunks spiralling upward around the arena
+    const WY = 36;
+    const wreck = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), track(new T.MeshStandardMaterial({ color: 0x565e6c, metalness: 0.85, roughness: 0.42, emissive: 0xff6a2a, emissiveIntensity: 0.25, envMapIntensity: 0.9 })), WY);
+    wreck.frustumCulled = false;
+    const wSeeds = [];
+    for (let i = 0; i < WY; i++) wSeeds.push({ a: rng() * Math.PI * 2, r: 68 + rng() * 110, y: 8 + rng() * 65, sp: 0.8 + rng() * 1.8, ph: rng() * 6.28, sx: 1 + rng() * 3, sy: 0.5 + rng() * 1.4, sz: 1 + rng() * 2, rx: rng() * 3, ry: rng() * 3 });
+    group.add(wreck);
+    incursionDyn.push({ kind: 'wreck', mesh: wreck, seeds: wSeeds });
+    // tilted basalt monoliths ring the arena — real cover, with live colliders
+    const monoMat = track(new T.MeshStandardMaterial({ color: 0x2e3440, roughness: 0.92, metalness: 0.25, emissive: 0x1a4a66, emissiveIntensity: 0.5, flatShading: true, envMapIntensity: 0.5 }));
+    const monos = new T.InstancedMesh(track(new T.BoxGeometry(1.5, 6.5, 0.9)), monoMat, 14);
+    for (let i = 0; i < 14; i++) {
+      const a = (i / 14) * Math.PI * 2 + (rng() - 0.5) * 0.18;
+      const r = 50 + rng() * 5;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const sc = 0.8 + rng() * 0.7;
+      incursionDummy.position.set(x, terrainHeight(x, z) + 2.6 * sc, z);
+      incursionDummy.rotation.set((rng() - 0.5) * 0.22, -a + Math.PI / 2 + (rng() - 0.5) * 0.2, (rng() - 0.5) * 0.3);
+      incursionDummy.scale.set(1, sc, 1);
+      incursionDummy.updateMatrix();
+      monos.setMatrixAt(i, incursionDummy.matrix);
+      circles.push({ x, z, r: 1.35, topY: 6.5 });
+    }
+    monos.instanceMatrix.needsUpdate = true;
+    monos.castShadow = true;
+    group.add(monos);
   }
 
   // ---------- sky-shard ring + crystal clusters (seeded far-field dressing) ----------
@@ -1204,6 +1286,32 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
     for (const c of valleyClouds) { c.sp.position.x += c.drift * dt; if (c.sp.position.x > 340) c.sp.position.x -= 680; }
     for (const m of valleyMists) { m.position.x += m.userData.drift * dt; if (m.position.x > 320) m.position.x -= 640; }
+    for (const d of incursionDyn) {
+      if (d.kind === 'spin') d.obj.rotation.y += d.sp * dt;
+      else if (d.kind === 'ring') d.obj.rotation.z += d.sp * dt;
+      else if (d.kind === 'dome') d.mat.opacity = 0.055 + 0.032 * (0.5 + 0.5 * Math.sin(t * 1.4));
+      else if (d.kind === 'debris') {
+        const pos = d.geo.attributes.position;
+        for (let i = 0; i < d.seeds.length; i++) {
+          const sd = d.seeds[i];
+          sd.y += sd.sp * dt; if (sd.y > 125) sd.y = 5;
+          const a = sd.a + t * 0.014;
+          pos.setXYZ(i, Math.cos(a) * sd.r, sd.y, Math.sin(a) * sd.r);
+        }
+        pos.needsUpdate = true;
+      } else if (d.kind === 'wreck') {
+        for (let i = 0; i < d.seeds.length; i++) {
+          const sd = d.seeds[i];
+          const a = sd.a + t * 0.01;
+          incursionDummy.position.set(Math.cos(a) * sd.r, sd.y + Math.sin(t * sd.sp + sd.ph) * 2.2, Math.sin(a) * sd.r);
+          incursionDummy.rotation.set(sd.rx + t * sd.sp * 0.4, sd.ry + t * sd.sp * 0.3, sd.ph);
+          incursionDummy.scale.set(sd.sx, sd.sy, sd.sz);
+          incursionDummy.updateMatrix();
+          d.mesh.setMatrixAt(i, incursionDummy.matrix);
+        }
+        d.mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
     if (skyMatRef) skyMatRef.uniforms.uTime.value = t; // drifting clouds
     for (const r of rotators) {
       if (!r.obj) continue;

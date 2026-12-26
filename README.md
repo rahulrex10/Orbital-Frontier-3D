@@ -2,7 +2,7 @@
 
 A PS2-era (2009-style) **third-person 3D action game**: you run, jump, jetpack and dash
 behind scout pilot **Verrin** across the Sunstone terraces, the Nocturne archive and the
-Lumen Sky crystal platforms — blaster in hand — through a **16-mission story campaign** (two acts)
+Lumen Sky crystal platforms — blaster in hand — through a **17-mission story campaign** (two acts)
 with cutscenes, lock-on shooting, pulse-cannon strikes, boss Wardens, salvage credits
 and permanent upgrades. Think chunky low-poly 3D, over-the-shoulder aiming, radar,
 combo counters and letterboxed dialogue: that whole generation, rebuilt as a modern
@@ -194,6 +194,26 @@ Also vendored for this pass: the `game-visuals`, `create-game-assets` and
   parallax beyond the fence) and 90 emissive crystal clusters in the district
   horizon hue ring the arena — visual depth with zero collider/perf cost.
 
+- **Incursion finale (mission 17, "When the Sky Falls In"):** the campaign now
+  ends with a plotted event, not a random one — the Choir's song (mission 14)
+  carries a fading "sister verse" from Vale Prime, the mission-16 outro
+  reveals its magnetosphere collapsing, and mission 17 is the response: fight
+  through infalling wreckage, hold the Shield Core (600 HP defend), then face
+  **M-9, THE MAGNETAR** — an original magnetic robo-boss (no franchise assets)
+  that owns metal: a polarity shield that eats 70% of damage, a telegraphed
+  magnetic pull you break by dashing, and 5-bolt shard storms. Every freed
+  voice in the chorus ties the finale back to missions 1–16.
+- **Incursion chapter build (assets/logic):** mission 17 is a full chapter,
+  not a reskin — a 4-phase structure (wreckage wave → reach the Shield Core
+  console → 600 HP Core defend with a scripted **Incursion Surge** event at
+  55% integrity → Magnetar) in its own environment: Vale Prime's gas-band
+  limb filling the northern horizon, two shattered magnetosphere rings, a
+  pulsing shield dome over the arena, 420 streaking wreckage points and 36
+  tumbling chunks being pulled skyward, basalt monolith cover with live
+  colliders, and denser storm haze. During the boss, sky-collapse strikes
+  keep dropping wreckage around you, and the Magnetar wears a spinning
+  gyroscope ring rig with a core light so it reads as its own machine.
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
@@ -226,7 +246,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 - `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
-- `game/src/story.js` / `tuning.js` — the 16-mission campaign and pure game math (logic-tested).
+- `game/src/story.js` / `tuning.js` — the 17-mission campaign and pure game math (logic-tested).
 - `game/src/input.js` — keyboard/mouse, gamepad and touch through one poll API.
 - `tools/build-game.mjs` bundles everything with esbuild into `game/dist/`.
 

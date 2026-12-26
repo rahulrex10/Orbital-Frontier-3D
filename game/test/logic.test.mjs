@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
 import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, sanitizeSaveData } from '../src/tuning.js';
 
-assert.equal(MISSIONS.length, 16, 'campaign must have 16 missions (two acts)');
+assert.equal(MISSIONS.length, 17, 'campaign must have 17 missions (two acts + incursion finale)');
 const KINDS = new Set(Object.keys(ENEMIES));
 MISSIONS.forEach((m, i) => {
   assert.ok(m.title && m.brief, `mission ${i} needs title+brief`);
@@ -26,7 +26,19 @@ MISSIONS.forEach((m, i) => {
 assert.ok(MISSIONS[3].phases.some((p) => p.type === 'boss'), 'mission 4 boss');
 assert.ok(MISSIONS[7].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'mission 8 boss');
 assert.ok(MISSIONS[11].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 1 finale boss');
-assert.ok(MISSIONS[15].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'final boss (mission 16)');
+assert.ok(MISSIONS[15].phases.some((p) => p.type === 'boss' && p.kind === 'boss'), 'act 2 boss: the Hollow Choir (mission 16)');
+assert.ok(MISSIONS[16].phases.some((p) => p.type === 'boss' && p.kind === 'boss' && p.magnetar), 'final boss: M-9 THE MAGNETAR (mission 17)');
+assert.equal(MISSIONS[16].incursion, true, 'mission 17 loads incursion chapter assets');
+assert.equal(MISSIONS[16].phases.length, 4, 'incursion is a full 4-phase chapter mission');
+assert.deepEqual(MISSIONS[16].phases.map((p) => p.type), ['wave', 'reach', 'defend', 'boss']);
+assert.ok(MISSIONS[16].phases.some((p) => p.type === 'defend' && p.surge), 'incursion surge event scripted mid-defend');
+// reach console must match the defend relay spot: game.js picks spots[(missionIdx + phaseIdx) % 4]
+const _spots = [[0, -14], [20, -6], [-20, 10], [8, 20]];
+assert.deepEqual(MISSIONS[16].phases[1].pos, _spots[(16 + 2) % 4], 'console reached where the Core then stands');
+assert.ok(MISSIONS[16].phases.some((p) => p.type === 'defend' && p.hp >= 600), 'incursion: hold the Shield Core (mission 17)');
+// plot chain: the incursion is foreshadowed in Act II, never dropped in cold
+assert.ok(MISSIONS[13].outro.some((l) => l[1].includes('sister verse')), 'incursion foreshadowed in mission 14 outro');
+assert.ok(MISSIONS[15].outro.some((l) => l[1].includes('Vale Prime')), 'incursion set up in mission 16 outro');
 // reach markers must sit inside the arena (world.ARENA_R = 58)
 MISSIONS.forEach((m, i) => m.phases.forEach((ph) => {
   if (ph.type === 'reach') assert.ok(Math.hypot(ph.pos[0], ph.pos[1]) <= 58, `mission ${i} reach inside arena`);
@@ -49,7 +61,7 @@ assert.equal(missionRank({ score: 0, timeSec: 999, deaths: 5, accuracy: 0.05, da
 assert.ok(enemyHp('drone', 11) > enemyHp('drone', 0));
 assert.equal(falloff(5), 1); assert.ok(falloff(48) <= falloff(30) && falloff(48) < 1);
 assert.equal(formatTime(65), '1:05'); assert.equal(formatTime(600), '10:00');
-console.log('logic tests passed: 16 missions, phases, upgrades, ranks OK');
+console.log('logic tests passed: 17 missions, phases, upgrades, ranks OK');
 
 // ---- noise (FastNoise-style): deterministic, bounded, tileable ----
 import { FastNoiseLite } from '../src/noise.js';

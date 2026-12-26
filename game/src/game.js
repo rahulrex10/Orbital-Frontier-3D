@@ -342,6 +342,7 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   const coreR = e.kind === 'drone' ? 0.55 : e.kind === 'walker' ? 0.7 : e.kind === 'turret' ? 0.45 : e.kind === 'boss' ? 1.25 : 1.0;
   if (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR)) { dmg *= 2; crit = true; }
   if (e.state === 'stunned') dmg *= 1.5;
+  if (e.shieldT > 0) { dmg *= 0.3; if (hitPos) effects.sparks(hitPos, null, 10); } // Magnetar polarity shield
   if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
   if (opts.heavy) triggerHitStop(0.09, 0.08);   // heavy thump: large tier
   e.hp -= dmg;
@@ -508,11 +509,12 @@ function loadMissionWorld(idx) {
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   const mission = MISSIONS[idx];
-  world = buildWorld(scene, mission.district, templates, idx + 1);
+  world = buildWorld(scene, mission.district, templates, idx + 1, { incursion: !!mission.incursion });
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity); // atmospheric scattering: exponential haze
+  if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * 1.55; } // Vale Prime storm haze
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
@@ -564,7 +566,7 @@ function spawnGroup(groupIdx) {
   if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }
 }
 function startPhase(idx) {
-  run.phaseIdx = idx; run.groupIdx = 0; run.rescueIdx = 0;
+  run.phaseIdx = idx; run.groupIdx = 0; run.rescueIdx = 0; run.surgeFired = false;
   run.phaseStartPos.copy(hero.pos);
   const m = MISSIONS[missionIdx];
   const ph = m.phases[idx];
@@ -601,11 +603,25 @@ function startPhase(idx) {
     const gx = clamp(hero.pos.x * -0.4, -12, 12), gz = -26;
     const boss = spawnEnemy(ph.kind, gx === 0 ? 0 : gx, gz);
     run.bossRef = boss; run.bossBarks.clear();
+    boss.magnetar = !!ph.magnetar; // M-9, THE MAGNETAR: magnetic robo-boss (mission 17 finale)
+    if (boss.magnetar) {
+      boss.magCd = 4; boss.model.group.scale.setScalar(1.18);
+      const gear = new T.Group();
+      const ringM = new T.MeshStandardMaterial({ color: 0x2a3542, emissive: 0x35c8ff, emissiveIntensity: 1.6, metalness: 0.85, roughness: 0.3 });
+      const r1 = new T.Mesh(new T.TorusGeometry(2.7, 0.13, 10, 40), ringM);
+      const r2 = new T.Mesh(new T.TorusGeometry(3.3, 0.09, 10, 40), ringM);
+      r2.rotation.x = Math.PI / 2.4;
+      gear.add(r1, r2);
+      gear.position.y = boss.centerY;
+      gear.add(new T.PointLight(0x66ccff, 40, 20, 2));
+      boss.model.group.add(gear);
+      boss.magRings = gear;
+    }
     $('bossName').textContent = ph.name;
     show($('bossWrap'), true);
     banner(ph.name, ph.text, 2600);
     audio.sfx('boss');
-    radio('LIRA / RADIO', 'Warden-class signature! Core is the weak point — keep moving!', 3.4);
+    radio('LIRA / RADIO', ph.magnetar ? 'Magnetic signature — a machine that OWNS metal! Its shield eats shots, and the pull drags you in. DASH to break free!' : 'Warden-class signature! Core is the weak point — keep moving!', 3.4);
   }
   hero.grounded = true;
 }
@@ -648,6 +664,19 @@ function updatePhase(dt) {
   } else if (ph.type === 'defend') {
     $('objSub').textContent = enemiesLeftText() + '  ·  Relay hull ' + Math.max(0, Math.ceil(run.relayHp)) + '/' + run.relayMax;
     $('targetBarFill').style.width = clamp(run.relayHp / run.relayMax * 100, 0, 100) + '%';
+    if (ph.surge && !run.surgeFired && run.relayMax > 0 && run.relayHp < run.relayMax * 0.55) {
+      // scripted incursion beat: the collapsing sky throws a wreckage surge at the Core
+      run.surgeFired = true;
+      banner('⚠ INCURSION SURGE', 'The core is being pulled — hold!', 2000);
+      radio('LIRA / RADIO', 'Surge wave inbound! The sky is falling on the Core — hold the ring, Verrin!', 3.6);
+      audio.sfx('boss');
+      shakeMag = Math.min(0.6, shakeMag + 0.35);
+      for (const [x, z] of world.spawnPoints(5, 16, 40, [[hero.pos.x, hero.pos.z]])) spawnEnemy(Math.random() < 0.3 ? 'walker' : 'drone', x, z);
+      for (let i = 0; i < 5; i++) {
+        const a = Math.random() * TAU, r = 12 + Math.random() * 20;
+        pendingBooms.push({ t: 0.15 * i, x: Math.cos(a) * r, y: 2, z: Math.sin(a) * r, scale: 1.3 });
+      }
+    }
     if (run.relayHp <= 0) {
       banner('RELAY DESTROYED', 'Systems rebooting the phase…', 2000);
       audio.sfx('defeat');
@@ -750,7 +779,7 @@ function missionComplete() {
   state = 'results';
   // fanfare bursts
   for (let i = 0; i < 5; i++) pendingBooms.push({ t: i * 0.18, x: hero.pos.x + (Math.random() - 0.5) * 8, y: hero.pos.y + 2 + Math.random() * 3, z: hero.pos.z + (Math.random() - 0.5) * 8, scale: 0.9, firework: true });
-  $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — THE HOLLOW CHOIR IS FREE ★' : 'MISSION COMPLETE';
+  $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — THE CHOIR SINGS, THE SKY HOLDS ★' : 'MISSION COMPLETE';
   $('resTitleText').textContent = 'Mission ' + (missionIdx + 1) + ' — ' + m.title;
   $('resRank').textContent = rank;
   $('resStats').innerHTML =
@@ -1367,6 +1396,26 @@ function updateEnemy(e, dt) {
     e.animState.charging = e.charging;
   } else { // brute / boss
     const isBoss = e.kind === 'boss';
+    if (e.shieldT > 0) {
+      e.shieldT -= dt;
+      if (Math.random() < dt * 24) effects.spawnParticle(e.pos.x + (Math.random() - 0.5) * 3.4, e.pos.y + e.centerY + (Math.random() - 0.5) * 2.5, e.pos.z + (Math.random() - 0.5) * 3.4, 0, 0.4, 0, 0.5, 4, 0x66ccff, 0, 1);
+      if (e.shieldT <= 0) { e.shieldT = 0; effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 4, 0x66ccff); }
+    }
+    if (e.magnetar) {
+      if (e.magRings) { e.magRings.rotation.x += dt * 0.9; e.magRings.rotation.y += dt * 1.35; }
+      e.skyCd = (e.skyCd ?? 11) - dt / threatNow.aggression;
+      if (e.skyCd <= 0) {
+        // the collapsing sky keeps dropping wreckage around you — visual threat, dodged by moving
+        e.skyCd = randRange(Math.random, 11, 15);
+        toast('☄ SKY COLLAPSE — WATCH THE FALL!', 1300);
+        shakeMag = Math.min(0.55, shakeMag + 0.18);
+        for (let i = 0; i < 3; i++) {
+          const a = Math.random() * TAU, r = 9 + Math.random() * 9;
+          const bx = hero.pos.x + Math.cos(a) * r, bz = hero.pos.z + Math.sin(a) * r;
+          pendingBooms.push({ t: i * 0.22, x: bx, y: world.groundHeight(bx, bz, 999) + 1.6, z: bz, scale: 1.35 });
+        }
+      }
+    }
     if (e.state === 'chargeTele') {
       e.stateT -= dt; faceToward(e, hero.pos.x, hero.pos.z, dt, 3);
       e.attackT = 0; e.attack = 'charge';
@@ -1375,6 +1424,22 @@ function updateEnemy(e, dt) {
         e.state = 'charging'; e.stateT = 0.85;
         e.chargeDirX = Math.sin(e.yaw); e.chargeDirZ = Math.cos(e.yaw);
         audio.sfx('dash', { v: 1.2 });
+      }
+    } else if (e.state === 'magTele') {
+      e.stateT -= dt; e.charging = true; e.attack = 'charge'; e.attackT = 0;
+      faceToward(e, hero.pos.x, hero.pos.z, dt, 2);
+      if (Math.random() < dt * 30) effects.spawnParticle(e.pos.x + (e.pos.x - hero.pos.x) * 0.2, e.pos.y + 1.5, e.pos.z + (e.pos.z - hero.pos.z) * 0.2, (hero.pos.x - e.pos.x) * 0.6, 0.5, (hero.pos.z - e.pos.z) * 0.6, 0.3, 4, 0x66ccff, 0, 0);
+      if (e.stateT <= 0) {
+        e.state = 'chase'; e.attack = 'idle'; e.attackT = -1; e.attackCd = 1.2; e.magCd = randRange(Math.random, 5.5, 7.5);
+        audio.sfx('heavyFire', { v: 0.9 });
+        effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 7, 0x66ccff);
+        if (hero.deadT < 0 && hero.dashT <= 0 && dh < 22 && dh > 0.5) {
+          hero.vel.x += ((e.pos.x - hero.pos.x) / dh) * 15;
+          hero.vel.z += ((e.pos.z - hero.pos.z) / dh) * 15;
+          hero.vel.y = Math.max(hero.vel.y, 2.5);
+          toast('🧲 MAGNETIC PULL!', 1200);
+          shakeMag = Math.min(0.55, shakeMag + 0.22);
+        } else if (hero.deadT < 0) toast('🧲 PULL BROKEN — NICE DASH!', 1100);
       }
     } else if (e.state === 'charging') {
       e.stateT -= dt;
@@ -1402,7 +1467,22 @@ function updateEnemy(e, dt) {
       if (dh > 4.4) { const nd = navSteerDir(e, hero.pos.x, hero.pos.z, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; } speedNow = e.speed * enrageMul; }
       faceToward(e, hero.pos.x, hero.pos.z, dt, 3.2);
       e.attack = 'idle'; e.attackT = -1;
-      if (e.attackCd <= 0 && hero.deadT < 0) {
+      if (e.magnetar) {
+        e.magCd = (e.magCd ?? 5) - dt / threatNow.aggression;
+        if (e.magCd <= 0 && hero.deadT < 0) {
+          e.magFlip = !e.magFlip;
+          if (e.magFlip && dh < 26) {
+            e.state = 'magTele'; e.stateT = 0.75; e.magCd = 7;
+            toast('⚠ MAGNETIC SURGE CHARGING — MOVE!', 1100);
+          } else {
+            e.shieldT = 2.4; e.magCd = randRange(Math.random, 5.5, 7.5);
+            toast('🧲 POLARITY SHIELD UP — HOLD FIRE!', 1400);
+            audio.sfx('boss', { v: 0.7 });
+            effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 6, 0x66ccff);
+          }
+        }
+      }
+      if (e.attackCd <= 0 && hero.deadT < 0 && e.state === 'chase') {
         if (dh < 3.9 * (isBoss ? 1.3 : 1)) {
           // slam
           e.state = 'slam'; e.stateT = 0.95; e.attack = 'slam'; e.attackT = 0; e.attackCd = randRange(Math.random, 2.6, 3.6) / enrageMul;
@@ -1440,7 +1520,7 @@ function updateEnemy(e, dt) {
       if (e.attackT >= 0.7 && !e.shootDone) {
         e.shootDone = true;
         _v2.set(hero.pos.x, hero.pos.y + 1.2, hero.pos.z);
-        enemyFireBolt(e, _v2, { dmg: 15 * e.dmgMul, speed: 32, spread: e.enraged ? 0.05 : 0.02, count: 3 });
+        enemyFireBolt(e, _v2, { dmg: 15 * e.dmgMul, speed: 32, spread: e.magnetar ? 0.09 : (e.enraged ? 0.05 : 0.02), count: e.magnetar ? 5 : 3 });
         // side bolts handled by spread approx
         audio.sfx('heavyFire', { v: 0.5 });
       }

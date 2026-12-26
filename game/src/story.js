@@ -1,4 +1,4 @@
-// Campaign data: 16 missions in two acts, adapted from assets/story.json (Orbital Frontier
+// Campaign data: 17 missions in two acts + incursion finale, from assets/story.json (Orbital Frontier
 // "The Hollow Gate"). Dialogue is trimmed for radio/cutscene delivery.
 export const DISTRICTS = [
   { name: 'SUNSTONE', sub: 'Lower terraces & launch yard', sky: 0 },
@@ -271,6 +271,7 @@ export const MISSIONS = [
     outro: [
       ['LIRA', 'Got it. The whole song — every voice they cut.'],
       ['VERRIN', 'Then the last road is the one below.'],
+      ['ASTRONOMER / TRANSLATION', 'Listen longer. The song has a sister verse — far away. Fading.'],
     ],
     phases: [
       { type: 'wave', text: 'Silence the vault sentries', groups: [['turret', 2], ['drone', 5], ['walker', 2]] },
@@ -311,11 +312,37 @@ export const MISSIONS = [
       ['VERRIN', 'Then the map is finished. No more blank spots.'],
       ['TARO', 'Look. It flies now. All of it flies now.'],
       ['JORA', 'The gates hold. All three roads open — and open beneath, too.'],
+      ['ASTRONOMER / TRANSLATION', 'Every freed voice joins the chorus. But one sky still falls — Vale Prime sings the same song, weaker.'],
+      ['LIRA', 'Magnetosphere collapsing. The whole planet\'s sky is being pulled down. Verrin — that\'s our next road.'],
     ],
     phases: [
       { type: 'wave', text: 'Break through the Choir\'s outer wardens', groups: [['drone', 6], ['turret', 2], ['walker', 3]] },
       { type: 'reach', pos: [-30, -30], text: 'Step through the last gate', marker: 'The Last Gate' },
       { type: 'boss', kind: 'boss', name: 'THE HOLLOW CHOIR', text: 'Face the Hollow Choir — set every voice free' },
+    ],
+  },
+  {
+    title: 'When the Sky Falls In', district: 2, reward: 1200, incursion: true,
+    brief: 'Incursion on Vale Prime: its magnetosphere — the shield that holds its sky up — is collapsing into the core, and every piece of metal on the planet is being pulled upward. Hold the Shield Core, break the MAGNETAR\'s grip, and give a whole planet its sky back.',
+    intro: [
+      ['LIRA', 'Vale Prime, orbital approach. Their sky is raining upward — ships, towers, everything metal.'],
+      ['ASTRONOMER / TRANSLATION', 'The sister verse was a distress call. The falling sky sings it still.'],
+      ['VERRIN', 'Something is pulling their magnetosphere into the core. A machine that owns metal.'],
+      ['JORA / PUBLIC CHANNEL', 'Then the first city that ever flew shows them how. All channels open, Verrin — we\'re with you.'],
+      ['CAEL', 'A machine that owns metal? Then don\'t bring it ours. Bring it yours — your fists.'],
+      ['VERRIN', 'Hold the Shield Core. Break the Magnetar. Vale Prime keeps its sky.'],
+    ],
+    outro: [
+      ['LIRA', 'Core stable. Sky rising again — look at that sunrise, Verrin. It\'s coming back.'],
+      ['ASTRONOMER / TRANSLATION', 'The sister planet sings in full voice now. The chorus is complete.'],
+      ['VERRIN', 'Three roads open. One sky saved. Chart\'s finished — every blank spot filled.'],
+      ['TARO', 'Look. It flies now. All of it flies now.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Fight through the infalling wreckage above Vale Prime', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
+      { type: 'reach', pos: [-20, 10], text: 'Reach the Shield Core console and restart it', marker: 'Shield Core' },
+      { type: 'defend', text: 'Hold the Shield Core while the magnetosphere re-inflates', targetName: 'Shield Core', hp: 600, surge: true, groups: [['drone', 6], ['walker', 3], ['drone', 6]] },
+      { type: 'boss', kind: 'boss', name: 'M-9, THE MAGNETAR', text: 'Break the Magnetar — the machine holding Vale Prime\'s sky hostage', magnetar: true },
     ],
   },
 ];
