@@ -157,6 +157,11 @@ Pause menu → Settings: master/music volume, camera sensitivity, invert Y, scre
 shake, shadows, CRT scanlines, and **PS2 MODE** (chunky pixel ratio + soft shadows,
 for period-authentic chunk). M mutes.
 
+Sound design follows Peter Gostev's *Night Shift* (MIT, `petergpt/cpp-3d-styles`): the jetpack
+"engine" is a firing-pulse wavetable with a turbo whistle, surface noise tracks your speed through
+resonant bands, and the ring road's rumble bars fire front/rear-axle impact pairs exactly like the
+film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
+
 ## How it's built
 
 - `game/src/game.js` — renderer, third-person camera, combat, enemy AI, missions, HUD, menus, saves.

@@ -923,6 +923,7 @@ function updateHero(dt) {
     if (!hero.grounded) hero.airDashUsed = true;
     // keep vertical momentum a touch when dashing in air
     audio.sfx('dash');
+    if (hero.grounded) audio.screech(0.85); // tire bite on dash launch
     fovKick = 9;
     effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 12, colors: [0x63e6ff, 0xffffff], speed: 4, life: 0.35, size: 6, grav: 0 });
   }
@@ -957,6 +958,10 @@ function updateHero(dt) {
     if (hero._trailT <= 0) {
       hero._trailT = 0.045;
       effects.addTrailPoint(hero.pos.x, hero.pos.y, hero.pos.z, 0.85, 0x0a0a0d, 6);
+      { // wet-road tire spray behind the dash (plaza + ring road only)
+        const hr = Math.hypot(hero.pos.x, hero.pos.z);
+        if (hr < 13 || (hr > 23.5 && hr < 31.5)) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.15, hero.pos.z - Math.cos(hero.yaw) * 0.3), { count: 3, colors: [0xbfd9ec, 0x8fb6cc], speed: 3.5, life: 0.45, size: 3.5, grav: -11, dir: { x: -Math.sin(hero.yaw), y: 0.5, z: -Math.cos(hero.yaw) }, spread: 0.8 });
+      }
       effects.smokePuff(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.25, hero.pos.z - Math.cos(hero.yaw) * 0.3),
         { count: 1, color: 0x9a8d78, size: 1.5, life: 0.85, spread: 0.4, up: 1.1, peak: 0.3 });
     }
@@ -1071,6 +1076,32 @@ function updateHero(dt) {
   const _yawDelta = ((hero.yaw - (hero._prevYaw ?? hero.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
   hero._prevYaw = hero.yaw;
   const heroTurnRate = dt > 0 ? _yawDelta / dt : 0;
+  { // Night Shift stems: continuous jetpack engine + surface scuff, driven per frame
+    const jettingNow = hero.jetT > 0.4;
+    audio.setEngine({
+      level: hero.deadT >= 0 ? 0 : (jettingNow ? 0.15 : hero.dashT > 0 ? 0.11 : hSpeed > 1 ? 0.03 : 0.014),
+      rpm: jettingNow ? 0.9 : hero.dashT > 0 ? 0.62 : clamp(hSpeed / 18, 0, 0.45),
+      load: (jettingNow || hero.dashT > 0) ? 1 : clamp(hSpeed / 18, 0, 1),
+      boost: jettingNow ? clamp(hero.jetT, 0, 1) : 0,
+    });
+    const slipNow = hero.dashT > 0 ? 0.9 : (hero.grounded && hSpeed > 9 && Math.abs(heroTurnRate) > 2.4 ? clamp(Math.abs(heroTurnRate) / 4, 0, 1) : 0);
+    audio.setSurface({ speed: hSpeed, slip: slipNow, grounded: hero.grounded });
+    hero._screechCd = Math.max(0, (hero._screechCd || 0) - dt);
+    if (slipNow > 0.55 && hero._screechCd <= 0) { audio.screech(0.7); hero._screechCd = 1.4; }
+    if (world.rumbleStrips) { // front axle now, rear axle 1.9m/speed later (audio schedules both)
+      for (const st of world.rumbleStrips) {
+        st.cd = Math.max(0, st.cd - dt);
+        if (st.cd > 0 || !hero.grounded || hSpeed < 4.5 || hero.deadT >= 0) continue;
+        const dx = hero.pos.x - st.x, dz = hero.pos.z - st.z;
+        const tan = dx * st.tanX + dz * st.tanZ, rad = dx * st.radX + dz * st.radZ;
+        if (Math.abs(tan) < 2.4 && Math.abs(rad) < 3.4) {
+          st.cd = 1.4;
+          audio.rumbleStrip(clamp(hSpeed / 16, 0.35, 1.1), hSpeed);
+          if (save.settings.shake) shakeMag = Math.min(0.5, shakeMag + 0.06);
+        }
+      }
+    }
+  }
   heroModel.animate(dt, {
     speed: hSpeed, grounded: hero.grounded, vy: hero.vel.y,
     aiming: aiming || firing, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
@@ -1962,6 +1993,7 @@ function frame(now) {
     if (Math.random() < dt * 1.5) effects.spawnParticle(hero.pos.x + (Math.random() - 0.5) * 18, hero.pos.y + Math.random() * 5, hero.pos.z + (Math.random() - 0.5) * 18, 0, 0.7, 0, 2.2, 3.5, 0xffd9a0, 0.4, 0);
   } else {
     // paused / dead / results: gentle idles, no sim
+    audio.setEngine({ level: 0 }); audio.setSurface({ speed: 0, slip: 0, grounded: false });
     effects.update(dt * 0.2, null);
     if (state === 'results' || state === 'dead') updatePendingBooms(dt);
     updateDmgNumbers(dt);

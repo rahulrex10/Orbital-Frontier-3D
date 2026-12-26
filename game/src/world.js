@@ -415,6 +415,30 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   road.rotation.x = -Math.PI / 2; road.position.y = 0.03; road.receiveShadow = true; group.add(road);
   const roadLine = new T.Mesh(track(new T.RingGeometry(27.3, 27.7, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   roadLine.rotation.x = -Math.PI / 2; roadLine.position.y = 0.05; group.add(roadLine);
+  // rumble bars: eight ridges across the lane (Night Shift foley, road.hpp) —
+  // crossing them fires the front/rear-axle impact pattern in game.js/audio.js
+  const rumbleStrips = [];
+  {
+    const bumps = new T.InstancedMesh(track(new RoundedBoxGeometry(0.2, 0.09, 6.0, 2, 0.04)),
+      track(new T.MeshStandardMaterial({ color: 0x9a7f26, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.5 })), 32);
+    const dB = new T.Object3D();
+    let bi = 0;
+    for (const deg of [45, 135, 225, 315]) {
+      const a = deg * Math.PI / 180;
+      const cx = Math.cos(a) * 27.5, cz = Math.sin(a) * 27.5;
+      const tanX = -Math.sin(a), tanZ = Math.cos(a), radX = Math.cos(a), radZ = Math.sin(a);
+      for (let k = 0; k < 8; k++) {
+        const off = (k - 3.5) * 0.52;
+        dB.position.set(cx + tanX * off, 0.075, cz + tanZ * off);
+        dB.rotation.set(0, Math.atan2(radX, radZ), 0);
+        dB.updateMatrix();
+        bumps.setMatrixAt(bi++, dB.matrix);
+      }
+      rumbleStrips.push({ x: cx, z: cz, tanX, tanZ, radX, radZ, cd: 0 });
+    }
+    bumps.receiveShadow = true;
+    group.add(bumps);
+  }
   { // boundary fence
     const fenceTex = track(canvasTex(128, 64, (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h); ctx.strokeStyle = 'rgba(120,220,255,0.9)'; ctx.lineWidth = 3;
@@ -1066,7 +1090,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
   }
   return {
-    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints, nav, setReflections,
+    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints, nav, setReflections, rumbleStrips,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
     update, dispose, skyInfo: pal,

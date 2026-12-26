@@ -151,3 +151,15 @@ console.log('nav cache tests passed');
   assert.ok(speedBlurDamp(999, { dashing: true }) <= 0.92, 'blur clamped');
 }
 console.log('motion-blur curve tests passed');
+{ // Night Shift stems: firing pulse + rumble timing (pure helpers, no ctx)
+  const { GameAudio, firingPulse } = await import('../src/audio.js');
+  for (let i = 0; i <= 40; i++) assert.ok(Number.isFinite(firingPulse(i / 40)), 'pulse finite');
+  assert.ok(firingPulse(0.05) > firingPulse(0.55), 'pulse peaks early in cycle');
+  assert.ok(Math.abs(GameAudio.rumbleDelay(24.36) - 0.078) < 0.002, `rear axle ~78ms at 24m/s (${GameAudio.rumbleDelay(24.36)})`);
+  assert.equal(GameAudio.rumbleDelay(100), 0.045, 'delay clamped fast');
+  assert.equal(GameAudio.rumbleDelay(5), 0.11, 'delay clamped slow');
+  const a = new GameAudio();
+  a.setEngine({ level: 1 }); a.setSurface({ speed: 20, slip: 1 }); a.rumbleStrip(1, 20); a.screech(1); a.impact(1);
+  a.setStems({ engine: 0.5 }); // no AudioContext in Node: all safe no-ops
+}
+console.log('night-shift stem tests passed');
