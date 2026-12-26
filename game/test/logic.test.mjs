@@ -140,3 +140,14 @@ console.log('logic tests passed: noise, nav, physics, pose blending OK');
   assert.equal(nav.walkable(18, 16, 0.6), true, 'invalidated cache frees cell');
 }
 console.log('nav cache tests passed');
+{ // speedBlurDamp: motion-blur curve (pure)
+  const { speedBlurDamp } = await import('../src/tuning.js');
+  assert.equal(speedBlurDamp(0), 0, 'still = no blur');
+  assert.equal(speedBlurDamp(8), 0, 'run = no blur');
+  assert.ok(speedBlurDamp(14) > 0 && speedBlurDamp(14) < 0.45, 'sprint streaks');
+  assert.ok(speedBlurDamp(25) >= speedBlurDamp(14), 'faster = more blur');
+  assert.equal(speedBlurDamp(5, { dashing: true }), 0.9, 'dash = full streaks');
+  assert.ok(speedBlurDamp(5, { boost: 9 }) >= 0.8, 'boost launch streaks');
+  assert.ok(speedBlurDamp(999, { dashing: true }) <= 0.92, 'blur clamped');
+}
+console.log('motion-blur curve tests passed');

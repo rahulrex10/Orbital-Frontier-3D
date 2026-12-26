@@ -4,6 +4,7 @@
 // a pivot animated procedurally. Model forward is local +Z.
 import * as T from 'three';
 import { clamp, lerp } from './tuning.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PoseBlender } from './animation.js';
 
 const paint = (c, rough = 0.42, metal = 0.15) =>
@@ -14,7 +15,8 @@ const glow = (c, e, ei = 2.2) =>
   new T.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.1, flatShading: true, emissive: e, emissiveIntensity: ei });
 
 function box(w, h, d, mat, x = 0, y = 0, z = 0) {
-  const m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+  // beveled edges catch rim light instead of flat-shaded corners (mesh detail)
+  const m = new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.05, Math.min(w, h, d) * 0.22)), mat);
   m.position.set(x, y, z); m.castShadow = true; return m;
 }
 function cyl(r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) {
@@ -177,6 +179,7 @@ export function buildHero() {
     const grounded = s.grounded !== false;
     const air = !grounded;
     const landT = clamp(s.landT || 0, 0, 1);
+    const turnLean = clamp(s.turnRate || 0, -3.5, 3.5); // steering-linked body roll
     // ozz-style blended locomotion layers (idle/run/air crossfade + attack env)
     const blend = pose.update(dt, { speedNorm: speedN, grounded, attacking: s.meleeT >= 0 });
     const swing = Math.sin(runPhase) * (0.22 + 0.62 * speedN) * (0.3 + 0.7 * blend.run);
@@ -190,7 +193,7 @@ export function buildHero() {
     if (s.deadT >= 0) lean = -0.2;
     P.torso.rotation.x = lean + (s.hurtT > 0 ? -0.35 * s.hurtT : 0);
     P.torso.rotation.y = (s.aiming ? -0.35 : 0) + Math.sin(runPhase) * 0.08 * speedN + (s.meleeT >= 0 ? Math.sin(s.meleeT * Math.PI) * -0.7 : 0);
-    P.torso.rotation.z = Math.sin(runPhase) * 0.05 * speedN;
+    P.torso.rotation.z = Math.sin(runPhase) * 0.05 * speedN - turnLean * 0.05;
 
     P.head.rotation.x = (s.aimPitch || 0) * 0.5 - lean * 0.55 + (s.hurtT > 0 ? -0.3 * s.hurtT : 0);
     P.head.rotation.y = s.aiming ? 0.3 : Math.sin(t * 0.7) * 0.06 * (1 - speedN);
@@ -198,7 +201,7 @@ export function buildHero() {
     // scarf flutter (lag + speed)
     const flutter = 0.45 + speedN * 0.7 + (s.jetting ? 0.5 : 0) + (air ? 0.3 : 0);
     P.scarf1.rotation.x = -flutter + Math.sin(t * 9) * 0.09 * (0.4 + speedN);
-    P.scarf1.rotation.z = Math.sin(t * 7.3) * 0.12 * (0.3 + speedN) + Math.sin(runPhase) * 0.1 * speedN;
+    P.scarf1.rotation.z = Math.sin(t * 7.3) * 0.12 * (0.3 + speedN) + Math.sin(runPhase) * 0.1 * speedN - turnLean * 0.07;
     P.scarf2.rotation.x = -0.35 - speedN * 0.4 + Math.sin(t * 11 + 1) * 0.14 * (0.4 + speedN);
 
     if (s.deadT >= 0) {

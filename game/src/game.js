@@ -15,7 +15,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { clamp, lerp, damp, angleLerp, TAU, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, falloff, formatTime } from './tuning.js';
+import { clamp, lerp, damp, angleLerp, TAU, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, falloff, formatTime, speedBlurDamp } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -245,6 +245,7 @@ function spawnEnemy(kind, x, z) {
     touchCd: 0, strafeDir: Math.random() > 0.5 ? 1 : -1, strafeT: randRange(Math.random, 2, 4),
     targetRelay: false, enraged: false, speed: base.speed,
     navPath: null, navIdx: 0, navT: Math.random() * 0.5, navTX: 1e9, navTZ: 1e9,
+    prevYaw: 0, bank: 0,
     centerY: kind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
     animState: {},
   };
@@ -436,7 +437,7 @@ function updatePendingBooms(dt) {
 // ---------------- world / mission loading ----------------
 function loadMissionWorld(idx) {
   for (const e of [...enemies]) removeEnemy(e);
-  enemies = []; clearPickups(); effects.clearBolts(); pendingBooms = [];
+  enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   const mission = MISSIONS[idx];
@@ -616,7 +617,7 @@ function updatePhase(dt) {
 }
 function restartPhase(silent = false) {
   for (const e of [...enemies]) removeEnemy(e);
-  enemies = []; clearPickups(); effects.clearBolts(); pendingBooms = [];
+  enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null;
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy; hero.heat = 0; hero.overheated = false;
   hero.deadT = -1; hero.vel.set(0, 0, 0);
@@ -937,6 +938,13 @@ function updateHero(dt) {
     hero.vel.z = hero.dashDir.z * 25 * (0.55 + 0.45 * k);
     if (!hero.grounded) hero.vel.y = Math.max(hero.vel.y, -1);
     effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.4, hero.pos.z), 0x63c8ff, 1, 5);
+    hero._trailT = (hero._trailT || 0) - dt;
+    if (hero._trailT <= 0) {
+      hero._trailT = 0.045;
+      effects.addTrailPoint(hero.pos.x, hero.pos.y, hero.pos.z, 0.85, 0x0a0a0d, 6);
+      effects.smokePuff(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.3, hero.pos.y + 0.25, hero.pos.z - Math.cos(hero.yaw) * 0.3),
+        { count: 1, color: 0x9a8d78, size: 1.5, life: 0.85, spread: 0.4, up: 1.1, peak: 0.3 });
+    }
   } else {
     const accel = hero.grounded ? 16 : 4.5;
     const tx = _moveDir.x * maxSpeed * clamp(moveLen, 0, 1);
@@ -953,7 +961,7 @@ function updateHero(dt) {
   const gh = world.groundHeight(hero.pos.x, hero.pos.z, hero.pos.y);
   if (hero.pos.y <= gh && hero.vel.y <= 0.5) {
     if (!wasGrounded) {
-      if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); shakeMag = Math.min(0.4, shakeMag + 0.08); }
+      if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); effects.smokePuff(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 6, color: 0xb09a78, size: 2.0, life: 1.0, spread: 1.4, peak: 0.32 }); shakeMag = Math.min(0.4, shakeMag + 0.08); }
       else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
       hero.jumps = 0; hero.airDashUsed = false;
       if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
@@ -1027,6 +1035,10 @@ function updateHero(dt) {
     if (Math.random() < dt * 6) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.08, hero.pos.z), 0xb8a888, 1, 4);
   }
   if (hero.jetT > 0 && hero.jetT < 0.9) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.2, hero.pos.y + 0.16, hero.pos.z - Math.cos(hero.yaw) * 0.2), { count: 2, colors: [0xff9a3c, 0xffd27a], speed: 2.5, life: 0.3, size: 5, grav: 3 });
+  if (hero.jetT > 0.4 && hero.grounded && hSpeed > 6) {
+    hero._trailT = (hero._trailT || 0) - dt;
+    if (hero._trailT <= 0) { hero._trailT = 0.05; effects.addTrailPoint(hero.pos.x, hero.pos.y, hero.pos.z, 0.7, 0x0a0a0d, 5); }
+  }
   if (hero.deadT >= 0) hero.deadT += dt;
 
   { // contact blob shadow tracks the ground under the hero
@@ -1041,12 +1053,16 @@ function updateHero(dt) {
   heroModel.group.position.copy(hero.pos);
   heroModel.group.rotation.y = hero.yaw;
   heroAimDir(); const aimPitch = Math.asin(clamp(_aimDir.y, -1, 1));
+  const _yawDelta = ((hero.yaw - (hero._prevYaw ?? hero.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  hero._prevYaw = hero.yaw;
+  const heroTurnRate = dt > 0 ? _yawDelta / dt : 0;
   heroModel.animate(dt, {
     speed: hSpeed, grounded: hero.grounded, vy: hero.vel.y,
     aiming: aiming || firing, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
     jetting: hero.jetT > 0.4, aimPitch: aiming ? -camPitch : 0,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
+    turnRate: heroTurnRate,
   });
   heroModel.group.updateMatrixWorld(true);
 }
@@ -1260,6 +1276,12 @@ function updateEnemy(e, dt) {
       speedNow = 15 * enrageMul;
       moveX = e.chargeDirX; moveZ = e.chargeDirZ;
       effects.puff(_v1.set(e.pos.x, e.pos.y + 0.3, e.pos.z), 0xcfc4b0, 2, 6);
+      e._trailT = (e._trailT || 0) - dt;
+      if (e._trailT <= 0) {
+        e._trailT = 0.05;
+        effects.addTrailPoint(e.pos.x, e.pos.y + 0.1, e.pos.z, 2.4, 0x14100c, 7);
+        effects.smokePuff(_v1.set(e.pos.x, e.pos.y + 0.4, e.pos.z), { count: 2, color: 0xa8916f, size: 2.2, life: 1.1, spread: 1.6, peak: 0.34 });
+      }
       if (e.stateT <= 0 || Math.hypot(e.pos.x, e.pos.z) > ARENA_R - 3) {
         e.state = 'stunned'; e.stateT = 1.4; e.attack = 'idle'; e.attackT = -1;
         toast('💥 WARDEN STUNNED — HIT THE CORE!', 1600);
@@ -1350,6 +1372,15 @@ function updateEnemy(e, dt) {
   // --- pose model
   e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0), e.pos.z);
   e.model.group.rotation.y = e.yaw;
+  { // body rolls into turns, linked to yaw rate (vehicle-style steering rig)
+    const dyA = ((e.yaw - (e.prevYaw ?? e.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    e.prevYaw = e.yaw;
+    const yawRate = dt > 0 ? dyA / dt : 0;
+    let bankT = e.kind === 'turret' ? 0 : clamp(yawRate * 0.09, -0.38, 0.38);
+    if (e.kind === 'drone') bankT += clamp((e.vel.x * Math.cos(e.yaw) - e.vel.z * Math.sin(e.yaw)) * 0.03, -0.3, 0.3);
+    e.bank = damp(e.bank || 0, bankT, 8, dt);
+    e.model.group.rotation.z = e.bank;
+  }
   const hSpeed = Math.hypot(e.vel.x, e.vel.z);
   const fwdComp = e.vel.x * Math.sin(e.yaw) + e.vel.z * Math.cos(e.yaw);
   const rightComp = e.vel.x * Math.cos(e.yaw) - e.vel.z * Math.sin(e.yaw);
@@ -1897,7 +1928,7 @@ function frame(now) {
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
   updateFlybys(dt);
-  const speedBlur = (hero.dashT > 0 || fovKick > 8.5) ? 0.9 : 0;
+  const speedBlur = speedBlurDamp(Math.hypot(hero.vel.x, hero.vel.z), { dashing: hero.dashT > 0, boost: fovKick });
   afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
   if (bloomOn) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();

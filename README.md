@@ -119,6 +119,24 @@ same algorithms, no Godot/C++ binaries vendored into the bundle:
 Pure systems (noise/nav/physics/animation) have no three.js imports and are covered by
 `npm run test:game`.
 
+## Interactive graphics pass — the 10 render terms, implemented
+
+| Term | What it does in-game |
+|---|---|
+| Mesh Detail | Hero, enemies, cover blocks and crates rebuilt with **rounded/beveled geometry** (`RoundedBoxGeometry`) so edges catch rim light instead of flat corners |
+| Texture Mapping | Ring road now has a generated **asphalt PBR set** (aggregate speckle, fBm cracks, worn paint flecks, normal + roughness maps) instead of flat gray |
+| GPU Instancing | Terrain scatter scaled up: **850 clustered trees, 420 rocks, 1,400 grass tufts** + lantern strings, plaza runway lights and voxel debris — each a single instanced draw call |
+| Raymarched Clouds | Sky shader marches a **volumetric cloud slab** (6 steps, fBm density, wind drift) with sunlit edges and a **moonlight glint** reflected off the cloud plane, per district |
+| PBR Materials | Already the base pipeline; road/plaza/buildings gained coherent roughness (wet puddles reflect, dry asphalt stays matte) |
+| Emissive Maps | Building window emissive maps burn brighter (bloom threshold), plus new **emissive runway lights** ringing the plaza; enemy eyes/cores flare when charging |
+| Light Falloff | Point lights switched to **physical inverse-square decay (2.0)** with distance cutoffs — explosion flash and the relay core now dim realistically with range |
+| GPU Particles | Ambient shader motes up to 1,100; dashing/jetting now emits **drift smoke** at the feet, hard landings kick up dust clouds, brute charges churn smoke |
+| Trail Renderers | Persistent **ground trail ribbon**: dash/jet skid marks and brute-charge furrows that fade over ~6 s (single draw call, per-point width/color/alpha) |
+| Motion Blur | Afterimage streaking is now **speed-proportional** (`speedBlurDamp`): sprint-speed smear, full streaks on dash/boost, zero at a standstill |
+
+**Bonus (steering rigging):** the hero's torso roll and scarf lag are driven by actual yaw rate,
+and every enemy body **banks into turns** proportional to its turning speed — the rig follows the steering.
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no

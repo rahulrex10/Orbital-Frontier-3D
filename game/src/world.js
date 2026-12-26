@@ -8,6 +8,7 @@ import { mulberry, randRange, clamp } from './tuning.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { FastNoiseLite } from './noise.js';
 import { GridNav } from './nav.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 export const ARENA_R = 58;
 
@@ -138,6 +139,45 @@ export function groundTextures(p) {
   return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 2.4, [22, 22]), roughnessMap: toTex(roughC, false) };
 }
 
+// Asphalt PBR set for the ring road: aggregate speckle + fBm cracks +
+// wet-puddle roughness, all from tileable seeded noise (texture mapping).
+export function asphaltTextures() {
+  const nA = new FastNoiseLite(97), nB = new FastNoiseLite(131);
+  const cl01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const crackOf = (u, v) => cl01(1 - Math.abs(nB.tileFbm(u, v, { basePeriod: 4, octaves: 3 }) - 0.5) / 0.035);
+  const pixelCanvas = (fn) => makeCanvas(512, 512, (ctx, w, h) => {
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, c = fn(x / w, y / h);
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+  const gray = (v) => { const g = Math.max(0, Math.min(255, Math.round(v))); return [g, g, g]; };
+  const heightC = pixelCanvas((u, v) => {
+    let hgt = 0.5 + (nA.tileNoise(u, v, 96) - 0.5) * 0.7 + (nA.tileFbm(u, v, { basePeriod: 8, octaves: 3 }) - 0.5) * 0.35;
+    return gray(cl01(hgt * (1 - crackOf(u, v) * 0.8)) * 255);
+  });
+  const mapC = pixelCanvas((u, v) => {
+    let g = 47 + (nA.tileFbm(u, v, { basePeriod: 6, octaves: 4 }) - 0.5) * 26 + (nA.tileNoise(u, v, 128) - 0.5) * 34;
+    g *= 1 - crackOf(u, v) * 0.75;
+    if (nB.tileNoise(u, v, 5) > 0.94) g += 26; // worn paint flecks
+    g = Math.max(14, Math.min(120, g));
+    return [g * 0.96, g, g * 1.12]; // cool night asphalt
+  });
+  const roughC = pixelCanvas((u, v) => {
+    const wet = cl01((0.46 - nB.tileFbm(u, v, { basePeriod: 3, octaves: 3 })) / 0.16);
+    return gray(205 - wet * 140 + (nA.tileNoise(u, v, 64) - 0.5) * 30);
+  });
+  const toTex = (c, srgb) => {
+    const t = new T.CanvasTexture(c);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 8;
+    if (srgb) t.colorSpace = T.SRGBColorSpace;
+    return t;
+  };
+  return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 1.7, [10, 10]), roughnessMap: toTex(roughC, false) };
+}
+
 // Trim-sheet atlas: one 1024 texture, four material quadrants (draw calls share one image)
 export function trimSheetTexture() {
   const rng = mulberry(31);
@@ -240,6 +280,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
   let plazaMirror = null;
+  let skyMatRef = null;
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
@@ -258,19 +299,58 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       top: { value: new T.Color(pal.skyTop) }, mid: { value: new T.Color(pal.skyMid) },
       hor: { value: new T.Color(pal.horizon) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
       sunCol: { value: new T.Color(pal.sun) },
+      uTime: { value: 0 },
+      moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
+      cloudCov: { value: pal.moon ? 0.44 : 0.52 },
     },
     vertexShader: `varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir;
+    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir; uniform vec3 moonDir; uniform float uTime; uniform float cloudCov;
+      float hash21(vec2 p){ p = fract(p * vec2(234.34, 435.345)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
+      float vnoise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i); float b = hash21(i + vec2(1.0, 0.0)); float c = hash21(i + vec2(0.0, 1.0)); float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
+      float fbm2(vec2 p){ float s = 0.0; float a = 0.5; for (int i = 0; i < 4; i++){ s += a * vnoise(p); p *= 2.03; a *= 0.5; } return s / 0.9375; }
       void main(){
-        float h=clamp(vDir.y,-0.1,1.0);
-        vec3 c=mix(hor,mid,smoothstep(0.0,0.28,h));
-        c=mix(c,top,smoothstep(0.22,0.75,h));
-        float s=max(dot(vDir,sunDir),0.0);
-        c+=sunCol*(pow(s,180.0)*1.4+pow(s,8.0)*0.22);
-        gl_FragColor=vec4(c,1.0);
+        float h = clamp(vDir.y, -0.1, 1.0);
+        vec3 c = mix(hor, mid, smoothstep(0.0, 0.28, h));
+        c = mix(c, top, smoothstep(0.22, 0.75, h));
+        float s = max(dot(vDir, sunDir), 0.0);
+        c += sunCol * (pow(s, 180.0) * 1.4 + pow(s, 8.0) * 0.22);
+        // volumetric cloud slab: 6-step raymarch through y in [70,135],
+        // sunlit edges + moonlight glint reflected off the cloud plane
+        vec3 d = normalize(vDir);
+        if (d.y > 0.02) {
+          float tEnter = 70.0 / d.y;
+          float tExit = min(135.0 / d.y, 430.0);
+          vec2 wind = vec2(uTime * 0.006, uTime * 0.0022);
+          float sunLit = pow(max(dot(d, sunDir), 0.0), 3.0);
+          vec3 R = reflect(-d, vec3(0.0, 1.0, 0.0));
+          float moonGlint = pow(max(dot(R, moonDir), 0.0), 80.0);
+          float trans = 1.0;
+          vec3 scol = vec3(0.0);
+          float maxMask = 0.0;
+          for (int i = 0; i < 6; i++) {
+            float fr = (float(i) + 0.5) / 6.0;
+            float tt = mix(tEnter, tExit, fr);
+            vec3 p = d * tt;
+            float dens = fbm2(p.xz * 0.0042 + wind + vec2(float(i) * 0.31, float(i) * -0.17));
+            float mask = smoothstep(1.0 - cloudCov - 0.16, 1.06 - cloudCov + 0.14, dens);
+            float profile = sin(3.14159 * fr);
+            float sa = mask * profile * 0.42;
+            maxMask = max(maxMask, mask);
+            vec3 litCol = mix(hor * 0.42, hor * 1.25 + sunCol * 0.35, dens) + sunCol * sunLit * 0.55 * mask;
+            scol += trans * sa * litCol;
+            trans *= (1.0 - sa);
+          }
+          float horizonFade = smoothstep(0.02, 0.22, d.y);
+          c = c * mix(1.0, trans, horizonFade) + scol * horizonFade;
+          c += vec3(0.72, 0.8, 1.0) * moonGlint * maxMask * 0.4 * horizonFade;
+        }
+        gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,
   });
+  skyMatRef = skyMat;
   group.add(new T.Mesh(track(new T.SphereGeometry(420, 24, 14)), track(skyMat)));
   { // stars
     const n = 900, pos = new Float32Array(n * 3);
@@ -317,8 +397,21 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.185; plaza.receiveShadow = true; group.add(plaza);
   const plazaRing = new T.Mesh(track(new T.RingGeometry(12.2, 12.7, 40)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   plazaRing.rotation.x = -Math.PI / 2; plazaRing.position.y = 0.19; group.add(plazaRing);
+  { // emissive runway lights ringing the plaza (one instanced draw)
+    const rl = new T.InstancedMesh(track(new T.SphereGeometry(0.09, 8, 6)),
+      track(new T.MeshStandardMaterial({ color: 0x180c02, emissive: pal.horizon, emissiveIntensity: 3.2, roughness: 0.4 })), 18);
+    const d0 = new T.Object3D();
+    for (let i = 0; i < 18; i++) {
+      const a2 = (i / 18) * Math.PI * 2;
+      d0.position.set(Math.cos(a2) * 13.9, 0.3, Math.sin(a2) * 13.9);
+      d0.updateMatrix(); rl.setMatrixAt(i, d0.matrix);
+    }
+    group.add(rl);
+  }
+  const atx = asphaltTextures();
+  track(atx.map); track(atx.normalMap); track(atx.roughnessMap);
   const road = new T.Mesh(track(new T.RingGeometry(24, 31, 48)),
-    track(new T.MeshStandardMaterial({ color: 0x23232c, roughness: 0.32, metalness: 0.55, envMapIntensity: 0.9 })));
+    track(new T.MeshStandardMaterial({ map: atx.map, normalMap: atx.normalMap, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: atx.roughnessMap, roughness: 1.0, metalness: 0.08, envMapIntensity: 1.0 })));
   road.rotation.x = -Math.PI / 2; road.position.y = 0.03; road.receiveShadow = true; group.add(road);
   const roadLine = new T.Mesh(track(new T.RingGeometry(27.3, 27.7, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   roadLine.rotation.x = -Math.PI / 2; roadLine.position.y = 0.05; group.add(roadLine);
@@ -373,9 +466,9 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
     const dummy = new T.Object3D();
     const rocks = new T.InstancedMesh(track(new T.IcosahedronGeometry(1, 0)),
-      track(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true })), 110);
+      track(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true })), 420);
     let placed = 0, guard = 0;
-    while (placed < 110 && guard++ < 700) {
+    while (placed < 420 && guard++ < 2600) {
       const a = rng() * Math.PI * 2, r = 68 + Math.pow(rng(), 0.7) * 190;
       const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
       if (h < 0.4) continue;
@@ -387,17 +480,20 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       rocks.setMatrixAt(placed++, dummy.matrix);
     }
     rocks.count = placed; rocks.receiveShadow = true; group.add(rocks);
-    const TREES = 70;
+    const TREES = 850;
     const trunks = new T.InstancedMesh(track(new T.CylinderGeometry(0.16, 0.32, 2.8, 6)),
       track(new T.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.95, flatShading: true })), TREES);
     const canopies = new T.InstancedMesh(track(new T.IcosahedronGeometry(1.7, 1)),
       track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, metalness: 0.05, flatShading: true })), TREES);
     const cTmp = new T.Color();
     placed = 0; guard = 0;
-    while (placed < TREES && guard++ < 700) {
+    while (placed < TREES && guard++ < 5200) {
       const a = rng() * Math.PI * 2, r = 66 + Math.pow(rng(), 0.8) * 130;
       const x = Math.cos(a) * r, z = Math.sin(a) * r, h = terrainHeight(x, z);
       if (h < 0.3) continue;
+      // grove clustering: trees gather where the clump field is high
+      const clump = terrainNoise.fbm(x * 0.018 + 51.7, z * 0.018 + 23.9, { octaves: 2 });
+      if (clump < -0.08 && rng() > 0.12) continue;
       const s2 = 0.8 + rng() * 0.9;
       dummy.rotation.set(0, rng() * Math.PI * 2, (rng() - 0.5) * 0.14);
       dummy.position.set(x, h + 1.3 * s2, z); dummy.scale.set(s2, s2, s2); dummy.updateMatrix();
@@ -411,12 +507,33 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     trunks.count = placed; canopies.count = placed;
     if (canopies.instanceColor) canopies.instanceColor.needsUpdate = true;
     group.add(trunks, canopies);
+    // instanced grass tufts carpeting the slopes outside the fence
+    const TUFTS = 1400;
+    const tufts = new T.InstancedMesh(track(new T.ConeGeometry(0.09, 0.55, 5)),
+      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true })), TUFTS);
+    placed = 0; guard = 0;
+    while (placed < TUFTS && guard++ < 9000) {
+      const a = rng() * Math.PI * 2, r = 59 + Math.pow(rng(), 1.5) * 140;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const h = terrainHeight(x, z);
+      const sc = 0.7 + rng() * 1.3;
+      dummy.position.set(x, h + 0.26 * sc, z);
+      dummy.rotation.set((rng() - 0.5) * 0.35, rng() * Math.PI * 2, (rng() - 0.5) * 0.35);
+      dummy.scale.set(sc, sc, sc);
+      dummy.updateMatrix();
+      tufts.setMatrixAt(placed, dummy.matrix);
+      tufts.setColorAt(placed, cTmp.setHex(pal.canopy[(rng() * pal.canopy.length) | 0]).multiplyScalar(0.4 + rng() * 0.35));
+      placed++;
+    }
+    tufts.count = placed;
+    if (tufts.instanceColor) tufts.instanceColor.needsUpdate = true;
+    group.add(tufts);
   }
 
   // ---------- GPU ambient particles (petals / embers / motes) ----------
   let ambientMat = null;
   {
-    const N = 650;
+    const N = 1100;
     const pos = new Float32Array(N * 3), seed = new Float32Array(N), size = new Float32Array(N);
     for (let i = 0; i < N; i++) {
       const a = rng() * Math.PI * 2, r = Math.sqrt(rng()) * 62;
@@ -464,7 +581,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const lits = ['#ffb36b', '#c0a8ff', '#7df9e0'];
   const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng);
   track(bt.map); track(bt.emis); track(bt.normal); track(bt.rough);
-  const wallMat = track(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: bt.rough, emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 0.95, roughness: 1.0, metalness: 0.08, envMapIntensity: 0.5 }));
+  const wallMat = track(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: bt.rough, emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 1.0, metalness: 0.08, envMapIntensity: 0.5 }));
   const trimMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: new T.Color(pal.horizon), emissiveIntensity: 0.35, envMapIntensity: 0.9 }));
   function tower(x, z, w, d, h, collide = true) {
     const m = new T.Mesh(track(new T.BoxGeometry(w, h, d)), wallMat);
@@ -507,7 +624,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const coverMat = track(new T.MeshStandardMaterial({ map: panelTex, roughness: 0.6, metalness: 0.45, envMapIntensity: 0.6 }));
   const platMat = track(new T.MeshStandardMaterial({ map: stoneTex, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.4 }));
   function block(x, z, w, d, h, mat, platformTop = null) {
-    const m = new T.Mesh(track(new T.BoxGeometry(w, h, d)), mat);
+    const m = new T.Mesh(track(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.07, Math.min(w, h, d) * 0.18))), mat);
     m.position.set(x, h / 2, z); m.castShadow = true; m.receiveShadow = true; group.add(m);
     addBlob(x, z, Math.max(w, d) * 1.35, 0.3);
     boxes.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, top: h, h });
@@ -789,7 +906,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   for (const [x, z] of crateSpots) {
     const n = rng() > 0.45 ? 2 : 1;
     for (let i = 0; i < n; i++) {
-      const m = new T.Mesh(track(new T.BoxGeometry(1.15, 1.15, 1.15)), crateMat);
+      const m = new T.Mesh(track(new RoundedBoxGeometry(1.15, 1.15, 1.15, 3, 0.07)), crateMat);
       m.position.set(x + (i ? 0.4 : 0), 0.58 + (i ? 1.15 : 0), z + (i ? 0.3 : 0));
       m.rotation.y = rng() * 0.7; m.castShadow = true; m.receiveShadow = true; group.add(m);
       breakables.push({ mesh: m, x: m.position.x, z: m.position.z, y: m.position.y, hp: 22, alive: true, kind: 'crate' });
@@ -831,7 +948,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     const ring1 = new T.Mesh(track(new T.TorusGeometry(1.15, 0.09, 8, 28)), track(new T.MeshBasicMaterial({ color: 0x63e6ff })));
     ring1.position.y = 3.5; g.add(ring1);
     const ring2 = ring1.clone(); ring2.scale.setScalar(1.35); g.add(ring2);
-    const light = new T.PointLight(0x35c8ff, 18, 18, 1.8); light.position.y = 3.5; g.add(light);
+    const light = new T.PointLight(0x35c8ff, 60, 22, 2); light.position.y = 3.5; g.add(light); // physical falloff
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
     relay = { group: g, core: coreM, ring1, ring2, x, z, label };
@@ -908,6 +1025,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   function update(dt, t) {
     elapsed += dt;
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
+    if (skyMatRef) skyMatRef.uniforms.uTime.value = t; // drifting clouds
     for (const r of rotators) {
       if (!r.obj) continue;
       if (r.axis === 'offsetX') r.obj.offset.x = (elapsed * r.speed) % 1;

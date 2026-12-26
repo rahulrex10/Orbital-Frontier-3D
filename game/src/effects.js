@@ -37,7 +37,7 @@ export class Effects {
     scene.add(this.points);
     this._tmpC = new T.Color();
     // explosion flash light
-    this.flashLight = new T.PointLight(0xffa040, 0, 26, 1.8);
+    this.flashLight = new T.PointLight(0xffa040, 0, 30, 2); // physical inverse-square falloff
     scene.add(this.flashLight);
     // --- shockwave rings ---
     this.rings = [];
@@ -95,6 +95,21 @@ export class Effects {
       const sp = new T.Sprite(m); sp.visible = false; scene.add(sp);
       this.smokes.push({ sp, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, size: 2, end: 5, peak: 0.3 });
     }
+    // --- persistent ground trail ribbon (skid / dash marks, one draw call) ---
+    this.trailPts = []; this.trailMax = 90;
+    {
+      const g = new T.BufferGeometry();
+      this._trailPos = new Float32Array(this.trailMax * 2 * 3);
+      this._trailCol = new Float32Array(this.trailMax * 2 * 4);
+      g.setAttribute('position', new T.BufferAttribute(this._trailPos, 3));
+      g.setAttribute('color', new T.BufferAttribute(this._trailCol, 4));
+      const idx = new Uint16Array((this.trailMax - 1) * 6);
+      for (let i = 0; i < this.trailMax - 1; i++) { const a = i * 2; idx.set([a, a + 1, a + 2, a + 1, a + 3, a + 2], i * 6); }
+      g.setIndex(new T.BufferAttribute(idx, 1));
+      this.trailMesh = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+      this.trailMesh.frustumCulled = false; this.trailMesh.renderOrder = 1; this.trailMesh.visible = false;
+      scene.add(this.trailMesh);
+    }
     this._up = new T.Vector3(0, 1, 0); this._dir = new T.Vector3();
   }
   spawnParticle(x, y, z, vx, vy, vz, life, size, colorHex, grav = 0, drag = 0) {
@@ -122,7 +137,7 @@ export class Effects {
     this.burst(pos, { count: Math.round(38 * scale), colors: [color, 0xffd27a, 0xffffff, 0xff5020], speed: 11 * scale, life: 0.7, size: 7 * scale, grav: -5 });
     this.burst(pos, { count: Math.round(12 * scale), colors: [0x555566, 0x333340], speed: 4 * scale, life: 1.1, size: 11 * scale, grav: 2 });
     this.smokePuff(pos, { count: Math.round(6 * scale), color: 0x6b5a48, size: 2.6 * scale, life: 1.5, spread: 1.6 * scale, peak: 0.34 });
-    this.flashLight.position.copy(pos); this.flashLight.intensity = 60 * scale; this.flashLight.color.setHex(color);
+    this.flashLight.position.copy(pos); this.flashLight.intensity = 110 * scale; this.flashLight.color.setHex(color);
     this.shockwave(pos, 4.5 * scale, color);
   }
   puff(pos, color = 0xcfc4b0, n = 2, size = 6) {
@@ -173,6 +188,13 @@ export class Effects {
       s.sp.material.opacity = 0;
     }
   }
+  // Drop a persistent ground-trail point (dash skid marks, brute charge trails).
+  addTrailPoint(x, y, z, w = 0.7, colorHex = 0x0a0a0d, life = 6) {
+    const c = this._tmpC.setHex(colorHex);
+    this.trailPts.push({ x, y, z, w, r: c.r, g: c.g, b: c.b, age: 0, life });
+    if (this.trailPts.length > this.trailMax) this.trailPts.shift();
+  }
+  clearTrail() { this.trailPts.length = 0; this.trailMesh.visible = false; }
   shockwave(pos, maxR, color = 0xffc060) {
     const r = this.rings.find((x) => !x.mesh.visible) || this.rings[0];
     r.mesh.visible = true; r.mesh.position.set(pos.x, Math.max(0.15, pos.y - 0.4), pos.z);
@@ -275,6 +297,32 @@ export class Effects {
       const sc2 = s.size + (s.end - s.size) * k;
       s.sp.scale.set(sc2, sc2, 1);
       s.sp.material.opacity = s.peak * (k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85);
+    }
+    // ground trail ribbon rebuild (age, fade, orient quads along travel dir)
+    {
+      const pts = this.trailPts;
+      while (pts.length && pts[0].age > pts[0].life) pts.shift();
+      this.trailMesh.visible = pts.length >= 2;
+      if (this.trailMesh.visible) {
+        for (let i = 0; i < pts.length; i++) pts[i].age += dt;
+        const P = this._trailPos, C = this._trailCol;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i], pn = pts[Math.min(i + 1, pts.length - 1)], pp = pts[Math.max(i - 1, 0)];
+          let dx = pn.x - pp.x, dz = pn.z - pp.z;
+          const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
+          const px = -dz * p.w * 0.5, pz = dx * p.w * 0.5;
+          const vi = i * 6, ci = i * 8;
+          P[vi] = p.x - px; P[vi + 1] = p.y + 0.04; P[vi + 2] = p.z - pz;
+          P[vi + 3] = p.x + px; P[vi + 4] = p.y + 0.04; P[vi + 5] = p.z + pz;
+          const lifeFade = Math.max(0, 1 - p.age / p.life);
+          const a = 0.6 * Math.min(1, lifeFade * 1.6) * Math.min(1, p.age / 0.12 + 0.25);
+          C[ci] = p.r; C[ci + 1] = p.g; C[ci + 2] = p.b; C[ci + 3] = a;
+          C[ci + 4] = p.r; C[ci + 5] = p.g; C[ci + 6] = p.b; C[ci + 7] = a;
+        }
+        const g = this.trailMesh.geometry;
+        g.setDrawRange(0, (pts.length - 1) * 6);
+        g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+      }
     }
   }
   clearBolts() { for (const b of this.bolts) { b.active = false; b.grp.visible = false; } }
