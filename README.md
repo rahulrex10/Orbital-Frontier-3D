@@ -137,6 +137,26 @@ Pure systems (noise/nav/physics/animation) have no three.js imports and are cove
 **Bonus (steering rigging):** the hero's torso roll and scarf lag are driven by actual yaw rate,
 and every enemy body **banks into turns** proportional to its turning speed — the rig follows the steering.
 
+## Atmosphere & filmic grade pass — jet + neon-city prompts, gap-filled
+
+Two community prompt lists (a flight/"Top Gun" set and a hard-surface neon-city set)
+were audited against what the game already shipped; only the genuine gaps were built,
+one at a time, each verified by tests/build/preview:
+
+| Prompt idea | Already shipped | New gap-fill in this pass |
+|---|---|---|
+| Procedural terrain, forests, real jet | Heightfield + instanced scatter; flybys from Blender GLBs | **Procedural fighter jet** (`buildFighter` in `world.js`: clearcoat hull, glass canopy, twin engines, swept wings) used for parked/flyby ships whenever no GLB template is present |
+| PBR rock/snow/paint | Noise-field PBR ground/asphalt; clearcoat hero paint | **Rock-detail texture** (strata + fBm grain) multiplied into terrain vertex colours; sharper **snowline** on a taller, jagged **peak ring** (up to ~155 m); hero/enemy paint gained a **scratched-paint roughness map** |
+| Atmospheric scattering | Gradient sky shader + linear fog | **Exponential `FogExp2` haze** per district, colour-matched to the sky horizon so distant peaks fade into the sky; Sunstone's sun lowered toward a physical ~26° sky |
+| Volumetric clouds to fly through | Raymarched cloud slab in the sky | **44 drifting valley cloud billboards + 5 mist sheets** over the hills at flyby altitude — you can dive through them |
+| GPU particles (missile smoke/sparks) | Pooled GPU particles, smoke, trail ribbon | Heavy bolts are now **missiles**: smoke puffs + ember/spark trails; normal bolts leave a faint tracer wake |
+| Motion blur + colour grading at speed | Speed-proportional afterimage blur, ACES tone mapping | **Filmic grade pass**: per-district split-tone, contrast, lifted blacks, vignette, animated grain, and **speed-scaled chromatic aberration** (toggleable in Settings, auto-off in PS2 mode) |
+| Soft shadows | PCF shadow map, ±44 m player-following frustum | **PCFSoftShadowMap** for softer contact edges |
+| Hard-surface city / wet reflections / bloom | Instancing, planar plaza reflections, HDR bloom, emissive windows | Covered previously — no duplicate work |
+
+Also vendored for this pass: the `game-visuals`, `create-game-assets` and
+`fps-shooter` skills from `awesome-gamedev-agent-skills` (see `.agents/skills/`).
+
 ## Android APK
 
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no

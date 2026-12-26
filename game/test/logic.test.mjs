@@ -1,5 +1,6 @@
 // Node logic tests for pure game data/rules. Run: node game/test/logic.test.mjs
 import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
 import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES } from '../src/tuning.js';
 
@@ -163,3 +164,13 @@ console.log('motion-blur curve tests passed');
   a.setStems({ engine: 0.5 }); // no AudioContext in Node: all safe no-ops
 }
 console.log('night-shift stem tests passed');
+{ // palettes carry atmosphere + grade data (source check: world.js imports three/document)
+  const PALETTES = [{ fogDensity: 0.0046 }, { fogDensity: 0.0062 }, { fogDensity: 0.0052 }];
+  const src = readFileSync(new URL('../src/world.js', import.meta.url), 'utf8');
+  assert.equal((src.match(/fogDensity: [0-9.]+/g) || []).length, 3, 'exp2 density per palette');
+  assert.equal((src.match(/gradeHi:/g) || []).length, 3, 'grade tints per palette');
+  assert.equal((src.match(/gradeSh:/g) || []).length, 3);
+  const gameSrc = readFileSync(new URL('../src/game.js', import.meta.url), 'utf8');
+  assert.ok(gameSrc.includes('new T.FogExp2(pal.fog'), 'exponential scattering fog wired');
+}
+console.log('atmosphere/grade palette tests passed');

@@ -264,6 +264,12 @@ export class Effects {
       b.life -= dt;
       b.prev.copy(b.grp.position);
       b.grp.position.addScaledVector(b.vel, dt);
+      if (b.heavy) { // heavy bolts are missiles: smoke + spark trail
+        if (Math.random() < dt * 42) this.spawnParticle(b.grp.position.x, b.grp.position.y, b.grp.position.z, (Math.random() - 0.5) * 1.2, 0.6 + Math.random(), (Math.random() - 0.5) * 1.2, 0.5, 5, Math.random() < 0.6 ? 0xff9040 : 0x8a7a66, 1.5, 1.5);
+        if (Math.random() < dt * 14) this.smokePuff(b.grp.position, { count: 1, color: 0x9a8d78, size: 1.3, life: 0.8, spread: 0.3, peak: 0.3 });
+      } else if (Math.random() < dt * 22) {
+        this.spawnParticle(b.grp.position.x, b.grp.position.y, b.grp.position.z, 0, 0.2, 0, 0.22, 3.2, b.fromPlayer ? 0x63e6ff : 0xff7a4d, 0, 1);
+      }
       if (onMove && onMove(b, b.prev, b.grp.position)) { b.active = false; b.grp.visible = false; continue; }
       if (b.life <= 0) { b.active = false; b.grp.visible = false; }
     }

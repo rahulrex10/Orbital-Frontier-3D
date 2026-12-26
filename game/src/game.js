@@ -3,12 +3,13 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { buildWorld, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
+import { buildWorld, buildFighter, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { buildHero } from './hero.js';
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import { Effects } from './effects.js';
@@ -29,7 +30,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: true, ps2: false, scan: true, bloom: true },
+    settings: { volume: 0.8, music: 0.5, sens: 1, invert: false, shake: true, shadows: true, ps2: false, scan: true, bloom: true, grade: true },
     started: false,
   };
 }
@@ -64,10 +65,10 @@ renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.shadowMap.enabled = save.settings.shadows;
-renderer.shadowMap.type = T.PCFShadowMap;
+renderer.shadowMap.type = T.PCFSoftShadowMap; // soft shadow edges (r180)
 const scene = new T.Scene();
 scene.background = new T.Color(0x1a2450);
-scene.fog = new T.Fog(0xc47a55, 55, 220);
+scene.fog = new T.FogExp2(0xc47a55, 0.0046);
 const camera = new T.PerspectiveCamera(62, 16 / 9, 0.1, 900);
 camera.rotation.order = 'YXZ';
 const hemi = new T.HemisphereLight(0xbdd7ff, 0x8a5a3a, 0.85); scene.add(hemi);
@@ -87,6 +88,38 @@ const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.inn
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(new T.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.65, 0.82);
 composer.addPass(bloomPass);
+// Filmic color grade: split-tone (per-district), contrast, lifted blacks,
+// vignette, animated grain, and speed-scaled chromatic aberration.
+const gradePass = new ShaderPass({
+  uniforms: {
+    tDiffuse: { value: null }, uTime: { value: 0 }, uCA: { value: 0 },
+    uShadowTint: { value: new T.Vector3(0.9, 1.04, 1.15) },
+    uHiTint: { value: new T.Vector3(1.1, 1.0, 0.88) },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uTime, uCA; uniform vec3 uShadowTint, uHiTint; varying vec2 vUv;
+    float hashg(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    void main(){
+      vec2 d = vUv - 0.5;
+      float r2 = dot(d, d);
+      vec2 off = d * uCA * (0.4 + r2 * 2.2);
+      vec3 c;
+      c.r = texture2D(tDiffuse, vUv + off).r;
+      c.g = texture2D(tDiffuse, vUv).g;
+      c.b = texture2D(tDiffuse, vUv - off).b;
+      float lum = dot(c, vec3(0.299, 0.587, 0.114));
+      c *= mix(uShadowTint, uHiTint, smoothstep(0.18, 0.82, lum));
+      c = mix(vec3(lum), c, 1.12);
+      c = clamp((c - 0.5) * 1.13 + 0.5, 0.0, 4.0);
+      c += vec3(0.010, 0.014, 0.020) * (1.0 - clamp(lum, 0.0, 1.0));
+      float vig = smoothstep(0.92, 0.38, length(d) * 1.42);
+      c *= mix(0.82, 1.0, vig);
+      c += (hashg(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 7.13) - 0.5) * 0.03;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+});
+composer.addPass(gradePass);
 const afterimagePass = new AfterimagePass(0);
 composer.addPass(afterimagePass);
 composer.addPass(new OutputPass());
@@ -120,6 +153,8 @@ function applyEnvironment(pal) {
   scene.environment = rt.texture;
   rim.color.setHex(pal.horizon);
   rim.intensity = 0.55 + pal.sunI * 0.22;
+  gradePass.uniforms.uShadowTint.value.set(pal.gradeSh[0], pal.gradeSh[1], pal.gradeSh[2]);
+  gradePass.uniforms.uHiTint.value.set(pal.gradeHi[0], pal.gradeHi[1], pal.gradeHi[2]);
   rim.position.set(-pal.sunDir[0] * 1.6, pal.sunDir[1] * 0.9 + 18, -pal.sunDir[2] * 1.6);
   scene.environmentIntensity = 0.42;
 }
@@ -458,7 +493,7 @@ function loadMissionWorld(idx) {
   world = buildWorld(scene, mission.district, templates, idx + 1);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
-  scene.fog = new T.Fog(pal.fog, pal.fogNear, pal.fogFar);
+  scene.fog = new T.FogExp2(pal.fog, pal.fogDensity); // atmospheric scattering: exponential haze
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
@@ -1793,6 +1828,7 @@ function applySettings() {
   tog('setPs2', save.settings.ps2, save.settings.ps2 ? 'ON' : 'OFF');
   tog('setScan', save.settings.scan, save.settings.scan ? 'ON' : 'OFF');
   tog('setBloom', save.settings.bloom, save.settings.bloom ? 'ON' : 'OFF');
+  tog('setGrade', save.settings.grade, save.settings.grade ? 'ON' : 'OFF');
   bloomOn = !!save.settings.bloom && !save.settings.ps2;
   if (world) world.setReflections(!save.settings.ps2);
   persist();
@@ -1801,9 +1837,9 @@ function bindSettings() {
   $('setVolume').addEventListener('input', (e) => { save.settings.volume = e.target.value / 100; audio.init(); applySettings(); });
   $('setMusic').addEventListener('input', (e) => { save.settings.music = e.target.value / 100; audio.init(); applySettings(); });
   $('setSens').addEventListener('input', (e) => { save.settings.sens = e.target.value / 100; applySettings(); });
-  const flipMap = { setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom' };
+  const flipMap = { setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom');
+  flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -1891,6 +1927,16 @@ function initFlybys() {
   if (templates.RiftShip) makers.push(['RiftShip', 2.1], ['RiftShip', 1.7]);
   if (templates.VXShip) makers.push(['VXShip', 1.9]);
   if (!makers.length && templates.Patrol) makers.push(['Patrol', 1.8]);
+  if (!makers.length) { // no GLB ships: fly the procedural fighter
+    for (let i = 0; i < 2; i++) {
+      const mesh = buildFighter(i ? 0xff4050 : 0xff9a3c);
+      mesh.scale.setScalar(1.6);
+      mesh.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+      scene.add(mesh);
+      flybys.push({ mesh, angle: i * 2.6 + 1, radius: 78 + i * 16, height: 27 + i * 6, speed: 0.05 + i * 0.014, dir: i ? -1 : 1 });
+    }
+    return;
+  }
   makers.forEach(([key, sc], i) => {
     const mesh = templates[key].clone(true);
     mesh.scale.setScalar(sc);
@@ -2005,6 +2051,9 @@ function frame(now) {
   sun.target.position.set(hero.pos.x, hero.pos.y, hero.pos.z);
   const speedBlur = speedBlurDamp(Math.hypot(hero.vel.x, hero.vel.z), { dashing: hero.dashT > 0, boost: fovKick });
   afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
+  gradePass.enabled = !!save.settings.grade && !save.settings.ps2;
+  gradePass.uniforms.uTime.value = elapsed;
+  gradePass.uniforms.uCA.value = speedBlur * 0.0035;
   if (bloomOn) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();
 }

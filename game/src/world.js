@@ -14,20 +14,20 @@ export const ARENA_R = 58;
 
 const PALETTES = [
   { // Sunstone — golden dusk, ember motes, amber trees
-    skyTop: 0x1d3a6e, skyMid: 0x7a4a8a, horizon: 0xff9a4d, fog: 0xc47a55, fogNear: 55, fogFar: 220,
-    sun: 0xffd9a0, sunI: 2.6, sunDir: [-40, 55, 25], hemiSky: 0xbdd7ff, hemiGnd: 0x8a5a3a, hemiI: 0.85,
+    skyTop: 0x1d3a6e, skyMid: 0x7a4a8a, horizon: 0xff9a4d, fog: 0xc47a55, fogNear: 55, fogFar: 220, fogDensity: 0.0046,
+    sun: 0xffd9a0, sunI: 2.6, sunDir: [-52, 30, 24], hemiSky: 0xbdd7ff, hemiGnd: 0x8a5a3a, hemiI: 0.85, gradeHi: [1.10, 1.0, 0.88], gradeSh: [0.90, 1.04, 1.15],
     ground: '#9c7a54', groundLine: '#6e5439', planet: 0xd97b4f, moon: false,
     motes: 0xffb36b, canopy: [0xff9a3c, 0xffc95e, 0xe07b2a, 0xffb35e],
   },
   { // Nocturne — violet night, falling violet blossom-motes
-    skyTop: 0x050818, skyMid: 0x2a1d5e, horizon: 0x6b4a9e, fog: 0x3d2c66, fogNear: 45, fogFar: 190,
-    sun: 0xa8c8ff, sunI: 1.5, sunDir: [-30, 60, -20], hemiSky: 0x7a8fd0, hemiGnd: 0x3a2c50, hemiI: 0.75,
+    skyTop: 0x050818, skyMid: 0x2a1d5e, horizon: 0x6b4a9e, fog: 0x3d2c66, fogNear: 45, fogFar: 190, fogDensity: 0.0062,
+    sun: 0xa8c8ff, sunI: 1.5, sunDir: [-30, 60, -20], hemiSky: 0x7a8fd0, hemiGnd: 0x3a2c50, hemiI: 0.75, gradeHi: [1.02, 0.96, 1.12], gradeSh: [0.88, 0.90, 1.18],
     ground: '#4a4266', groundLine: '#2e2844', planet: 0x7a5fc0, moon: true,
     motes: 0xc0a8ff, canopy: [0xb565d8, 0xd8a0f0, 0x8a4adf, 0xe8b8ff],
   },
   { // Lumen Sky — teal crystal night, glowing motes, crystal trees
-    skyTop: 0x02141f, skyMid: 0x0a3a4a, horizon: 0x1e7a6e, fog: 0x12455a, fogNear: 48, fogFar: 200,
-    sun: 0xbdf3e0, sunI: 1.7, sunDir: [35, 55, 30], hemiSky: 0x8fd8d0, hemiGnd: 0x1e3a42, hemiI: 0.85,
+    skyTop: 0x02141f, skyMid: 0x0a3a4a, horizon: 0x1e7a6e, fog: 0x12455a, fogNear: 48, fogFar: 200, fogDensity: 0.0052,
+    sun: 0xbdf3e0, sunI: 1.7, sunDir: [35, 55, 30], hemiSky: 0x8fd8d0, hemiGnd: 0x1e3a42, hemiI: 0.85, gradeHi: [0.94, 1.08, 1.0], gradeSh: [0.86, 1.06, 1.10],
     ground: '#3d6a68', groundLine: '#274a48', planet: 0x2fae9e, moon: true,
     motes: 0x7dffd8, canopy: [0x2fe0c0, 0x17b8a6, 0x7dffd8, 0x1e9e8f],
   },
@@ -178,6 +178,28 @@ export function asphaltTextures() {
   return { map: toTex(mapC, true), normalMap: normalFromHeight(heightC, 1.7, [10, 10]), roughnessMap: toTex(roughC, false) };
 }
 
+// Rock grain detail for terrain: near-white fBm + strata bands, multiplied
+// by vertex colours so tint/snowline survive (PBR texture detail layer).
+export function rockDetailTexture() {
+  const n = new FastNoiseLite(313);
+  const c = makeCanvas(512, 512, (ctx, w, h) => {
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const u = x / w, v = y / h;
+      const strata = 0.5 + 0.5 * Math.sin(v * 46 + n.tileFbm(u, v, { basePeriod: 3, octaves: 2 }) * 7);
+      const grain = n.tileFbm(u, v, { basePeriod: 8, octaves: 4 });
+      const g = Math.max(70, Math.min(255, Math.round((0.72 + 0.38 * grain + (strata - 0.5) * 0.16) * 255)));
+      const i = (y * w + x) * 4;
+      img.data[i] = g; img.data[i + 1] = g; img.data[i + 2] = g; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+  });
+  const t = new T.CanvasTexture(c);
+  t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(56, 56); t.anisotropy = 8;
+  t.colorSpace = T.SRGBColorSpace;
+  return t;
+}
+
 // Trim-sheet atlas: one 1024 texture, four material quadrants (draw calls share one image)
 export function trimSheetTexture() {
   const rng = mulberry(31);
@@ -273,6 +295,43 @@ function alphaGradientTexture() {
   });
 }
 
+// Procedural fighter jet built from scratch (no GLB): lathed-style fuselage,
+// glass canopy, swept wings, twin engines — nose faces +X like the GLB ships.
+export function buildFighter(accent = 0xff9a3c, legs = false) {
+  const g = new T.Group();
+  const hullM = new T.MeshPhysicalMaterial({ color: 0xe8e2d4, roughness: 0.34, metalness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.3, envMapIntensity: 1.1 });
+  const accentM = new T.MeshStandardMaterial({ color: accent, roughness: 0.42, metalness: 0.4, emissive: accent, emissiveIntensity: 0.35, envMapIntensity: 0.9 });
+  const darkM = new T.MeshStandardMaterial({ color: 0x2c3038, roughness: 0.55, metalness: 0.6, envMapIntensity: 0.8 });
+  const glassM = new T.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.55, clearcoat: 1, envMapIntensity: 1.8 });
+  const glowM = new T.MeshStandardMaterial({ color: 0x06181c, emissive: 0x35e0ff, emissiveIntensity: 2.6, roughness: 0.4 });
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz);
+    m.castShadow = true; g.add(m); return m;
+  };
+  const body = add(new T.SphereGeometry(1, 20, 14), hullM, 0, 1.0, 0); body.scale.set(3.4, 0.62, 0.78);
+  const nose = add(new T.ConeGeometry(0.55, 2.3, 16), hullM, 4.15, 1.0, 0, 0, 0, -Math.PI / 2); nose.scale.set(1, 1, 0.8);
+  add(new T.CylinderGeometry(0.02, 0.045, 1.1, 6), darkM, 5.6, 1.0, 0, 0, 0, -Math.PI / 2); // pitot
+  const canopy = add(new T.SphereGeometry(0.62, 18, 12), glassM, 1.15, 1.42, 0); canopy.scale.set(1.7, 0.62, 0.8); canopy.castShadow = false;
+  add(new RoundedBoxGeometry(2.6, 0.22, 0.5, 2, 0.08), accentM, -0.7, 1.52, 0); // spine stripe
+  for (const s of [-1, 1]) {
+    add(new RoundedBoxGeometry(1.7, 0.08, 2.7, 2, 0.04), hullM, -1.05, 0.82, s * 1.78, 0, s * -0.5, 0); // swept wings
+    add(new RoundedBoxGeometry(0.9, 0.1, 0.55, 2, 0.04), accentM, -2.15, 0.82, s * 2.95, 0, s * -0.5, 0); // wingtips
+    add(new T.CylinderGeometry(0.3, 0.36, 1.5, 10), darkM, -0.25, 0.72, s * 0.88, 0, 0, Math.PI / 2); // intakes
+    add(new T.CylinderGeometry(0.34, 0.4, 1.7, 12), darkM, -3.15, 0.98, s * 0.46, 0, 0, Math.PI / 2); // engines
+    add(new T.CylinderGeometry(0.27, 0.27, 0.1, 12), glowM, -4.02, 0.98, s * 0.46, 0, 0, Math.PI / 2); // nozzle glow
+    add(new RoundedBoxGeometry(0.9, 0.07, 2.3, 2, 0.03), hullM, -2.95, 1.0, s * 0.95, 0, s * 0.22, 0); // stabilizers
+  }
+  add(new RoundedBoxGeometry(1.15, 1.05, 0.09, 2, 0.04), accentM, -2.85, 1.58, 0, 0, 0, 0.32); // tail fin
+  add(new RoundedBoxGeometry(0.7, 0.12, 0.5, 2, 0.05), darkM, 0.4, 0.62, 0); // belly greeble
+  if (legs) {
+    for (const [lx, lz] of [[1.5, 0], [-1.7, 0.75], [-1.7, -0.75]]) {
+      add(new T.CylinderGeometry(0.07, 0.09, 0.95, 8), darkM, lx, 0.48, lz);
+      add(new RoundedBoxGeometry(0.5, 0.08, 0.34, 2, 0.03), darkM, lx, 0.04, lz);
+    }
+  }
+  return g;
+}
+
 export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const pal = PALETTES[districtIdx % 3];
   const rng = mulberry(seed * 131 + districtIdx * 17 + 3);
@@ -280,6 +339,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
   let plazaMirror = null;
+  const valleyClouds = [], valleyMists = [];
   let skyMatRef = null;
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
@@ -297,7 +357,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     side: T.BackSide, depthWrite: false, fog: false,
     uniforms: {
       top: { value: new T.Color(pal.skyTop) }, mid: { value: new T.Color(pal.skyMid) },
-      hor: { value: new T.Color(pal.horizon) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
+      hor: { value: new T.Color(pal.fog).lerp(new T.Color(pal.horizon), 0.45) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
       sunCol: { value: new T.Color(pal.sun) },
       uTime: { value: 0 },
       moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
@@ -460,8 +520,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     if (mask <= 0) return 0;
     const ridge = terrainNoise.ridged(x * 0.014 + 13.1, z * 0.014 + 7.7, { octaves: 4 });
     const rolling = terrainNoise.fbm(x * 0.02 + 3.3, z * 0.02 + 9.1, { octaves: 3 });
-    let h = mask * (Math.pow(ridge, 1.6) * 42 + Math.max(0, rolling) * 9);
-    h += smooth01(170, 260, r) * terrainNoise.ridged(x * 0.008 + 31, z * 0.008 + 17, { octaves: 3 }) * 55;
+    let h = mask * (Math.pow(ridge, 1.6) * 46 + Math.max(0, rolling) * 9);
+    // distant jagged peak ring (snowline painted by vertex colour below)
+    const peak = terrainNoise.ridged(x * 0.011 + 31, z * 0.011 + 17, { octaves: 4 });
+    h += smooth01(165, 255, r) * Math.pow(peak, 2.2) * 95;
+    h += smooth01(240, 320, r) * terrainNoise.ridged(x * 0.006 + 71, z * 0.006 + 43, { octaves: 3 }) * 60;
     return h;
   }
   {
@@ -479,12 +542,13 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       posA.setY(i, h - 0.06);
       const slope = Math.min(1, (Math.abs(terrainHeight(x + 3, z) - h) + Math.abs(terrainHeight(x, z + 3) - h)) * 0.35);
       const patch = terrainNoise.fbm(x * 0.045, z * 0.045, { octaves: 3 }) * 0.5 + 0.5;
-      tc.copy(cBase).lerp(cDark, patch * 0.55).lerp(cRock, slope * 0.8).lerp(cPeak, smooth01(30, 55, h) * 0.45);
+      tc.copy(cBase).lerp(cDark, patch * 0.55).lerp(cRock, slope * 0.8).lerp(cPeak, smooth01(34, 62, h) * 0.65);
       cols[i * 3] = tc.r; cols[i * 3 + 1] = tc.g; cols[i * 3 + 2] = tc.b;
     }
     tg.setAttribute('color', new T.BufferAttribute(cols, 3));
     tg.computeVertexNormals();
-    const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    const rockTex = track(rockDetailTexture());
+    const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ map: rockTex, vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
     terrain.receiveShadow = true;
     group.add(terrain);
     // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
@@ -552,6 +616,46 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
     tufts.count = placed;
     if (tufts.instanceColor) tufts.instanceColor.needsUpdate = true;
     group.add(tufts);
+  }
+
+  // ---------- valley clouds + mist (fly-through billboards drifting over the hills) ----------
+  {
+    const cn = new FastNoiseLite(707);
+    const cloudCanvas = makeCanvas(256, 256, (ctx, w, h) => {
+      const img = ctx.createImageData(w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const u = x / w, v = y / h;
+        const rr = Math.hypot((u - 0.5) * 1.25, (v - 0.52) * 1.7);
+        let a = cn.tileFbm(u, v, { basePeriod: 5, octaves: 4 });
+        a = Math.max(0, a - 0.42) * 2.2 * Math.max(0, 1 - rr * 1.7);
+        const i = (y * w + x) * 4;
+        img.data[i] = 255; img.data[i + 1] = 255; img.data[i + 2] = 255; img.data[i + 3] = Math.min(255, a * 255);
+      }
+      ctx.putImageData(img, 0, 0);
+    });
+    const cloudTex = track(new T.CanvasTexture(cloudCanvas));
+    const cloudTint = new T.Color(pal.horizon).lerp(new T.Color(0xffffff), 0.55);
+    for (let i = 0; i < 44; i++) {
+      const m = new T.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.16 + rng() * 0.22, depthWrite: false, fog: false, color: cloudTint, rotation: (rng() - 0.5) * 0.4 });
+      const sp = new T.Sprite(m);
+      const a = rng() * Math.PI * 2, r = 95 + Math.pow(rng(), 0.8) * 210;
+      const sc = 45 + rng() * 85;
+      sp.position.set(Math.cos(a) * r, 45 + rng() * 75, Math.sin(a) * r);
+      sp.scale.set(sc, sc * 0.42, 1);
+      group.add(sp);
+      valleyClouds.push({ sp, drift: 0.6 + rng() * 1.4 });
+    }
+    for (let i = 0; i < 5; i++) {
+      const mm = new T.Mesh(track(new T.PlaneGeometry(150, 150)),
+        track(new T.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.10 + rng() * 0.06, depthWrite: false, color: pal.horizon })));
+      mm.rotation.x = -Math.PI / 2; mm.rotation.z = rng() * 3;
+      const a = rng() * Math.PI * 2, r = 95 + rng() * 90;
+      mm.position.set(Math.cos(a) * r, 7 + i * 2.2, Math.sin(a) * r);
+      mm.renderOrder = 4;
+      mm.userData.drift = 0.5 + rng() * 0.8;
+      group.add(mm);
+      valleyMists.push(mm);
+    }
   }
 
   // ---------- GPU ambient particles (petals / embers / motes) ----------
@@ -886,6 +990,16 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
       circles.push({ x: sh.position.x, z: sh.position.z, r: 4.2, topY: 3 });
       addBlob(sh.position.x, sh.position.z, 9, 0.3);
     });
+    if (!shipKeys.length) for (let i = 0; i < 2; i++) {
+      const sh = buildFighter(i ? 0x2fe0c0 : 0xff9a3c, true);
+      const a = 2.4 + i * 1.15;
+      sh.position.set(Math.cos(a) * 17, 0, 16 + Math.sin(a) * 10);
+      sh.rotation.y = -a + 1.2;
+      sh.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      group.add(sh);
+      circles.push({ x: sh.position.x, z: sh.position.z, r: 4.2, topY: 3 });
+      addBlob(sh.position.x, sh.position.z, 9, 0.3);
+    }
   }
 
   // ---------- boost pads ----------
@@ -1049,6 +1163,8 @@ export function buildWorld(scene, districtIdx, templates, seed = 11) {
   function update(dt, t) {
     elapsed += dt;
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
+    for (const c of valleyClouds) { c.sp.position.x += c.drift * dt; if (c.sp.position.x > 340) c.sp.position.x -= 680; }
+    for (const m of valleyMists) { m.position.x += m.userData.drift * dt; if (m.position.x > 320) m.position.x -= 640; }
     if (skyMatRef) skyMatRef.uniforms.uTime.value = t; // drifting clouds
     for (const r of rotators) {
       if (!r.obj) continue;
