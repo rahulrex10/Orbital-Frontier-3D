@@ -323,26 +323,49 @@ export const MISSIONS = [
   },
   {
     title: 'When the Sky Falls In', district: 2, reward: 1200, incursion: true,
-    brief: 'Incursion on Vale Prime: its magnetosphere — the shield that holds its sky up — is collapsing into the core, and every piece of metal on the planet is being pulled upward. Hold the Shield Core, break the MAGNETAR\'s grip, and give a whole planet its sky back.',
+    brief: 'Incursion on Vale Prime: its magnetosphere — the shield that holds its sky up — is collapsing into the core, and every piece of metal on the planet is being pulled upward. Hold the Shield Core, break the SKYSHACKLE\'s grip, and give a whole planet its sky back.',
     intro: [
       ['LIRA', 'Vale Prime, orbital approach. Their sky is raining upward — ships, towers, everything metal.'],
       ['ASTRONOMER / TRANSLATION', 'The sister verse was a distress call. The falling sky sings it still.'],
       ['VERRIN', 'Something is pulling their magnetosphere into the core. A machine that owns metal.'],
       ['JORA / PUBLIC CHANNEL', 'Then the first city that ever flew shows them how. All channels open, Verrin — we\'re with you.'],
       ['CAEL', 'A machine that owns metal? Then don\'t bring it ours. Bring it yours — your fists.'],
-      ['VERRIN', 'Hold the Shield Core. Break the Magnetar. Vale Prime keeps its sky.'],
+      ['VERRIN', 'Hold the Shield Core. Break the Skyshackle. Vale Prime keeps its sky.'],
     ],
     outro: [
       ['LIRA', 'Core stable. Sky rising again — look at that sunrise, Verrin. It\'s coming back.'],
       ['ASTRONOMER / TRANSLATION', 'The sister planet sings in full voice now. The chorus is complete.'],
-      ['VERRIN', 'Three roads open. One sky saved. Chart\'s finished — every blank spot filled.'],
+      ['VERRIN', 'Vale Prime keeps its sky. But breaking the shackles just opened the Hollow Gate itself.'],
       ['TARO', 'Look. It flies now. All of it flies now.'],
     ],
     phases: [
       { type: 'wave', text: 'Fight through the infalling wreckage above Vale Prime', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
       { type: 'reach', pos: [-20, 10], text: 'Reach the Shield Core console and restart it', marker: 'Shield Core' },
       { type: 'defend', text: 'Hold the Shield Core while the magnetosphere re-inflates', targetName: 'Shield Core', hp: 600, surge: true, groups: [['drone', 6], ['walker', 3], ['drone', 6]] },
-      { type: 'boss', kind: 'boss', name: 'M-9, THE MAGNETAR', text: 'Break the Magnetar — the machine holding Vale Prime\'s sky hostage', magnetar: true },
+      { type: 'boss', kind: 'boss', name: 'S-9 VAYAN — THE SKYSHACKLE', text: 'Break S-9 Vayan — the machine holding Vale Prime\'s sky hostage', skyshackle: true },
+    ],
+  },
+  {
+    title: 'The Last Road', district: 0, reward: 1500,
+    brief: 'The Skyshackle is broken — and its chains were the only thing holding the Hollow Gate shut. Beyond it waits the Warden the system built to guard the choice. Break it, open every road, and leave by your own heading.',
+    intro: [
+      ['LIRA', 'Gate signature just went vertical. Verrin — the Hollow Gate is OPEN, and something huge is coming through.'],
+      ['ASTRONOMER / TRANSLATION', 'The final ward. Every voice the gate ever erased, it wears as armor.'],
+      ['VERRIN', 'Then we take the armor off. All of it.'],
+      ['JORA / PUBLIC CHANNEL', 'Every ship that can fly is on this channel. The record is open, Verrin. Finish it — your way.'],
+      ['CAEL', 'North station is yours. I\'ll hold the road behind you.'],
+    ],
+    outro: [
+      ['JORA', 'The two records stand side by side now, in equal view. This was my order. Mine to answer for.'],
+      ['VERRIN', 'I\'m not coming back to work for you, Jora. But the roads stay open. All of them.'],
+      ['CHILD', 'Look. It flies now.'],
+      ['LIRA', 'Chart\'s full of blank spots — and now every one of them has a road.'],
+      ['VERRIN', 'Then let\'s start with one.'],
+    ],
+    phases: [
+      { type: 'wave', text: 'Clear the gate-wardens from the rebuilt terrace', groups: [['drone', 6], ['walker', 3], ['turret', 2]] },
+      { type: 'reach', pos: [0, -42], text: 'Stand before the Hollow Gate', marker: 'The Hollow Gate' },
+      { type: 'boss', kind: 'boss', name: 'THE HOLLOW WARDEN', text: 'Destroy the Hollow Warden — the last guard of the choice' },
     ],
   },
 ];

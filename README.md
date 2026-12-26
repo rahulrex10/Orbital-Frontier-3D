@@ -2,7 +2,7 @@
 
 A PS2-era (2009-style) **third-person 3D action game**: you run, jump, jetpack and dash
 behind scout pilot **Verrin** across the Sunstone terraces, the Nocturne archive and the
-Lumen Sky crystal platforms — blaster in hand — through a **17-mission story campaign** (two acts)
+Lumen Sky crystal platforms — blaster in hand — through a **18-mission story campaign** (two acts)
 with cutscenes, lock-on shooting, pulse-cannon strikes, boss Wardens, salvage credits
 and permanent upgrades. Think chunky low-poly 3D, over-the-shoulder aiming, radar,
 combo counters and letterboxed dialogue: that whole generation, rebuilt as a modern
@@ -199,20 +199,52 @@ Also vendored for this pass: the `game-visuals`, `create-game-assets` and
   carries a fading "sister verse" from Vale Prime, the mission-16 outro
   reveals its magnetosphere collapsing, and mission 17 is the response: fight
   through infalling wreckage, hold the Shield Core (600 HP defend), then face
-  **M-9, THE MAGNETAR** — an original magnetic robo-boss (no franchise assets)
+  **S-9 VAYAN — THE SKYSHACKLE** — an original magnetic robo-boss (no franchise assets)
   that owns metal: a polarity shield that eats 70% of damage, a telegraphed
   magnetic pull you break by dashing, and 5-bolt shard storms. Every freed
-  voice in the chorus ties the finale back to missions 1–16.
+  voice in the chorus ties the incursion back to missions 1–16 — but it is **not** the finale: breaking the Skyshackle's chains opens the Hollow Gate itself, and mission 18 (*The Last Road*) is the true last mission, ending at the Hollow Warden with the epilogue beats from the design bible (the two records side by side, the declined insignia, the glider). Missions 1–12's storyboard is unchanged.
 - **Incursion chapter build (assets/logic):** mission 17 is a full chapter,
   not a reskin — a 4-phase structure (wreckage wave → reach the Shield Core
   console → 600 HP Core defend with a scripted **Incursion Surge** event at
-  55% integrity → Magnetar) in its own environment: Vale Prime's gas-band
+  55% integrity → Skyshackle) in its own environment: Vale Prime's gas-band
   limb filling the northern horizon, two shattered magnetosphere rings, a
   pulsing shield dome over the arena, 420 streaking wreckage points and 36
   tumbling chunks being pulled skyward, basalt monolith cover with live
   colliders, and denser storm haze. During the boss, sky-collapse strikes
-  keep dropping wreckage around you, and the Magnetar wears a spinning
+  keep dropping wreckage around you, and the Skyshackle wears a spinning
   gyroscope ring rig with a core light so it reads as its own machine.
+
+## Per-mission variance pass — no two missions share an arena
+
+Early builds reused one layout with palette swaps (the "flash level" feel).
+Missions now differ structurally, all procedurally from the mission seed:
+
+- **Seeded cover layouts:** every mission reshuffles 5–7 tactical cover
+  clusters (some standable, some L-shaped corners) plus 2 extra terraces,
+  kept clear of spawn/objective/relay points — stealth routes and sightlines
+  change per mission, and the nav grid + colliders follow automatically.
+- **Per-mission lighting mood:** sun elevation (low/noon/high) and fog
+  density cycle by mission, applied to the sky shader, shadow light and haze
+  together; terrain tint shifts subtly per mission seed.
+- **District set pieces:** Sunstone gains a launch gantry over the gate road;
+  Nocturne (previously flavorless) gains 8 lit archive-vault slabs; Lumen
+  gains a slow-turning ring of 16 floating crystal islets above the fence.
+- **District enemy variants:** Lumen drones roll 30% **Hunters** (smaller,
+  faster, fragile), Nocturne walkers roll 30% **Sieges** (bigger, tanky,
+  heavy-hitting) — same rigs/brains, distinct stats, silhouettes, damage
+  ratios and rewards (`variantFor` in `tuning.js`).
+- **Concept-art set pieces (from the production design bible imagery):**
+  Sunstone gets a two-tier canyon aqueduct plus a circling convoy of blocky
+  haulers with blue engine bells (`buildHauler`); Nocturne gets a ruined
+  aqueduct ridge and a crashed hauler nose-down in a reflective puddle with
+  rubble and a flickering beacon; Lumen gets a giant ringed planet on the
+  horizon and translucent crystal falls under its floating islets. Every
+  district's gate now carries the cracked, gold-veined **gate-cube** hovering
+  over its halo.
+- **Villain re-identity:** the magnetic boss is now **S-9 VAYAN — THE
+  SKYSHACKLE**, an original masked machine-priest (faceless mask, spinning
+  halo rings) — no resemblance to any existing franchise character, name or
+  design, and explicitly *not* the final boss (see mission 18 above).
 
 ## Android APK
 
@@ -246,7 +278,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 - `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
-- `game/src/story.js` / `tuning.js` — the 17-mission campaign and pure game math (logic-tested).
+- `game/src/story.js` / `tuning.js` — the 18-mission campaign and pure game math (logic-tested).
 - `game/src/input.js` — keyboard/mouse, gamepad and touch through one poll API.
 - `tools/build-game.mjs` bundles everything with esbuild into `game/dist/`.
 

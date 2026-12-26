@@ -295,6 +295,31 @@ function alphaGradientTexture() {
   });
 }
 
+// Procedural cargo hauler: long blocky hull, container stack, twin blue
+// engine bells (concept-art freighters) — nose faces +X like all ships.
+export function buildHauler(accent = 0xc2612f) {
+  const g = new T.Group();
+  const hullM = new T.MeshStandardMaterial({ color: 0xd8d2c4, roughness: 0.52, metalness: 0.38, envMapIntensity: 0.9 });
+  const darkM = new T.MeshStandardMaterial({ color: 0x333a44, roughness: 0.55, metalness: 0.6, envMapIntensity: 0.8 });
+  const accM = new T.MeshStandardMaterial({ color: accent, roughness: 0.6, metalness: 0.3, envMapIntensity: 0.7 });
+  const glowM = new T.MeshStandardMaterial({ color: 0x06181c, emissive: 0x35b6ff, emissiveIntensity: 3.2, roughness: 0.4 });
+  const add = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m;
+  };
+  add(new RoundedBoxGeometry(6.6, 1.8, 2.3, 2, 0.1), hullM, 0, 1.5, 0);
+  const nose = add(new T.ConeGeometry(1.08, 2.4, 4), hullM, 4.4, 1.5, 0, 0, Math.PI / 4, -Math.PI / 2); nose.scale.set(1, 1, 0.62);
+  add(new RoundedBoxGeometry(1.7, 0.75, 1.7, 2, 0.06), darkM, 2.5, 2.7, 0); // bridge hump
+  add(new RoundedBoxGeometry(2.6, 1.05, 1.9, 2, 0.06), accM, -1.2, 2.85, 0); // container stack
+  add(new RoundedBoxGeometry(1.8, 0.85, 1.7, 2, 0.06), darkM, 1.2, 2.75, 0);
+  add(new RoundedBoxGeometry(1.6, 2.1, 2.5, 2, 0.08), darkM, -3.9, 1.5, 0); // engine block
+  for (const s of [-1, 1]) {
+    add(new T.CylinderGeometry(0.34, 0.5, 0.7, 12), darkM, -4.9, 1.5, s * 0.62, 0, 0, Math.PI / 2); // bells
+    add(new T.CylinderGeometry(0.4, 0.4, 0.12, 12), glowM, -5.3, 1.5, s * 0.62, 0, 0, Math.PI / 2); // blue glow
+    add(new RoundedBoxGeometry(3.6, 0.16, 0.5, 2, 0.04), accM, -0.4, 1.05, s * 1.3); // side rails
+  }
+  return g;
+}
+
 // Procedural fighter jet built from scratch (no GLB): lathed-style fuselage,
 // glass canopy, swept wings, twin engines — nose faces +X like the GLB ships.
 export function buildFighter(accent = 0xff9a3c, legs = false) {
@@ -359,7 +384,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     side: T.BackSide, depthWrite: false, fog: false,
     uniforms: {
       top: { value: new T.Color(pal.skyTop) }, mid: { value: new T.Color(pal.skyMid) },
-      hor: { value: new T.Color(pal.fog).lerp(new T.Color(pal.horizon), 0.45) }, sunDir: { value: new T.Vector3(...pal.sunDir).normalize() },
+      hor: { value: new T.Color(pal.fog).lerp(new T.Color(pal.horizon), 0.45) }, sunDir: { value: new T.Vector3(pal.sunDir[0], pal.sunDir[1] * (opts.sunLift || 1), pal.sunDir[2]).normalize() },
       sunCol: { value: new T.Color(pal.sun) },
       uTime: { value: 0 },
       moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
@@ -551,6 +576,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     tg.computeVertexNormals();
     const rockTex = track(rockDetailTexture());
     const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ map: rockTex, vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    terrain.material.color.setRGB(1, 0.96 + ((seed * 7) % 5) * 0.012, 0.93 + ((seed * 11) % 5) * 0.014); // per-mission ground mood tint
     terrain.receiveShadow = true;
     group.add(terrain);
     // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
@@ -886,6 +912,31 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     trim.position.set(cx, 1.9, cz); group.add(trim);
   }
   terrace(30, 28); terrace(-30, -28); terrace(-32, 26);
+  { // per-mission seeded layout: every mission plays a different arena
+    const keepClear = [[0, 20], [0, 14], [0, -14], [20, -6], [-20, 10], [8, 20], [30, -28], [-32, 6], [6, 34], [30, 28], [-30, -28], [-32, 26], [0, -38], [34, 20], [-34, 24], [0, -42], [-30, -30]];
+    const clearOf = (x, z, d) => keepClear.every(([kx, kz]) => Math.hypot(x - kx, z - kz) > d);
+    const spot = (minR, maxR, d) => {
+      for (let tries = 0; tries < 40; tries++) {
+        const a = rng() * Math.PI * 2, r = randRange(rng, minR, maxR);
+        const x = Math.cos(a) * r, z = Math.sin(a) * r;
+        if (clearOf(x, z, d)) return [x, z];
+      }
+      return null;
+    };
+    for (let i = 0; i < 2; i++) { const s = spot(27, 40, 11); if (s) terrace(s[0], s[1]); }
+    const nCover = 5 + (rng() * 3 | 0); // 5-7 tactical cover clusters, reshuffled every mission
+    for (let i = 0; i < nCover; i++) {
+      const s = spot(19, 43, 8); if (!s) continue;
+      const [x, z] = s;
+      const horiz = rng() > 0.5, len = randRange(rng, 4.5, 7.5), hgt = randRange(rng, 1.1, 1.7);
+      const stacked = rng() > 0.55;
+      block(x, z, horiz ? len : 1.4, horiz ? 1.4 : len, hgt, rng() > 0.4 ? coverMat : platMat, stacked ? hgt : null);
+      if (rng() > 0.45) { // perpendicular buddy block -> L-shaped corner cover
+        const off = len / 2 + 0.8;
+        block(horiz ? x + off : x, horiz ? z : z + off, horiz ? 1.4 : len * 0.55, horiz ? len * 0.55 : 1.4, hgt * randRange(rng, 0.8, 1.1), coverMat, null);
+      }
+    }
+  }
 
   // ---------- lamps + volumetric cones + lantern strings ----------
   const lampGlowMat = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: pal.horizon, emissiveIntensity: 2.6, envMapIntensity: 0.4 }));
@@ -1060,6 +1111,91 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       addBlob(x, z, 1.8, 0.3);
     }
     pulsers.push({ mat: crysMat, base: 1.1, amp: 0.35, speed: 1.7 });
+    { // floating crystal islets: a slow-turning ring above the fence line
+      const islets = new T.Group();
+      const isoGeo = track(new T.OctahedronGeometry(1));
+      const fallMat = track(new T.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.16, alphaMap: coneAlpha, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 + rng() * 0.3, r = randRange(rng, 62, 95);
+        const m = new T.Mesh(isoGeo, crysMat);
+        const sc = randRange(rng, 1.6, 4.2);
+        m.position.set(Math.cos(a) * r, randRange(rng, 13, 27), Math.sin(a) * r);
+        m.scale.set(sc * 0.8, sc * 1.7, sc * 0.8);
+        m.rotation.set(rng() * 0.4, rng() * 3, rng() * 0.4);
+        islets.add(m);
+        const fall = new T.Mesh(track(new T.PlaneGeometry(sc * 1.1, 16)), fallMat);
+        fall.position.set(m.position.x, m.position.y - 9.5, m.position.z);
+        fall.rotation.y = -a + Math.PI / 2;
+        islets.add(fall);
+      }
+      group.add(islets);
+      rotators.push({ obj: islets, axis: 'y', speed: 0.012 });
+    }
+    { // the ringed giant hanging over Lumen's north-east horizon
+      const ptexC = makeCanvas(256, 128, (ctx, w, h) => {
+        const img = ctx.createImageData(w, h);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const v = y / h, band = 0.5 + 0.5 * Math.sin(v * 26 + Math.sin((x / w) * 12.6) * 1.5);
+          const i = (y * w + x) * 4;
+          img.data[i] = 24 + band * 42; img.data[i + 1] = 128 + band * 72; img.data[i + 2] = 118 + band * 62; img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+      });
+      const ptex = track(new T.CanvasTexture(ptexC)); ptex.colorSpace = T.SRGBColorSpace;
+      const pg = new T.Group(); pg.position.set(150, 62, -255);
+      const giant = new T.Mesh(track(new T.SphereGeometry(88, 32, 22)), track(new T.MeshBasicMaterial({ map: ptex, fog: false })));
+      pg.add(giant);
+      rotators.push({ obj: giant, axis: 'y', speed: 0.005 });
+      for (const [rr, tube, op] of [[118, 2.6, 0.5], [141, 1.4, 0.35]]) {
+        const ring = new T.Mesh(track(new T.TorusGeometry(rr, tube, 8, 72)), track(new T.MeshBasicMaterial({ color: 0xbfe8d8, transparent: true, opacity: op, fog: false })));
+        ring.rotation.set(1.25, 0, 0.4);
+        pg.add(ring);
+      }
+      group.add(pg);
+    }
+  } else if (districtIdx % 3 === 1) {
+    // Nocturne archive slabs: tall dark vaults with lit windows ring the deck
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.85;
+      const x = Math.cos(a) * 45, z = Math.sin(a) * 45;
+      block(x, z, randRange(rng, 2.2, 3.2), randRange(rng, 2.2, 3.2), randRange(rng, 4.5, 7.5), bt, null);
+    }
+    { // ruined aqueduct on the north ridge + a hauler down in the shallows
+      const ruinMat = track(new T.MeshStandardMaterial({ color: 0x4a4f58, roughness: 1, flatShading: true }));
+      const pierH = [15, 11, 17, 7, 13, 9];
+      for (let i = 0; i < 6; i++) {
+        const x = -55 + i * 15 + (rng() - 0.5) * 4;
+        const pier = new T.Mesh(track(new T.BoxGeometry(4.2, pierH[i], 3.2)), ruinMat);
+        pier.position.set(x, pierH[i] / 2 - 2.5, -74);
+        pier.rotation.z = (rng() - 0.5) * 0.14; pier.rotation.x = (rng() - 0.5) * 0.1;
+        group.add(pier);
+      }
+      const fallen = new T.Mesh(track(new T.BoxGeometry(16, 1.6, 3)), ruinMat);
+      fallen.position.set(-30, 1.2, -66); fallen.rotation.set(0.1, 0.5, 0.22); group.add(fallen);
+      const wreckShip = buildHauler(0x7a6a58);
+      wreckShip.position.set(39, 0.35, 15);
+      wreckShip.rotation.set(0.12, -0.7, 0.38); // nose-down, broken back
+      wreckShip.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      group.add(wreckShip);
+      circles.push({ x: 39, z: 15, r: 4.6, topY: 3.2 });
+      addBlob(39, 15, 11, 0.35);
+      const puddle = new T.Mesh(track(new T.CircleGeometry(5.2, 24)), track(new T.MeshStandardMaterial({ color: 0x0a1626, metalness: 1, roughness: 0.08, envMapIntensity: 1.6 })));
+      puddle.rotation.x = -Math.PI / 2; puddle.position.set(41.5, 0.06, 17.5); puddle.scale.set(1.3, 0.8, 1); group.add(puddle);
+      const rubble = new T.InstancedMesh(track(new T.IcosahedronGeometry(0.55, 0)), ruinMat, 26);
+      const dm = new T.Object3D();
+      for (let i = 0; i < 26; i++) {
+        const a = rng() * Math.PI * 2, r = 3 + rng() * 6.5;
+        dm.position.set(39 + Math.cos(a) * r, 0.3, 15 + Math.sin(a) * r);
+        dm.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+        dm.scale.setScalar(0.5 + rng() * 1.5);
+        dm.updateMatrix(); rubble.setMatrixAt(i, dm.matrix);
+      }
+      rubble.instanceMatrix.needsUpdate = true; group.add(rubble);
+      const flickerM = track(new T.MeshStandardMaterial({ color: 0x201004, emissive: 0xff9a3c, emissiveIntensity: 0.9 }));
+      const fl = new T.Mesh(track(new T.SphereGeometry(0.3, 8, 6)), flickerM);
+      fl.position.set(36.5, 2.4, 13); group.add(fl);
+      pulsers.push({ mat: flickerM, base: 0.9, amp: 0.6, speed: 7 });
+    }
   } else if (districtIdx % 3 === 0) {
     const pilMat = track(new T.MeshStandardMaterial({ color: 0xb07a48, roughness: 0.85, flatShading: true }));
     for (let i = 0; i < 8; i++) {
@@ -1069,6 +1205,39 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       p.position.set(x, 3, z); p.castShadow = true; group.add(p);
       circles.push({ x, z, r: 1.15, topY: 9 });
       addBlob(x, z, 2.8, 0.32);
+    }
+    // Sunstone launch gantry: twin pylons + crossbeam over the gate road
+    block(-8.5, -44, 1.8, 1.8, 11, coverMat, null); block(8.5, -44, 1.8, 1.8, 11, coverMat, null);
+    const beam = new T.Mesh(track(new T.BoxGeometry(18.8, 1.3, 1.6)), platMat);
+    beam.position.set(0, 11.6, -44); beam.castShadow = true; group.add(beam);
+    const gantryLampM = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: 0xffb13c, emissiveIntensity: 2.2 }));
+    for (const sd of [-1, 1]) { const orb = new T.Mesh(track(new T.SphereGeometry(0.4, 10, 8)), gantryLampM); orb.position.set(sd * 8.5, 12.5, -44); group.add(orb); }
+    { // canyon aqueduct: two-tier arched bridge along the northern horizon
+      const aqMat = track(new T.MeshStandardMaterial({ color: 0xa88a68, roughness: 0.95, metalness: 0.02, flatShading: true, envMapIntensity: 0.35 }));
+      for (let i = 0; i < 9; i++) {
+        const x = -64 + i * 16;
+        const pier = new T.Mesh(track(new T.BoxGeometry(4.5, 23, 3.4)), aqMat);
+        pier.position.set(x, 6, -82); group.add(pier);
+        const pier2 = new T.Mesh(track(new T.BoxGeometry(3.2, 9, 2.6)), aqMat);
+        pier2.position.set(x + 8, 21, -82); group.add(pier2);
+      }
+      const chan = new T.Mesh(track(new T.BoxGeometry(142, 1.8, 3.6)), aqMat);
+      chan.position.set(0, 17.5, -82); group.add(chan);
+      const chan2 = new T.Mesh(track(new T.BoxGeometry(126, 1.5, 3.0)), aqMat);
+      chan2.position.set(0, 26.2, -82); group.add(chan2);
+      const water = new T.Mesh(track(new T.BoxGeometry(142, 0.35, 3.0)), track(new T.MeshStandardMaterial({ color: 0x2e6a7a, metalness: 0.85, roughness: 0.15, envMapIntensity: 1.2 })));
+      water.position.set(0, 18.5, -82); group.add(water);
+      // hauler convoy circling the canyon on approach lanes
+      for (let i = 0; i < 3; i++) {
+        const pivot = new T.Group();
+        const hau = buildHauler(i === 1 ? 0xc2612f : 0x8a94a4);
+        const dir = i === 1 ? -1 : 1;
+        hau.position.set(74 + i * 17, 20 + i * 3.5, 0);
+        hau.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; // nose along travel
+        hau.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+        pivot.add(hau); group.add(pivot);
+        rotators.push({ obj: pivot, axis: 'y', speed: dir * (0.016 + i * 0.003) });
+      }
     }
   }
 
@@ -1092,6 +1261,29 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       orb.position.set(sd * 7.5, 7.4, -46); group.add(orb);
       circles.push({ x: sd * 7.5, z: -46, r: 1.1, topY: 8 });
       addBlob(sd * 7.5, -46, 2.6, 0.35);
+    }
+    { // cracked gate-cube: the Hollow Gate's black core, gold-veined, over the halo
+      const crackCanvas = makeCanvas(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#101014'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#ffb84d'; ctx.lineWidth = 2.4; ctx.shadowColor = '#ffb84d'; ctx.shadowBlur = 6;
+        const cr = mulberry(4242);
+        for (let c = 0; c < 16; c++) {
+          let x = cr() * w, y = cr() * h;
+          ctx.beginPath(); ctx.moveTo(x, y);
+          for (let s2 = 0; s2 < 9; s2++) { x += (cr() - 0.5) * 52; y += (cr() - 0.5) * 52; ctx.lineTo(x, y); }
+          ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, 52, 0, Math.PI * 2); ctx.lineWidth = 4; ctx.stroke();
+      });
+      const crackTex = track(new T.CanvasTexture(crackCanvas)); crackTex.colorSpace = T.SRGBColorSpace;
+      const cube = new T.Mesh(track(new T.BoxGeometry(3, 3, 3)),
+        track(new T.MeshStandardMaterial({ color: 0x14151a, roughness: 0.55, metalness: 0.35, flatShading: true, emissive: 0xffb84d, emissiveMap: crackTex, emissiveIntensity: 1.5 })));
+      cube.position.set(0, 20.5, -46);
+      group.add(cube);
+      rotators.push({ obj: cube, axis: 'y', speed: 0.22 }, { obj: cube, axis: 'x', speed: 0.07 });
+      const cubeLight = new T.PointLight(0xffb84d, 26, 30, 2);
+      cubeLight.position.copy(cube.position);
+      group.add(cubeLight);
     }
   }
 
