@@ -32,6 +32,7 @@ class MainActivity : Activity() {
                 if (url.scheme == "https" && url.host == host && !path.contains("..")) {
                     val type = when (path.substringAfterLast('.')) {
                         "js", "mjs" -> "application/javascript"
+                        "css" -> "text/css"
                         "wasm" -> "application/wasm"
                         "html" -> "text/html"
                         "glb" -> "model/gltf-binary"

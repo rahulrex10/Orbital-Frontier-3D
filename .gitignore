@@ -13,3 +13,5 @@ mobile/app/src/main/assets/game/
 mobile/app/build/
 mobile/build/
 mobile/.kotlin/
+
+game/dist/
