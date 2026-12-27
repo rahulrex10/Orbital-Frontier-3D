@@ -1,6 +1,8 @@
 # Orbital Frontier 3D · Shattered Orbit
 
-**[Download the Android APK from GitHub Actions](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml?query=branch%3Amain+is%3Asuccess)** · Open the newest successful run and select `Orbital-Frontier-3D-debug.apk` under **Artifacts**. Sign in to GitHub first.
+**[Download Android APK](https://github.com/rahulrex10/Orbital-Frontier-3D/releases/download/apk-main/Orbital-Frontier-3D-debug.apk)** · [All branch builds](https://github.com/rahulrex10/Orbital-Frontier-3D/releases) · [Build status](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml)
+
+The download is the latest successful `main` debug build for Android 8.0 or later. No GitHub sign-in is needed.
 
 Play as courier Verrin across 18 missions. Run, fly with twin boot jets, switch between a pistol, paired blasters and a sword, or chain three sabre cuts. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
 
@@ -276,13 +278,13 @@ Missions now differ structurally, all procedurally from the mission seed:
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
 network) that now serves the new game from `game/dist`.
 
-Every push to `main` starts [Build game + APK](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml), including documentation changes. You can also select **Run workflow** on that page to rebuild a branch manually.
+[GitHub Releases](https://github.com/rahulrex10/Orbital-Frontier-3D/releases) hosts public APKs. The [main download](https://github.com/rahulrex10/Orbital-Frontier-3D/releases/download/apk-main/Orbital-Frontier-3D-debug.apk) keeps the same URL. For another branch, find **Android debug · branch name** and choose the APK under **Assets**. Each release shows its source commit, build log and SHA-256.
 
-1. Sign in to GitHub and open the run for your commit.
-2. Wait for the **apk** job to pass. It verifies the APK signature and embedded game files.
-3. Use the **Download Orbital-Frontier-3D-debug.apk** link in the summary or select the APK under **Artifacts**. The APK is a direct download. The separate web artifact is a ZIP.
+[Build game + APK](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml) runs on branch pushes and pull requests. After the web tests and Android verification pass, the current branch head replaces its previous release. Branches other than `main` get prereleases. A branch needs this workflow on it. Use **Run workflow** to rebuild a branch manually.
 
-The workflow requests 90 days of APK retention, subject to repository limits. These are debug builds for Android 8.0 or newer. A fresh runner can use a different signing key. If Android reports a signature conflict, uninstalling the old build first will erase its local saves.
+On same-repository pull requests, the bot updates one comment with the public branch link and the tested merge artifact. Fork pull requests only produce Actions artifacts. To download an older run, sign in and open **Actions → Build game + APK → run → Artifacts**. APK artifacts are retained for up to 90 days.
+
+These are debug builds. A fresh runner can use a different signing key. If Android reports a signature conflict, uninstalling the old build will erase its local saves.
 
 For a local build with JDK 17 and Android SDK 35, run `npm ci --ignore-scripts`, `npm run build:game` and `cd mobile && ./gradlew :app:assembleDebug`. The output is `mobile/app/build/outputs/apk/debug/app-debug.apk`.
 
