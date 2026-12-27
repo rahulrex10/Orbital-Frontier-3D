@@ -23,6 +23,15 @@ with sync_playwright() as playwright:
             if msg.type=='error' or '[safeStep]' in msg.text else None)
     page.on('response', lambda r: errors.append(r.url) if r.status>=400 else None)
     page.add_init_script('''let q=[], ms=0;
+        window.pad=null;
+        Object.defineProperty(navigator,'getGamepads',{value:()=>[window.pad]});
+        window.buttons=(id,...held)=>{
+          window.pad=id?{connected:true,id,axes:[0,0,0,0],
+            buttons:Array.from({length:16},(_,i)=>({pressed:held.includes(i)}))}:null;
+          const render=renderer.render;
+          renderer.render=()=>{};
+          try{step();}finally{renderer.render=render;}
+        };
         window.requestAnimationFrame=cb=>q.push(cb);
         window.step=(count=1)=>{
           if(!ms)ms=performance.now();
@@ -53,6 +62,14 @@ with sync_playwright() as playwright:
         assert box, selector
         page.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
     snap('start')
+    tap('btnSettings')
+    page.evaluate('''()=>{
+      document.getElementById('setClaw').click();
+      document.getElementById('setGyro').click();
+    }''')
+    assert page.locator('#setGyro').inner_text()=='ADS ONLY'
+    assert page.locator('#setClaw').inner_text()=='ON'
+    tap('btnSettingsBack')
     tap('btnShop')
     snap('shop')
     tap('btnShopBack')
@@ -67,6 +84,39 @@ with sync_playwright() as playwright:
     tap('btnSkipCut')
     snap('arena')
     assert 'hostiles' in page.locator('#objSub').inner_text()
+    def weapon(label):
+        assert page.locator('#touchBtns .swap span').text_content()==label
+        assert page.evaluate("scene.getObjectByName('Offhand').visible") == (label=='DUAL')
+    weapon('PISTOL')
+    tap('touchBtns .swap')
+    tap('touchBtns .aim')
+    snap('dual',8)
+    assert 45<=page.evaluate('camera.fov')<=52
+    weapon('DUAL')
+    tap('touchBtns .aim')
+    tap('touchBtns .swap')
+    snap('sword',5)
+    weapon('SWORD')
+    assert page.locator('#touchBtns .fire span').text_content()=='SLASH'
+    page.evaluate("buttons('DualSense',10)")
+    weapon('PISTOL')
+    assert page.locator('body').get_attribute('data-device')=='ps'
+    page.evaluate("buttons('Xbox',3,7)")
+    weapon('DUAL')
+    assert page.locator('body').get_attribute('data-device')=='xbox'
+    page.evaluate("buttons('Xbox',14);buttons('Xbox',9)")
+    weapon('PISTOL')
+    assert page.locator('#btnResume').is_visible()
+    page.evaluate("buttons('Xbox');buttons('Xbox',9);buttons(null)")
+    assert not page.locator('#btnResume').is_visible()
+    assert page.locator('#touchUI .claw').is_visible()
+    cdp=page.context.new_cdp_session(page)
+    for event,points in [('touchStart',[{'x':135,'y':338}]),
+                         ('touchMove',[{'x':140,'y':229}]),('touchEnd',[])]:
+        cdp.send('Input.dispatchTouchEvent',{'type':event,'touchPoints':points})
+    assert page.locator('#stickBase').evaluate("b=>b.classList.contains('boost')")
+    page.touchscreen.tap(135,338)
+    assert not page.locator('#stickBase').evaluate("b=>b.classList.contains('boost')")
     page.keyboard.down('w')
     snap('run',6)
     page.keyboard.up('w')

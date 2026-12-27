@@ -51,6 +51,7 @@
       <div class="barRow"><label>HEAT</label><div class="barWrap heatBar" id="heatWrap"><i id="heatBarFill"></i></div><span id="heatText"></span></div>
       <div id="dashRow"><span class="pipLabel">DASH</span><div id="dashPips"></div><span class="pipLabel" id="heavyLabel">PULSE</span><div id="heavyPips"></div></div>
     </div>
+    <div id="padHints"></div>
     <div id="bottomRight">
       <div id="weaponName">MK-7 BLASTER</div>
       <div id="weaponHint">LMB FIRE · RMB AIM · F PULSE</div>
@@ -71,15 +72,18 @@
 
   <!-- touch controls -->
   <div id="touchUI" class="hidden">
-    <div id="stickBase"><div id="stickKnob"></div></div>
+    <div id="moveZone"></div>
+    <div id="stickBase"><i></i><div id="stickKnob"></div></div>
+    <button class="tbtn fire claw" data-btn="fire" aria-label="FIRE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v6m0 10v6M1 12h6m10 0h6M12 4a8 8 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0"/></svg><span>FIRE</span></button>
     <div id="touchBtns">
-      <button class="tbtn small" data-btn="lock">LOCK</button>
-      <button class="tbtn small" data-btn="melee">MELEE</button>
-      <button class="tbtn small" data-btn="heavy">PULSE</button>
-      <button class="tbtn aim" data-btn="aim">AIM</button>
-      <button class="tbtn jump" data-btn="jump">JET</button>
-      <button class="tbtn dash" data-btn="dash">DASH</button>
-      <button class="tbtn fire" data-btn="fire">FIRE</button>
+      <button class="tbtn fire " data-btn="fire" aria-label="FIRE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v6m0 10v6M1 12h6m10 0h6M12 4a8 8 0 1 0 .01 0M12 10a2 2 0 1 0 .01 0"/></svg><span>FIRE</span></button>
+      <button class="tbtn aim " data-btn="aim" aria-label="AIM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M12 8a4 4 0 1 0 .01 0"/></svg><span>AIM</span></button>
+      <button class="tbtn jump " data-btn="jump" aria-label="JET"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-8 8 8M5 17l7-7 7 7M9 21l3-3 3 3"/></svg><span>JET</span></button>
+      <button class="tbtn dash " data-btn="dash" aria-label="DASH"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-7-4-7h5l5 7-8 7zM14 19l7-7-4-7"/></svg><span>DASH</span></button>
+      <button class="tbtn lock " data-btn="lock" aria-label="LOCK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span>LOCK</span></button>
+      <button class="tbtn melee " data-btn="melee" aria-label="CUT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15L18 3l4-1-1 5L9 18M4 12l8 8m-6-3-4 5"/></svg><span>CUT</span></button>
+      <button class="tbtn heavy " data-btn="heavy" aria-label="PULSE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2L4 14h7l-1 8 10-13h-7z"/></svg><span>PULSE</span></button>
+      <button class="tbtn swap " data-btn="swap" aria-label="SWAP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg><span>SWAP</span></button>
     </div>
   </div>
 
@@ -144,6 +148,9 @@
       <div class="setRow"><label>Master volume</label><input type="range" id="setVolume" min="0" max="100" value="80"><span id="volVal">80</span></div>
       <div class="setRow"><label>Music volume</label><input type="range" id="setMusic" min="0" max="100" value="50"><span id="musicVal">50</span></div>
       <div class="setRow"><label>Camera sensitivity</label><input type="range" id="setSens" min="40" max="220" value="100"><span id="sensVal">1.0</span></div>
+      <div class="setRow"><label for="setFX">Sound effects</label><input type="range" id="setFX" min="0" max="100"><span id="fxVal"></span></div>
+      <div class="setRow toggleRow"><label>Gyroscope aim</label><button class="toggle" id="setGyro">OFF</button></div>
+      <div class="setRow toggleRow"><label>Extra left fire button</label><button class="toggle" id="setClaw">OFF</button></div>
       <div class="setRow toggleRow"><label>Aim assist</label><button class="toggle" id="setAssist">ON</button></div>
       <div class="setRow toggleRow"><label>Invert camera Y</label><button class="toggle" id="setInvert">OFF</button></div>
       <div class="setRow toggleRow"><label>Screen shake</label><button class="toggle on" id="setShake">ON</button></div>
@@ -165,17 +172,17 @@
         <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE ×2</b> Jump · hold for jet flight</div>
         <div><b>SHIFT</b> Dash (invincible frames)</div><div><b>Q / TAB / MMB</b> Lock-on toggle</div>
         <div><b>E</b> Chain three cuts · <b>F hold/release</b> Pulse cannon</div>
-        <div><b>ESC / P</b> Pause</div></div>
+        <div><b>R</b> Swap · <b>1 / 2 / 3</b> Pistol / Dual / Sword · <b>P</b> Pause</div></div>
       <div class="helpCol"><h4>COMBAT TIPS</h4>
-        <div>◆ Lock tracks visible targets. Cover breaks the lock.</div>
+        <div>◆ Swipe to change lock. Cover breaks lock after 1.5 seconds.</div>
         <div>◆ Aim for glowing cores (walkers/brutes): <b>2× damage</b>.</div>
         <div>◆ Dash <i>through</i> enemy fire — you're untouchable mid-dash.</div>
         <div>◆ Red barrels explode. Crates drop loot. Don't stand close.</div>
-        <div>◆ Swing into incoming fire to parry and recover energy.</div></div>
+        <div>◆ Cut into incoming fire to parry. Push past the stick chevron to sprint, then lift to cruise. Tap to stop.</div></div>
       <div class="helpCol"><h4>TOUCH &amp; GAMEPAD</h4>
         <div>Left stick moves · drag right side to look.</div>
-        <div>On-screen buttons: FIRE / AIM / JUMP / DASH / MELEE / PULSE / LOCK.</div>
-        <div>Gamepad: sticks move/look, RT fire, LT aim, A jump, B dash, X melee, Y pulse, LB lock, Start pause.</div></div>
+        <div>On-screen buttons: FIRE / AIM / JET / DASH / CUT / PULSE / LOCK. Tap your weapon to cycle.</div>
+        <div>Gamepad · RT fire, LT aim, RB cut, LB pulse, A jet, B dash, R3 lock, flick to switch. Y or L3 swaps gear. Start pauses.</div></div>
     </div>
   </div>
 

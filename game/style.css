@@ -236,25 +236,6 @@ button { font-family:inherit; cursor:pointer; }
 
 /* ---------- touch UI ---------- */
 #touchUI { position:absolute; inset:0; z-index:20; pointer-events:none; }
-#stickBase { position:absolute; left:26px; bottom:96px; width:128px; height:128px; border-radius:50%; pointer-events:auto; touch-action:none;
-  background:radial-gradient(circle, rgba(30,60,120,.35), rgba(10,20,50,.55)); border:2px solid rgba(140,200,255,.55); }
-#stickKnob { position:absolute; left:50%; top:50%; width:56px; height:56px; border-radius:50%; transform:translate(-50%,-50%);
-  background:radial-gradient(circle at 35% 30%, #9fd8ff, #2a6ad8 75%); border:2px solid #bfe6ff; box-shadow:0 4px 14px rgba(0,0,0,.5); }
-#touchBtns { position:absolute; right:16px; bottom:84px; width:212px; height:212px; pointer-events:none; }
-.tbtn { position:absolute; pointer-events:auto; touch-action:none; border-radius:50%; border:2px solid rgba(160,210,255,.7); color:#eaf6ff;
-  background:radial-gradient(circle at 35% 30%, rgba(90,150,255,.75), rgba(20,40,100,.85)); font-weight:900; font-style:italic; letter-spacing:.5px; font-size:13px;
-  display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.45); }
-.tbtn.active, .tbtn.toggled { background:radial-gradient(circle at 35% 30%, #ffd27a, #ff8c2e); color:#241203; border-color:#ffe3b8; }
-.tbtn.fire { right:6px; bottom:54px; width:92px; height:92px; font-size:17px; }
-.tbtn.jump { right:106px; bottom:96px; width:68px; height:68px; }
-.tbtn.dash { right:22px; bottom:152px; width:64px; height:64px; }
-.tbtn.aim { right:112px; bottom:24px; width:64px; height:64px; }
-.tbtn.small { width:56px; height:56px; font-size:10.5px; }
-.tbtn[data-btn="lock"] { right:150px; bottom:150px; }
-.tbtn[data-btn="melee"] { right:96px; bottom:182px; }
-.tbtn[data-btn="heavy"] { right:36px; bottom:118px; width:52px; height:52px; font-size:10px; }
-
-/* ---------- responsive ---------- */
 @media (max-width: 760px) {
   #radar { width:84px; height:84px; }
   #bottomLeft { bottom:auto; top:128px; width:52vw; }
@@ -279,8 +260,6 @@ button { font-family:inherit; cursor:pointer; }
   .menuList .menuBtn small, .titleFoot {display:none}
 }
 @media (orientation:landscape) and (pointer:coarse) {
- #touchBtns {bottom:6px;right:10px;transform:scale(.92);transform-origin:right bottom}
- #stickBase {bottom:26px;left:24px;width:112px;height:112px}
  #topLeft {left:15px;top:12px;max-width:46vw;transform-origin:left top;transform:scale(.82)}
  #topRight {right:10px;top:10px;transform-origin:right top;transform:scale(.7)}
  #bottomLeft {top:auto;bottom:12px;left:155px;transform:scale(.72);transform-origin:left bottom;width:260px}
@@ -289,11 +268,6 @@ button { font-family:inherit; cursor:pointer; }
  #radioPortrait {display:none}
  #radioText {font-size:13px}
  #radioName {font-size:10px}
- .tbtn[data-btn=lock] {bottom:167px;right:161px}
- .tbtn[data-btn=melee] {bottom:164px;right:99px}
- .tbtn[data-btn=heavy] {bottom:38px;right:176px}
- .tbtn.fire {bottom:36px}
- .tbtn.dash {bottom:142px}
  #banner {font-size:12px;pointer-events:none}
  #bannerTitle {font-size:24px}
  #bannerSub {font-size:13px}
@@ -314,3 +288,47 @@ button { font-family:inherit; cursor:pointer; }
 #shopGrid {width:59%;margin-left:auto;margin-right:0;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:6px 18px 24px}
 #benchTitle {position:absolute;bottom:12%;left:0;width:40%;text-align:center;text-transform:uppercase;color:#ffd684;font-size:clamp(16px,3.3vh,30px);letter-spacing:3px}
 @media(orientation:portrait){#shopGrid{width:100%}#benchTitle{display:none}}
+
+/* The left touch surface owns its pointer even outside the floating pad. */
+#moveZone {position:absolute;inset:41% 55% 0 0;pointer-events:auto;touch-action:none}
+#stickBase,#stickKnob {position:absolute;border-radius:50%;pointer-events:none}
+#stickBase {bottom:7vh;left:4vw;width:clamp(86px,24vh,155px);aspect-ratio:1;
+  background:radial-gradient(#15264433,#09152b77);border:2px solid #c1e7ff88;box-shadow:inset 0 0 22px #83bfff36}
+#stickBase i {position:absolute;top:-12%;left:44%;width:12%;aspect-ratio:1;transform:rotate(45deg);border:solid #b9e7ff;border-width:3px 0 0 3px}
+#stickBase.boost {border-color:#ffb553;box-shadow:0 0 16px #ffa53777}
+#stickBase.boost i {border-color:#ffc879}
+#stickKnob {width:45%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #c7f3ff;
+  background:radial-gradient(circle at 38% 24%,#a7dfffdd,#376bc9bb 65%,#13335cac)}
+#touchBtns {position:absolute;right:max(2vw,env(safe-area-inset-right));bottom:max(4vh,env(safe-area-inset-bottom));
+  width:244px;height:244px;transform-origin:right bottom;pointer-events:none}
+.tbtn {position:absolute;touch-action:none;pointer-events:auto;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;padding:0;background:radial-gradient(ellipse at bottom,#224879bb,#0b172ead);
+  color:#f1f9ff;border:1.5px solid #b6deffad;border-radius:50%;width:60px;height:60px;opacity:.65;
+  font:800 italic 10px/1 Barlow,sans-serif;letter-spacing:1px;text-shadow:0 1px 3px #000;box-shadow:inset 0 1px 8px #78caff33,0 3px 10px #03092770}
+.tbtn svg {width:23px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;pointer-events:none}
+.tbtn span {pointer-events:none}
+.tbtn.fire {width:86px;height:86px;bottom:48px;right:24px;color:#fff4dc;border-color:#ffdfa4;background:radial-gradient(#a14b24c9,#352034cc);font-size:12px;opacity:.85}
+.fire svg {width:34px}
+.tbtn.aim {right:124px;bottom:39px}
+.tbtn.jump {right:116px;bottom:111px}
+.tbtn.melee {right:57px;bottom:158px}
+.tbtn.dash {right:-5px;bottom:136px}
+.tbtn.lock {right:179px;bottom:147px;width:52px;height:52px}
+.tbtn.heavy {right:189px;bottom:78px;width:54px;height:54px}
+.tbtn.swap {right:11px;bottom:-5px;border-radius:9px;width:100px;height:42px;flex-direction:row;gap:6px;opacity:.87}
+.swap svg {width:16px;color:#fbb458}
+.tbtn.claw {left:4vw;top:31vh;width:60px;height:60px;display:none}
+body.claw .tbtn.claw {display:flex}
+.tbtn.active,.tbtn.toggled {opacity:1;background:#27577cd9;border-color:#83efff;box-shadow:0 0 15px #5dd9ff70}
+#padHints {display:none;position:absolute;bottom:2vh;right:3vw;color:white;font-size:clamp(10px,1.4vw,16px);text-shadow:0 1px 4px black;white-space:pre}
+body:is([data-device=xbox],[data-device=ps]) :is(#touchBtns,#stickBase,#bottomRight,.claw.tbtn){display:none}
+body:is([data-device=xbox],[data-device=ps]) #padHints {display:block}
+body[data-device=touch] #bottomRight {display:none}
+body[data-device=touch] #bottomLeft {left:max(18vw,132px)}
+body[data-device=touch] #btnPauseTouch {right:132px;top:12px}
+#settingsPanel .toggle {min-width:92px}
+@media(max-height:390px){#touchBtns{transform:scale(.86)}}
+@media(max-height:330px){#touchBtns{transform:scale(.76)}}
+@media(min-height:550px){#touchBtns{transform:scale(1.19)}}
+#toast {bottom:auto;top:3vh;max-width:41vw;padding:6px 16px;text-align:center;font-size:clamp(11px,1.5vw,15px)}
+body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3px solid #ffbf61;outline-offset:2px}

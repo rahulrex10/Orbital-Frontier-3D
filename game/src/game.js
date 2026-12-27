@@ -1,6 +1,7 @@
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
+import {Shoulder,bend,findAssist} from './shoulder.js';
 import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -33,7 +34,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: 0.8, music: 0.5, sens: 1, assist: true, invert: false, shake: true, shadows: !("ontouchstart" in window), ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
+    settings: { volume: .64, music: .36, fx:.73, gyro:0, claw:false, sens: 1, assist: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
 }
@@ -74,6 +75,8 @@ scene.background = new T.Color(0x1a2450);
 scene.fog = new T.FogExp2(0xc47a55, 0.0046);
 const camera = new T.PerspectiveCamera(62, 16 / 9, 0.1, 900);
 camera.rotation.order = 'YXZ';
+// Only standard materials in the arena use the delayed height haze.
+// Skyway and the hangar retain their own lighting and fog.
 const hemi = new T.HemisphereLight(0xbdd7ff, 0x8a5a3a, 0.85); scene.add(hemi);
 const sun = new T.DirectionalLight(0xffd9a0, 2.6);
 sun.castShadow = true;
@@ -89,7 +92,7 @@ if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { r
 // HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
 const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
 composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(new T.Vector2(window.innerWidth, window.innerHeight), 0.55, 0.65, 0.82);
+const bloomPass = new UnrealBloomPass(new T.Vector2(window.innerWidth, window.innerHeight), 0.38, 0.48, 1.14);
 composer.addPass(bloomPass);
 // Filmic color grade: split-tone (per-district), contrast, lifted blacks,
 // vignette, animated grain, and speed-scaled chromatic aberration.
@@ -113,12 +116,12 @@ const gradePass = new ShaderPass({
       c.b = texture2D(tDiffuse, vUv - off).b;
       float lum = dot(c, vec3(0.299, 0.587, 0.114));
       c *= mix(uShadowTint, uHiTint, smoothstep(0.18, 0.82, lum));
-      c = mix(vec3(lum), c, 1.12);
-      c = clamp((c - 0.5) * 1.13 + 0.5, 0.0, 4.0);
-      c += vec3(0.010, 0.014, 0.020) * (1.0 - clamp(lum, 0.0, 1.0));
-      float vig = smoothstep(0.92, 0.38, length(d) * 1.42);
+      c = mix(vec3(lum), c, 1.035);
+      c = clamp((c - 0.18) * 1.035 + 0.18, 0.0, 4.0);
+      c += vec3(0.006, 0.008, 0.012) * (1.0 - clamp(lum, 0.0, 1.0));
+      float vig = 1.0 - smoothstep(0.38, 0.92, length(d) * 1.42);
       c *= mix(0.82, 1.0, vig);
-      c += (hashg(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 7.13) - 0.5) * 0.03;
+      c += (hashg(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 7.13) - 0.5) * 0.003;
       gl_FragColor = vec4(c, 1.0);
     }`,
 });
@@ -154,7 +157,7 @@ function applyEnvironment(pal) {
   if (_envRT) _envRT.dispose();
   _envRT = rt;
   scene.environment = rt.texture;
-  rim.color.setHex(pal.horizon);
+  rim.color.setHex(pal.fog===0x14182e?0xffb06a:pal.horizon);
   rim.intensity = 0.55 + pal.sunI * 0.22;
   gradePass.uniforms.uShadowTint.value.set(pal.gradeSh[0], pal.gradeSh[1], pal.gradeSh[2]);
   gradePass.uniforms.uHiTint.value.set(pal.gradeHi[0], pal.gradeHi[1], pal.gradeHi[2]);
@@ -190,7 +193,7 @@ canvas.addEventListener('webglcontextlost', (e) => {
 
 // ---------------- hero ----------------
 const heroModel = {group:new T.Group(),parts:{}};
-const keyLight = new T.PointLight(0xffdfbd,18,6,2);
+const keyLight = new T.PointLight(0xffdec4,12,5,2);
 scene.add(keyLight);
 scene.add(heroModel.group);
 const hero = {
@@ -224,12 +227,14 @@ function exitCourse(){
   course?.dispose();
   course=null;
   document.body.classList.remove('inFlight');
+  if(hero.weapon!==undefined)updateWeapon();
   show($('routeHUD'),false);
   audio.setEngine({level:0});
 }
 function launchCourse(free){
   exitCourse();
   training=free;
+  document.querySelectorAll('.tbtn.fire span').forEach(el=>el.textContent='FIRE');
   course=skyway(templates,scene.environment,free?0:missionIdx);
   state='playing';
   document.body.classList.add('inFlight');
@@ -245,7 +250,7 @@ function fly(dt){
     input.poll(dt);
     if(input.pressed.has('pause'))openPause();
     else {
-      sim.advance(dt,input.moveX,input.moveY,input.fireHeld||input.padFire,input.pressed.has('dash'));
+      sim.advance(dt,input.moveX,input.moveY,input.firing,input.pressed.has('dash'));
       for(const e of sim.events)audio.sfx(e);
       sim.events.length=0;
       audio.setEngine({level:.08,rpm:sim.speed/55,load:.7,boost:sim.boost>0?1:0});
@@ -279,8 +284,10 @@ let missionIdx = clamp(save.unlocked - 1, 0, MISSIONS.length - 1);
 let threatNow = threatForMission(missionIdx); // progressive difficulty curve (tuning.js)
 let runToken = 0; // generation counter: stale async timers compare against it and no-op
 let enemies = [], pickups = [], pendingBooms = [];
-let camYaw = Math.PI, camPitch = -0.06, camDist = 7, fovKick = 0;
-let camPush = 1; // smoothed collision push-in factor
+let camYaw = Math.PI, camPitch = -0.06, fovKick = 0;
+const boom=new Shoulder();
+let hiddenFor=0,focus=null;
+const weapons=['PISTOL','DUAL','SWORD'];
 let shakeMag = 0, hitStopT = 0, hitStopScale = 1, frameRealDt = 0, elapsed = 0;
 // Hit-stop (game-feel): one owner; deadline only extends, slowest scale wins,
 // decay/restore run on real time so overlapping hits never re-speed the game.
@@ -405,7 +412,7 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   let crit = false;
   enemyCorePos(e, _v4);
   const coreR = e.kind === 'drone' ? 0.55 : e.kind === 'walker' ? 0.7 : e.kind === 'turret' ? 0.45 : e.kind === 'boss' ? 1.25 : 1.0;
-  if (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR)) { dmg *= 2; crit = true; }
+  if (!opts.blade && (opts.forceCrit || (hitPos && hitPos.distanceTo(_v4) < coreR))) { dmg *= 2; crit = true; }
   if (e.state === 'stunned') dmg *= 1.5;
   if (e.shieldT > 0) { dmg *= 0.3; if (hitPos) effects.sparks(hitPos, null, 10); } // Skyshackle polarity shield
   if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
@@ -566,12 +573,32 @@ function loadMissionWorld(idx) {
   const mission = MISSIONS[idx];
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { incursion: !!mission.incursion, sunLift });
+  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift });
   threatNow = threatForMission(idx);
-  world.setReflections(!save.settings.ps2 && !input.isTouch);
+  world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity * fogMul); // atmospheric scattering: exponential haze
   if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
+  const seen=new Set();
+  world.group.traverse(o=>{
+    if(!o.isMesh)return;
+    for(const mat of Array.isArray(o.material)?o.material:[o.material]){
+      if(!mat?.isMeshStandardMaterial||seen.has(mat)||mat.userData.haze)continue;
+      seen.add(mat);mat.userData.haze=true;
+      const original=mat.onBeforeCompile;
+      mat.customProgramCacheKey=()=>original.toString()+'-haze';
+      mat.onBeforeCompile=(shader,r)=>{
+        original.call(mat,shader,r);
+        shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
+          #if defined(USE_FOG) && defined(FOG_EXP2)
+            float altitude=cameraPosition.y-dot(vViewPosition,viewMatrix[1].xyz);
+            float depth=max(0.,vFogDepth-37.)*fogDensity;
+            float haze=1.-exp(-depth*depth*exp(-.031*max(0.,altitude)));
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,haze);
+          #endif`);
+      };
+    }
+  });
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * sunLift * 2, pal.sunDir[2] * 2);
@@ -588,7 +615,7 @@ function resetHero(pos) {
   hero.heat = 0; hero.overheated = false; hero.charges = hero.stats.dashCharges; hero.chargeT = 0;
   hero.deadT = -1; hero.dashT = 0; hero.iframesT = 0; hero.hurtT = 0; hero.meleeT = -1; hero.charge = 0;
   hero.yaw = Math.PI; hero.grounded = true; hero.jumps = 0; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
-  camYaw = Math.PI; camPitch = -0.06; camDist = 3.68; camPush=1;
+  camYaw = Math.PI; camPitch = -0.06; boom.reset();
 }
 // ---------------- phases ----------------
 function currentObjectivePos() {
@@ -621,7 +648,10 @@ function spawnGroup(groupIdx) {
     const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
   });
-  if(!groupIdx&&ph.openingGuard)toast(input.isTouch?'Tap MELEE three times as the guard closes':'Tap E three times as the guard closes',2400);
+  if(!groupIdx&&ph.openingGuard){
+    const key=({touch:'CUT',ps:'R1',xbox:'RB'})[input.device]||'E';
+    toast('Tap '+key+' three times as the guard closes',2400);
+  }
   if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }
 }
 function startPhase(idx) {
@@ -900,7 +930,10 @@ const recoil=new Recoil();
 let assisted=null;
 const struck=new Set(), lastTip=V(), lastGuard=V();
 function resetCombat(){
-  recoil.reset();assisted=null;struck.clear();
+  recoil.reset();assisted=focus=null;struck.clear();
+  boom.reset();hiddenFor=0;
+  Object.assign(hero,{weapon:0,pendingWeapon:null,offhand:false,dashBuffer:0,fireBuffer:0,sprinting:false});
+  updateWeapon();
   Object.assign(hero,{fireCd:0,meleeCd:0,charge:0,buffer:0,stepDist:0,landT:0,jumpBufferT:0,
     iframesT:0,lastFireT:-9,airDashUsed:false,_prevYaw:undefined});
   for(const prop of world.barrels)prop.primed=false;
@@ -1018,8 +1051,10 @@ function sweepBlade(){
       if(e.dead)continue;
       const p=enemyCenter(e,V());
       if(!contact(e,p,e.hitR))continue;
-      damageEnemy(e,[27,34,54][hero.combo],p,p.clone().sub(chest).normalize(),{knock:finisher?17:4});
-      triggerHitStop(finisher?.081:.034,.11);
+      damageEnemy(e,[27,34,54][hero.combo],p,p.clone().sub(chest).normalize(),{knock:finisher?17:4,blade:true});
+      triggerHitStop(finisher?.045:.034,.08);
+      boom.punch=finisher?2.8:1.2;
+      boom.jolt=hero.combo===1?-.023:.023;
     }
     for(const prop of [...world.breakables,...world.barrels]){
       const p=V(prop.x,prop.y,prop.z);
@@ -1038,6 +1073,28 @@ const _aimDir = new T.Vector3(), _moveDir = new T.Vector3(), _camPos = new T.Vec
 function heroAimDir() {
   const yaw=camYaw+recoil.x, pitch=camPitch+recoil.y;
   return _aimDir.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+}
+function updateWeapon(){
+  const w=weapons[hero.weapon];
+  setText('weaponName',w);
+  setText('weaponHint','R SWAP  /  1 PISTOL · 2 DUAL · 3 SWORD');
+  document.querySelector('.tbtn.swap span').textContent=w;
+  for(const button of document.querySelectorAll('.tbtn.fire')){
+    const label=hero.weapon===2?'SLASH':'FIRE';
+    button.querySelector('span').textContent=label;
+    button.setAttribute('aria-label',label);
+  }
+  $('heroName').querySelector('span').textContent='◆ '+w;
+}
+function selectWeapon(){
+  const p=input.pressed;
+  const requested=[1,2,3].findIndex(n=>p.has('Digit'+n));
+  if(requested>=0)hero.pendingWeapon=requested;
+  else if(p.has('swap')||p.has('prev'))hero.pendingWeapon=((hero.pendingWeapon??hero.weapon)+(p.has('prev')?2:1))%3;
+  if(hero.pendingWeapon===null||hero.meleeT>=0||hero.deadT>=0)return;
+  hero.weapon=hero.pendingWeapon;hero.pendingWeapon=null;
+  hero.charge=hero.fireBuffer=0;hero.offhand=false;
+  updateWeapon();audio.sfx('swap');
 }
 function updateHero(dt) {
   const st = hero.stats;
@@ -1071,6 +1128,10 @@ function updateHero(dt) {
     if (hero.chargeT >= st.dashRecharge) { hero.chargeT = 0; hero.charges++; }
   } else hero.chargeT = 0;
   // heat
+  selectWeapon();
+  if(input.pressed.has('fire'))hero.fireBuffer=.12;
+  else hero.fireBuffer=Math.max(0,hero.fireBuffer-dt);
+  const trigger=input.firing||hero.fireBuffer>0;
   vent(hero,dt,elapsed-hero.lastFireT);
   const oldX=hero.pos.x,oldZ=hero.pos.z;
   const aiming = input.aim;
@@ -1083,19 +1144,21 @@ function updateHero(dt) {
   const moveLen = _moveDir.length();
   const hasMove = moveLen > 0.08;
   if (hasMove) _moveDir.normalize();
-  const speedMul=st.speedMul*(input.keys.has("KeyC")?.32:aiming?.55:1);
+  hero.sprinting=(input.sprint||input.cruise||input.keys.has('ControlLeft')||input.padSprint)&&hasMove&&!aiming;
+  const speedMul=(hero.sprinting?1.42:1)*st.speedMul*(input.keys.has("KeyC")?.32:aiming?.55:1);
 
 
   // --- dash
-  if (input.pressed.has('dash') && hero.charges > 0 && hero.deadT < 0 && (!hero.grounded ? !hero.airDashUsed : true)) {
-    hero.charges--; hero.dashT = 0.22;
+  hero.dashBuffer=input.pressed.has('dash')?.14:Math.max(0,hero.dashBuffer-dt);
+  if (hero.dashBuffer>0 && hero.meleeT<0 && hero.dashT<=0 && hero.charges > 0 && hero.deadT < 0 && (!hero.grounded ? !hero.airDashUsed : true)) {
+    hero.dashBuffer=0;hero.charges--; hero.dashT = 0.22;
     hero.iframesT = Math.max(hero.iframesT, 0.38);
     if (hasMove) hero.dashDir.copy(_moveDir);
     else hero.dashDir.set(Math.sin(hero.yaw), 0, Math.cos(hero.yaw));
     if (!hero.grounded) hero.airDashUsed = true;
     // keep vertical momentum a touch when dashing in air
     audio.sfx('dash');
-    if (hero.grounded) audio.screech(0.85); // tire bite on dash launch
+
     fovKick = 9;
     effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 12, colors: [0x63e6ff, 0xffffff], speed: 4, life: 0.35, size: 6, grav: 0 });
   }
@@ -1117,8 +1180,10 @@ function updateHero(dt) {
   if (!input.jumpHeld && hero.vel.y > 3.5 && !hero.jumpCutDone && hero.jumps > 0) { hero.vel.y *= 0.55; hero.jumpCutDone = true; }
 
   // --- melee
-  if(input.pressed.has('melee'))hero.buffer=.175;
-  if(hero.buffer>0 && hero.meleeCd<=0)tryMelee();
+  if(input.pressed.has('melee')||(hero.weapon===2&&trigger)){
+    hero.buffer=.145;hero.fireBuffer=0;
+  }
+  if(hero.buffer>0 && hero.meleeCd<=0 && hero.dashT<=0)tryMelee();
 
   // --- horizontal velocity
   if (hero.dashT > 0) {
@@ -1139,7 +1204,7 @@ function updateHero(dt) {
   const slices=Math.max(1,Math.ceil(dt*120)),h=dt/slices;
   for(let i=0;i<slices;i++){
     const wasGrounded=hero.grounded;
-    hero.flight=input.jumpHeld&&!hero.grounded&&hero.energy>0&&(hero.vel.y<5||hero.jumps===2||hero.flight);
+    hero.flight=(input.jumpHeld||(hero.sprinting&&hero.flight))&&!hero.grounded&&hero.energy>0&&(hero.vel.y<5||hero.jumps===2||hero.flight);
     if(hero.dashT>0){
       const burstSpeed=25*(.55+.45*hero.dashT/.22);
       hero.vel.x=hero.dashDir.x*burstSpeed;
@@ -1204,22 +1269,23 @@ function updateHero(dt) {
   if(hero.meleeT>=0)desiredYaw=hero.slashYaw;
   else if (lockedTarget && !lockedTarget.dead) {
     desiredYaw = Math.atan2(lockedTarget.pos.x - hero.pos.x, lockedTarget.pos.z - hero.pos.z);
-  } else if (aiming || input.fireHeld || input.padFire || input.heavyHeld || input.padHeavy || hero.charge>0) {
+  } else if (aiming || trigger || input.heavyHeld || input.padHeavy || hero.charge>0) {
     desiredYaw = Math.atan2(Math.sin(camYaw), Math.cos(camYaw));
   } else if (hasMove) {
     desiredYaw = Math.atan2(_moveDir.x, _moveDir.z);
   }
-  const turnRate=hero.meleeT>=0?29:(aiming||input.fireHeld||input.padFire)?19:12;
+  const turnRate=hero.meleeT>=0?29:(aiming||trigger)?19:12;
   hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-turnRate * dt));
 
   // --- fire blaster
-  const firing = (input.fireHeld || input.padFire) && hero.deadT < 0 && hero.meleeT < 0;
+  const firing = hero.weapon!==2 && trigger && hero.deadT < 0 && hero.meleeT < 0;
   const shoot=firing&&hero.fireCd<=0&&!hero.overheated&&!input.heavyHeld&&!input.padHeavy&&!hero.charge;
   let pulse=0;
   if(shoot){
-    hero.fireCd=1/st.fireRate+(elapsed-hero.lastFireT<.24?Math.max(-dt,hero.fireCd):0);
+    hero.fireBuffer=0;
+    hero.fireCd=1/(st.fireRate*(hero.weapon===1?1.64:1))+(elapsed-hero.lastFireT<.24?Math.max(-dt,hero.fireCd):0);
     hero.lastFireT = elapsed;
-    hero.heat += 6.2;
+    hero.heat += hero.weapon===1?5.2:6.2;
     if (hero.heat >= 100) { hero.heat = 100; hero.overheated = true; audio.sfx('overheat'); toast('⚠ BLASTER OVERHEATED — VENTING', 1200); }
 
   }
@@ -1280,8 +1346,6 @@ function updateHero(dt) {
     });
     const slipNow = hero.dashT > 0 ? 0.9 : (hero.grounded && hSpeed > 9 && Math.abs(heroTurnRate) > 2.4 ? clamp(Math.abs(heroTurnRate) / 4, 0, 1) : 0);
     audio.setSurface({ speed: hSpeed, slip: slipNow, grounded: hero.grounded });
-    hero._screechCd = Math.max(0, (hero._screechCd || 0) - dt);
-    if (slipNow > 0.55 && hero._screechCd <= 0) { audio.screech(0.7); hero._screechCd = 1.4; }
     if (world.rumbleStrips) { // front axle now, rear axle 1.9m/speed later (audio schedules both)
       for (const st of world.rumbleStrips) {
         st.cd = Math.max(0, st.cd - dt);
@@ -1304,7 +1368,8 @@ function updateHero(dt) {
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
     jetting: hero.jetT > 0.4, aimPitch,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
-    turnRate: heroTurnRate, combo:hero.combo,
+    turnRate: heroTurnRate, combo:hero.combo,weapon:hero.weapon,offhand:hero.offhand,
+    charging:hero.charge>0||pulse>0,
   });
   heroModel.group.updateMatrixWorld(true);
   if(hero.meleeT>=0)sweepBlade();
@@ -1313,19 +1378,25 @@ function updateHero(dt) {
 function fireWeapon(aiming,charge){
   const heavy=charge>0,st=hero.stats,speed=heavy?46:82;
   const chest=hero.pos.clone();chest.y+=1.47;
-  const muzzle=heroModel.parts.muzzle.getWorldPosition(V());
+  const left=hero.weapon===1&&hero.offhand&&!heavy;
+  const muzzle=(left?heroModel.parts.leftMuzzle:heroModel.parts.muzzle).getWorldPosition(V());
   const from=cover(chest,muzzle,world).t<=1?chest:muzzle;
   const ray=heroAimDir().clone();
-  const far=hero.pos.clone();far.y+=1.62;
-  far.addScaledVector(ray,24);
-  const eye=camera.position.clone();
-  const sight=far.sub(eye).normalize();
+  const eye=boom.ready?boom.eye.clone():chest.clone();
+  const sight=ray.clone();
   const end=eye.clone().addScaledVector(sight,90);
   const obstacle=cover(eye,end,world);
-  const point=eye.clone().lerp(end,Math.min(1,obstacle.t));
+  // Zero both barrels at the reticle depth, even when aim assist is off.
+  let distance=Math.min(1,obstacle.t);
+  const centerRay=V();
+  for(const enemy of enemies){
+    if(enemy.dead)continue;
+    distance=Math.min(distance,sphere(eye,end,enemyCenter(enemy,centerRay),enemy.hitR));
+  }
+  const point=eye.clone().lerp(end,distance);
   const cone=(aiming?.079:.048)*(input.isTouch||input.padFire?1.55:1);
   assisted=save.settings.assist?acquire(eye,sight,from,enemies,world,cone,assisted):null;
-  const lock=lockedTarget&&!lockedTarget.dead&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
+  const lock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
   const target=lock?lockedTarget:assisted;
   let dir=point.sub(from).normalize();
   if(dir.dot(ray)<.12)dir=ray;
@@ -1338,7 +1409,7 @@ function fireWeapon(aiming,charge){
       // Converge from the muzzle at the target's depth, then pull part-way.
       const depth=sight.dot(center.sub(eye));
       dir.copy(eye).addScaledVector(sight,depth).sub(from).normalize();
-      dir.lerp(desired,aiming?.88:.72).normalize();
+      bend(dir,desired,T.MathUtils.degToRad(aiming?4:3));
     }
     dir.y+=recoil.y*(lock?.17:.44);
     dir.addScaledVector(V(Math.cos(camYaw),0,-Math.sin(camYaw)),recoil.x*.5);
@@ -1352,10 +1423,14 @@ function fireWeapon(aiming,charge){
   const color=heavy?0xffb13c:0x63e6ff;
   const bolt=effects.fireBolt(from,dir,speed,{color,dmg,fromPlayer:true,heavy,len:heavy?2.2:1.55});
   if(!bolt)return;
+  if(hero.weapon===1&&!heavy)hero.offhand=!left;
+  heroModel.parts.flash.position.copy(from);
+  heroModel.parts.flash.intensity=heavy?4.1:1.7;
+  if(heavy)boom.punch=2.3;
   run.shots++;
   recoil.fire(aiming,heavy);
   audio.sfx(heavy?'heavyFire':'shoot');
-  effects.flashLight.position.copy(from);effects.flashLight.intensity=heavy?19:6;effects.flashLight.color.setHex(color);
+
   effects.burst(from,{count:heavy?10:4,colors:[color,0xffffff],dir,speed:4,life:.065,size:4,grav:0});
   shakeMag=Math.min(.4,shakeMag+(heavy?.13:aiming?.006:.018));
 }
@@ -1396,8 +1471,18 @@ function updateEnemy(e, dt) {
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
   e.flashT = Math.max(0, e.flashT - dt * 6);
   for (const m of e.mats) {
-    if (e.flashT > 0) { m.emissive.setHex(0xff3820); m.emissiveIntensity = 0.31 * e.flashT + (m.userData.bi || 0) * (1 - e.flashT); }
-    else if (m.emissive.getHex() === 0xff3820) { m.emissive.setHex(m.userData.be ?? 0); m.emissiveIntensity = m.userData.bi ?? 1; }
+    // Fade the added hit light, preserving the core and visor emission.
+    if(e.flashT>0||m.userData.flashing){
+      m.emissive.setHex(m.userData.be??0);
+      m.emissiveIntensity=m.userData.bi??1;
+      if(e.flashT>0){
+        m.emissive.multiplyScalar(m.emissiveIntensity);
+        m.emissive.r+=.22*e.flashT*e.flashT;
+        m.emissive.g+=.016*e.flashT;
+        m.emissiveIntensity=1;
+      }
+      m.userData.flashing=e.flashT>0;
+    }
   }
   if (e.blob) {
     const bgy = world.groundHeight(e.pos.x, e.pos.z, 999);
@@ -1701,7 +1786,7 @@ function toggleLock() {
   if (lockedTarget && !lockedTarget.dead) { lockedTarget = null; audio.sfx('uiBack'); return; }
   const source=hero.pos.clone();source.y+=1.47;
   const best=acquire(source,heroAimDir(),source,enemies,world,.92,null,46);
-  if (best) { lockedTarget = best; audio.sfx('lock'); }
+  if (best) { hiddenFor=0;lockedTarget = best; audio.sfx('lock'); }
   else toast('NO TARGET IN SIGHT', 900);
 }
 function updateLock(dt) {
@@ -1709,8 +1794,7 @@ function updateLock(dt) {
   if (!lockedTarget || lockedTarget.dead) { el.style.display = 'none'; if (lockedTarget && lockedTarget.dead) lockedTarget = null; return; }
   enemyCenter(lockedTarget, _v1);
   const dist = _v1.distanceTo(hero.pos);
-  const source=hero.pos.clone();source.y+=1.47;
-  if (dist>52||cover(source,_v1,world).t<=1) { lockedTarget = null; el.style.display = 'none'; return; }
+  if(hiddenFor>0){el.style.display='none';return;}
   _v1.project(camera);
   if (_v1.z > 1) { el.style.display = 'none'; return; }
   el.style.display = 'block';
@@ -1720,63 +1804,61 @@ function updateLock(dt) {
 }
 
 // ---------------- camera ----------------
-function updateCamera(dt) {
-  const aiming = input.aim;
-  // lock-on camera bias
-  if (lockedTarget && !lockedTarget.dead) {
-    const dx = lockedTarget.pos.x - hero.pos.x, dz = lockedTarget.pos.z - hero.pos.z;
-    const yawT = Math.atan2(dx, dz);
-    camYaw = angleLerp(camYaw, yawT, 1 - Math.exp(-7 * dt));
-    enemyCenter(lockedTarget, _v1);
-    const horiz = Math.hypot(dx, dz);
-    const pitchT = clamp(Math.atan2((_v1.y - (hero.pos.y + 1.5)), Math.max(2, horiz)), -0.55, 0.75);
-    camPitch = damp(camPitch, pitchT, 6, dt);
-  }
-  camPitch = clamp(camPitch, -1.15, 1.0);
-  const dir = heroAimDir();
-  const right = _v1.crossVectors(dir, new T.Vector3(0, 1, 0)).normalize();
-  _chest.set(hero.pos.x, hero.pos.y + 1.62, hero.pos.z);
-  const shoulder = aiming ? .83 : .67;
-  const wantDist = aiming ? 2.72 : hero.flight ? 4.57 : 3.68;
-  camDist = damp(camDist, wantDist, 10, dt);
-  // collision: shorten distance if ray hits ground/colliders
-  let dist = camDist;
-  for (let k = 1; k <= 8; k++) {
-    const t = (k / 8) * dist;
-    _v2.copy(_chest).addScaledVector(dir, -t).addScaledVector(right, shoulder * (t / camDist));
-    const gy = world.groundHeight(_v2.x, _v2.z, _v2.y + 2) + 0.45;
-    if (_v2.y < gy) { dist = Math.max(1.6, t * 0.85); break; }
-    let hit = false;
-    for (const c of world.circles) {
-      if (c.breakRef && !c.breakRef.alive) continue;
-      if (_v2.y < (c.topY ?? 99) && Math.hypot(_v2.x - c.x, _v2.z - c.z) < c.r + 0.3) { hit = true; break; }
+function updateLook(dt){
+  const eye=boom.ready?boom.eye:V(hero.pos.x,hero.pos.y+1.6,hero.pos.z);
+  const chest=V(hero.pos.x,hero.pos.y+1.47,hero.pos.z);
+  const dir=heroAimDir();
+  const ads=input.aim?.57:1;
+  let sensitivity=ads;
+  if(lockedTarget){
+    const center=enemyCenter(lockedTarget,V());
+    const blocked=cover(chest,center,world).t<=1||cover(eye,center,world).t<=1;
+    hiddenFor=blocked?hiddenFor+dt:0;
+    if(lockedTarget.dead||center.distanceTo(chest)>52||hiddenFor>1.5)lockedTarget=null;
+    else if(input.flick){
+      const next=findAssist(eye,dir,chest,enemies,world,null,input.flick,lockedTarget).target;
+      if(next){lockedTarget=next;hiddenFor=0;audio.sfx('lock');}
     }
-    if (!hit) for (const b of world.boxes) {
-      if (_v2.y < b.top + 0.15 && _v2.x > b.minX - 0.35 && _v2.x < b.maxX + 0.35 && _v2.z > b.minZ - 0.35 && _v2.z < b.maxZ + 0.35) { hit = true; break; }
+  }
+  if(lockedTarget)sensitivity*=input.flick?0:.24;
+  else if(save.settings.assist){
+    const assist=findAssist(eye,dir,chest,enemies,world,focus);
+    focus=assist.target;
+    sensitivity*=1-assist.slow;
+    if(assist.inner&&Math.abs(input.moveX)>.08){
+      const x=focus.pos.x-hero.pos.x,z=focus.pos.z-hero.pos.z;
+      const rate=(z*(focus.vel.x-hero.vel.x)-x*(focus.vel.z-hero.vel.z))/Math.max(4,x*x+z*z);
+      camYaw+=clamp(rate,-2.2,2.2)*dt*.21;
     }
-    if (hit) { dist = Math.max(1.8, t * 0.85); break; }
   }
-  { // pull in fast when blocked, ease back out slowly (no popping)
-    const pushT = dist / Math.max(camDist, 0.001);
-    camPush = damp(camPush, pushT, pushT < camPush ? 45 : 4.5, dt);
-    dist = Math.max(1.6, camDist * camPush);
+  camYaw-=input.lookDX*sensitivity;
+  camPitch=clamp(camPitch-input.lookDY*sensitivity,-1.15,1);
+  if(lockedTarget&&hiddenFor===0){
+    const p=enemyCenter(lockedTarget,V()).sub(hero.pos);
+    const range=Math.hypot(p.x,p.z);
+    const yaw=Math.atan2(p.x,p.z)+Math.asin(clamp(boom.x/Math.max(1.7,range),0,.52));
+    camYaw=angleLerp(camYaw,yaw,1-Math.exp(-9*dt));
+    camPitch=damp(camPitch,clamp(Math.atan2(p.y-boom.y,Math.max(1,range)),-1.12,.94),9,dt);
   }
-  _camPos.copy(_chest).addScaledVector(dir, -dist).addScaledVector(right, shoulder * (dist / camDist));
-  _camPos.y = Math.max(_camPos.y, world.groundHeight(_camPos.x, _camPos.z, _camPos.y + 2) + 0.5, 0.5);
-  // shake
-  shakeMag = Math.max(0, shakeMag - frameRealDt * 1.8); // trauma decays in real time, even mid hit-stop
-  if (shakeMag > 0.003 && save.settings.shake) {
-    const s = shakeMag * 0.35;
-    _camPos.x += (Math.random() - 0.5) * s; _camPos.y += (Math.random() - 0.5) * s; _camPos.z += (Math.random() - 0.5) * s;
+}
+
+function updateCamera(dt){
+  const aiming=input.aim;
+  const mode=hero.meleeT>=0?'melee':aiming?'ads':
+    hero.dashT>0||hero.flight||hero.sprinting?'boost':lockedTarget?'melee':'hip';
+  const dir=heroAimDir();
+  boom.step(dt,mode,hero.pos,dir,world);
+  camera.position.copy(boom.eye);
+  fovKick=damp(fovKick,0,12,dt);
+  shakeMag=Math.max(0,shakeMag-frameRealDt*1.8);
+  const target=_v3.copy(boom.eye).add(dir);
+  if(save.settings.shake){
+    target.addScaledVector(boom.right,boom.jolt+Math.sin(elapsed*101)*shakeMag*.027);
+    target.y+=Math.cos(elapsed*79)*shakeMag*.02;
   }
-  camera.position.copy(_camPos);
-  _v3.copy(_chest).addScaledVector(dir, 24);
-  if (shakeMag > 0.003 && save.settings.shake) { _v3.x += (Math.random() - 0.5) * shakeMag * 0.4; _v3.y += (Math.random() - 0.5) * shakeMag * 0.4; }
-  camera.lookAt(_v3);
-  // FOV kick (dash/aim)
-  fovKick = damp(fovKick, aiming ? -7 : (Math.hypot(hero.vel.x, hero.vel.z) > 9 ? 4 : 0), 8, dt);
-  const fov = 62 + fovKick;
-  if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  camera.lookAt(target);
+  const fov=boom.fov+boom.punch;
+  if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
   // crosshair spread states
   const ch = $('crosshair');
   ch.classList.toggle('aiming', aiming);
@@ -1989,6 +2071,11 @@ function showScreen(el) {
 }
 function updateTouchVisibility() {
   const inGame = state === 'playing';
+  if(!inGame){
+    input.clearHeld();
+    audio.setEngine({});
+    audio.setSurface({});
+  }
   const touchOn = input.isTouch && inGame;
   show($('touchUI'), touchOn);
   show($('btnPauseTouch'), touchOn);
@@ -2086,6 +2173,10 @@ let settingsReturn = null; // 'title' | 'pause'
 function applySettings() {
   audio.setVolume(save.settings.volume);
   audio.setMusicVolume(save.settings.music);
+  audio.setEffects(save.settings.fx);
+  $('setFX').value=Math.round(save.settings.fx*100);
+  $('fxVal').textContent=$('setFX').value;
+  document.body.classList.toggle('claw',save.settings.claw);
   input.sensitivity = save.settings.sens;
   input.invertY = save.settings.invert;
   $('scanlines').style.display = save.settings.scan ? '' : 'none';
@@ -2096,6 +2187,8 @@ function applySettings() {
   $('musicVal').textContent = Math.round(save.settings.music * 100);
   $('sensVal').textContent = save.settings.sens.toFixed(1);
   const tog = (id, on, label) => { const el = $(id); el.classList.toggle('on', on); if (label) el.textContent = label; };
+  tog('setClaw',save.settings.claw,save.settings.claw?'ON':'OFF');
+  tog('setGyro',!!save.settings.gyro,['OFF','ADS ONLY','ALWAYS'][save.settings.gyro]);
   tog('setAssist',save.settings.assist,save.settings.assist?'ON':'OFF');
   tog('setInvert', save.settings.invert, save.settings.invert ? 'ON' : 'OFF');
   tog('setShake', save.settings.shake, save.settings.shake ? 'ON' : 'OFF');
@@ -2105,16 +2198,25 @@ function applySettings() {
   tog('setBloom', save.settings.bloom, save.settings.bloom ? 'ON' : 'OFF');
   tog('setGrade', save.settings.grade, save.settings.grade ? 'ON' : 'OFF');
   bloomOn = !!save.settings.bloom && !save.settings.ps2;
-  if (world) world.setReflections(!save.settings.ps2 && !input.isTouch);
+  if (world) world.setReflections(!save.settings.ps2);
   persist();
 }
 function bindSettings() {
   $('setVolume').addEventListener('input', (e) => { save.settings.volume = e.target.value / 100; audio.init(); applySettings(); });
   $('setMusic').addEventListener('input', (e) => { save.settings.music = e.target.value / 100; audio.init(); applySettings(); });
   $('setSens').addEventListener('input', (e) => { save.settings.sens = e.target.value / 100; applySettings(); });
-  const flipMap = { setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
+  $('setFX').addEventListener('input',e=>{save.settings.fx=e.target.value/100;applySettings();});
+  $('setGyro').onclick=async()=>{
+    const mode=(save.settings.gyro+1)%3;
+    const ok=await input.enableGyro(mode,true);
+    save.settings.gyro=ok?mode:0;
+    if(!ok)toast('Motion sensor unavailable or permission denied');
+    applySettings();
+  };
+  input.enableGyro(save.settings.gyro).then(ok=>{if(!ok){save.settings.gyro=0;applySettings();}});
+  const flipMap = { setClaw:'claw',setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
+  flip('setClaw');flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -2122,6 +2224,7 @@ function bindSettings() {
   flip('setPs2', () => applyPixelRatio());
   $('btnWipeSave').addEventListener('click', () => {
     if (!confirm('Erase pilot record, credits and upgrades?')) return;
+    input.enableGyro(0);
     save = defaultSave(); persist(); applySettings(); applyPixelRatio(); renderShop(); refreshTitle(); loadMenuScene();
     toast('PILOT RECORD ERASED');
   });
@@ -2281,6 +2384,7 @@ function frame(now) {
     }
   }
 
+  if(state!=='playing')input.menu(state==='cutscene');
   if(course){ fly(gdt);input.postUpdate();return; }
   if(state==='shop'){
     exhibit.rotation.y+=dt*.6;
@@ -2290,12 +2394,7 @@ function frame(now) {
   }
   if (state === 'playing') {
     input.poll(gdt);
-    // mouse look (before lock bias)
-    if (lockedTarget && !lockedTarget.dead) {
-      camYaw -= input.lookDX * 0.25; camPitch -= input.lookDY * 0.25;
-    } else {
-      const factor=input.aim?.57:1; camYaw-=input.lookDX*factor; camPitch-=input.lookDY*factor;
-    }
+    updateLook(dt);
     if (input.pressed.has('pause')) { openPause(); }
     else {
       if (input.pressed.has('lock')) toggleLock();
@@ -2326,13 +2425,13 @@ function frame(now) {
       if (world) world.update(gdt, elapsed);
     }
   } else if (state === 'cutscene') {
-    input.poll(dt);
     updateCutscene(dt);
     effects.update(dt, null);
     if (world) world.update(dt, elapsed);
     updateDmgNumbers(dt);
   } else if (state === 'title' || state === 'brief' || state === 'shop' || state === 'missions' || state === 'help' || state === 'settings') {
     // menu orbit camera around idle hero
+    if(camera.fov!==62){camera.fov=62;camera.updateProjectionMatrix();}
     menuAngle += dt * .42;
     const az=.26+.095*Math.sin(menuAngle), radius=1.99;
     const cx=hero.pos.x+Math.sin(az)*radius, cz=hero.pos.z+Math.cos(az)*radius;
@@ -2355,6 +2454,7 @@ function frame(now) {
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
   updateFlybys(dt);
+  heroModel.parts.flash.intensity*=Math.exp(-16*dt);
   keyLight.position.copy(hero.pos).add(_v1.set(.86,2.8,1.84));
   sun.position.set(hero.pos.x + sunDirV.x * 85, hero.pos.y + sunDirV.y * 85, hero.pos.z + sunDirV.z * 85);
   sun.target.position.set(hero.pos.x, hero.pos.y, hero.pos.z);

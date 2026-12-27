@@ -13,7 +13,7 @@ export function firingPulse(u) {
 export class GameAudio {
   constructor() {
     this.ctx = null; this.master = null; this.sfxGain = null; this.musicGain = null;
-    this.volume = 0.8; this.musicVol = 0.5; this.muted = false;
+    this.volume=.64; this.musicVol=.36; this.effectsVol=.73;this.recent=new Map(); this.muted = false;
     this.musicTimer = null; this.step = 0; this.nextStepTime = 0; this.mood = 0; this.playing = false;
   }
   init() {
@@ -21,23 +21,45 @@ export class GameAudio {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     this.ctx = new AC();
-    this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : this.volume;
-    this.master.connect(this.ctx.destination);
-    this.sfxGain = this.ctx.createGain(); this.sfxGain.gain.value = 0.9; this.sfxGain.connect(this.master);
-    this.musicGain = this.ctx.createGain(); this.musicGain.gain.value = this.musicVol; this.musicGain.connect(this.master);
-    // gentle limiter-ish compressor so stacked explosions don't clip harshly
-    this.comp = this.ctx.createDynamicsCompressor();
-    this.comp.threshold.value = -14; this.comp.ratio.value = 6;
-    this.sfxGain.disconnect(); this.sfxGain.connect(this.comp); this.comp.connect(this.master);
+    const ctx=this.ctx;
+    // One output stage, including the music and continuous engine buses.
+    this.master=ctx.createGain();
+    this.master.gain.value=this.muted?0:this.volume**2;
+    this.musicGain=ctx.createGain();this.musicGain.gain.value=this.musicVol**2;
+    this.sfxGain=ctx.createGain();this.sfxGain.gain.value=.78;
+    this.comp=ctx.createDynamicsCompressor();
+    this.comp.threshold.value=-21;this.comp.ratio.value=4;
+    this.comp.attack.value=.004;this.comp.release.value=.18;
+    this.fxBus=ctx.createGain();this.fxBus.gain.value=this.effectsVol**2;
+    const soft=ctx.createBiquadFilter();
+    soft.type='highshelf';soft.frequency.value=2250;soft.gain.value=-7;
+    const low=ctx.createBiquadFilter();
+    low.type='lowpass';low.frequency.value=7600;low.Q.value=.55;
+    this.sfxGain.connect(this.comp);
+    this.comp.connect(soft).connect(low).connect(this.fxBus).connect(this.master);
+    this.musicGain.connect(this.master);
+    const limiter=ctx.createDynamicsCompressor();
+    limiter.threshold.value=-10;limiter.knee.value=4;limiter.ratio.value=18;
+    limiter.attack.value=.002;limiter.release.value=.17;
+    const ceiling=ctx.createWaveShaper();
+    ceiling.curve=Float32Array.from({length:4097},(_,i)=>.71*Math.tanh((i/2048-1)/.71));
+    this.master.connect(limiter).connect(ceiling).connect(ctx.destination);
     // Night Shift stems: engine / surface buses into the same glue compressor.
     this.engineBus = this.ctx.createGain(); this.engineBus.connect(this.comp);
     this.surfaceBus = this.ctx.createGain(); this.surfaceBus.connect(this.comp);
     this.stemGains = { engine: 1, surface: 1, sfx: 1 };
     this._buildStemLoops();
   }
-  setVolume(v) { this.volume = v; if (this.master) this.master.gain.value = this.muted ? 0 : v; }
-  setMusicVolume(v) { this.musicVol = v; if (this.musicGain) this.musicGain.gain.value = v; }
-  setMuted(m) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : this.volume; }
+  fade(bus,value){
+    if(!bus)return;
+    const now=this.ctx.currentTime;
+    bus.gain.cancelScheduledValues(now);
+    bus.gain.setTargetAtTime(value**2,now,.012);
+  }
+  setVolume(v){this.volume=v;this.fade(this.master,this.muted?0:v);}
+  setMusicVolume(v){this.musicVol=v;this.fade(this.musicGain,v);}
+  setEffects(v){this.effectsVol=v;this.fade(this.fxBus,v);}
+  setMuted(m){this.muted=m;this.setVolume(this.volume);}
 
   _osc(type, f0, f1, dur, vol, when = 0, dest) {
     if (!this.ctx) return;
@@ -45,7 +67,9 @@ export class GameAudio {
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(f0, t);
     o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.005);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g); g.connect(dest || this.sfxGain);
     o.start(t); o.stop(t + dur + 0.02);
   }
@@ -60,38 +84,48 @@ export class GameAudio {
     const f = this.ctx.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(filterFreq, t);
     if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
     const g = this.ctx.createGain();
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.005);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     src.connect(f); f.connect(g); g.connect(this.sfxGain);
     src.start(t); src.stop(t + dur + 0.02);
   }
   sfx(name, opt = {}) {
     if (!this.ctx || this.muted) return;
-    const v = opt.v ?? 1;
+    const now=this.ctx.currentTime;
+    const last=this.recent.get(name)??-10;
+    if(now-last<(name==='shoot'?.028:.047))return;
+    this.recent.set(name,now);
+    const v=(opt.v??1)*(now-last<.095?.81:1);
     switch (name) {
-      case 'shoot': this._osc('square', 880 + Math.random() * 120, 220, 0.09, 0.12 * v); this._osc('sawtooth', 1500, 500, 0.05, 0.05 * v); break;
-      case 'enemyShoot': this._osc('sawtooth', 420, 140, 0.12, 0.07 * v); break;
-      case 'hit': this._noise(0.05, 0.12 * v, 3200, 'highpass'); this._osc('square', 900, 700, 0.04, 0.06 * v); break;
+      case 'swap': this._noise(.07,.16*v,800,'bandpass');this._osc('sine',330,460,.08,.07*v,.026);break;
+      case 'shoot':
+        this._osc('sine',540+Math.random()*36,118,.138,.24*v);
+        this._osc('triangle',179,82,.096,.12*v);
+        this._noise(.082,.13*v,1780,'bandpass',0,460);break;
+      case 'enemyShoot': this._osc('triangle', 420, 140, 0.12, 0.07 * v); break;
+      case 'hit': this._noise(.06,.1*v,1300,'bandpass');this._osc('sine',630,410,.068,.082*v); break;
       case 'kill': this._noise(0.28, 0.3 * v, 2400, 'lowpass', 0, 180); this._osc('sine', 220, 40, 0.28, 0.35 * v); break;
-      case 'explosion': this._noise(0.6, 0.55 * v, 3000, 'lowpass', 0, 90); this._osc('sine', 160, 32, 0.55, 0.6 * v); this._noise(0.18, 0.2 * v, 6000, 'highpass'); break;
-      case 'heavy': this._osc('sawtooth', 180, 1600, 0.35, 0.1 * v); break;
+      case 'explosion': this._noise(0.6, 0.38 * v, 1950, 'lowpass', 0, 90); this._osc('sine', 160, 32, 0.55, 0.38 * v); this._noise(.19,.11*v,1620,'bandpass',0,510); break;
+      case 'heavy': this._osc('triangle', 180, 1600, 0.35, 0.1 * v); break;
       case 'heavyFire': this._osc('sine', 300, 60, 0.3, 0.5 * v); this._noise(0.25, 0.3 * v, 1800, 'lowpass', 0, 200); break;
       case 'melee': this._noise(0.12, 0.22 * v, 1200, 'bandpass'); this._osc('triangle', 500, 900, 0.1, 0.12 * v); break;
       case 'jump': this._noise(0.14, 0.1 * v, 900, 'bandpass', 0, 2400); break;
       case 'jet': this._noise(0.22, 0.16 * v, 500, 'bandpass', 0, 1800); break;
       case 'dash': this._noise(0.2, 0.18 * v, 700, 'bandpass', 0, 3200); break;
       case 'land': this._noise(0.08, 0.14 * v, 400); this.impact(0.5 * v); break;
-      case 'hurt': this._osc('sawtooth', 200, 90, 0.16, 0.28 * v); this._noise(0.1, 0.15 * v, 800); break;
+      case 'hurt': this._osc('triangle', 200, 90, 0.16, 0.28 * v); this._noise(0.1, 0.15 * v, 800); break;
       case 'pickup': [660, 880, 1320].forEach((f, i) => this._osc('sine', f, f, 0.12, 0.12 * v, i * 0.05)); break;
-      case 'credit': this._osc('sine', 1240, 1560, 0.07, 0.08 * v); break;
-      case 'lock': this._osc('square', 1560, 1560, 0.05, 0.08 * v); break;
-      case 'ui': this._osc('square', 700, 700, 0.05, 0.07 * v); break;
-      case 'uiBack': this._osc('square', 440, 380, 0.06, 0.07 * v); break;
+      case 'credit': this._osc('sine', 700, 885, 0.07, 0.08 * v); break;
+      case 'lock': this._osc('sine', 720, 860, 0.05, 0.08 * v); break;
+      case 'ui': this._osc('sine', 700, 700, 0.05, 0.07 * v); break;
+      case 'uiBack': this._osc('sine', 440, 380, 0.06, 0.07 * v); break;
       case 'wave': [523, 659, 784].forEach((f, i) => this._osc('triangle', f, f, 0.22, 0.14 * v, i * 0.09)); break;
-      case 'boss': [98, 98, 147, 98].forEach((f, i) => this._osc('sawtooth', f, f * 0.97, 0.3, 0.2 * v, i * 0.16)); break;
+      case 'boss': [98, 98, 147, 98].forEach((f, i) => this._osc('triangle', f, f * 0.97, 0.3, 0.2 * v, i * 0.16)); break;
       case 'slam': this._osc('sine', 120, 30, 0.4, 0.55 * v); this._noise(0.3, 0.3 * v, 600, 'lowpass', 0, 100); this.impact(1.1 * v, { metal: true }); break;
       case 'victory': [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this._osc('triangle', f, f, 0.3, 0.16 * v, i * 0.13)); break;
       case 'defeat': [392, 349, 311, 261].forEach((f, i) => this._osc('triangle', f, f, 0.35, 0.15 * v, i * 0.16)); break;
-      case 'overheat': this._osc('square', 300, 120, 0.25, 0.14 * v); break;
+      case 'overheat': this._osc('sine', 300, 120, 0.25, 0.14 * v); break;
       case 'step': this._noise(0.04, 0.05 * v, 500); break;
     }
   }
@@ -163,8 +197,8 @@ export class GameAudio {
     this.engFilter.frequency.setTargetAtTime(550 + load * 2400 + rpm * 700, t, tc);
     this.engGain.gain.setTargetAtTime(level * (this.stemGains?.engine ?? 1), t, tc);
     this.engNoiseGain.gain.setTargetAtTime(level * (0.1 + 0.5 * load), t, tc);
-    this.whistleOsc.frequency.setTargetAtTime(1210 + 1490 * boost, t, tc);
-    this.whistleGain.gain.setTargetAtTime(boost > 0.03 ? level * boost * 0.22 : 0, t, tc);
+    this.whistleOsc.frequency.setTargetAtTime(570 + 340 * boost, t, tc);
+    this.whistleGain.gain.setTargetAtTime(boost > 0.03 ? level * boost * 0.09 : 0, t, tc);
   }
   setSurface({ speed = 0, slip = 0, grounded = true } = {}) {
     if (!this.ctx || !this.rumbleBand) return;

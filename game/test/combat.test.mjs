@@ -100,3 +100,16 @@ for(const [speed,grounded] of [[2,true],[7.4,true],[12,false],[0,true]]){
   }
 }
 console.log('Live Blender rig, pistol, three sword sweeps and locomotion transforms passed');
+const second=rig.getObjectByName('Offhand'),sabre=rig.getObjectByName('Sabre');
+for(const weapon of [0,1,2,0]){
+  pilot.animate(1/60,{...pose,weapon});
+  assert.equal(second.visible,weapon===1);
+  assert.equal(gun.visible,weapon!==2);
+  assert.equal(sabre.visible,weapon===2);
+  if(weapon===1){
+    const left=pilot.parts.leftMuzzle.getWorldPosition(new V());
+    const right=pilot.parts.muzzle.getWorldPosition(new V());
+    assert.ok(left.x*right.x<0&&Math.abs(left.x-right.x)>.26);
+    assert.ok(left.z>.6&&right.z>.6);
+  }
+}

@@ -135,7 +135,9 @@ export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
     s.volume !== undefined && (d.volume = clamp(finite(s.volume, d.volume), 0, 1));
     s.music !== undefined && (d.music = clamp(finite(s.music, d.music), 0, 1));
     s.sens !== undefined && (d.sens = clamp(finite(s.sens, d.sens), 0.2, 2.5));
-    for (const k of ['assist', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
+    if(Number.isFinite(s.fx))d.fx=clamp(s.fx,0,1);
+    if([0,1,2].includes(s.gyro))d.gyro=s.gyro;
+    for (const k of ['claw','assist', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
       if (typeof s[k] === 'boolean') d[k] = s[k];
     }
   }

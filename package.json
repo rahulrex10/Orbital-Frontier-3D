@@ -1,6 +1,6 @@
 {
   "name": "orbital-frontier-3d",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,7 @@
     "test": "flutter test",
     "build:game": "node tools/build-game.mjs",
     "serve:game": "node tools/build-game.mjs && python3 tools/play-game.py",
-    "test:game": "node game/test/logic.test.mjs && node game/test/combat.test.mjs",
+    "test:game": "node game/test/logic.test.mjs && node game/test/combat.test.mjs && node game/test/handling.test.mjs",
     "optimize:glb": "node tools/optimize-glb.mjs"
   },
   "dependencies": {

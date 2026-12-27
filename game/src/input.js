@@ -1,6 +1,13 @@
 // Unified input: keyboard + pointer-lock mouse + gamepad + touch.
 const fin = (v, fb = 0) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
 // Game polls each frame: input.poll(dt) -> reads axes/flags -> input.postUpdate() clears edges.
+export function stick(x,y,power=1){
+  x=fin(x);y=fin(y);
+  const d=Math.hypot(x,y);
+  if(d<=.12)return [0,0];
+  const r=(Math.min(1,d)-.12)/.88;
+  return [x,y].map(v=>Math.sign(v)*Math.pow(Math.abs(v/d)*r,power));
+}
 export class Input {
   constructor(canvas) {
     this.canvas = canvas;
@@ -16,13 +23,18 @@ export class Input {
     this.padFire = false; this.padAim = false; this.padHeavy = false; this.padJump = false;
     this._stick = { x: 0, y: 0, id: null };
     this._touchBtns = {};
+    this.flick=0;
+    this.setDevice(this.isTouch?'touch':'keyboard');
     this._bindKeys(); this._bindMouse(); this._bindTouch();
   }
   _bindKeys() {
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Tab') e.preventDefault();
       if (!e.repeat) {
+        this.setDevice('keyboard');this.cruise=false;
         this.keys.add(e.code);
+        if(e.code==='KeyR')this.pressed.add('swap');
+        if(/^Digit[123]$/.test(e.code))this.pressed.add(e.code);
         if (e.code === 'Space') { this.pressed.add('jump'); e.preventDefault(); }
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') this.pressed.add('dash');
         if (e.code === 'KeyE') this.pressed.add('melee');
@@ -38,7 +50,7 @@ export class Input {
       if (e.code === 'KeyF') this.heavyHeld = false;
     });
     window.addEventListener('blur', () => {
-      this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
+      this.clearHeld();this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
       this._dragLook = false; this._stick.id = null; this._stick.x = 0; this._stick.y = 0;
       this._touchBtns = {}; this.padFire = false; this.padAim = false; this.padHeavy = false; this.padJump = false;
     });
@@ -59,7 +71,8 @@ export class Input {
       }
     });
     this.canvas.addEventListener('mousedown', (e) => {
-      if (e.button === 0) { this.fireHeld = true; if (!this.locked && !this.isTouch) this._dragLook = true; }
+      if(!this.isTouch)this.setDevice('keyboard');
+      if (e.button === 0) { this.pressed.add('fire');this.fireHeld = true; if (!this.locked && !this.isTouch) this._dragLook = true; }
       if (e.button === 2) { this.aimHeld = true; this._dragLook = true; }
       if (e.button === 1) { this.pressed.add('lock'); e.preventDefault(); }
     });
@@ -69,77 +82,136 @@ export class Input {
     });
     this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   }
-  _bindTouch() {
-    // virtual joystick
-    const base = document.getElementById('stickBase');
-    const knob = document.getElementById('stickKnob');
-    if (base) {
-      const R = 52;
-      const setKnob = (dx, dy) => { if (knob) knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; };
-      base.addEventListener('pointerdown', (e) => {
-        this._stick.id = e.pointerId;
-        try { base.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone: move/up still tracked */ }
-        const r = base.getBoundingClientRect();
-        this._stick.cx = r.left + r.width / 2; this._stick.cy = r.top + r.height / 2;
-        e.preventDefault();
-      });
-      base.addEventListener('pointermove', (e) => {
-        if (this._stick.id !== e.pointerId) return;
-        let dx = e.clientX - this._stick.cx, dy = e.clientY - this._stick.cy;
-        const len = Math.hypot(dx, dy);
-        if (len > R) { dx *= R / len; dy *= R / len; }
-        this._stick.x = dx / R; this._stick.y = dy / R;
-        setKnob(dx, dy);
-      });
-      const end = (e) => { if (this._stick.id === e.pointerId) { this._stick.id = null; this._stick.x = 0; this._stick.y = 0; setKnob(0, 0); } };
-      base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end);
-      base.addEventListener('lostpointercapture', end);
-    }
-    // touch buttons (data-btn="fire|aim|jump|dash|melee|heavy|lock")
-    document.querySelectorAll('[data-btn]').forEach((el) => {
-      const name = el.dataset.btn;
-      const down = (e) => {
-        if(el.hasPointerCapture?.(e.pointerId)===false)el.setPointerCapture(e.pointerId);
-        e.preventDefault(); el.classList.add('active');
-        if (name === 'fire') this.fireHeld = true;
-        else if (name === 'aim') { this._touchBtns.aim = !this._touchBtns.aim; if (this._touchBtns.aim) el.classList.add('toggled'); else el.classList.remove('toggled'); }
-        else if (name === 'heavy') this.heavyHeld = true;
-        else { this.pressed.add(name); if (name === 'jump') this._touchBtns.jump = true; }
-      };
-      const up = (e) => {
-        e.preventDefault(); el.classList.remove('active');
-        if (name === 'fire') this.fireHeld = false;
-        if (name === 'heavy') this.heavyHeld = false;
-        if (name === 'jump') this._touchBtns.jump = false;
-      };
-      el.addEventListener('pointerdown', down);
-      el.addEventListener('pointerup', up);
-      el.addEventListener('pointercancel', up);
-      el.addEventListener('pointerleave', e=>{if(!el.hasPointerCapture(e.pointerId))up(e);});
-      el.addEventListener('lostpointercapture', up);
-    });
-    // camera drag on canvas touches (right side handled naturally since buttons sit above)
-    let lastT = null;
-    this.canvas.addEventListener('touchstart', (e) => {
-      if(lastT)return;
-      const t = e.changedTouches[0]; if (t) lastT = { x: t.clientX, y: t.clientY, id: t.identifier };
-    }, { passive: true });
-    this.canvas.addEventListener('touchmove', (e) => {
-      if (!lastT) return;
-      for (const t of e.touches) {
-        if (t.identifier === lastT.id) {
-          this.lookDX += (t.clientX - lastT.x) * 0.006 * this.sensitivity;
-          this.lookDY += (t.clientY - lastT.y) * 0.006 * this.sensitivity * (this.invertY ? -1 : 1);
-          lastT.x = t.clientX; lastT.y = t.clientY;
-        }
-      }
-    }, { passive: true });
-    const endLook=e=>{
-      if(lastT&&Array.from(e.changedTouches).some(t=>t.identifier===lastT.id))lastT=null;
-    };
-    this.canvas.addEventListener('touchend',endLook);
-    this.canvas.addEventListener('touchcancel',endLook);
+  setDevice(kind){
+    if(this.device===kind)return;
+    this.device=kind;
+    document.body.dataset.device=kind;
+    const ps=kind==='ps';
+    const labels=ps?['R2','L2','R1','L1','×','○','△','R3']:['RT','LT','RB','LB','A','B','Y','R3'];
+    const actions=['Fire','Aim','Cut','Pulse','Jet','Dash','Swap','Lock'];
+    document.getElementById('padHints').textContent=actions.map((a,i)=>labels[i]+' '+a).join('   ·   ');
   }
+  _bindTouch(){
+    const base=document.getElementById('stickBase'),knob=document.getElementById('stickKnob');
+    const field=document.getElementById('moveZone');
+    const st=this._stick;
+    const resetStick=()=>{
+      st.id=null;st.x=st.y=0;
+      base.removeAttribute('style');knob.removeAttribute('style');
+      base.classList.remove('boost');
+    };
+    this.resetStick=resetStick;
+    field.addEventListener('pointerdown',e=>{
+      if(st.id!==null)return;
+      this.setDevice('touch');
+      field.setPointerCapture(e.pointerId);
+      st.id=e.pointerId;
+      st.cx=e.clientX;st.cy=e.clientY;
+      base.style.left=st.cx+'px';base.style.top=st.cy+'px';
+      base.style.transform='translate(-50%,-50%)';
+      e.preventDefault();
+    });
+    field.addEventListener('pointermove',e=>{
+      if(st.id!==e.pointerId)return;
+      const r=base.offsetWidth*.415;
+      let x=(e.clientX-st.cx)/r,y=(e.clientY-st.cy)/r;
+      const d=Math.max(1,Math.hypot(x,y));
+      this.sprint=y<-(this.sprint?.96:1.23)&&Math.abs(x)<-y;
+      base.classList.toggle('boost',this.sprint);
+      st.x=x/d;st.y=y/d;
+      knob.style.transform='translate(calc(-50% + '+(st.x*r)+'px),calc(-50% + '+(st.y*r)+'px))';
+    });
+    const end=e=>{
+      if(e.pointerId!==st.id)return;
+      // Release beyond the chevron to latch. Touch the stick again to stop.
+      this.cruise=this.sprint;
+      this.sprint=false;
+      resetStick();
+      base.classList.toggle('boost',this.cruise);
+    };
+    field.addEventListener('pointerdown',()=>{this.cruise=false;base.classList.remove('boost');});
+    field.addEventListener('pointerup',end);
+    for(const evt of ['pointercancel','lostpointercapture'])field.addEventListener(evt,e=>{
+      if(st.id===e.pointerId){this.sprint=this.cruise=false;resetStick();}
+    });
+    const fireIds=new Set();
+    this.fireIds=fireIds;
+    for(const el of document.querySelectorAll('#touchUI [data-btn]')){
+      const name=el.dataset.btn;
+      el.addEventListener('pointerdown',e=>{
+        this.setDevice('touch');e.preventDefault();
+        el.setPointerCapture(e.pointerId);el.classList.add('active');
+        if(name==='fire'){fireIds.add(e.pointerId);this.pressed.add('fire');}
+        else if(name==='aim'){
+          this._touchBtns.aim=!this._touchBtns.aim;
+          el.classList.toggle('toggled',this._touchBtns.aim);
+        }else if(name==='heavy')this.heavyHeld=true;
+        else {
+          this.pressed.add(name);
+          if(name==='jump')this._touchBtns.jump=true;
+        }
+      });
+      const up=e=>{
+        el.classList.remove('active');
+        if(name==='fire')fireIds.delete(e.pointerId);
+        if(name==='heavy')this.heavyHeld=false;
+        if(name==='jump')this._touchBtns.jump=false;
+      };
+      for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,up);
+    }
+    let drag=null;
+    this.canvas.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch'||drag||field.offsetParent===null)return;
+      this.setDevice('touch');
+      this.canvas.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,start:e.clientX,flicked:false};
+    });
+    this.canvas.addEventListener('pointermove',e=>{
+      if(drag?.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      const speed=Math.hypot(dx,dy)/Math.max(4,e.timeStamp-drag.time);
+      const gain=(.0035+.0068*Math.min(1,speed/1.6))*this.sensitivity;
+      this.lookDX+=dx*gain;this.lookDY+=dy*gain*(this.invertY?-1:1);
+      if(!drag.flicked&&Math.abs(e.clientX-drag.start)>42&&Math.abs(dx)>Math.abs(dy)&&speed>.85){
+        this.flick=Math.sign(dx);drag.flicked=true;
+      }
+      Object.assign(drag,{x:e.clientX,y:e.clientY,time:e.timeStamp});
+    });
+    for(const evt of ['pointerup','pointercancel','lostpointercapture'])this.canvas.addEventListener(evt,e=>{
+      if(drag?.id===e.pointerId)drag=null;
+    });
+    this.motion=e=>{
+      const v=e.rotationRate;
+      if(!v||!this.gyro||this.device!=='touch'||(this.gyro===1&&!this.aim)||field.offsetParent===null)return;
+      const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
+      const dt=Math.min(.05,(e.interval||16)/1000);
+      const rate=n=>Math.abs(n)>.65?n*dt*Math.PI/180*this.sensitivity:0;
+      this.lookDX-=rate(v.gamma*Math.cos(angle)+v.beta*Math.sin(angle));
+      this.lookDY-=rate(v.beta*Math.cos(angle)-v.gamma*Math.sin(angle))*(this.invertY?-1:1);
+    };
+  }
+  async enableGyro(mode,request=false){
+    window.removeEventListener('devicemotion',this.motion);
+    this.gyro=0;
+    if(!mode)return true;
+    const api=window.DeviceMotionEvent;
+    if(!api)return false;
+    if(api.requestPermission){
+      if(!request)return false;
+      try{if(await api.requestPermission()!=='granted')return false;}catch{return false;}
+    }
+    this.gyro=mode;
+    window.addEventListener('devicemotion',this.motion);
+    return true;
+  }
+  clearHeld(){
+    this.resetStick();this.cruise=this.sprint=false;
+    this.fireHeld=this.heavyHeld=this.aimHeld=false;
+    this.fireIds.clear();this._touchBtns={};
+    document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('toggled','active'));
+    this.lookDX=this.lookDY=this.flick=0;
+  }
+  get firing(){return this.fireHeld||this.padFire||this.fireIds.size>0||this.pressed.has('fire');}
   requestLock() {
     if (this.isTouch) return;
     try { const p = this.canvas.requestPointerLock && this.canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (_) { /* drag-look fallback */ }
@@ -148,6 +220,54 @@ export class Input {
   get aim() { return this.aimHeld || this.padAim || !!this._touchBtns.aim; }
   get jumpHeld() { return this.keys.has('Space') || !!this._touchBtns.jump || !!this.padJump; }
   get stickActive() { return Math.abs(this._stick.x) > 0.12 || Math.abs(this._stick.y) > 0.12; }
+  gamepad(){
+    try{
+      const pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected);
+      if(!pad&&(this.device==='ps'||this.device==='xbox')){
+        this.setDevice(this.isTouch?'touch':'keyboard');
+        this.padPrev=[];
+      }
+      return pad;
+    }catch{return null;}
+  }
+  padDevice(gp){
+    const sony=/054c|dualshock|dualsense|playstation|^wireless controller/i.test(gp.id);
+    this.setDevice(sony?'ps':'xbox');
+  }
+  menu(cinematic){
+    const gp=this.gamepad();
+    if(!gp)return;
+    const down=gp.buttons.map(b=>b.pressed);
+    const tap=i=>down[i]&&!this.padPrev[i];
+    const x=Math.abs(gp.axes[0])>.65?Math.sign(gp.axes[0]):0;
+    const y=Math.abs(gp.axes[1])>.65?Math.sign(gp.axes[1]):0;
+    const dx=tap(14)?-1:tap(15)?1:this.menuX?0:x;
+    const dy=tap(12)?-1:tap(13)?1:this.menuY?0:y;
+    this.menuX=x;this.menuY=y;
+    const confirm=tap(0),back=tap(1),start=tap(9);
+    this.padPrev=down;
+    if(!confirm&&!back&&!start&&!dx&&!dy)return;
+    this.padDevice(gp);
+    if(cinematic){
+      if(start||back)document.getElementById('btnSkipCut').click();
+      else if(confirm)this.pressed.add('confirm');
+      return;
+    }
+    const list=Array.from(document.querySelectorAll('button:not(:disabled),input[type=range]'))
+      .filter(b=>b.offsetParent!==null&&!b.closest('#hud,#touchUI,#cutscene'));
+    if(!list.length)return;
+    if(back||start){
+      const el=list.find(b=>/Back$|^btn(Resume|DeadQuit|ResTitle)$/.test(b.id));
+      el?.click();return;
+    }
+    const index=list.indexOf(document.activeElement);
+    const active=list[Math.max(0,index)];
+    if(dx&&active.type==='range'){
+      active.value=Number(active.value)+dx*5;
+      active.dispatchEvent(new Event('input'));
+    }else if(confirm)active.click();
+    else list[(index<0?0:(index+(dy||dx)+list.length)%list.length)].focus();
+  }
   poll(dt) {
     let x = 0, y = 0;
     if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) x -= 1;
@@ -159,29 +279,38 @@ export class Input {
     const sx = fin(this._stick.x), sy = -fin(this._stick.y);
     if (sx * sx + sy * sy > 0.01) { x = sx; y = sy; }
     // gamepad
-    let gp = null;
-    try { const pads = navigator.getGamepads ? navigator.getGamepads() : []; gp = pads && [...pads].find((p) => p && p.connected); } catch (_) { gp = null; }
-    if (gp) {
-      const dz=v=>Math.sign(fin(v))*Math.max(0,(Math.abs(fin(v))-.16)/.84);
-      const gx = dz(gp.axes[0] || 0), gy = dz(gp.axes[1] || 0);
-      if (gx || gy) { x = gx; y = -gy; }
-      this.lookDX += dz(gp.axes[2] || 0) * dt * 3.2 * this.sensitivity;
-      this.lookDY += dz(gp.axes[3] || 0) * dt * 2.4 * this.sensitivity * (this.invertY ? -1 : 1);
-      const B = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
-      const edge = (i, name) => { if (B(i) && !this.padPrev[i]) this.pressed.add(name); this.padPrev[i] = B(i); };
-      edge(0, 'jump'); edge(1, 'dash'); edge(2, 'melee'); edge(4, 'lock'); edge(9, 'pause');
-      this.padFire = B(7); this.padAim = B(6); this.padHeavy = B(3); this.padJump = B(0);
+    const gp=this.gamepad();
+    if(gp){
+      const [gx,gy]=stick(gp.axes[0],gp.axes[1]);
+      const [rx,ry]=stick(gp.axes[2],gp.axes[3],2.1);
+      this.padSprint=gy<-.94;
+      if(gx||gy){x=gx;y=-gy;}
+      const B=i=>!!gp.buttons[i]?.pressed;
+      if(gx||gy||rx||ry||gp.buttons.some(b=>b.pressed)){
+        this.padDevice(gp);
+        this.cruise=false;
+      }
+      this.lookDX+=rx*dt*4*this.sensitivity;
+      this.lookDY+=ry*dt*3*this.sensitivity*(this.invertY?-1:1);
+      if(Math.abs(rx)>.72&&!this.stickFlick){this.flick=Math.sign(rx);this.stickFlick=true;}
+      if(Math.abs(rx)<.3)this.stickFlick=false;
+      for(const [i,name] of [[0,'jump'],[1,'dash'],[3,'swap'],[5,'melee'],[9,'pause'],[10,'swap'],[11,'lock'],[14,'prev'],[15,'swap']]){
+        if(B(i)&&!this.padPrev[i])this.pressed.add(name);
+        this.padPrev[i]=B(i);
+      }
+      this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);this.padJump=B(0);
     }else{
-      this.padFire=this.padHeavy=this.padAim=this.padJump=false;
+      this.padSprint=this.padFire=this.padHeavy=this.padAim=this.padJump=this.stickFlick=false;
       this.padPrev=[];
     }
+    if(this.cruise&&this._stick.id===null){x=0;y=1;}
     const len = Math.hypot(x, y);
     if (len > 1) { x /= len; y /= len; }
     this.moveX = x; this.moveY = y;
     // keyboard camera arrows alt: Left/Right already strafe; use Z/X? skip.
   }
   postUpdate() {
-    this.pressed.clear();
+    this.flick=0;this.pressed.clear();
     this.lookDX = 0; this.lookDY = 0;
   }
 }

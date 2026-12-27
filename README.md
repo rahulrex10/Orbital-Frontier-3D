@@ -1,8 +1,10 @@
 # Orbital Frontier 3D · Shattered Orbit
 
-Play as courier Verrin across 18 missions. Run, fly with twin boot jets, fire the blaster or chain three sabre cuts. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
+Play as courier Verrin across 18 missions. Run, fly with twin boot jets, switch between a pistol, paired blasters and a sword, or chain three sabre cuts. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
 
-![Verrin in flight, rendered from the game model in Blender](docs/verrin.png)
+![Nocturne terrace in the 0.6 WebGL game](docs/terrace.jpg)
+
+[Dual pistols in ADS](docs/guns.jpg) · [Touch sword controls](docs/sword.jpg) · [Verrin in Blender](docs/verrin.png)
 
 [Game title screen](docs/verrin-title.jpg) · [Opening sword fight](docs/sabre.jpg) · [Staged combat clip](docs/verrin-combat.mp4) · [Kestrel flight](docs/crossing.jpg)
 
@@ -21,7 +23,10 @@ Open the printed address in a WebGL2 browser. For a production bundle only:
 
 ```sh
 npm run build:game   # -> game/dist (index.html, bundle.js, style.css, frontier.glb, barlow.ttf)
-npm run test:game    # pure-logic tests for campaign data, upgrades and ranks
+npm run test:game    # campaign, flight, combat, rig, camera and input tests
+# Optional integration tests require Python Playwright and /usr/bin/chromium
+python tools/smoke_action.py
+python tools/check_audio.py
 ```
 
 The game is fully self-contained in `game/dist` — serve that folder from any static
@@ -32,25 +37,34 @@ settings) saves to `localStorage`.
 
 | Action | Keyboard + mouse | Gamepad | Touch |
 |---|---|---|---|
-| Move | WASD, hold C to walk | Left stick, tilt lightly to walk | Left stick, drag a short distance to walk |
-| Camera | Mouse (click game to lock); hold RMB-drag works too | Right stick | Drag right side |
-| Fire blaster | LMB | RT | FIRE |
-| Aim (shoulder cam) | RMB | LT | AIM (toggle) |
-| Jump / boot jets | Space, hold to fly | Hold A | Hold JET |
-| Dash (i-frames) | Shift | B | DASH |
-| Lock-on | Q / Tab / middle-click | LB | LOCK |
-| Sabre cut or parry | E | X | MELEE |
-| Pulse cannon | Hold F, release to fire | Hold Y | Hold PULSE |
-| Pause | Esc / P | Start | ❚❚ button |
+| Move | WASD, hold C to walk | Left stick | Drag from the lower left |
+| Sprint | Hold left Ctrl | Push fully forward | Drag above the chevron, lift to cruise, tap to stop |
+| Camera | Mouse or right drag | Right stick | Swipe right half |
+| Switch weapons | R or 1 / 2 / 3 | L3, Y / Triangle, D-pad left or right | Tap the weapon below FIRE |
+| Fire or swing | Left mouse | RT / R2 | FIRE or SLASH |
+| Aim | Right mouse | LT / L2 | AIM toggles |
+| Jump and hold for jets | Space | A / Cross | JET |
+| Dash | Shift | B / Circle | DASH |
+| Lock | Q / Tab / middle-click | R3 | LOCK |
+| Change locked target | Release and reacquire | Flick right stick sideways | Flick sideways |
+| Quick cut or parry | E | RB / R1 | CUT |
+| Pulse cannon | Hold F, release to fire | Hold LB / L1 | Hold PULSE |
+| Pause | Esc / P | Start / Options | ❚❚ button |
+
+The Gamepad API must expose a standard mapping. Use the D-pad to navigate menus, A / Cross to confirm and B / Circle to return. Start skips a cutscene. Controller prompts switch when a supported pad sends input.
 
 In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick. The ship advances automatically. Hold fire to intercept approaching craft. Dash spends boost energy and briefly shields the hull. Stay inside at least three rings and survive to the end. Close approaches to moons bend the route. The corridor uses softened gravity, drag and assisted steering at 120 Hz.
 
 ![Verrin using the jetpack](docs/jet.jpg)
 
-### Combat in 0.5
+### Combat in 0.6
 
-- **Sword** · Close the gap and tap melee three times. The first two cuts sweep opposite diagonals and the finisher spins. An input up to 175 ms before recovery ends is buffered. The game tests the moving blade against each target once per swing. Cut into an incoming shot to parry it and recover four energy. A timed cut also interrupts a Walker lunge.
-- **Blaster** · Aim down sights for lower sensitivity and less kick. Fire in bursts to control climb and let the weapon cool. The gold reticle indicates assisted fire. You can turn off soft targeting under Settings → Aim assist. Manual lock remains available. Cover breaks the lock and can stop a shot at the barrel.
+- **Weapon swap** · The single pistol gives you more time before overheating. Dual mode alternates muzzle sockets at 1.64 times the base firing rate and heats up faster. Hold attack in sword mode to chain cuts. A swap requested during a swing happens at recovery.
+- **Camera** · The right-shoulder camera has four views with vertical fields of view of 70° at rest, 49° while aiming, 81° during boosts and 73° for melee or lock. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
+- **Aim assist** · Look speed slows by up to 43% near visible enemies. Strafing follows a fraction of target motion. Soft projectile correction is capped at 3° from the hip and 4° while aiming. Hard lock is separate.
+
+- **Sword** · Close the gap and tap melee three times. The first two cuts sweep opposite diagonals and the finisher spins. An input up to 145 ms before recovery ends is buffered. The game tests the moving blade against each target once per swing. Cut into an incoming shot to parry it and recover four energy. A timed cut also interrupts a Walker lunge.
+- **Blaster** · Aim down sights for lower sensitivity and less kick. Fire in bursts to control climb and let the weapon cool. The gold reticle indicates assisted fire. You can turn off soft targeting under Settings → Aim assist. Manual lock remains available. Cover immediately blocks assisted tracking and shots. Lock expires after 1.5 seconds out of sight.
 - **Pulse** · Hold for up to 0.6 seconds, then release. A full charge costs 40 energy. Blast damage falls with distance, including elevation. Solid cover blocks the blast. Stand back from explosive barrels. Shoot the bottom of a crate stack to drop the upper box.
 - **Kestrel** · Shoot a red Thorn mine to set off others within 6.5 metres. Moons intercept bolts. Contact deflects the fighter and can cost 23 hull. The moons remain intact.
 
@@ -265,14 +279,13 @@ network) that now serves the new game from `game/dist`.
 - **Locally:** `npm run build:game`, then with JDK 17 + Android SDK 35:
   `cd mobile && ./gradlew assembleDebug` → `mobile/app/build/outputs/apk/debug/app-debug.apk`.
 
-Touch controls (stick, camera drag, FIRE/AIM/JET/DASH/MELEE/PULSE/LOCK) appear
-automatically on touch devices. The APK bundles the whole game (about 7 MB in the 0.5 debug build) — no downloads.
+Touch controls appear automatically. The APK includes the game assets for offline play.
 
 ## Settings worth knowing
 
-Pause menu → Settings: master/music volume, camera sensitivity, invert Y, screen
-shake, shadows, CRT scanlines, and **PS2 MODE** (chunky pixel ratio + soft shadows,
-for period-authentic chunk). M mutes.
+Use **Settings** to adjust master, music and effects levels independently. The combat mix uses short attack ramps, filtering, compression and a soft output ceiling. M toggles mute. Actual listening volume depends on your device.
+
+Touch players can enable a second fire button on the left and gyroscope aim for ADS only or all play. Motion requires a secure origin and sensor support. Some browsers request permission. Camera sensitivity, invert Y, aim assist and screen shake are adjustable independently.
 
 Sound design follows Peter Gostev's *Night Shift* (MIT, `petergpt/cpp-3d-styles`): the jetpack
 "engine" is a firing-pulse wavetable with a turbo whistle, surface noise tracks your speed through
@@ -287,10 +300,11 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.
 - `game/src/story.js` / `tuning.js` — the 18-mission campaign and pure game math (logic-tested).
+- `game/src/shoulder.js` — camera collision, lens easing and targeting cones.
 - `game/src/input.js` — keyboard/mouse, gamepad and touch through one poll API.
 - `tools/build-game.mjs` bundles everything with esbuild into `game/dist/`.
 
-Touch devices default to a lower pixel density cap, with bloom, sun shadows and plaza reflections off. Use the settings menu to switch on bloom or sun shadows. Actual frame rate depends on GPU and WebView support.
+Nocturne uses an indigo shadow key, warm windows, cyan weapon lights and height-dependent haze beyond 37 m. Dry and damp stone vary reflectivity across the plaza. Touch devices use a lower resolution cap and update a selective 256 px planar reflection every other render. Shadows default on. HDR bloom defaults off on touch and can be enabled in Settings. PS2 mode skips reflections and bloom. Actual frame rate depends on GPU and WebView support.
 
 ## Legacy: the original flight prototype
 

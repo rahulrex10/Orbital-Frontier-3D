@@ -21,12 +21,12 @@ export function cylinder(a,b,c,r,top,bottom=0){
   const p=v?(bottom-a.y)/v:0,q=v?(top-a.y)/v:1;
   return entry(u*u+w*w,x*u+z*w,x*x+z*z-r*r,Math.max(0,Math.min(p,q)),Math.min(1,Math.max(p,q)));
 }
-function box(a,b,c){
+function box(a,b,c,pad){
   let lo=0,hi=1;
   for(const axis of ['x','y','z']){
     const d=b[axis]-a[axis];
-    const min=(axis==='x'?c.minX:axis==='y'?0:c.minZ)-a[axis];
-    const max=(axis==='x'?c.maxX:axis==='y'?c.top:c.maxZ)-a[axis];
+    const min=(axis==='x'?c.minX:axis==='y'?0:c.minZ)-a[axis]-pad;
+    const max=(axis==='x'?c.maxX:axis==='y'?c.top:c.maxZ)-a[axis]+pad;
     if(!d){if(min>0||max<0)return Infinity;continue;}
     lo=Math.max(lo,Math.min(min/d,max/d));
     hi=Math.min(hi,Math.max(min/d,max/d));
@@ -35,13 +35,13 @@ function box(a,b,c){
   return lo;
 }
 const origin={x:0,z:0};
-export function cover(a,b,world,ignore=null,solidOnly=false){
-  let t=a.y<=0?0:b.y<=0?a.y/(a.y-b.y):Infinity, object=null;
-  if(Math.min(a.y,b.y)<=.17)t=Math.min(t,cylinder(a,b,origin,13,.17));
-  for(const c of world.boxes)t=Math.min(t,box(a,b,c));
+export function cover(a,b,world,ignore=null,solidOnly=false,pad=0){
+  let t=a.y<=pad?0:b.y<=pad?(a.y-pad)/(a.y-b.y):Infinity, object=null;
+  if(Math.min(a.y,b.y)<=.17+pad)t=Math.min(t,cylinder(a,b,origin,13+pad,.17+pad));
+  for(const c of world.boxes)t=Math.min(t,box(a,b,c,pad));
   for(const c of world.circles){
     if(c.breakRef && (solidOnly||!c.breakRef.alive||ignore===c.breakRef))continue;
-    const fraction=cylinder(a,b,c,c.r,c.topY??99,c.bottom??0);
+    const fraction=cylinder(a,b,c,c.r+pad,(c.topY??99)+pad,(c.bottom??0)-pad);
     if(fraction<t){t=fraction;object=c;}
   }
   return {t,object};
@@ -76,7 +76,7 @@ export class Recoil {
   constructor(){this.reset();}
   reset(){this.x=this.y=this.kick=this.bloom=this.index=0;}
   fire(ads,heavy){
-    const impulse=heavy?.071:ads?.009:.016;
+    const impulse=heavy?.071:ads?.014:.021;
     this.y=Math.min(.115,this.y+impulse);
     this.x+=impulse*[.19,-.31,.11,.27,-.15,-.28][this.index++%6];
     this.bloom=Math.min(1,this.bloom+(ads?.18:.32));
