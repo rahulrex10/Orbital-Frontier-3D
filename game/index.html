@@ -36,6 +36,7 @@
       <div id="objText">—</div>
       <div id="objSub"></div>
     </div>
+    <div id="waveBadge" class="hidden" aria-live="polite"></div>
     <div id="topRight">
       <canvas id="radar" width="132" height="132"></canvas>
       <div id="scoreBox">
@@ -65,13 +66,28 @@
       <div id="weaponHint">LMB FIRE · RMB AIM · F PULSE</div>
     </div>
     <div id="crosshair"><i class="ch t"></i><i class="ch b"></i><i class="ch l"></i><i class="ch r"></i><i class="ch dot"></i></div>
+    <svg id="reticleHeat" viewBox="0 0 64 64" aria-hidden="true">
+      <circle class="rhTrack" cx="32" cy="32" r="26"></circle>
+      <circle id="reticleHeatArc" class="rhFill" cx="32" cy="32" r="26"></circle>
+    </svg>
+    <div id="meleePrompt" class="hidden" aria-hidden="true">CUT!</div>
     <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
     <div id="lockReticle"><span class="lrShape"></span><span class="lrDist"></span></div>
     <div id="autoLockReticle"><span class="arShape"></span><span class="arDist"></span><span class="arHp"><i></i></span></div>
     <div id="flightBadge" class="hidden">JETPACK · AUTO-LOCK</div>
     <div id="objArrowWrap"><div id="objArrow">◆</div><div id="objDist"></div></div>
+    <div id="enemyEdgeArrow" class="hidden" aria-hidden="true"><span class="eeaChev">▶</span><span class="eeaDist"></span></div>
+    <div id="hitArcLayer" aria-hidden="true"></div>
     <div id="dmgLayer"></div>
     <div id="banner" class="hidden"><div id="bannerTitle">MISSION START</div><div id="bannerSub"></div></div>
+    <div id="choiceHud" class="hidden" aria-live="polite">
+      <div class="choiceHead"><span>TACTICAL CHOICE</span><b id="choiceTimerText">14s</b></div>
+      <div class="choiceOpts">
+        <div class="choiceOpt optA"><kbd>A</kbd><span id="choiceLabelA"></span></div>
+        <div class="choiceOpt optB"><kbd>B</kbd><span id="choiceLabelB"></span></div>
+      </div>
+      <div class="barWrap choiceBar"><i id="choiceTimerFill"></i></div>
+    </div>
     <div id="radioBox" class="hidden">
       <div id="radioPortrait">V</div>
       <div id="radioBody"><div id="radioName">VERRIN</div><div id="radioText"></div></div>
@@ -272,6 +288,7 @@
       <div id="resRank">S</div>
       <div id="resStats"></div>
       <div id="resCredits">+0 CREDITS</div>
+      <button class="menuBtn" id="btnResShop"><b>⬢</b>HANGAR UPGRADES<small>Spend salvage before the next drop</small></button>
       <button class="menuBtn primary" id="btnNextMission"><b>▶</b>NEXT MISSION</button>
       <button class="menuBtn" id="btnReplay"><b>↺</b>REPLAY</button>
       <button class="menuBtn" id="btnResTitle"><b>◆</b>BACK TO TITLE</button>

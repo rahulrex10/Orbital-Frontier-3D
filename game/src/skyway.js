@@ -10,7 +10,7 @@ const BIOMES = [
     light: 0xffe0b2, hemiSky: 0xffdfb8, hemiGnd: 0x8f5640,
     planetTint: 0xffad66, ringColor: 0xffdba4,
     rock: 0x9b5a44, gateBase: 0xffd268, gateDone: 0x62ffe0, wellRing: 0xffaa44,
-    landmark: 'Citadel', convoy: 'Freighter',
+    landmark: 'SunstoneArch', landmarkColor: 0xc97b52, landmarkAccent: 0xffcc66, convoy: 'Freighter',
   },
   { // 1: Nocturne Spires Midnight
     name: 'NOCTURNE SPIRES',
@@ -18,7 +18,7 @@ const BIOMES = [
     light: 0x9cb8ff, hemiSky: 0xaabaff, hemiGnd: 0x3d2c5a,
     planetTint: 0x7b6be6, ringColor: 0xc9b3ff,
     rock: 0x44456b, gateBase: 0xffa852, gateDone: 0x78e8ff, wellRing: 0xa57dff,
-    landmark: 'Citadel', convoy: 'Shuttle',
+    landmark: 'NocturneSpire', landmarkColor: 0x2a2f4d, landmarkAccent: 0x9d7bff, convoy: 'Shuttle',
   },
   { // 2: Lumen Prism Nebula
     name: 'LUMEN PRISM',
@@ -26,7 +26,7 @@ const BIOMES = [
     light: 0xc8fff2, hemiSky: 0x9ef0ff, hemiGnd: 0x1e4a52,
     planetTint: 0x46d8c4, ringColor: 0xaef9ef,
     rock: 0x32626d, gateBase: 0x6efff0, gateDone: 0xffde6a, wellRing: 0x3fffe0,
-    landmark: 'Citadel', convoy: 'Shuttle',
+    landmark: 'LumenPrism', landmarkColor: 0x48d6dc, landmarkAccent: 0xbefeff, convoy: 'Shuttle',
   },
   { // 3: Vale Prime Magnetic Storm
     name: 'VALE INCURSION',
@@ -34,7 +34,7 @@ const BIOMES = [
     light: 0xd0f0ff, hemiSky: 0x8fd6ff, hemiGnd: 0x2c344c,
     planetTint: 0x4fa4d8, ringColor: 0x9ce2ff,
     rock: 0x3d4c5c, gateBase: 0x5ee6ff, gateDone: 0xffbe5e, wellRing: 0x66ccff,
-    landmark: 'Citadel', convoy: 'Freighter',
+    landmark: 'ValePylon', landmarkColor: 0x4a6078, landmarkAccent: 0x66e6ff, convoy: 'Freighter',
   },
   { // 4: Hollow Rift Anomaly
     name: 'HOLLOW RIFT',
@@ -42,7 +42,7 @@ const BIOMES = [
     light: 0xffcfa0, hemiSky: 0xff9e80, hemiGnd: 0x421828,
     planetTint: 0xe65c4a, ringColor: 0xffc87a,
     rock: 0x5e2c36, gateBase: 0xffc252, gateDone: 0x6ef8ff, wellRing: 0xff6b52,
-    landmark: 'Citadel', convoy: 'Freighter',
+    landmark: 'HollowMonolith', landmarkColor: 0x331624, landmarkAccent: 0xffc84a, convoy: 'Freighter',
   },
 ];
 
@@ -73,6 +73,16 @@ export function skyway(assets, env, route = 0, opts = {}) {
 
   const resources = [];
   const keep = (obj) => { resources.push(obj); return obj; };
+  // Shared 3-step NearestFilter cel gradient texture (4-byte RGBA aligned)
+  const toonGrad = keep(new T.DataTexture(
+    new Uint8Array([90, 90, 90, 255, 174, 174, 174, 255, 255, 255, 255, 255]),
+    3, 1, T.RGBAFormat
+  ));
+  toonGrad.minFilter = T.NearestFilter;
+  toonGrad.magFilter = T.NearestFilter;
+  toonGrad.generateMipmaps = false;
+  toonGrad.needsUpdate = true;
+
   const mesh = (g, m, x, y, s) => {
     const obj = new T.Mesh(g, m);
     obj.position.set(x, y, -s);
@@ -84,8 +94,8 @@ export function skyway(assets, env, route = 0, opts = {}) {
     if (tpl) return tpl.clone(true);
     // Procedural fallback hull so missing GLB never crashes a flight mission.
     const g = new T.Group();
-    const hull = new T.Mesh(keep(new T.ConeGeometry(1.1, 3.8, 6).rotateX(-Math.PI / 2)), keep(new T.MeshStandardMaterial({ color: 0xd8dfe8, roughness: 0.4, metalness: 0.5 })));
-    const wing = new T.Mesh(keep(new T.BoxGeometry(4.2, 0.14, 1.3)), keep(new T.MeshStandardMaterial({ color: bio.gateBase, roughness: 0.45, metalness: 0.35 })));
+    const hull = new T.Mesh(keep(new T.ConeGeometry(1.1, 3.8, 6).rotateX(-Math.PI / 2)), keep(new T.MeshToonMaterial({ color: 0xd8dfe8, gradientMap: toonGrad })));
+    const wing = new T.Mesh(keep(new T.BoxGeometry(4.2, 0.14, 1.3)), keep(new T.MeshToonMaterial({ color: bio.gateBase, gradientMap: toonGrad })));
     g.add(hull, wing);
     return g;
   };
@@ -160,17 +170,116 @@ export function skyway(assets, env, route = 0, opts = {}) {
   const craft = model('Kestrel', 0, 0, 0);
   const exhaust = mesh(keep(new T.ConeGeometry(0.28, 1, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5)), plain(0xffcc73, { transparent: true, opacity: 0.88, blending: T.AdditiveBlending }), 0, 0, 0);
 
-  // Sector landmarks
+  // Sector landmarks — 5 distinct biome architectural silhouettes (shared geo/mats)
   const landmarks = [];
+  const lmSpinners = [];
+  const lmFloaters = [];
   const span = sim.courseLen + 120;
   const lmCount = Math.min(14, Math.ceil(span / 85));
-  for (let i = 0; i < lmCount; i++) {
-    const palace = model(bio.landmark, (i % 2 ? 1 : -1) * (58 + random() * 48), random() * 38 - 14, i * 88 + 55, 1.55 + random() * 0.4);
-    palace.rotation.y = i % 2 ? -0.54 : 0.54;
-    landmarks.push(palace);
+  const lmBodyMat = keep(new T.MeshToonMaterial({
+    color: bio.landmarkColor,
+    gradientMap: toonGrad,
+    emissive: sim.biome === 2 ? 0x0b3a44 : sim.biome === 4 ? 0x260812 : 0x000000,
+    emissiveIntensity: 0.45,
+    transparent: sim.biome === 2,
+    opacity: sim.biome === 2 ? 0.86 : 1,
+  }));
+  const lmTrimMat = keep(new T.MeshToonMaterial({
+    color: sim.biome === 0 ? 0x8a482d : sim.biome === 3 ? 0x2c3b4c : bio.rock,
+    gradientMap: toonGrad,
+  }));
+  const lmAccentMat = plain(bio.landmarkAccent, {
+    transparent: sim.biome === 1 || sim.biome === 2,
+    opacity: sim.biome === 1 || sim.biome === 2 ? 0.88 : 1,
+  });
+
+  // Pooled biome-specific geometries (max 3-4 meshes per visible landmark)
+  let lmGeos;
+  if (sim.biome === 0) { // Sunstone: sandstone monolith arches
+    lmGeos = {
+      pillar: keep(new T.CylinderGeometry(1.6, 2.7, 26, 6)),
+      lintel: keep(new T.BoxGeometry(16.5, 2.8, 3.8)),
+      crest: keep(new T.ConeGeometry(3.4, 5.2, 4)),
+      beacon: keep(new T.BoxGeometry(11.5, 0.55, 0.65)),
+    };
+  } else if (sim.biome === 1) { // Nocturne: basalt needle spires + rotating data rings
+    lmGeos = {
+      spire: keep(new T.ConeGeometry(3.4, 34, 6)),
+      plinth: keep(new T.CylinderGeometry(4.4, 5.8, 6.5, 6)),
+      ringA: keep(new T.TorusGeometry(6.8, 0.22, 6, 36)),
+      ringB: keep(new T.TorusGeometry(9.2, 0.16, 6, 40)),
+    };
+  } else if (sim.biome === 2) { // Lumen Prism: floating glass prism obelisks
+    lmGeos = {
+      core: keep(new T.OctahedronGeometry(4.6, 0).scale(0.85, 3.2, 0.85)),
+      lower: keep(new T.ConeGeometry(2.8, 10, 4).rotateX(Math.PI)),
+      shard: keep(new T.OctahedronGeometry(1.5, 0).scale(0.7, 1.9, 0.7)),
+      halo: keep(new T.TorusGeometry(6.4, 0.14, 6, 24)),
+    };
+  } else if (sim.biome === 3) { // Vale Incursion: shattered orbital ring pylons
+    lmGeos = {
+      arc: keep(new T.TorusGeometry(13.5, 1.35, 6, 22, Math.PI * 0.48)),
+      pylon: keep(new T.BoxGeometry(2.6, 22, 2.8)),
+      strut: keep(new T.BoxGeometry(8.5, 1.2, 1.5)),
+      coil: keep(new T.TorusGeometry(3.6, 0.24, 6, 24)),
+    };
+  } else { // Hollow Rift: molten gold rift monoliths
+    lmGeos = {
+      half: keep(new T.BoxGeometry(3.4, 27, 4.4)),
+      riftCore: keep(new T.CylinderGeometry(0.95, 1.4, 25, 6)),
+      crown: keep(new T.TetrahedronGeometry(2.8, 0)),
+    };
   }
 
-  // Biome-styled asteroid / crystal debris field
+  for (let i = 0; i < lmCount; i++) {
+    const g = new T.Group();
+    const side = i % 2 ? 1 : -1;
+    g.position.set(side * (58 + random() * 48), random() * 36 - 14, -(i * 88 + 55));
+    g.scale.setScalar(1.45 + random() * 0.35);
+    g.rotation.y = side * -0.54;
+
+    if (sim.biome === 0) {
+      const pL = new T.Mesh(lmGeos.pillar, lmBodyMat); pL.position.set(-5.6, 0, 0);
+      const pR = new T.Mesh(lmGeos.pillar, lmBodyMat); pR.position.set(5.6, 0, 0);
+      const top = new T.Mesh(lmGeos.lintel, lmTrimMat); top.position.set(0, 12.2, 0);
+      const cap = new T.Mesh(lmGeos.crest, lmTrimMat); cap.position.set(0, 16.0, 0); cap.rotation.y = Math.PI / 4;
+      const glow = new T.Mesh(lmGeos.beacon, lmAccentMat); glow.position.set(0, 12.2, 2.1);
+      g.add(pL, pR, top, cap, glow);
+    } else if (sim.biome === 1) {
+      const spire = new T.Mesh(lmGeos.spire, lmBodyMat); spire.position.y = 4;
+      const base = new T.Mesh(lmGeos.plinth, lmTrimMat); base.position.y = -11;
+      const rA = new T.Mesh(lmGeos.ringA, lmAccentMat); rA.position.y = 3; rA.rotation.set(1.15, 0.3, 0);
+      const rB = new T.Mesh(lmGeos.ringB, lmAccentMat); rB.position.y = -1; rB.rotation.set(1.35, -0.45, 0);
+      g.add(spire, base, rA, rB);
+      lmSpinners.push({ a: rA, b: rB, phase: i * 0.9 });
+    } else if (sim.biome === 2) {
+      const core = new T.Mesh(lmGeos.core, lmBodyMat); core.position.y = 2;
+      const tail = new T.Mesh(lmGeos.lower, lmTrimMat); tail.position.y = -11;
+      const sL = new T.Mesh(lmGeos.shard, lmAccentMat); sL.position.set(-5.8, 3, 1.5);
+      const sR = new T.Mesh(lmGeos.shard, lmAccentMat); sR.position.set(5.8, -2, -1.5);
+      const halo = new T.Mesh(lmGeos.halo, lmAccentMat); halo.rotation.x = Math.PI / 2;
+      g.add(core, tail, sL, sR, halo);
+      lmFloaters.push({ group: g, baseY: g.position.y, sL, sR, halo, phase: i * 1.1 });
+    } else if (sim.biome === 3) {
+      const arc = new T.Mesh(lmGeos.arc, lmBodyMat); arc.rotation.z = 0.65; arc.position.set(0, 4, 0);
+      const py = new T.Mesh(lmGeos.pylon, lmTrimMat); py.rotation.z = -0.22; py.position.set(-3.2, -3, 0);
+      const strut = new T.Mesh(lmGeos.strut, lmBodyMat); strut.rotation.z = 0.42; strut.position.set(4.5, -5, 1.8);
+      const coil = new T.Mesh(lmGeos.coil, lmAccentMat); coil.position.set(-1.5, 4, 0); coil.rotation.set(0.9, 0.4, 0);
+      g.add(arc, py, strut, coil);
+      lmSpinners.push({ a: coil, b: null, phase: i * 1.3 });
+    } else {
+      const hL = new T.Mesh(lmGeos.half, lmBodyMat); hL.position.set(-3.1, 0, 0); hL.rotation.z = 0.08;
+      const hR = new T.Mesh(lmGeos.half, lmBodyMat); hR.position.set(3.1, 0.8, 0); hR.rotation.z = -0.09;
+      const rift = new T.Mesh(lmGeos.riftCore, lmAccentMat); rift.position.set(0, 0.2, 0);
+      const cr = new T.Mesh(lmGeos.crown, lmAccentMat); cr.position.set(0, 15.5, 0);
+      g.add(hL, hR, rift, cr);
+      lmFloaters.push({ group: g, baseY: g.position.y, sL: cr, sR: null, halo: null, phase: i * 0.85 });
+    }
+    scene.add(g);
+    landmarks.push(g);
+  }
+
+  // Biome-styled asteroid / crystal debris field (cel-shaded InstancedMesh)
   const rockGeo = sim.biome === 2
     ? keep(new T.OctahedronGeometry(1, 1))
     : keep(new T.IcosahedronGeometry(1, 1));
@@ -181,11 +290,9 @@ export function skyway(assets, env, route = 0, opts = {}) {
     surf.setXYZ(i, r * x, r * y, r * z);
   }
   rockGeo.computeVertexNormals();
-  const stone = keep(new T.MeshStandardMaterial({
+  const stone = keep(new T.MeshToonMaterial({
     color: bio.rock,
-    flatShading: true,
-    roughness: sim.biome === 2 ? 0.35 : 0.85,
-    metalness: sim.biome === 3 ? 0.72 : 0.15,
+    gradientMap: toonGrad,
     emissive: sim.biome === 2 ? 0x104a48 : sim.biome === 4 ? 0x3b0f18 : 0x000000,
     emissiveIntensity: 0.4,
   }));
@@ -223,7 +330,14 @@ export function skyway(assets, env, route = 0, opts = {}) {
     return { frame: ring, inner, extra, data: g };
   });
 
-  // Gravity wells + pulsing Slingshot orbital capture bands
+  // Gravity wells + pulsing Slingshot bands + predictive cyan/gold trajectory ribbon
+  const RIBBON_STEPS = 18;
+  const RIBBON_VERTS = (RIBBON_STEPS + 1) * 2;
+  const ribbonIndices = [];
+  for (let k = 0; k < RIBBON_STEPS; k++) {
+    const i0 = k * 2;
+    ribbonIndices.push(i0, i0 + 1, i0 + 2, i0 + 1, i0 + 3, i0 + 2);
+  }
   const wellMeshes = sim.wells.map((w) => {
     const moon = model('Moon', w.x, w.y, w.s, 4.9);
     const innerDisk = mesh(keep(new T.TorusGeometry(7.3, 0.1, 6, 72)), plain(bio.wellRing, { transparent: true, opacity: 0.78 }), w.x, w.y, w.s);
@@ -236,7 +350,41 @@ export function skyway(assets, env, route = 0, opts = {}) {
     );
     slingRing.rotation.set(0.35, 0, 0);
     moon.rotation.y = w.s;
-    return { moon, innerDisk, slingRing, data: w };
+
+    // Pre-allocated predictive trajectory ribbon (zero per-frame allocations)
+    const ribbonGeo = keep(new T.BufferGeometry());
+    const posArr = new Float32Array(RIBBON_VERTS * 3);
+    const colArr = new Float32Array(RIBBON_VERTS * 3);
+    for (let k = 0; k <= RIBBON_STEPS; k++) {
+      const f = k / RIBBON_STEPS;
+      const fade = Math.sin(Math.PI * (0.1 + 0.8 * f));
+      const rCol = (0.39 + (1.0 - 0.39) * f) * fade;
+      const gCol = (0.90 + (0.82 - 0.90) * f) * fade;
+      const bCol = (1.00 + (0.41 - 1.00) * f) * fade;
+      for (let v = 0; v < 2; v++) {
+        const off = (k * 2 + v) * 3;
+        colArr[off] = rCol; colArr[off + 1] = gCol; colArr[off + 2] = bCol;
+      }
+    }
+    const ribbonPosAttr = new T.BufferAttribute(posArr, 3);
+    ribbonPosAttr.setUsage(T.DynamicDrawUsage);
+    ribbonGeo.setAttribute('position', ribbonPosAttr);
+    ribbonGeo.setAttribute('color', new T.BufferAttribute(colArr, 3));
+    ribbonGeo.setIndex(ribbonIndices);
+    const ribbonMat = plain(0xffffff, {
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.35,
+      side: T.DoubleSide,
+      blending: T.AdditiveBlending,
+      depthWrite: false,
+    });
+    const ribbonMesh = new T.Mesh(ribbonGeo, ribbonMat);
+    ribbonMesh.frustumCulled = false;
+    ribbonMesh.visible = false;
+    scene.add(ribbonMesh);
+
+    return { moon, innerDisk, slingRing, ribbonMesh, ribbonPosAttr, ribbonMat, data: w };
   });
 
   // AI Rival racers (race mode)
@@ -332,6 +480,18 @@ export function skyway(assets, env, route = 0, opts = {}) {
       const ds = -o.position.z - s;
       o.visible = ds < 235 && ds > -40;
     }
+    for (const sp of lmSpinners) {
+      if (!sp.a.parent.visible) continue;
+      sp.a.rotation.z = t * 0.9 + sp.phase;
+      if (sp.b) sp.b.rotation.z = -t * 0.65 + sp.phase;
+    }
+    for (const fl of lmFloaters) {
+      if (!fl.group.visible) continue;
+      fl.group.position.y = fl.baseY + Math.sin(t * 1.3 + fl.phase) * 1.8;
+      if (fl.sL) fl.sL.rotation.y = t * 1.4 + fl.phase;
+      if (fl.sR) fl.sR.rotation.y = -t * 1.2 + fl.phase;
+      if (fl.halo) fl.halo.rotation.z = t * 0.8 + fl.phase;
+    }
     drawBursts();
 
     mines.forEach((o, i) => {
@@ -397,16 +557,80 @@ export function skyway(assets, env, route = 0, opts = {}) {
       if (g.extra) g.extra.rotation.z = -t * 1.6;
     }
 
-    // Gravity wells & pulsing slingshot capture bands
+    // Gravity wells, pulsing slingshot bands & predictive cyan/gold trajectory ribbon
     for (const wm of wellMeshes) {
-      const ds = wm.data.s - s;
+      const w = wm.data;
+      const ds = w.s - s;
       wm.moon.visible = wm.innerDisk.visible = wm.slingRing.visible = ds < 220 && ds > -20;
-      if (!wm.moon.visible) continue;
+      if (!wm.moon.visible) {
+        wm.ribbonMesh.visible = false;
+        continue;
+      }
       wm.innerDisk.rotation.z += dt * 0.5;
       wm.slingRing.rotation.z -= dt * 0.32;
-      const active = sim.inWell === wm.data;
+      const active = sim.inWell === w;
       wm.slingRing.material.opacity = active ? 0.92 : sim.mode === 'transit' ? 0.22 : 0.42 + 0.1 * Math.sin(t * 3);
       wm.slingRing.material.color.setHex(active ? 0xfff08a : bio.wellRing);
+
+      const slingR = w.slingshotR || 16;
+      const dWell = Math.hypot(w.x - x, w.y - y, ds);
+      const showRibbon = dWell < slingR * 2.15 && ds > -slingR * 0.75;
+      wm.ribbonMesh.visible = showRibbon;
+      if (showRibbon) {
+        const arr = wm.ribbonPosAttr.array;
+        const coreR = w.r || 5.5;
+        const outerBand = Math.max(0.01, slingR * 0.25);
+        const cushionR = coreR + 2.2;
+        const h = 0.045;
+        let px = x, py = y, ps = s, pvx = vx, pvy = vy;
+        const pspd = Math.max(20, sim.speed);
+        for (let k = 0; k <= RIBBON_STEPS; k++) {
+          const halfW = (active ? 0.42 : 0.28) * (0.65 + 0.35 * Math.sin((k / RIBBON_STEPS) * Math.PI));
+          const nLen = Math.max(1e-4, Math.hypot(pvx, pspd));
+          const rx = pspd / nLen, rz = pvx / nLen;
+          const off = k * 6;
+          arr[off] = px - rx * halfW;
+          arr[off + 1] = py - 0.15;
+          arr[off + 2] = -ps - rz * halfW;
+          arr[off + 3] = px + rx * halfW;
+          arr[off + 4] = py - 0.15;
+          arr[off + 5] = -ps + rz * halfW;
+
+          if (k < RIBBON_STEPS) {
+            const dxw = w.x - px, dyw = w.y - py, dsw = w.s - ps;
+            const r2w = dxw * dxw + dyw * dyw + dsw * dsw;
+            const rw = Math.sqrt(r2w);
+            let pax = 0, pay = 0;
+            if (rw < slingR) {
+              const tEntry = clamp((slingR - rw) / outerBand, 0, 1);
+              const entryW = tEntry * tEntry * (3 - 2 * tEntry);
+              const vMag = Math.max(1e-4, Math.hypot(pvx, pvy, pspd));
+              const vhx = pvx / vMag, vhy = pvy / vMag, vhs = pspd / vMag;
+              const gMag = ((w.strength ?? 4100) / Math.pow(r2w + 36, 1.5)) * entryW;
+              const gx = gMag * dxw, gy = gMag * dyw, gs = gMag * dsw;
+              const gDotV = gx * vhx + gy * vhy + gs * vhs;
+              pax += gx - gDotV * vhx;
+              pay += gy - gDotV * vhy;
+              if (rw < cushionR) {
+                const cFrac = clamp((cushionR - rw) / 2.2, 0, 1);
+                const rxy = Math.hypot(dxw, dyw);
+                const outX = rxy > 1e-4 ? -dxw / rxy : -Math.sign(w.x || 1);
+                const outY = rxy > 1e-4 ? -dyw / rxy : 0;
+                const repulse = 150 * cFrac * cFrac;
+                pax += outX * repulse;
+                pay += outY * repulse;
+              }
+            }
+            pvx += h * (-3.2 * pvx + pax);
+            pvy += h * (-3.2 * pvy + pay);
+            px = clamp(px + pvx * h, -sim.boundX, sim.boundX);
+            py = clamp(py + pvy * h, -sim.boundY, sim.boundY);
+            ps += pspd * h;
+          }
+        }
+        wm.ribbonPosAttr.needsUpdate = true;
+        wm.ribbonMat.opacity = active ? (0.52 + 0.14 * Math.sin(t * 7)) : (sim.mode === 'transit' ? 0.18 : 0.34);
+      }
     }
 
     // Bolts & homing missiles

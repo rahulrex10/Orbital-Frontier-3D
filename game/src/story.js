@@ -24,6 +24,7 @@ export const MISSIONS = [
       ['LIRA / RADIO', 'Got it. Dock three, moving now.'],
       ['VERRIN', 'Then we\'re fugitives. Both of us.'],
     ],
+    gravPads: [[-14, 0, 0.3, -0.95, 18], [14, 0, -0.3, -0.95, 18]],
     phases: [
       { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['walker', 1], ['drone', 2], ['drone', 3]], openingGuard: [0, 5] },
       { type: 'reach', pos: [0, -38], text: 'Reach extraction at the north gate', marker: 'Extraction' },
@@ -44,6 +45,7 @@ export const MISSIONS = [
       ['TARO', 'Look. It flies now.'],
       ['VERRIN', 'Then let\'s keep it flying.'],
     ],
+    gravPads: [[-16, -6, 0.5, -0.87, 19], [16, -6, -0.5, -0.87, 19]],
     phases: [
       { type: 'crossing', mode: 'race', biome: 0, label: 'SUNSTONE SLINGSHOT', text: 'Beat the couriers through the canyon gravity wells' },
       { type: 'wave', text: 'Protect the survey crews — clear the terrace', groups: [['drone', 4], ['walker', 1]] },
@@ -62,6 +64,17 @@ export const MISSIONS = [
     outro: [
       ['JORA / RETURN', 'You brought the network back. Both of you.'],
     ],
+    gravPads: [[-18, 4, 0.55, -0.84, 19], [18, 4, -0.55, -0.84, 19], [0, -24, 0, 1, 20]],
+    disruption: { kind: 'canyon_gust', phaseIdx: 1, intervalSec: 16, warnSec: 2.5, label: 'CANYON UPDRAFT', bark: 'Thermal updraft hitting! Ride the grav-pads.' },
+    choice: {
+      id: 'ch03_shuttle', phaseIdx: 1,
+      titleA: 'Save Stranded Shuttle', titleB: 'Boost Atlas Freighter',
+      flagA: 'saved_shuttle', flagB: 'boosted_atlas',
+      zoneA: [-16, -4], zoneB: [16, -4],
+      timeoutSec: 15, defaultBranch: 'A', rewardA: 75, rewardB: 90,
+      barkA: 'Shuttle crew pulled clear! Holding relay now.',
+      barkB: 'Atlas capacitor linked! Relay shields surging.',
+    },
     phases: [
       { type: 'crossing', mode: 'escort', biome: 0, label: 'ATLAS CONVOY RUN', text: 'Shield the Atlas freighter through the raider trench' },
       { type: 'defend', text: 'Hold the relay while Atlas restores it', targetName: 'Relay', hp: 420, groups: [['drone', 4], ['walker', 2], ['drone', 5]] },
@@ -80,6 +93,23 @@ export const MISSIONS = [
     outro: [
       ['VERRIN', 'One chain of command. One missing branch. Noted.'],
     ],
+    gravPads: [[-20, 4, 0.5, -0.87, 21], [20, 4, -0.5, -0.87, 21], [0, -18, 0, -1, 19], [-12, -30, 0.71, 0.71, 20], [12, -30, -0.71, 0.71, 20]],
+    disruption: { kind: 'prism_pulse', phaseIdx: 1, intervalSec: 14, warnSec: 2.5, label: 'PRISM GRAV SURGE', bark: 'Grav-rings surging! Hit sling pads to evade.' },
+    choice: {
+      id: 'ch04_chart', phaseIdx: 0,
+      titleA: 'Keep Old Branch Open', titleB: 'Lock Standard Route',
+      flagA: 'kept_old_branch', flagB: 'locked_standard',
+      zoneA: [-18, -10], zoneB: [18, -10],
+      timeoutSec: 14, defaultBranch: 'A', rewardA: 80, rewardB: 100,
+      barkA: 'Old branch kept on chart. Five stations copy.',
+      barkB: 'Standard route locked. Watch the Warden!',
+    },
+    choiceReactions: {
+      ch03_shuttle: {
+        saved_shuttle: ['LIRA / RADIO', 'Shuttle crew made orbit. Good call.'],
+        boosted_atlas: ['CAEL', 'Atlas freight arrived ahead of clock.'],
+      },
+    },
     phases: [
       { type: 'wave', text: 'Drive off the platform sentries', groups: [['turret', 2], ['drone', 4]] },
       { type: 'boss', kind: 'brute', name: 'RELAY WARDEN', text: 'Destroy the rogue Relay Warden' },
@@ -97,6 +127,23 @@ export const MISSIONS = [
     outro: [
       ['VERRIN', 'Both records. Original timestamps. I\'ve got them.'],
     ],
+    gravPads: [[-18, -2, 0.6, -0.8, 20], [18, -2, -0.6, -0.8, 20], [0, 20, 0, -1, 19], [0, -30, 0, 1, 20]],
+    disruption: { kind: 'archive_emp', phaseIdx: 0, intervalSec: 15, warnSec: 2.5, label: 'RELAY STATIC PULSE', bark: 'Archive relay venting static! Boost clear.' },
+    choice: {
+      id: 'ch05_timestamp', phaseIdx: 0,
+      titleA: 'Broadcast Raw 02:14 Log', titleB: 'Seal Timestamped Vault',
+      flagA: 'broadcast_raw', flagB: 'sealed_vault',
+      zoneA: [-15, -12], zoneB: [15, -12],
+      timeoutSec: 14, defaultBranch: 'A', rewardA: 90, rewardB: 85,
+      barkA: 'Raw 02:14 timestamp sent! Raiders inbound.',
+      barkB: 'Original log sealed in vault. Clear deck!',
+    },
+    choiceReactions: {
+      ch04_chart: {
+        kept_old_branch: ['LIRA / RADIO', 'Southern stations still read us loud.'],
+        locked_standard: ['CAEL', 'Fleet grid synced cleanly. Watch flanks.'],
+      },
+    },
     phases: [
       { type: 'wave', text: 'Silence the archive sentries', groups: [['turret', 3], ['drone', 4]] },
       { type: 'crossing', mode: 'dogfight', biome: 1, label: 'SIGNAL INTERCEPT', text: 'Dogfight the interceptor wing & destroy their Ace' },
@@ -117,6 +164,7 @@ export const MISSIONS = [
       ['LIRA', 'Crew located. All three shelters. They made it down.'],
       ['VERRIN', 'Then the report lied. We fix that next.'],
     ],
+    gravPads: [[-20, -12, 0.71, -0.71, 19], [20, -12, -0.71, -0.71, 19], [0, 20, 0, -1, 18]],
     phases: [
       { type: 'wave', text: 'Clear the terrace guards', groups: [['walker', 2], ['drone', 4]] },
       { type: 'rescue', text: 'Reach each survivor shelter', points: [[30, -28], [-32, 6], [6, 34]] },
@@ -135,6 +183,8 @@ export const MISSIONS = [
     outro: [
       ['VERRIN', 'I think I already have.'],
     ],
+    gravPads: [[-22, 0, 0.6, -0.8, 21], [22, 0, -0.6, -0.8, 21], [0, -24, 0, 1, 20]],
+    disruption: { kind: 'ring_resonance', phaseIdx: 1, intervalSec: 15, warnSec: 2.5, label: 'RING RESONANCE', bark: 'Gate ring pulsing! Ride pads above shock.' },
     phases: [
       { type: 'wave', text: 'Hold the copper chamber', groups: [['drone', 5], ['turret', 2], ['walker', 2]] },
       { type: 'boss', kind: 'brute', name: 'GATE SENTINEL', text: 'Break the Gate Sentinel' },
@@ -156,6 +206,8 @@ export const MISSIONS = [
       ['LIRA / RADIO', 'Dock three. Light\'s on. Move, Verrin.'],
       ['VERRIN', 'Moving.'],
     ],
+    gravPads: [[-18, -8, 0.5, -0.87, 20], [18, -8, -0.5, -0.87, 20], [0, 22, 0, -1, 19]],
+    disruption: { kind: 'observatory_sweep', phaseIdx: 1, intervalSec: 14, warnSec: 2.5, label: 'WARDEN SWEEP', bark: 'Deck lockdown sweep! Vault onto upper arcs.' },
     phases: [
       { type: 'wave', text: 'Break through the observatory deck guards', groups: [['walker', 2], ['drone', 5]] },
       { type: 'boss', kind: 'boss', name: 'WARDEN PRIME — CAEL\'S GUARD', text: 'Defeat Cael\'s Warden Prime' },
@@ -175,6 +227,7 @@ export const MISSIONS = [
     outro: [
       ['VERRIN', 'Three roads. Keep them all open. That\'s the plan.'],
     ],
+    gravPads: [[-16, 0, 0.45, -0.89, 20], [16, 0, -0.45, -0.89, 20]],
     phases: [
       { type: 'wave', text: 'Clear the observatory approach', groups: [['drone', 5], ['walker', 2]] },
       { type: 'crossing', mode: 'transit', biome: 2, label: 'MOON SLINGSHOT', text: 'Chart a passage around the moons' },
@@ -194,6 +247,8 @@ export const MISSIONS = [
     outro: [
       ['JORA', 'Shelters open. All three roads move.'],
     ],
+    gravPads: [[-20, 0, 0.55, -0.84, 20], [20, 0, -0.55, -0.84, 20], [0, -26, 0, 1, 20]],
+    disruption: { kind: 'evac_crosscurrent', phaseIdx: 1, intervalSec: 16, warnSec: 2.5, label: 'THRUSTER BACKWASH', bark: 'Evac shuttle wash! Use pads to cross fast.' },
     phases: [
       { type: 'crossing', mode: 'escort', biome: 0, label: 'EVACUATION CORRIDOR', text: 'Guard the evac freighter through the minefield' },
       { type: 'defend', text: 'Defend Shelter Alpha', targetName: 'Shelter Alpha', hp: 380, groups: [['drone', 5], ['walker', 1]] },
@@ -215,6 +270,7 @@ export const MISSIONS = [
       ['LIRA', 'Readout?'],
       ['VERRIN', 'Final. We\'re clear.'],
     ],
+    gravPads: [[-18, -6, 0.5, -0.87, 21], [18, -6, -0.5, -0.87, 21], [0, 20, 0, -1, 20]],
     phases: [
       { type: 'crossing', mode: 'dogfight', biome: 2, label: 'PRISM INTERCEPT', text: 'Clear the raider wing locking down the crystal road' },
       { type: 'boss', kind: 'brute', name: 'CONVERGENCE WARDEN', text: 'Break the Convergence Warden' },
@@ -238,6 +294,8 @@ export const MISSIONS = [
       ['LIRA', 'He\'s got a chart full of blank spots.'],
       ['VERRIN', 'Let\'s start with one.'],
     ],
+    gravPads: [[-22, -6, 0.6, -0.8, 21], [22, -6, -0.6, -0.8, 21], [0, 20, 0, -1, 20]],
+    disruption: { kind: 'horizon_shear', phaseIdx: 1, intervalSec: 14, warnSec: 2.5, label: 'HOLLOW SHEAR', bark: 'Warden warping gravity! Hit the sling pads!' },
     phases: [
       { type: 'wave', text: 'Clear the rebuilt terrace', groups: [['drone', 6], ['walker', 2], ['turret', 2]] },
       { type: 'boss', kind: 'boss', name: 'THE HOLLOW WARDEN', text: 'Destroy the Hollow Warden' },
@@ -257,6 +315,7 @@ export const MISSIONS = [
       ['LIRA', 'Spur charted. But Verrin — something answered the beacon.'],
       ['VERRIN', 'Something below the archive. I heard it sing.'],
     ],
+    gravPads: [[-16, -8, 0.5, -0.87, 20], [16, -8, -0.5, -0.87, 20]],
     phases: [
       { type: 'crossing', mode: 'race', biome: 2, label: 'CRYSTAL GRAND PRIX', text: 'Slingshot around the Lumen wells and place first' },
       { type: 'reach', pos: [0, -42], text: 'Reach the spur observatory and plant the chart beacon', marker: 'Observatory' },
@@ -277,6 +336,23 @@ export const MISSIONS = [
       ['VERRIN', 'Then the last road is the one below.'],
       ['ASTRONOMER / TRANSLATION', 'Listen longer. The song has a sister verse — far away. Fading.'],
     ],
+    gravPads: [[-18, 0, 0.5, -0.87, 21], [18, 0, -0.5, -0.87, 21], [0, -26, 0, 1, 21]],
+    disruption: { kind: 'choir_harmonic', phaseIdx: 1, intervalSec: 15, warnSec: 2.5, label: 'CHOIR HARMONIC', bark: 'Vault signal peaking! Keep moving off floor.' },
+    choice: {
+      id: 'ch14_choir', phaseIdx: 1,
+      titleA: 'Broadcast Choir Live', titleB: 'Archive Master Log',
+      flagA: 'broadcast_choir', flagB: 'archived_choir',
+      zoneA: [-14, -14], zoneB: [18, -4],
+      timeoutSec: 15, defaultBranch: 'A', rewardA: 120, rewardB: 140,
+      barkA: 'Every cut voice is live on open channels!',
+      barkB: 'Choir master copy locked in archive core.',
+    },
+    choiceReactions: {
+      ch05_timestamp: {
+        broadcast_raw: ['JORA / RETURN', 'The fleet heard 02:14. Keep singing.'],
+        sealed_vault: ['LIRA / RADIO', 'Pulling the sealed 02:14 key now.'],
+      },
+    },
     phases: [
       { type: 'wave', text: 'Silence the vault sentries', groups: [['turret', 2], ['drone', 5], ['walker', 2]] },
       { type: 'defend', text: 'Hold the archive relay while Lira records the Choir', targetName: 'Archive Relay', hp: 520, groups: [['drone', 6], ['walker', 2], ['drone', 6]] },
@@ -296,6 +372,7 @@ export const MISSIONS = [
       ['JORA', 'Home. All three settlements. Because someone kept the roads open.'],
       ['VERRIN', 'One blank spot left. The Choir\'s door.'],
     ],
+    gravPads: [[-20, -4, 0.55, -0.84, 21], [20, -4, -0.55, -0.84, 21], [0, 20, 0, -1, 20]],
     phases: [
       { type: 'crossing', mode: 'escort', biome: 0, label: 'HOMECOMING ESCORT', text: 'Protect the returning settlement freighter' },
       { type: 'rescue', text: 'Guide each shelter home', points: [[30, -28], [-32, 6], [6, 34]] },
@@ -319,6 +396,7 @@ export const MISSIONS = [
       ['ASTRONOMER / TRANSLATION', 'Every freed voice joins the chorus. But one sky still falls — Vale Prime sings the same song, weaker.'],
       ['LIRA', 'Magnetosphere collapsing. The whole planet\'s sky is being pulled down. Verrin — that\'s our next road.'],
     ],
+    gravPads: [[-18, -8, 0.5, -0.87, 22], [18, -8, -0.5, -0.87, 22], [0, 20, 0, -1, 21]],
     phases: [
       { type: 'crossing', mode: 'dogfight', biome: 4, label: 'HOLLOW RIFT SCREEN', text: 'Break the crimson rift squadron & their Ace' },
       { type: 'reach', pos: [-30, -30], text: 'Step through the last gate', marker: 'The Last Gate' },
@@ -342,6 +420,8 @@ export const MISSIONS = [
       ['VERRIN', 'Vale Prime keeps its sky. But breaking the shackles just opened the Hollow Gate itself.'],
       ['TARO', 'Look. It flies now. All of it flies now.'],
     ],
+    gravPads: [[-20, -6, 0.6, -0.8, 22], [20, -6, -0.6, -0.8, 22], [0, 20, 0, -1, 22]],
+    disruption: { kind: 'magnetosphere_pull', phaseIdx: 2, intervalSec: 13, warnSec: 2.5, label: 'SKYSHACKLE PULL', bark: 'Magnetosphere tearing! Ride the grav-pads!' },
     phases: [
       { type: 'wave', text: 'Fight through the infalling wreckage above Vale Prime', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
       { type: 'reach', pos: [-20, 10], text: 'Reach the Shield Core console and restart it', marker: 'Shield Core' },
@@ -366,6 +446,18 @@ export const MISSIONS = [
       ['LIRA', 'Chart\'s full of blank spots — and now every one of them has a road.'],
       ['VERRIN', 'Then let\'s start with one.'],
     ],
+    gravPads: [[-22, 0, 0.5, -0.87, 22], [22, 0, -0.5, -0.87, 22], [0, -28, 0, 1, 22]],
+    disruption: { kind: 'gate_rupture', phaseIdx: 2, intervalSec: 13, warnSec: 2.5, label: 'GATE RUPTURE', bark: 'Final ward rupturing! Ride pads to flank!' },
+    choiceReactions: {
+      ch03_shuttle: {
+        saved_shuttle: ['LIRA / RADIO', 'Every shuttle you saved is flying cover.'],
+        boosted_atlas: ['CAEL', 'Atlas relays are holding the north lane.'],
+      },
+      ch14_choir: {
+        broadcast_choir: ['ASTRONOMER', 'Every freed voice answers your heading.'],
+        archived_choir: ['JORA / PUBLIC CHANNEL', 'The archive stands open beside the gate.'],
+      },
+    },
     phases: [
       { type: 'wave', text: 'Clear the gate-wardens from the rebuilt terrace', groups: [['drone', 6], ['walker', 3], ['turret', 2]] },
       { type: 'reach', pos: [0, -42], text: 'Stand before the Hollow Gate', marker: 'The Hollow Gate' },

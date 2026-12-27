@@ -77,9 +77,9 @@ export class Crossing {
         kind: 'ring',
       }));
       this.wells = [
-        { x: -18, y: 2, s: 148, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0 },
-        { x: 17, y: -4, s: 294, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0 },
-        { x: -14, y: 10, s: 431, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0 },
+        { x: -18, y: 2, s: 148, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0, bendRad: 0 },
+        { x: 17, y: -4, s: 294, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0, bendRad: 0 },
+        { x: -14, y: 10, s: 431, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0, bendRad: 0 },
       ];
       this.raiders = this.gates.slice(1).map((g, i) => ({
         id: 'r' + i, ...g, s: g.s - 21, life: 3, maxLife: 3, cool: 0, phase: i, kind: 'raider',
@@ -107,6 +107,7 @@ export class Crossing {
           slingshotR: 18.5,
           strength: 5200,
           cooled: 0,
+          bendRad: 0,
         };
       });
       // 3 AI rival racers competing on the gravity course
@@ -154,6 +155,7 @@ export class Crossing {
         slingshotR: 18,
         strength: 4700,
         cooled: 0,
+        bendRad: 0,
       }));
       this.raiders = [];
       for (let i = 0; i < 12; i++) {
@@ -204,6 +206,7 @@ export class Crossing {
         slingshotR: 16.5,
         strength: 4200,
         cooled: 0,
+        bendRad: 0,
       }));
       this.raiders = Array.from({ length: 11 }, (_, i) => ({
         id: 'e' + i,
@@ -363,11 +366,39 @@ export class Crossing {
     return true;
   }
 
+  _triggerOberth(w, dashBonus = false) {
+    if (!w || w.cooled > 0) return false;
+    w.cooled = 2.4;
+    w.triggered = true;
+    this.slingshotChain = Math.min(9, this.slingshotChain + 1);
+    const d = Math.hypot(w.x - this.x, w.y - this.y, w.s - this.s);
+    const coreR = w.r || 5.5;
+    const slingR = w.slingshotR || 17;
+    const prox = clamp(1 - (d - coreR) / Math.max(1, slingR - coreR), 0, 1);
+    const mult = dashBonus ? 1.25 : (1 + 0.15 * prox);
+    const baseSling = Math.min(24, 12 + this.slingshotChain * 2.4);
+    this.slingshotTimer = dashBonus ? 2.0 : 1.6;
+    this.slingshotSpeed = Math.min(30, baseSling * mult);
+    this.cells = Math.min(100, this.cells + 24);
+    this.events.push('slingshot');
+    return true;
+  }
+
   advance(dt, x, y, fire, dash, missile = false) {
     if (dash && this.cells >= 28 && this.boost <= 0) {
       this.cells -= 28;
       this.boost = 0.73;
       this.events.push('jet');
+      if (this.mode !== 'transit') {
+        const w = this.inWell || this.wells.find((wl) => {
+          const d = Math.hypot(wl.x - this.x, wl.y - this.y, wl.s - this.s);
+          return d < (wl.slingshotR || 17) && d > (wl.r || 5.5) + 0.8;
+        });
+        if (w && w.cooled <= 0) {
+          this.inWell = w;
+          this._triggerOberth(w, true);
+        }
+      }
     }
     if (missile) this.fireSalvo();
     this.lag += dt;
@@ -399,33 +430,89 @@ export class Crossing {
     // Gravity wells + Slingshot boost band
     let ax = 0, ay = 0;
     this.inWell = null;
-    for (const w of this.wells) {
-      w.cooled = Math.max(0, (w.cooled || 0) - dt);
-      const dx = w.x - this.x, dy = w.y - this.y, ds = w.s - this.s;
-      const r2 = dx * dx + dy * dy + ds * ds;
-      const d = Math.sqrt(r2);
-      const g = (w.strength ?? 4100) / Math.pow(r2 + 36, 1.5);
-      ax += g * dx;
-      ay += g * dy;
+    if (this.mode === 'transit') {
+      // Preserved exact radial gravity for legacy transit tests
+      for (const w of this.wells) {
+        w.cooled = Math.max(0, (w.cooled || 0) - dt);
+        const dx = w.x - this.x, dy = w.y - this.y, ds = w.s - this.s;
+        const r2 = dx * dx + dy * dy + ds * ds;
+        const g = (w.strength ?? 4100) / Math.pow(r2 + 36, 1.5);
+        ax += g * dx;
+        ay += g * dy;
+      }
+      this.vx += dt * (x * 91 - 5 * this.vx + ax);
+      this.vy += dt * (y * 76 - 5 * this.vy + ay);
+    } else {
+      // Softened pure-centripetal deflection perpendicular to 3D velocity (no stalls)
+      const vMag = Math.max(1e-4, Math.hypot(this.vx, this.vy, this.speed));
+      const vhx = this.vx / vMag, vhy = this.vy / vMag, vhs = this.speed / vMag;
+      for (const w of this.wells) {
+        w.cooled = Math.max(0, (w.cooled || 0) - dt);
+        const dx = w.x - this.x, dy = w.y - this.y, ds = w.s - this.s;
+        const r2 = dx * dx + dy * dy + ds * ds;
+        const r = Math.sqrt(r2);
+        const coreR = w.r || 5.5;
+        const slingR = w.slingshotR || 17;
 
-      // Entering the outer orbital slingshot ring (safe zone outside moon body)
-      if (this.mode !== 'transit' && d < (w.slingshotR || 17) && d > (w.r || 5.5) + 1.2) {
-        this.inWell = w;
-        if (w.cooled <= 0 && Math.abs(ds) < 9) {
-          w.cooled = 2.4;
-          this.slingshotChain = Math.min(9, this.slingshotChain + 1);
-          this.slingshotTimer = 1.6;
-          this.slingshotSpeed = Math.min(24, 12 + this.slingshotChain * 2.4);
-          this.cells = Math.min(100, this.cells + 24);
-          this.events.push('slingshot');
+        if (r < slingR) {
+          // Hermite smoothstep entry weight across outer 25% of slingshotR
+          const outerBand = Math.max(0.01, slingR * 0.25);
+          const tEntry = clamp((slingR - r) / outerBand, 0, 1);
+          const entryW = tEntry * tEntry * (3 - 2 * tEntry);
+
+          const gMag = ((w.strength ?? 4100) / Math.pow(r2 + 36, 1.5)) * entryW;
+          const gx = gMag * dx, gy = gMag * dy, gs = gMag * ds;
+          const gDotV = gx * vhx + gy * vhy + gs * vhs;
+          ax += gx - gDotV * vhx;
+          ay += gy - gDotV * vhy;
+
+          // Soft outward repulsion cushion inside coreR + 2.2
+          const cushionR = coreR + 2.2;
+          if (r < cushionR) {
+            const cFrac = clamp((cushionR - r) / 2.2, 0, 1);
+            const rxy = Math.hypot(dx, dy);
+            const outX = rxy > 1e-4 ? -dx / rxy : -Math.sign(w.x || 1);
+            const outY = rxy > 1e-4 ? -dy / rxy : 0;
+            const repulse = 300 * cFrac * cFrac;
+            ax += outX * repulse;
+            ay += outY * repulse;
+          }
+
+          // Track cumulative orbital angular bend around the well
+          if (!w.entered) {
+            w.entered = true;
+            w.triggered = false;
+            w.bendRad = 0;
+            const p0x = this.x - w.x, p0y = this.y - w.y, p0s = prev - w.s;
+            const p0L = Math.max(1e-4, Math.hypot(p0x, p0y, p0s));
+            w._ux = p0x / p0L; w._uy = p0y / p0L; w._us = p0s / p0L;
+          }
+          const px = this.x - w.x, py = this.y - w.y, ps = this.s - w.s;
+          const pL = Math.max(1e-4, Math.hypot(px, py, ps));
+          const ux = px / pL, uy = py / pL, us = ps / pL;
+          w.bendRad += Math.acos(clamp(w._ux * ux + w._uy * uy + w._us * us, -1, 1));
+          w._ux = ux; w._uy = uy; w._us = us;
+
+          if (r > coreR + 0.6) {
+            this.inWell = w;
+            const radialVel = px * this.vx + py * this.vy + ps * this.speed;
+            if (!w.triggered && w.cooled <= 0 && w.bendRad >= 0.314 && (this.s > w.s || radialVel > 0)) {
+              this._triggerOberth(w, false);
+            }
+          }
+        } else if (w.entered) {
+          if (!w.triggered && w.cooled <= 0 && w.bendRad >= 0.314) {
+            this._triggerOberth(w, false);
+          }
+          w.entered = false;
         }
       }
+      const latGain = this.mode === 'race' ? 105 : 91;
+      const vertGain = this.mode === 'race' ? 88 : 76;
+      const latDrag = this.inWell ? 3.2 : 5;
+      this.vx += dt * (x * latGain - latDrag * this.vx + ax);
+      this.vy += dt * (y * vertGain - latDrag * this.vy + ay);
     }
-
-    const latGain = this.mode === 'race' ? 105 : 91;
-    const vertGain = this.mode === 'race' ? 88 : 76;
-    this.vx += dt * (x * latGain - 5 * this.vx + ax);
-    this.vy += dt * (y * vertGain - 5 * this.vy + ay);
     this.x = clamp(this.x + this.vx * dt, -this.boundX, this.boundX);
     this.y = clamp(this.y + this.vy * dt, -this.boundY, this.boundY);
     this.resolveMoons();
@@ -551,16 +638,45 @@ export class Crossing {
 
     // Bolt & homing missile integration
     this.bolts = this.bolts.filter((b) => {
-      if (b.homing && b.target) {
-        const alive = b.target.alive !== false && (b.target.life === undefined || b.target.life > 0);
-        if (alive && b.target.s > b.s) {
-          const travel = Math.max(0.06, (b.target.s - b.s) / Math.max(40, b.ds));
-          const wantX = (b.target.x - b.x) / travel;
-          const wantY = (b.target.y - b.y) / travel;
-          const steer = 1 - Math.exp(-(b.dmg > 1 ? 14 : 7.5) * dt);
+      let wellCurve = 1;
+      let nearWell = null;
+      if (this.mode !== 'transit' && b.ds > 0) {
+        let bestD = Infinity;
+        for (const w of this.wells) {
+          const slingR = (w.slingshotR || 17) * 1.25;
+          const d = Math.hypot(w.x - b.x, w.y - b.y, w.s - b.s);
+          if (d < slingR && d < bestD) { bestD = d; nearWell = w; }
+        }
+        if (nearWell) {
+          const coreR = nearWell.r || 5.2;
+          const outerR = (nearWell.slingshotR || 17) * 1.25;
+          const prox = clamp(1 - (bestD - coreR) / Math.max(1, outerR - coreR), 0, 1);
+          wellCurve = Math.min(3.65, 1 + 2.65 * prox);
+        }
+      }
+      const tgt = b.target || (nearWell ? (this.primaryLock || this.lockedTargets[0]) : null);
+      if ((b.homing || nearWell) && tgt) {
+        const alive = tgt.alive !== false && (tgt.life === undefined || tgt.life > 0);
+        if (alive && tgt.s > b.s) {
+          const travel = Math.max(0.06, (tgt.s - b.s) / Math.max(40, b.ds));
+          const wantX = (tgt.x - b.x) / travel;
+          const wantY = (tgt.y - b.y) / travel;
+          const baseRate = b.dmg > 1 ? 14 : 7.5;
+          const steer = 1 - Math.exp(-baseRate * Math.min(3.65, wellCurve) * dt);
           b.dx += (wantX - b.dx) * steer;
           b.dy += (wantY - b.dy) * steer;
         }
+      } else if (nearWell && b.ds > 0) {
+        // Unguided forward bolts near a well bend centripetally around the moon
+        const dxw = nearWell.x - b.x, dyw = nearWell.y - b.y, dsw = nearWell.s - b.s;
+        const r2w = dxw * dxw + dyw * dyw + dsw * dsw;
+        const bwMag = Math.max(1e-4, Math.hypot(b.dx, b.dy, b.ds));
+        const bvhx = b.dx / bwMag, bvhy = b.dy / bwMag, bvhs = b.ds / bwMag;
+        const gB = Math.min(3.65, wellCurve) * ((nearWell.strength ?? 4100) / Math.pow(r2w + 36, 1.5));
+        const gxB = gB * dxw, gyB = gB * dyw, gsB = gB * dsw;
+        const gDotB = gxB * bvhx + gyB * bvhy + gsB * bvhs;
+        b.dx = clamp(b.dx + (gxB - gDotB * bvhx) * dt, -160, 160);
+        b.dy = clamp(b.dy + (gyB - gDotB * bvhy) * dt, -160, 160);
       }
       if (b.age !== undefined) b.age += dt;
       const start = { x: b.x, y: b.y, z: b.s };

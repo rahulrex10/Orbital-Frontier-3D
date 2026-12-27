@@ -147,6 +147,9 @@ console.log('Weighted pilot, material maps, grip, helmet switch and foot IK pass
 
 import {buildDrone,buildWalker,buildTurret,buildBrute} from '../src/enemies.js';
 import {dressEnemy,react} from '../src/sentinels.js';
+import {toonGradient,toCelMaterial,addInkOutline} from '../src/toon.js';
+import {styleCast} from '../src/wayfinder.js';
+import {Mesh,MeshStandardMaterial,BoxGeometry,DataTexture,BackSide,NearestFilter,Group as TGroup,RGBAFormat,UnsignedByteType} from 'three';
 for(const [kind,build] of Object.entries({drone:buildDrone,hunter:buildDrone,walker:buildWalker,
   siege:buildWalker,turret:buildTurret,brute:buildBrute,boss:()=>buildBrute(true)})){
   const model=build();
@@ -177,3 +180,62 @@ for(const hz of [30,60,120]){
   assert.equal(steps,6);
 }
 console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120 Hz');
+
+// ---- M7: toon.js cel-ramp/outlines, holstered & stepped12, styleCast, and boss outlines ----
+{
+  const grad=toonGradient();
+  assert.equal(grad,toonGradient(),'toonGradient returns cached singleton');
+  assert.equal(grad.minFilter,NearestFilter);
+  assert.equal(grad.magFilter,NearestFilter);
+  assert.equal(grad.generateMipmaps,false);
+
+  // FlightSuit keeps normalMap, roughnessMap, aoMap under cel patching
+  assert.ok(suit.material.isMeshStandardMaterial&&suit.material.normalMap&&suit.material.roughnessMap&&suit.material.aoMap);
+  const dummyTex=()=>new DataTexture(new Uint8Array([255,255,255,255]),1,1,RGBAFormat,UnsignedByteType);
+  const pbrMat=new MeshStandardMaterial({normalMap:dummyTex(),roughnessMap:dummyTex(),aoMap:dummyTex()});
+  const celStd=toCelMaterial(pbrMat,{preservePbrMaps:true});
+  assert.ok(celStd.isMeshStandardMaterial&&celStd.normalMap&&celStd.roughnessMap&&celStd.aoMap,'preservePbrMaps keeps PBR maps');
+  const celToon=toCelMaterial(new MeshStandardMaterial({color:0x4488cc}));
+  assert.ok(celToon.isMeshToonMaterial&&celToon.gradientMap===grad,'toCelMaterial converts non-PBR standard to MeshToonMaterial');
+
+  const boxMesh=new Mesh(new BoxGeometry(1,1,1),celToon);
+  const outline=addInkOutline(boxMesh,.024);
+  assert.ok(outline&&outline.userData.isOutline===true&&outline.material.side===BackSide,'addInkOutline tags BackSide outline');
+  assert.equal(addInkOutline(boxMesh,.024),null,'addInkOutline skips duplicate');
+
+  // Holstered cutscene suppresses Sabre even when weapon is undefined / showcase is true
+  pilot.animate(1/60,{...pose,weapon:undefined,showcase:true,holstered:true});
+  assert.equal(sabre.visible,false,'holstered hides Sabre in cutscenes');
+  pilot.animate(1/60,{...pose,weapon:2,holstered:false});
+  assert.equal(sabre.visible,true,'Sabre visible again when unholstered on weapon 2');
+
+  // stepped12 preserves exact distance footfalls (30/60/120 Hz) and melee reach
+  for(const hz of [30,60,120]){
+    let steps=0;
+    for(let i=0;i<3*hz;i++)pilot.animate(1/hz,{grounded:true,speed:1.49,distance:1.49/hz,forward:1,stepped12:true,footfall:()=>steps++});
+    assert.equal(steps,6,`stepped12 preserves 6 footfalls at ${hz} Hz`);
+  }
+  pilot.animate(1/60,{...pose,aiming:false,fireNow:false,meleeT:10/24,combo:0,stepped12:true});
+  assert.ok(pilot.parts.tip.getWorldPosition(new V()).z>1.7,'stepped12 preserves melee reach');
+
+  // styleCast applies cel materials and ink outlines on cast actors (including Jora)
+  const jora=new TGroup();jora.name='Jora';
+  const jHead=new TGroup();jHead.name='JoraHead';jora.add(jHead);
+  const jBody=new Mesh(new BoxGeometry(.4,1,.3),new MeshStandardMaterial({color:0x443366}));jora.add(jBody);
+  styleCast({JORA:jora});
+  let joraOutlines=0;
+  jora.traverse(o=>{if(o.userData?.isOutline)joraOutlines++;});
+  assert.ok(jora.userData.celStyled&&joraOutlines>=1,'styleCast cel-styles and outlines Jora');
+
+  // buildBrute(true) + dressEnemy('boss') produces cel materials and outline-tagged children
+  const boss=buildBrute(true);
+  dressEnemy(boss,'boss');
+  let bossOutlines=0,bossToon=0;
+  boss.group.traverse(o=>{
+    if(o.userData?.isOutline===true)bossOutlines++;
+    else if(o.isMesh&&o.material?.isMeshToonMaterial)bossToon++;
+  });
+  assert.ok(bossToon>=1,'buildBrute(true) uses MeshToonMaterial');
+  assert.ok(bossOutlines>=1,'buildBrute(true) + dressEnemy tags outlines with userData.isOutline');
+}
+console.log('M7 toon cel/outline, holstered/stepped12, styleCast & boss outline tests passed');

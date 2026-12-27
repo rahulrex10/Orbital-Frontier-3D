@@ -10,6 +10,7 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { FastNoiseLite } from './noise.js';
 import { GridNav } from './nav.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { toCelMaterial, applyCelToTree, addInkOutline, addInkOutlines } from './toon.js';
 
 export const ARENA_R = 58;
 
@@ -329,6 +330,7 @@ export function buildHauler(accent = 0xc2612f) {
     add(new T.CylinderGeometry(0.4, 0.4, 0.12, 12), glowM, -5.3, 1.5, s * 0.62, 0, 0, Math.PI / 2); // blue glow
     add(new RoundedBoxGeometry(3.6, 0.16, 0.5, 2, 0.04), accM, -0.4, 1.05, s * 1.3); // side rails
   }
+  applyCelToTree(g, { rimColor: 0x8fe8ff, rimStrength: 0.28, halftone: false });
   return g;
 }
 
@@ -366,6 +368,7 @@ export function buildFighter(accent = 0xff9a3c, legs = false) {
       add(new RoundedBoxGeometry(0.5, 0.08, 0.34, 2, 0.03), darkM, lx, 0.04, lz);
     }
   }
+  applyCelToTree(g, { filter: (o) => !o.material?.transparent, rimColor: accent, rimStrength: 0.3, halftone: false });
   return g;
 }
 
@@ -376,6 +379,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const group = new T.Group(); scene.add(group);
   const circles = [], boxes = [], platforms = [];
   const breakables = [], barrels = [], rotators = [], pulsers = [], boostPads = [];
+  const gravPads = [], animRings = [];
   let plazaMirror = null;
   const valleyClouds = [], valleyMists = [], incursionDyn = [];
   const incursionDummy = new T.Object3D();
@@ -383,12 +387,17 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
-  const has = (k) => !!T2[k];
+  const celCache = new Map();
+  const cel = (mat, celOpts = {}) => {
+    const next = toCelMaterial(mat, { rimColor: pal.horizon, rimStrength: 0.28, halftoneStrength: 0.14, ...celOpts });
+    if (next !== mat && mat.dispose) mat.dispose();
+    return track(next);
+  };
+  const celTree = (obj, celOpts = {}) => applyCelToTree(obj, { cache: celCache, rimColor: pal.horizon, rimStrength: 0.28, halftoneStrength: 0.14, ...celOpts });
+  const staticBlobs = [];
   const addBlob = (x, z, size, opacity = .42, y = 0.04) => {
-    const b = makeBlobShadow(size, opacity);
-    b.position.set(x, y, z);
-    group.add(b);
-    return b;
+    staticBlobs.push({ x, y, z, sx: size, sy: size });
+    return null;
   };
 
   // ---------- sky ----------
@@ -484,6 +493,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     const palace=T2.Citadel.clone();
     palace.position.set(6,22,-98);
     palace.scale.setScalar(2.45);
+    celTree(palace, { halftone: false, rimStrength: 0.22 });
     group.add(palace);
     const heart=new T.Group();
     heart.position.set(-13,12,-46);
@@ -492,27 +502,22 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       const part=T2[key].clone();
       part.position.set(0,0,0);
       part.rotation.set(i*.71,i*.43,Math.PI/2);
+      celTree(part, { halftone: false, rimStrength: 0.34 });
       heart.add(part);
       rotators.push({obj:part,axis:i===0?'z':i%2?'x':'y',speed:.24+i*.23});
+      animRings.push(part);
     }
     group.add(heart);
   }
-  // ---------- ground (PBR trio) + wet plaza/road ----------
+  // ---------- ground (cel-shaded) + wet plaza (MeshStandardMaterial for Reflector) ----------
   const trimBase = track(trimSheetTexture());
   const gt = groundTextures(pal);
   track(gt.map); track(gt.normalMap); track(gt.roughnessMap);
   const ground = new T.Mesh(track(new T.CircleGeometry(95, 48)),
-    track(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(0.7, 0.7), roughnessMap: gt.roughnessMap, roughness: 1.0, metalness: 0.04, envMapIntensity: 0.45 })));
+    cel(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(0.7, 0.7), roughness: 1.0, metalness: 0.04 }), { rim: false }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; group.add(ground);
-  // The probe only captures the scene. The lit stone shader decides how much
-  // of that image survives the roughness, grout, normal and Fresnel terms.
-  const probeSize=opts.mobile?256:512;
-  plazaMirror=new Reflector(track(new T.CircleGeometry(13,64)),{
-    clipBias:.003,textureWidth:probeSize,textureHeight:probeSize,multisample:0
-  });
-  plazaMirror.material.colorWrite=plazaMirror.material.depthWrite=false;
-  plazaMirror.rotation.x=-Math.PI/2;plazaMirror.position.y=.17;
-  plazaMirror.renderOrder=-10;group.add(plazaMirror);
+  // Keep plazaMat on MeshStandardMaterial so Reflector's #include <opaque_fragment>
+  // (roughnessFactor) shader patch stays intact. Disable Reflector on mobile.
   const tile=t=>{
     const texture=track(t.clone());
     texture.repeat.set(4,4);
@@ -523,45 +528,50 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     map:tile(gt.map),roughnessMap:tile(gt.roughnessMap),normalMap:tile(gt.normalMap),
     normalScale:new T.Vector2(.44,.44),roughness:1,metalness:.035,envMapIntensity:.48
   }));
-  const plaza=new T.Mesh(plazaMirror.geometry,plazaMat);
+  const plazaGeo = track(new T.CircleGeometry(13, 64));
+  const plaza=new T.Mesh(plazaGeo,plazaMat);
   plaza.rotation.x=-Math.PI/2;plaza.position.y=.17;plaza.receiveShadow=true;group.add(plaza);
-  const mirrorWeight={value:1};
-  plazaMat.onBeforeCompile=shader=>{
-    shader.uniforms.uProbe=plazaMirror.material.uniforms.tDiffuse;
-    shader.uniforms.uProject=plazaMirror.material.uniforms.textureMatrix;
-    shader.uniforms.uMirror=mirrorWeight;
-    shader.vertexShader='uniform mat4 uProject; varying vec4 vProjected;\n'+shader.vertexShader.replace(
-      '#include <project_vertex>','#include <project_vertex>\n vProjected = uProject * vec4(position,1.);');
-    shader.fragmentShader='uniform sampler2D uProbe; uniform float uMirror; varying vec4 vProjected;\n'+shader.fragmentShader.replace(
-      '#include <opaque_fragment>',`
-        float pool = 1.0-smoothstep(.645,.743,roughnessFactor);
-        vec2 uvMirror=vProjected.xy/vProjected.w;
-        vec2 ripple=texture2D(normalMap,vNormalMapUv).rg-.5;
-        vec3 reflection=texture2D(uProbe,uvMirror+ripple*.035).rgb;
-        float grazing=pow(1.0-max(0.,dot(normal,normalize(vViewPosition))),2.);
-        outgoingLight+=min(reflection,vec3(1.3))*(.001+.023*pool)*(.25+.53*grazing)*uMirror;
-        #include <opaque_fragment>`);
-  };
-  const capture=plazaMirror.onBeforeRender;
-  let captures=0;
-  // At 256 px, silhouettes of distant terrain and small props add little.
-  // Keep the moving actors, skyline windows, lamps and crystal in the probe.
+  const mirrorWeight={value: opts.mobile ? 0 : 1};
   const omit=[],restore=[];
-
-  plazaMirror.onBeforeRender=function(renderer,scene,camera){
-    if(opts.mobile&&captures++%2===1)return;
-    for(const mesh of omit)if(mesh.visible){mesh.visible=false;restore.push(mesh);}
-    plaza.visible=false;
-    try{capture.call(this,renderer,scene,camera);}
-    finally{
-      plaza.visible=true;
-      for(const mesh of restore)mesh.visible=true;
-      restore.length=0;
-    }
-  };
-  const plazaRing=new T.Mesh(track(new T.RingGeometry(12.68,12.75,96)),track(new T.MeshStandardMaterial({
+  if (!opts.mobile) {
+    const probeSize = 512;
+    plazaMirror = new Reflector(plazaGeo, {
+      clipBias: .003, textureWidth: probeSize, textureHeight: probeSize, multisample: 0
+    });
+    plazaMirror.material.colorWrite = plazaMirror.material.depthWrite = false;
+    plazaMirror.rotation.x = -Math.PI / 2; plazaMirror.position.y = .17;
+    plazaMirror.renderOrder = -10; group.add(plazaMirror);
+    plazaMat.onBeforeCompile = shader => {
+      shader.uniforms.uProbe = plazaMirror.material.uniforms.tDiffuse;
+      shader.uniforms.uProject = plazaMirror.material.uniforms.textureMatrix;
+      shader.uniforms.uMirror = mirrorWeight;
+      shader.vertexShader = 'uniform mat4 uProject; varying vec4 vProjected;\n' + shader.vertexShader.replace(
+        '#include <project_vertex>', '#include <project_vertex>\n vProjected = uProject * vec4(position,1.);');
+      shader.fragmentShader = 'uniform sampler2D uProbe; uniform float uMirror; varying vec4 vProjected;\n' + shader.fragmentShader.replace(
+        '#include <opaque_fragment>', `
+          float pool = 1.0-smoothstep(.645,.743,roughnessFactor);
+          vec2 uvMirror=vProjected.xy/vProjected.w;
+          vec2 ripple=texture2D(normalMap,vNormalMapUv).rg-.5;
+          vec3 reflection=texture2D(uProbe,uvMirror+ripple*.035).rgb;
+          float grazing=pow(1.0-max(0.,dot(normal,normalize(vViewPosition))),2.);
+          outgoingLight+=min(reflection,vec3(1.3))*(.001+.023*pool)*(.25+.53*grazing)*uMirror;
+          #include <opaque_fragment>`);
+    };
+    const capture = plazaMirror.onBeforeRender;
+    plazaMirror.onBeforeRender = function (renderer, scene, camera) {
+      for (const mesh of omit) if (mesh.visible) { mesh.visible = false; restore.push(mesh); }
+      plaza.visible = false;
+      try { capture.call(this, renderer, scene, camera); }
+      finally {
+        plaza.visible = true;
+        for (const mesh of restore) mesh.visible = true;
+        restore.length = 0;
+      }
+    };
+  }
+  const plazaRing=new T.Mesh(track(new T.RingGeometry(12.68,12.75,96)),cel(new T.MeshStandardMaterial({
     color:0xab7436,roughness:.39,metalness:.6,emissive:0x59361b
-  })));
+  }), { rim: false, halftone: false }));
   plazaRing.rotation.x=-Math.PI/2;plazaRing.position.y=.18;group.add(plazaRing);
   { // emissive runway lights ringing the plaza (one instanced draw)
     const rl = new T.InstancedMesh(track(new T.SphereGeometry(0.09, 8, 6)),
@@ -577,7 +587,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const atx = asphaltTextures();
   track(atx.map); track(atx.normalMap); track(atx.roughnessMap);
   const road = new T.Mesh(track(new T.RingGeometry(24, 31, 48)),
-    track(new T.MeshStandardMaterial({ map: atx.map, normalMap: atx.normalMap, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: atx.roughnessMap, roughness: 1.0, metalness: 0.08, envMapIntensity: 1.0 })));
+    cel(new T.MeshStandardMaterial({ map: atx.map, normalMap: atx.normalMap, normalScale: new T.Vector2(0.55, 0.55), roughness: 1.0, metalness: 0.08 }), { rim: false }));
   road.rotation.x = -Math.PI / 2; road.position.y = 0.03; road.receiveShadow = true; group.add(road);
   const roadLine = new T.Mesh(track(new T.RingGeometry(27.3, 27.7, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon })));
   roadLine.rotation.x = -Math.PI / 2; roadLine.position.y = 0.05; group.add(roadLine);
@@ -586,7 +596,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const rumbleStrips = [];
   {
     const bumps = new T.InstancedMesh(track(new RoundedBoxGeometry(0.2, 0.09, 6.0, 2, 0.04)),
-      track(new T.MeshStandardMaterial({ color: 0x9a7f26, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.5 })), 32);
+      cel(new T.MeshStandardMaterial({ color: 0x9a7f26, roughness: 0.9, metalness: 0.05 }), { rim: false, halftone: false }), 32);
     const dB = new T.Object3D();
     let bi = 0;
     for (const deg of [45, 135, 225, 315]) {
@@ -654,14 +664,14 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     tg.setAttribute('color', new T.BufferAttribute(cols, 3));
     tg.computeVertexNormals();
     const rockTex = track(rockDetailTexture());
-    const terrain = new T.Mesh(tg, track(new T.MeshStandardMaterial({ map: rockTex, vertexColors: true, roughness: 1, metalness: 0.02, envMapIntensity: 0.35 })));
+    const terrain = new T.Mesh(tg, cel(new T.MeshStandardMaterial({ map: rockTex, vertexColors: true, roughness: 1, metalness: 0.02 }), { rim: false }));
     terrain.material.color.setRGB(1, 0.96 + ((seed * 7) % 5) * 0.012, 0.93 + ((seed * 11) % 5) * 0.014); // per-mission ground mood tint
     terrain.receiveShadow = true;
     group.add(terrain);
     // noise-scattered rocks + alien trees on the hills (instanced = 3 draw calls)
     const dummy = new T.Object3D();
     const rocks = new T.InstancedMesh(track(new T.IcosahedronGeometry(1, 0)),
-      track(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true })), 420);
+      cel(new T.MeshStandardMaterial({ color: 0x777d8c, roughness: 0.95, metalness: 0.05, flatShading: true }), { rimStrength: 0.16 }), 420);
     let placed = 0, guard = 0;
     while (placed < 420 && guard++ < 2600) {
       const a = rng() * Math.PI * 2, r = 68 + Math.pow(rng(), 0.7) * 190;
@@ -677,9 +687,9 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     rocks.count = placed; rocks.receiveShadow = true; group.add(rocks);
     const TREES = 850;
     const trunks = new T.InstancedMesh(track(new T.CylinderGeometry(0.16, 0.32, 2.8, 6)),
-      track(new T.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.95, flatShading: true })), TREES);
+      cel(new T.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.95, flatShading: true }), { rim: false }), TREES);
     const canopies = new T.InstancedMesh(track(new T.IcosahedronGeometry(1.7, 1)),
-      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, metalness: 0.05, flatShading: true })), TREES);
+      cel(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, metalness: 0.05, flatShading: true }), { rimStrength: 0.2 }), TREES);
     const cTmp = new T.Color();
     placed = 0; guard = 0;
     while (placed < TREES && guard++ < 5200) {
@@ -705,7 +715,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     // instanced grass tufts carpeting the slopes outside the fence
     const TUFTS = 1400;
     const tufts = new T.InstancedMesh(track(new T.ConeGeometry(0.09, 0.55, 5)),
-      track(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true })), TUFTS);
+      cel(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), { rim: false, halftone: false }), TUFTS);
     placed = 0; guard = 0;
     while (placed < TUFTS && guard++ < 9000) {
       const a = rng() * Math.PI * 2, r = 59 + Math.pow(rng(), 1.5) * 140;
@@ -742,11 +752,12 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     });
     const cloudTex = track(new T.CanvasTexture(cloudCanvas));
     const cloudTint = new T.Color(pal.horizon).lerp(new T.Color(0xffffff), 0.55);
-    for (let i = 0; i < 44; i++) {
-      const m = new T.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.16 + rng() * 0.22, depthWrite: false, fog: false, color: cloudTint, rotation: (rng() - 0.5) * 0.4 });
+    const cloudCount = opts.mobile ? 10 : 14;
+    for (let i = 0; i < cloudCount; i++) {
+      const m = new T.SpriteMaterial({ map: cloudTex, transparent: true, opacity: 0.2 + rng() * 0.22, depthWrite: false, fog: false, color: cloudTint, rotation: (rng() - 0.5) * 0.4 });
       const sp = new T.Sprite(m);
-      const a = rng() * Math.PI * 2, r = 95 + Math.pow(rng(), 0.8) * 210;
-      const sc = 45 + rng() * 85;
+      const a = (i / cloudCount) * Math.PI * 2 + rng() * 0.4, r = 95 + Math.pow(rng(), 0.8) * 200;
+      const sc = 60 + rng() * 85;
       sp.position.set(Math.cos(a) * r, 45 + rng() * 75, Math.sin(a) * r);
       sp.scale.set(sc, sc * 0.42, 1);
       group.add(sp);
@@ -928,22 +939,19 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     group.add(pts);
   }
 
-  // ---------- buildings ----------
+  // ---------- buildings (instanced for <=100 draw calls) ----------
   const bases = ['#6b4a38', '#3d3468', '#2c5a58'];
   const lits = ['#ffb36b', '#ffb454', '#7df9e0'];
   const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng);
   track(bt.map); track(bt.emis); track(bt.normal); track(bt.rough);
-  const wallMat = track(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), roughnessMap: bt.rough, emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 1.0, metalness: 0.08, envMapIntensity: 0.5 }));
-  const trimMat = track(new T.MeshStandardMaterial({ color: new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: new T.Color(pal.horizon), emissiveIntensity: 0.35, envMapIntensity: 0.9 }));
+  const wallMat = cel(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 1.0, metalness: 0.08 }), { rimStrength: 0.24 });
+  const trimMat = cel(new T.MeshStandardMaterial({ color: new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: new T.Color(pal.horizon), emissiveIntensity: 0.35 }), { rimStrength: 0.3 });
+  const towerSpecs = [];
   function tower(x, z, w, d, h, collide = true) {
-    const m = new T.Mesh(track(new T.BoxGeometry(w, h, d)), wallMat);
-    m.position.set(x, h / 2, z); m.castShadow = true; m.receiveShadow = true; m.rotation.y = rng() * 0.6;
-    group.add(m);
-    const cap = new T.Mesh(track(new T.BoxGeometry(w * 1.08, 0.5, d * 1.08)), trimMat);
-    cap.position.set(x, h + 0.25, z); cap.rotation.y = m.rotation.y; group.add(cap);
+    const ry = rng() * 0.6;
+    towerSpecs.push({ x, z, w, d, h, ry });
     addBlob(x, z, Math.max(w, d) * 1.7, 0.34);
     if (collide) circles.push({ x, z, r: Math.max(w, d) * 0.62, topY: h + 1 });
-    return m;
   }
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2 + rng() * 0.3;
@@ -953,11 +961,32 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   }
   for (const [x, z] of [[-42, -18], [44, -26], [-38, 34], [40, 30], [-19, -50], [-14, 48]])
     tower(x, z, randRange(rng, 7, 10), randRange(rng, 7, 10), randRange(rng, 12, 20));
+  if (towerSpecs.length) {
+    const tBodies = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), wallMat, towerSpecs.length);
+    const tCaps = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), trimMat, towerSpecs.length);
+    const td = new T.Object3D();
+    towerSpecs.forEach((sp, i) => {
+      td.position.set(sp.x, sp.h / 2, sp.z);
+      td.rotation.set(0, sp.ry, 0);
+      td.scale.set(sp.w, sp.h, sp.d);
+      td.updateMatrix();
+      tBodies.setMatrixAt(i, td.matrix);
+      td.position.set(sp.x, sp.h + 0.25, sp.z);
+      td.scale.set(sp.w * 1.08, 0.5, sp.d * 1.08);
+      td.updateMatrix();
+      tCaps.setMatrixAt(i, td.matrix);
+    });
+    tBodies.castShadow = tBodies.receiveShadow = true;
+    tBodies.instanceMatrix.needsUpdate = true;
+    tCaps.instanceMatrix.needsUpdate = true;
+    group.add(tBodies, tCaps);
+  }
   if (T2.SkyTower) { // Blender v2 sky towers on the horizon
     for (const [x, z, s2, ry] of [[-120, -70, 2.4, .5], [125, -40, 2.8, -.3], [60, -130, 2.2, 1.2]]) {
       const t = T2.SkyTower.clone(true);
       t.position.set(x, 0, z); t.scale.setScalar(s2); t.rotation.y = ry;
       t.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+      celTree(t, { halftone: false, rimStrength: 0.2 });
       group.add(t);
     }
   }
@@ -967,13 +996,14 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       const d = T2[key].clone(true);
       d.position.set(x, 0, z); d.scale.setScalar(s2); d.rotation.y = ry;
       d.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+      celTree(d, { halftone: false, rimStrength: 0.18 });
       group.add(d);
     }
   }
 
   // Carved railings and amber lamp housings frame the opening approach.
   if(districtIdx%3===1){
-    const ashlar=track(new T.MeshStandardMaterial({color:0x635c79,roughness:.61,metalness:.12}));
+    const ashlar=cel(new T.MeshStandardMaterial({color:0x635c79,roughness:.61,metalness:.12}), { rimStrength: 0.24 });
     const frames=[],columns=[],lamps=[];
     for(const sign of [-1,1]){
       const x=sign*8.65;
@@ -987,7 +1017,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
           lamps.push([x,1.73,at,.24,.43,.24]);
           circles.push({x,z:at,r:.42,topY:2.04});
         }
-        const base=addBlob(x,z,2,.67,.198);base.scale.y=3.95;
+        staticBlobs.push({ x, y: 0.198, z, sx: 2, sy: 7.9 });
       }
     }
     function batch(data,shape,mat){
@@ -1000,27 +1030,25 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
     batch(frames,new RoundedBoxGeometry(1,1,1,1,.07),ashlar);
     batch(columns,new T.LatheGeometry([[1,-.5],[1,-.42],[.56,-.34],[.88,-.13],[.89,-.06],[.46,.23],[.52,.35],[.96,.42],[1,.5]].map(v=>new T.Vector2(...v)),10),ashlar);
-    batch(lamps,new T.CylinderGeometry(.68,.49,1,8),track(new T.MeshStandardMaterial({color:0xff912a,emissive:0xff982c,emissiveIntensity:2.25})));
+    batch(lamps,new T.CylinderGeometry(.68,.49,1,8),cel(new T.MeshStandardMaterial({color:0xff912a,emissive:0xff982c,emissiveIntensity:2.25}), { rim: false, halftone: false }));
   }
-  // ---------- cover blocks & terraces ----------
+  // ---------- cover blocks & terraces (instanced) ----------
   const panelTex = track(regionTex(trimBase, 0.5, 0.5, 2, 2));
   const stoneTex = track(regionTex(trimBase, 0, 0.5, 3, 3));
-  const coverMat = track(new T.MeshStandardMaterial({ map: panelTex, roughness: 0.6, metalness: 0.45, envMapIntensity: 0.6 }));
-  const platMat = track(new T.MeshStandardMaterial({ map: stoneTex, roughness: 0.9, metalness: 0.05, envMapIntensity: 0.4 }));
+  const coverMat = cel(new T.MeshStandardMaterial({ map: panelTex, roughness: 0.6, metalness: 0.45 }), { rimStrength: 0.25 });
+  const platMat = cel(new T.MeshStandardMaterial({ map: stoneTex, roughness: 0.9, metalness: 0.05 }), { rimStrength: 0.2 });
+  const coverSpecs = [], platSpecs = [], trimSpecs = [];
   function block(x, z, w, d, h, mat, platformTop = null) {
-    const m = new T.Mesh(track(new RoundedBoxGeometry(w, h, d, 2, Math.min(0.07, Math.min(w, h, d) * 0.18))), mat);
-    m.position.set(x, h / 2, z); m.castShadow = true; m.receiveShadow = true; group.add(m);
+    (mat === wallMat ? towerSpecs : mat === platMat ? platSpecs : coverSpecs).push({ x, z, w, d, h, ry: 0 });
     addBlob(x, z, Math.max(w, d) * 1.35, 0.3);
     boxes.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, top: h, h });
     if (platformTop !== null) platforms.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, top: platformTop });
-    return m;
   }
   for (const [x, z, w, d] of [[-16, -8, 7, 1.4], [16, 8, 7, 1.4], [-8, 16, 1.4, 7], [8, -16, 1.4, 7], [-24, 22, 6, 1.4], [24, -22, 6, 1.4]])
     block(x, z, w, d, 1.25, coverMat, 1.25);
   function terrace(cx, cz) {
     for (const [w, d, h] of [[11, 11, 0.55], [8.5, 8.5, 1.15], [6, 6, 1.8]]) block(cx, cz, w, d, h, platMat, h);
-    const trim = new T.Mesh(track(new T.BoxGeometry(6.3, 0.18, 6.3)), trimMat);
-    trim.position.set(cx, 1.9, cz); group.add(trim);
+    trimSpecs.push({ x: cx, y: 1.9, z: cz, w: 6.3, h: 0.18, d: 6.3 });
   }
   terrace(30, 28); terrace(-30, -28); terrace(-32, 26);
   { // per-mission seeded layout: every mission plays a different arena
@@ -1049,20 +1077,26 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
   }
 
-  // ---------- lamps + volumetric cones + lantern strings ----------
+  // ---------- lamps + volumetric cones (instanced) + lantern strings ----------
   const lampColor=districtIdx%3===1?0xff9e40:pal.horizon;
-  const lampGlowMat = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: lampColor, emissiveIntensity: 2.6, envMapIntensity: 0.4 }));
-  const poleMat = track(new T.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.45, metalness: 0.65, envMapIntensity: 0.7 }));
+  const lampGlowMat = cel(new T.MeshStandardMaterial({ color: 0x221102, emissive: lampColor, emissiveIntensity: 2.6 }), { rim: false, halftone: false });
+  const poleMat = cel(new T.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.45, metalness: 0.65 }), { rimStrength: 0.2 });
   const coneAlpha = track(alphaGradientTexture());
+  const coneSpecs = [];
   function lightCone(x, y, z, rBottom, height, color, opacity) {
+    // Same additive cone material batched when color === lampColor && opacity ~ 0.14
+    if (color === lampColor && Math.abs(opacity - 0.14) < 0.02) {
+      coneSpecs.push({ x, y: y - height / 2, z, rBottom, height });
+      return null;
+    }
     const mat = track(new T.MeshBasicMaterial({ color, transparent: true, opacity, alphaMap: coneAlpha, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
-    const cone = new T.Mesh(track(new T.CylinderGeometry(0.18, rBottom, height, 16, 1, true)), mat);
+    const cone = new T.Mesh(track(new T.CylinderGeometry(0.18, rBottom, height, 14, 1, true)), mat);
     cone.position.set(x, y - height / 2, z);
     cone.renderOrder = 3;
     group.add(cone);
     return cone;
   }
-  const lampPts = [];
+  const lampPts = [], procPoles = [], procBulbs = [];
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + 0.31;
     const x = Math.cos(a) * 20, z = Math.sin(a) * 20;
@@ -1074,18 +1108,32 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       p.traverse(o=>{
         if(!o.isMesh)return;
         if(o.material.name==='Lantern Warm')o.material=lampGlowMat;
-        else o.castShadow=true;
+        else { o.castShadow=true; o.material = toCelMaterial(o.material, { rimColor: pal.horizon, rimStrength: 0.24 }); }
       });
       group.add(p);
       bulbY=2.8;
     } else {
-      const pole = new T.Mesh(track(new T.CylinderGeometry(0.07, 0.1, 3.6, 6)), poleMat);
-      pole.position.set(x, 1.8, z); pole.castShadow = true; group.add(pole);
-      const bulb = new T.Mesh(track(new T.SphereGeometry(0.17, 8, 6)), lampGlowMat);
-      bulb.position.set(x, 3.7, z); group.add(bulb);
+      procPoles.push([x, 1.8, z]);
+      procBulbs.push([x, 3.7, z]);
     }
     lightCone(x, bulbY, z, 1.7, 3.4, lampColor, 0.14);
     addBlob(x, z, 2.2, 0.3);
+  }
+  if (procPoles.length) {
+    const pInst = new T.InstancedMesh(track(new T.CylinderGeometry(0.07, 0.1, 3.6, 6)), poleMat, procPoles.length);
+    const bInst = new T.InstancedMesh(track(new T.SphereGeometry(0.17, 8, 6)), lampGlowMat, procBulbs.length);
+    const ld = new T.Object3D();
+    procPoles.forEach(([x, y, z], i) => { ld.position.set(x, y, z); ld.updateMatrix(); pInst.setMatrixAt(i, ld.matrix); });
+    procBulbs.forEach(([x, y, z], i) => { ld.position.set(x, y, z); ld.updateMatrix(); bInst.setMatrixAt(i, ld.matrix); });
+    pInst.castShadow = true; pInst.instanceMatrix.needsUpdate = true; bInst.instanceMatrix.needsUpdate = true;
+    group.add(pInst, bInst);
+  }
+  if (coneSpecs.length) {
+    const cMat = track(new T.MeshBasicMaterial({ color: lampColor, transparent: true, opacity: 0.14, alphaMap: coneAlpha, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+    const cInst = new T.InstancedMesh(track(new T.CylinderGeometry(0.18, 1, 1, 14, 1, true)), cMat, coneSpecs.length);
+    const cd = new T.Object3D();
+    coneSpecs.forEach((c, i) => { cd.position.set(c.x, c.y, c.z); cd.scale.set(c.rBottom, c.height, c.rBottom); cd.updateMatrix(); cInst.setMatrixAt(i, cd.matrix); });
+    cInst.renderOrder = 3; cInst.instanceMatrix.needsUpdate = true; group.add(cInst);
   }
   { // lantern strings between lamps (instanced bulbs + chain lines)
     const segN = 9, total = lampPts.length * segN;
@@ -1124,9 +1172,10 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       addBlob(wx, wz, 3.2, 0.35);
     }
   }
+  const gateWoodMat = cel(new T.MeshStandardMaterial({ color: 0x16264f, roughness: 0.42, metalness: 0.35 }), { rimStrength: 0.28 });
   function proceduralGate() {
     const g = new T.Group();
-    const wood = track(new T.MeshStandardMaterial({ color: 0x16264f, roughness: 0.42, metalness: 0.35, envMapIntensity: 0.8 }));
+    const wood = gateWoodMat;
     const goldM = trimMat;
     for (const sd of [-1, 1]) {
       const pil = new T.Mesh(track(new T.CylinderGeometry(0.5, 0.72, 7.4, 8)), wood);
@@ -1157,7 +1206,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   function addGate(x, z, ry, scale = 1.3) {
     let g;
     const useTpl = !!T2.OrbitalGate;
-    if (useTpl) { g = T2.OrbitalGate.clone(true); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+    if (useTpl) { g = T2.OrbitalGate.clone(true); g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); celTree(g, { rimStrength: 0.25 }); }
     else g = proceduralGate();
     g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(scale);
     group.add(g);
@@ -1170,30 +1219,36 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   addGate(-21, 0, Math.PI / 2);
   addGate(0, 21, 0);
 
-  // ---------- blossom / crystal trees ----------
-  const trunkMat = track(new T.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.95, flatShading: true }));
-  const canopyMats = pal.canopy.map((c) => track(new T.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true, emissive: c, emissiveIntensity: districtIdx % 3 === 2 ? 0.35 : 0.06 })));
-  function proceduralTree(scale) {
-    const g = new T.Group();
-    const trunk = new T.Mesh(track(new T.CylinderGeometry(0.24, 0.44, 2.6, 7)), trunkMat);
-    trunk.position.y = 1.3; trunk.rotation.z = 0.08; trunk.castShadow = true; g.add(trunk);
-    const branch = new T.Mesh(track(new T.CylinderGeometry(0.1, 0.2, 1.6, 6)), trunkMat);
-    branch.position.set(0.5, 2.7, 0.2); branch.rotation.set(0.4, 0, -0.6); g.add(branch);
-    const branch2 = branch.clone(); branch2.position.set(-0.45, 2.6, -0.15); branch2.rotation.set(-0.3, 0, 0.65); g.add(branch2);
+  // ---------- blossom / crystal trees (instanced trunks + canopies) ----------
+  const trunkMat = cel(new T.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.95, flatShading: true }), { rim: false });
+  const canopyInstMat = cel(new T.MeshStandardMaterial({
+    color: 0xffffff, roughness: 0.85, flatShading: true,
+    emissive: districtIdx % 3 === 2 ? 0x179980 : 0x000000, emissiveIntensity: districtIdx % 3 === 2 ? 0.32 : 0.0
+  }), { rimStrength: 0.22 });
+  const arenaTrunks = [], arenaCanopies = [];
+  const treeTmp = new T.Object3D();
+  function queueProceduralTree(tx, tz, ry, scale) {
+    const pushPart = (arr, lx, ly, lz, rx, ryL, rz, sx, sy, sz, colHex = 0xffffff) => {
+      treeTmp.position.set(lx * scale, ly * scale, lz * scale);
+      treeTmp.position.applyAxisAngle(new T.Vector3(0, 1, 0), ry);
+      treeTmp.position.x += tx; treeTmp.position.z += tz;
+      treeTmp.rotation.set(rx, ry + ryL, rz);
+      treeTmp.scale.set(sx * scale, sy * scale, sz * scale);
+      treeTmp.updateMatrix();
+      arr.push({ mat: treeTmp.matrix.clone(), col: colHex });
+    };
+    pushPart(arenaTrunks, 0, 1.3, 0, 0, 0, 0.08, 1, 1, 1);
+    pushPart(arenaTrunks, 0.5, 2.7, 0.2, 0.4, 0, -0.6, 0.45, 0.62, 0.45);
+    pushPart(arenaTrunks, -0.45, 2.6, -0.15, -0.3, 0, 0.65, 0.45, 0.62, 0.45);
     const blobs = [[0, 3.9, 0, 1.8], [1.25, 3.3, 0.6, 1.25], [-1.2, 3.4, -0.5, 1.3], [0.6, 3.1, -1.0, 1.05], [-0.7, 3.2, 0.9, 1.1], [0, 4.6, 0, 1.2]];
-    for (const [x, y, z, r] of blobs) {
-      let m;
+    for (const [bx, by, bz, r] of blobs) {
+      const colHex = pal.canopy[(rng() * pal.canopy.length) | 0];
       if (districtIdx % 3 === 2) {
-        m = new T.Mesh(track(new T.ConeGeometry(r * 0.55, r * 1.7, 5)), canopyMats[(rng() * canopyMats.length) | 0]);
-        m.position.set(x, y + 0.4, z); m.rotation.set(randRange(rng, -0.2, 0.2), rng() * 3, randRange(rng, -0.2, 0.2));
+        pushPart(arenaCanopies, bx, by + 0.4, bz, randRange(rng, -0.2, 0.2), rng() * 3, randRange(rng, -0.2, 0.2), r * 0.55, r * 1.7, r * 0.55, colHex);
       } else {
-        m = new T.Mesh(track(new T.IcosahedronGeometry(r, 1)), canopyMats[(rng() * canopyMats.length) | 0]);
-        m.position.set(x, y, z); m.scale.y = 0.78;
+        pushPart(arenaCanopies, bx, by, bz, 0, 0, 0, r, r * 0.78, r, colHex);
       }
-      m.castShadow = true; g.add(m);
     }
-    g.scale.setScalar(scale);
-    return g;
   }
   // Dress the imported crowns in two tones of folded leaves. Sample the
   // actual Blender surfaces, with a separate seed to preserve encounter layout.
@@ -1205,9 +1260,9 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     tree.traverse(o=>{
       if(!o.isMesh||!/^Blossom (Deep|Soft)$/.test(o.material.name))return;
       const deep=o.material.name.endsWith('Deep');
-      if(!shades.has(o.material))shades.set(o.material,track(new T.MeshStandardMaterial({
-        color:deep?0x392a5e:0x5f3975,roughness:.88,envMapIntensity:.19
-      })));
+      if(!shades.has(o.material))shades.set(o.material,cel(new T.MeshStandardMaterial({
+        color:deep?0x392a5e:0x5f3975,roughness:.88
+      }), { rimStrength: 0.22 }));
       o.material=shades.get(o.material);
       const surface=new MeshSurfaceSampler(o).setRandomGenerator(foliage).build();
       const normal=new T.Vector3(),dummy=new T.Object3D();
@@ -1226,15 +1281,18 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     });
   }
   function addTree(x, z, scale = 1.2) {
-    let t;
+    const ry = rng() * Math.PI * 2;
     if (T2.BlossomTree && districtIdx % 3 !== 2) {
-      t = T2.BlossomTree.clone(true);
+      const t = T2.BlossomTree.clone(true);
       t.traverse((o) => { if (o.isMesh) o.castShadow = true; });
       t.scale.setScalar(scale * 1.25);
-    } else t = proceduralTree(scale);
-    t.position.set(x, 0, z); t.rotation.y = rng() * Math.PI * 2;
-    if(districtIdx%3===1) dressCrown(t);
-    group.add(t);
+      t.position.set(x, 0, z); t.rotation.y = ry;
+      if (districtIdx % 3 === 1) dressCrown(t);
+      celTree(t, { rimStrength: 0.2 });
+      group.add(t);
+    } else {
+      queueProceduralTree(x, z, ry, scale);
+    }
     circles.push({ x, z, r: 0.55 * scale, topY: 9 });
     addBlob(x, z, 4.6 * scale, 0.3);
   }
@@ -1244,6 +1302,24 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     addTree(Math.cos(a) * r, Math.sin(a) * r, randRange(rng, 1.0, 1.45));
   }
   addTree(-15.5, -15, 1.1); addTree(15.5, -15, 1.25);
+  if (arenaTrunks.length) {
+    const trInst = new T.InstancedMesh(track(new T.CylinderGeometry(0.24, 0.44, 2.6, 7)), trunkMat, arenaTrunks.length);
+    arenaTrunks.forEach((p, i) => trInst.setMatrixAt(i, p.mat));
+    trInst.castShadow = true; trInst.instanceMatrix.needsUpdate = true;
+    group.add(trInst);
+  }
+  if (arenaCanopies.length) {
+    const canGeo = districtIdx % 3 === 2 ? track(new T.ConeGeometry(1, 1, 5)) : track(new T.IcosahedronGeometry(1, 1));
+    const canInst = new T.InstancedMesh(canGeo, canopyInstMat, arenaCanopies.length);
+    const ct = new T.Color();
+    arenaCanopies.forEach((p, i) => {
+      canInst.setMatrixAt(i, p.mat);
+      canInst.setColorAt(i, ct.setHex(p.col));
+    });
+    canInst.castShadow = true; canInst.instanceMatrix.needsUpdate = true;
+    if (canInst.instanceColor) canInst.instanceColor.needsUpdate = true;
+    group.add(canInst);
+  }
   if(leaves.length){
     const geo=track(new T.BufferGeometry()),verts=[];
     for(let i=0;i<4;i++){
@@ -1254,46 +1330,133 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
     geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));
     geo.computeVertexNormals();
-    const petals=track(new T.InstancedMesh(geo,track(new T.MeshStandardMaterial({
-      roughness:.89,side:T.DoubleSide,envMapIntensity:.3
-    })),leaves.length));
+    const petals=track(new T.InstancedMesh(geo,cel(new T.MeshStandardMaterial({
+      roughness:.89,side:T.DoubleSide
+    }), { rim: false, halftone: false }),leaves.length));
     leaves.forEach(([matrix,tint],i)=>{petals.setMatrixAt(i,matrix);petals.setColorAt(i,tint);});
     group.add(petals);
     leaves.length=0;
   }
 
-  // ---------- crystal / pillar flavor (compact versions) ----------
+  // ---------- distinct district architectural kits (Sunstone 0, Nocturne 1, Lumen Sky 2) ----------
+  const kd = new T.Object3D();
   if (districtIdx % 3 === 2) {
-    const crysMat = track(new T.MeshStandardMaterial({ color: 0x1de9b6, emissive: 0x17c39a, emissiveIntensity: 1.1, roughness: 0.25, metalness: 0.1, flatShading: true, transparent: true, opacity: 0.92, envMapIntensity: 1.2 }));
+    // LUMEN SKY: elevated sky-bridge walkways, floating crane gantries, glass observatory arches, hovering relay beacons
+    const crysMat = cel(new T.MeshStandardMaterial({ color: 0x1de9b6, emissive: 0x17c39a, emissiveIntensity: 1.05, roughness: 0.25, metalness: 0.1, flatShading: true, transparent: true, opacity: 0.92 }), { rimColor: 0xa0fff0, rimStrength: 0.45 });
+    const crystalSpecs = [];
     for (let i = 0; i < 12; i++) {
       const a = rng() * Math.PI * 2, r = randRange(rng, 37, 54);
       const x = Math.cos(a) * r, z = Math.sin(a) * r, h = randRange(rng, 1.6, 4.2);
-      const c = new T.Mesh(track(new T.ConeGeometry(randRange(rng, 0.3, 0.6), h, 5)), crysMat);
-      c.position.set(x, h / 2, z); c.rotation.set(randRange(rng, -0.25, 0.25), rng() * 3, randRange(rng, -0.25, 0.25));
-      c.castShadow = true; group.add(c);
+      crystalSpecs.push({ x, y: h / 2, z, rx: randRange(rng, -0.25, 0.25), ry: rng() * 3, rz: randRange(rng, -0.25, 0.25), rad: randRange(rng, 0.3, 0.6), h });
       circles.push({ x, z, r: 0.7, topY: h });
       addBlob(x, z, 1.8, 0.3);
     }
-    pulsers.push({ mat: crysMat, base: 1.1, amp: 0.35, speed: 1.7 });
-    { // floating crystal islets: a slow-turning ring above the fence line
-      const islets = new T.Group();
-      const isoGeo = track(new T.OctahedronGeometry(1));
+    const crysInst = new T.InstancedMesh(track(new T.ConeGeometry(1, 1, 5)), crysMat, crystalSpecs.length);
+    crystalSpecs.forEach((c, i) => {
+      kd.position.set(c.x, c.y, c.z); kd.rotation.set(c.rx, c.ry, c.rz); kd.scale.set(c.rad, c.h, c.rad); kd.updateMatrix();
+      crysInst.setMatrixAt(i, kd.matrix);
+    });
+    crysInst.castShadow = true; crysInst.instanceMatrix.needsUpdate = true; group.add(crysInst);
+    pulsers.push({ mat: crysMat, base: 1.05, amp: 0.32, speed: 1.7 });
+
+    // Elevated sky-bridge walkways (3 suspended spans with playable deck platforms)
+    const bridgeDeckMat = cel(new T.MeshStandardMaterial({ color: 0x26484d, roughness: 0.45, metalness: 0.5 }), { rimColor: 0x7dffd8, rimStrength: 0.34 });
+    const bridgeTrimMat = cel(new T.MeshStandardMaterial({ color: 0x10282c, emissive: 0x2fe0c0, emissiveIntensity: 1.6 }), { rim: false, halftone: false });
+    const bridgeSpecs = [
+      { x: 0, y: 4.8, z: -26, w: 22, d: 3.4, ry: 0 },
+      { x: -31, y: 3.6, z: 0, w: 3.4, d: 22, ry: 0 },
+      { x: 31, y: 3.6, z: 0, w: 3.4, d: 22, ry: 0 },
+    ];
+    const bDecks = new T.InstancedMesh(track(new RoundedBoxGeometry(1, 0.45, 1, 1, 0.05)), bridgeDeckMat, bridgeSpecs.length);
+    const bRails = new T.InstancedMesh(track(new T.BoxGeometry(1, 0.16, 0.14)), bridgeTrimMat, bridgeSpecs.length * 2);
+    const bStruts = new T.InstancedMesh(track(new T.CylinderGeometry(0.24, 0.36, 1, 6)), bridgeDeckMat, bridgeSpecs.length * 2);
+    bridgeSpecs.forEach((b, i) => {
+      kd.position.set(b.x, b.y, b.z); kd.rotation.set(0, b.ry, 0); kd.scale.set(b.w, 1, b.d); kd.updateMatrix();
+      bDecks.setMatrixAt(i, kd.matrix);
+      platforms.push({ minX: b.x - b.w / 2, maxX: b.x + b.w / 2, minZ: b.z - b.d / 2, maxZ: b.z + b.d / 2, top: b.y + 0.225 });
+      const horiz = b.w > b.d;
+      for (let s = 0; s < 2; s++) {
+        const sd = s ? 1 : -1;
+        kd.position.set(b.x + (horiz ? 0 : sd * (b.w * 0.46)), b.y + 0.42, b.z + (horiz ? sd * (b.d * 0.46) : 0));
+        kd.rotation.set(0, horiz ? 0 : Math.PI / 2, 0);
+        kd.scale.set(horiz ? b.w : b.d, 1, 1);
+        kd.updateMatrix();
+        bRails.setMatrixAt(i * 2 + s, kd.matrix);
+        const px = b.x + (horiz ? sd * (b.w * 0.44) : 0);
+        const pz = b.z + (horiz ? 0 : sd * (b.d * 0.44));
+        kd.position.set(px, b.y / 2, pz); kd.rotation.set(0, 0, 0); kd.scale.set(1, b.y, 1); kd.updateMatrix();
+        bStruts.setMatrixAt(i * 2 + s, kd.matrix);
+        circles.push({ x: px, z: pz, r: 0.55, topY: b.y });
+      }
+    });
+    bDecks.castShadow = bDecks.receiveShadow = true;
+    bDecks.instanceMatrix.needsUpdate = bRails.instanceMatrix.needsUpdate = bStruts.instanceMatrix.needsUpdate = true;
+    group.add(bDecks, bRails, bStruts);
+
+    // Floating crane gantries (3 cantilevered booms hovering at the rim)
+    const craneBooms = new T.InstancedMesh(track(new T.BoxGeometry(16, 0.9, 1.3)), bridgeDeckMat, 3);
+    const craneMasts = new T.InstancedMesh(track(new T.CylinderGeometry(0.45, 0.75, 16, 6)), bridgeDeckMat, 3);
+    const craneBeacons = new T.InstancedMesh(track(new T.OctahedronGeometry(0.95)), bridgeTrimMat, 3);
+    for (let i = 0; i < 3; i++) {
+      const a = 0.65 + i * 2.1, r = 53;
+      const cx = Math.cos(a) * r, cz = Math.sin(a) * r, ry = -a + Math.PI / 2;
+      kd.position.set(cx, 12, cz); kd.rotation.set(0, ry, 0); kd.scale.set(1, 1, 1); kd.updateMatrix();
+      craneMasts.setMatrixAt(i, kd.matrix);
+      kd.position.set(cx - Math.cos(a) * 5.5, 19.5, cz - Math.sin(a) * 5.5); kd.rotation.set(0, -a, 0.08); kd.updateMatrix();
+      craneBooms.setMatrixAt(i, kd.matrix);
+      kd.position.set(cx - Math.cos(a) * 11.5, 15.2, cz - Math.sin(a) * 11.5); kd.rotation.set(0, a, 0); kd.updateMatrix();
+      craneBeacons.setMatrixAt(i, kd.matrix);
+    }
+    craneMasts.instanceMatrix.needsUpdate = craneBooms.instanceMatrix.needsUpdate = craneBeacons.instanceMatrix.needsUpdate = true;
+    group.add(craneMasts, craneBooms, craneBeacons);
+
+    // Glass observatory arches (4 translucent cyan-teal arches framing the sky vista)
+    const glassArchMat = track(new T.MeshPhysicalMaterial({ color: 0x7df9e8, emissive: 0x179980, emissiveIntensity: 0.45, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.42, side: T.DoubleSide }));
+    const obsArches = new T.InstancedMesh(track(new T.TorusGeometry(11, 0.42, 6, 28, Math.PI)), glassArchMat, 4);
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      kd.position.set(Math.cos(a) * 38, 1.2, Math.sin(a) * 38);
+      kd.rotation.set(0, -a + Math.PI / 2, 0);
+      kd.scale.set(1, 1.25, 1);
+      kd.updateMatrix();
+      obsArches.setMatrixAt(i, kd.matrix);
+    }
+    obsArches.instanceMatrix.needsUpdate = true;
+    group.add(obsArches);
+
+    // Hovering relay beacons (6 crystal cores + spinning halo rings in animRings)
+    const beaconCoreGeo = track(new T.OctahedronGeometry(0.62));
+    const beaconRingGeo = track(new T.TorusGeometry(1.1, 0.08, 6, 20));
+    const beaconCores = new T.InstancedMesh(beaconCoreGeo, bridgeTrimMat, 6);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.25, r = 34;
+      const bx = Math.cos(a) * r, bz = Math.sin(a) * r, by = 6.2 + (i % 2) * 1.6;
+      kd.position.set(bx, by, bz); kd.rotation.set(0, a, 0); kd.scale.set(1, 1.4, 1); kd.updateMatrix();
+      beaconCores.setMatrixAt(i, kd.matrix);
+      const hr = new T.Mesh(beaconRingGeo, bridgeTrimMat);
+      hr.position.set(bx, by, bz); hr.rotation.set(0.6, a, 0.3);
+      group.add(hr);
+      rotators.push({ obj: hr, axis: 'y', speed: 0.9 + (i % 3) * 0.35 });
+      animRings.push(hr);
+    }
+    beaconCores.instanceMatrix.needsUpdate = true;
+    group.add(beaconCores);
+
+    { // floating crystal islets (batched into 2 instanced draw calls)
+      const isoInst = new T.InstancedMesh(track(new T.OctahedronGeometry(1)), crysMat, 16);
       const fallMat = track(new T.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.16, alphaMap: coneAlpha, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+      const fallInst = new T.InstancedMesh(track(new T.PlaneGeometry(1, 16)), fallMat, 16);
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * Math.PI * 2 + rng() * 0.3, r = randRange(rng, 62, 95);
-        const m = new T.Mesh(isoGeo, crysMat);
         const sc = randRange(rng, 1.6, 4.2);
-        m.position.set(Math.cos(a) * r, randRange(rng, 13, 27), Math.sin(a) * r);
-        m.scale.set(sc * 0.8, sc * 1.7, sc * 0.8);
-        m.rotation.set(rng() * 0.4, rng() * 3, rng() * 0.4);
-        islets.add(m);
-        const fall = new T.Mesh(track(new T.PlaneGeometry(sc * 1.1, 16)), fallMat);
-        fall.position.set(m.position.x, m.position.y - 9.5, m.position.z);
-        fall.rotation.y = -a + Math.PI / 2;
-        islets.add(fall);
+        const mx = Math.cos(a) * r, my = randRange(rng, 13, 27), mz = Math.sin(a) * r;
+        kd.position.set(mx, my, mz); kd.rotation.set(rng() * 0.4, rng() * 3, rng() * 0.4); kd.scale.set(sc * 0.8, sc * 1.7, sc * 0.8); kd.updateMatrix();
+        isoInst.setMatrixAt(i, kd.matrix);
+        kd.position.set(mx, my - 9.5, mz); kd.rotation.set(0, -a + Math.PI / 2, 0); kd.scale.set(sc * 1.1, 1, 1); kd.updateMatrix();
+        fallInst.setMatrixAt(i, kd.matrix);
       }
-      group.add(islets);
-      rotators.push({ obj: islets, axis: 'y', speed: 0.012 });
+      isoInst.instanceMatrix.needsUpdate = fallInst.instanceMatrix.needsUpdate = true;
+      group.add(isoInst, fallInst);
     }
     { // the ringed giant hanging over Lumen's north-east horizon
       const ptexC = makeCanvas(256, 128, (ctx, w, h) => {
@@ -1318,73 +1481,127 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       group.add(pg);
     }
   } else if (districtIdx % 3 === 1) {
-    // Nocturne archive slabs: tall dark vaults with lit windows ring the deck
+    // NOCTURNE: vertical tiered archive spires, sunken neon cistern pools, rotating holographic data rings
+    const spireLower = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), wallMat, 8);
+    const spireMid = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), wallMat, 8);
+    const spireTip = new T.InstancedMesh(track(new T.ConeGeometry(0.45, 2.4, 4)), trimMat, 8);
+    const holoMat = track(new T.MeshBasicMaterial({ color: 0x9b72ff, transparent: true, opacity: 0.72, side: T.DoubleSide }));
+    const holoGeo = track(new T.TorusGeometry(1.7, 0.08, 6, 28));
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + 0.85;
       const x = Math.cos(a) * 45, z = Math.sin(a) * 45;
-      block(x, z, randRange(rng, 2.2, 3.2), randRange(rng, 2.2, 3.2), randRange(rng, 4.5, 7.5), wallMat, null);
+      const w = randRange(rng, 2.4, 3.3), h = randRange(rng, 5.2, 8.2);
+      kd.position.set(x, h * 0.32, z); kd.rotation.set(0, -a, 0); kd.scale.set(w, h * 0.64, w); kd.updateMatrix();
+      spireLower.setMatrixAt(i, kd.matrix);
+      kd.position.set(x, h * 0.78, z); kd.rotation.set(0, -a + Math.PI / 4, 0); kd.scale.set(w * 0.68, h * 0.44, w * 0.68); kd.updateMatrix();
+      spireMid.setMatrixAt(i, kd.matrix);
+      kd.position.set(x, h * 1.0 + 1.2, z); kd.rotation.set(0, -a, 0); kd.scale.set(w * 0.5, 1, w * 0.5); kd.updateMatrix();
+      spireTip.setMatrixAt(i, kd.matrix);
+      boxes.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - w / 2, maxZ: z + w / 2, top: h, h });
+      addBlob(x, z, w * 1.4, 0.3);
+      if (i % 2 === 0) {
+        for (let r = 0; r < 2; r++) {
+          const hr = new T.Mesh(holoGeo, holoMat);
+          hr.position.set(x, h + 1.8, z);
+          hr.rotation.set(r ? 1.1 : -0.7, a, r ? 0.5 : -0.4);
+          hr.scale.setScalar(1 + r * 0.32);
+          group.add(hr);
+          rotators.push({ obj: hr, axis: r ? 'y' : 'z', speed: r ? 0.75 : -0.55 });
+          animRings.push(hr);
+        }
+      }
     }
-    { // ruined aqueduct on the north ridge + a hauler down in the shallows
-      const ruinMat = track(new T.MeshStandardMaterial({ color: 0x4a4f58, roughness: 1, flatShading: true }));
+    spireLower.castShadow = spireLower.receiveShadow = spireMid.castShadow = true;
+    spireLower.instanceMatrix.needsUpdate = spireMid.instanceMatrix.needsUpdate = spireTip.instanceMatrix.needsUpdate = true;
+    group.add(spireLower, spireMid, spireTip);
+
+    // Sunken neon cistern pools (4 recessed basins with stepped curbs & glowing pools)
+    const cisternSpots = [[-16, -16], [16, 16], [-18, 16], [18, -16]];
+    const curbMat = cel(new T.MeshStandardMaterial({ color: 0x2a2644, roughness: 0.7, metalness: 0.3 }), { rimColor: 0x9b72ff, rimStrength: 0.3 });
+    const poolMat = track(new T.MeshBasicMaterial({ color: 0x38d8ff, transparent: true, opacity: 0.78 }));
+    const curbInst = new T.InstancedMesh(track(new T.TorusGeometry(2.6, 0.28, 6, 8)), curbMat, cisternSpots.length);
+    const poolInst = new T.InstancedMesh(track(new T.CircleGeometry(2.4, 16)), poolMat, cisternSpots.length);
+    cisternSpots.forEach(([cx, cz], i) => {
+      kd.position.set(cx, 0.14, cz); kd.rotation.set(Math.PI / 2, 0, Math.PI / 8); kd.scale.set(1, 1, 1); kd.updateMatrix();
+      curbInst.setMatrixAt(i, kd.matrix);
+      kd.position.set(cx, 0.05, cz); kd.rotation.set(-Math.PI / 2, 0, 0); kd.updateMatrix();
+      poolInst.setMatrixAt(i, kd.matrix);
+    });
+    curbInst.instanceMatrix.needsUpdate = poolInst.instanceMatrix.needsUpdate = true;
+    group.add(curbInst, poolInst);
+
+    { // ruined aqueduct on the north ridge (batched) + crashed hauler
+      const ruinMat = cel(new T.MeshStandardMaterial({ color: 0x4a4f58, roughness: 1, flatShading: true }), { rimStrength: 0.18 });
       const pierH = [15, 11, 17, 7, 13, 9];
+      const piersInst = new T.InstancedMesh(track(new T.BoxGeometry(4.2, 1, 3.2)), ruinMat, 6);
       for (let i = 0; i < 6; i++) {
         const x = -55 + i * 15 + (rng() - 0.5) * 4;
-        const pier = new T.Mesh(track(new T.BoxGeometry(4.2, pierH[i], 3.2)), ruinMat);
-        pier.position.set(x, pierH[i] / 2 - 2.5, -74);
-        pier.rotation.z = (rng() - 0.5) * 0.14; pier.rotation.x = (rng() - 0.5) * 0.1;
-        group.add(pier);
+        kd.position.set(x, pierH[i] / 2 - 2.5, -74);
+        kd.rotation.set((rng() - 0.5) * 0.1, 0, (rng() - 0.5) * 0.14);
+        kd.scale.set(1, pierH[i], 1); kd.updateMatrix();
+        piersInst.setMatrixAt(i, kd.matrix);
       }
+      piersInst.instanceMatrix.needsUpdate = true; group.add(piersInst);
       const fallen = new T.Mesh(track(new T.BoxGeometry(16, 1.6, 3)), ruinMat);
       fallen.position.set(-30, 1.2, -66); fallen.rotation.set(0.1, 0.5, 0.22); group.add(fallen);
       const wreckShip = buildHauler(0x7a6a58);
       wreckShip.position.set(39, 0.35, 15);
       wreckShip.rotation.set(0.12, -0.7, 0.38); // nose-down, broken back
       wreckShip.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      celTree(wreckShip, { rimStrength: 0.22 });
       group.add(wreckShip);
       circles.push({ x: 39, z: 15, r: 4.6, topY: 3.2 });
       addBlob(39, 15, 11, 0.35);
       const puddle = new T.Mesh(track(new T.CircleGeometry(5.2, 24)), track(new T.MeshStandardMaterial({ color: 0x0a1626, metalness: 1, roughness: 0.08, envMapIntensity: 1.6 })));
       puddle.rotation.x = -Math.PI / 2; puddle.position.set(41.5, 0.06, 17.5); puddle.scale.set(1.3, 0.8, 1); group.add(puddle);
       const rubble = new T.InstancedMesh(track(new T.IcosahedronGeometry(0.55, 0)), ruinMat, 26);
-      const dm = new T.Object3D();
       for (let i = 0; i < 26; i++) {
         const a = rng() * Math.PI * 2, r = 3 + rng() * 6.5;
-        dm.position.set(39 + Math.cos(a) * r, 0.3, 15 + Math.sin(a) * r);
-        dm.rotation.set(rng() * 3, rng() * 3, rng() * 3);
-        dm.scale.setScalar(0.5 + rng() * 1.5);
-        dm.updateMatrix(); rubble.setMatrixAt(i, dm.matrix);
+        kd.position.set(39 + Math.cos(a) * r, 0.3, 15 + Math.sin(a) * r);
+        kd.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+        kd.scale.setScalar(0.5 + rng() * 1.5);
+        kd.updateMatrix(); rubble.setMatrixAt(i, kd.matrix);
       }
       rubble.instanceMatrix.needsUpdate = true; group.add(rubble);
-      const flickerM = track(new T.MeshStandardMaterial({ color: 0x201004, emissive: 0xff9a3c, emissiveIntensity: 0.9 }));
+      const flickerM = cel(new T.MeshStandardMaterial({ color: 0x201004, emissive: 0xff9a3c, emissiveIntensity: 0.9 }), { rim: false, halftone: false });
       const fl = new T.Mesh(track(new T.SphereGeometry(0.3, 8, 6)), flickerM);
       fl.position.set(36.5, 2.4, 13); group.add(fl);
       pulsers.push({ mat: flickerM, base: 0.9, amp: 0.6, speed: 7 });
     }
   } else if (districtIdx % 3 === 0) {
-    const pilMat = track(new T.MeshStandardMaterial({ color: 0xb07a48, roughness: 0.85, flatShading: true }));
+    // SUNSTONE: canyon monoliths, sandstone viaduct arches, elevated launch gantry
+    const pilMat = cel(new T.MeshStandardMaterial({ color: 0xb07a48, roughness: 0.85, flatShading: true }), { rimColor: 0xffc980, rimStrength: 0.28 });
+    const monoInst = new T.InstancedMesh(track(new T.CylinderGeometry(0.55, 1.35, 1, 5)), pilMat, 8);
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + 0.4;
-      const x = Math.cos(a) * 44, z = Math.sin(a) * 44;
-      const p = new T.Mesh(track(new T.CylinderGeometry(0.8, 1.1, randRange(rng, 5, 8), 8)), pilMat);
-      p.position.set(x, 3, z); p.castShadow = true; group.add(p);
-      circles.push({ x, z, r: 1.15, topY: 9 });
+      const x = Math.cos(a) * 44, z = Math.sin(a) * 44, h = randRange(rng, 5.5, 9.0);
+      kd.position.set(x, h / 2, z); kd.rotation.set((rng() - 0.5) * 0.08, a, (rng() - 0.5) * 0.08); kd.scale.set(1, h, 1); kd.updateMatrix();
+      monoInst.setMatrixAt(i, kd.matrix);
+      circles.push({ x, z, r: 1.25, topY: 9 });
       addBlob(x, z, 2.8, 0.32);
     }
-    // Sunstone launch gantry: twin pylons + crossbeam over the gate road
+    monoInst.castShadow = true; monoInst.instanceMatrix.needsUpdate = true; group.add(monoInst);
+    // Sunstone elevated launch gantry: twin pylons + crossbeam + truss struts over the gate road
     block(-8.5, -44, 1.8, 1.8, 11, coverMat, null); block(8.5, -44, 1.8, 1.8, 11, coverMat, null);
     const beam = new T.Mesh(track(new T.BoxGeometry(18.8, 1.3, 1.6)), platMat);
     beam.position.set(0, 11.6, -44); beam.castShadow = true; group.add(beam);
-    const gantryLampM = track(new T.MeshStandardMaterial({ color: 0x221102, emissive: 0xffb13c, emissiveIntensity: 2.2 }));
+    const gantryArch = new T.Mesh(track(new T.TorusGeometry(8.5, 0.38, 6, 20, Math.PI)), trimMat);
+    gantryArch.position.set(0, 12.2, -44); group.add(gantryArch);
+    const gantryLampM = cel(new T.MeshStandardMaterial({ color: 0x221102, emissive: 0xffb13c, emissiveIntensity: 2.2 }), { rim: false, halftone: false });
     for (const sd of [-1, 1]) { const orb = new T.Mesh(track(new T.SphereGeometry(0.4, 10, 8)), gantryLampM); orb.position.set(sd * 8.5, 12.5, -44); group.add(orb); }
-    { // canyon aqueduct: two-tier arched bridge along the northern horizon
-      const aqMat = track(new T.MeshStandardMaterial({ color: 0xa88a68, roughness: 0.95, metalness: 0.02, flatShading: true, envMapIntensity: 0.35 }));
+    { // sandstone viaduct arches: two-tier arched bridge along the northern horizon (batched)
+      const aqMat = cel(new T.MeshStandardMaterial({ color: 0xa88a68, roughness: 0.95, metalness: 0.02, flatShading: true }), { rimColor: 0xffc980, rimStrength: 0.22 });
+      const aqPiers = new T.InstancedMesh(track(new T.BoxGeometry(4.5, 23, 3.4)), aqMat, 9);
+      const aqUpper = new T.InstancedMesh(track(new T.BoxGeometry(3.2, 9, 2.6)), aqMat, 9);
+      const aqArches = new T.InstancedMesh(track(new T.TorusGeometry(6.2, 1.1, 6, 14, Math.PI)), aqMat, 8);
       for (let i = 0; i < 9; i++) {
         const x = -64 + i * 16;
-        const pier = new T.Mesh(track(new T.BoxGeometry(4.5, 23, 3.4)), aqMat);
-        pier.position.set(x, 6, -82); group.add(pier);
-        const pier2 = new T.Mesh(track(new T.BoxGeometry(3.2, 9, 2.6)), aqMat);
-        pier2.position.set(x + 8, 21, -82); group.add(pier2);
+        kd.position.set(x, 6, -82); kd.rotation.set(0, 0, 0); kd.scale.set(1, 1, 1); kd.updateMatrix(); aqPiers.setMatrixAt(i, kd.matrix);
+        kd.position.set(x + 8, 21, -82); kd.updateMatrix(); aqUpper.setMatrixAt(i, kd.matrix);
+        if (i < 8) { kd.position.set(x + 8, 11.2, -82); kd.updateMatrix(); aqArches.setMatrixAt(i, kd.matrix); }
       }
+      aqPiers.instanceMatrix.needsUpdate = aqUpper.instanceMatrix.needsUpdate = aqArches.instanceMatrix.needsUpdate = true;
+      group.add(aqPiers, aqUpper, aqArches);
       const chan = new T.Mesh(track(new T.BoxGeometry(142, 1.8, 3.6)), aqMat);
       chan.position.set(0, 17.5, -82); group.add(chan);
       const chan2 = new T.Mesh(track(new T.BoxGeometry(126, 1.5, 3.0)), aqMat);
@@ -1399,23 +1616,44 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
         hau.position.set(74 + i * 17, 20 + i * 3.5, 0);
         hau.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; // nose along travel
         hau.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+        celTree(hau, { halftone: false, rimStrength: 0.22 });
         pivot.add(hau); group.add(pivot);
         rotators.push({ obj: pivot, axis: 'y', speed: dir * (0.016 + i * 0.003) });
       }
     }
   }
 
+  // Flush batched cover blocks & terraces (now includes district gantry blocks)
+  function flushBlockInst(specs, geo, mat, useY = false) {
+    if (!specs.length) return;
+    const inst = new T.InstancedMesh(track(geo), mat, specs.length);
+    specs.forEach((sp, i) => {
+      kd.position.set(sp.x, useY ? sp.y : sp.h / 2, sp.z);
+      kd.rotation.set(0, sp.ry || 0, 0);
+      kd.scale.set(sp.w, sp.h, sp.d);
+      kd.updateMatrix();
+      inst.setMatrixAt(i, kd.matrix);
+    });
+    inst.castShadow = inst.receiveShadow = true;
+    inst.instanceMatrix.needsUpdate = true;
+    group.add(inst);
+  }
+  flushBlockInst(coverSpecs, new RoundedBoxGeometry(1, 1, 1, 2, 0.06), coverMat);
+  flushBlockInst(platSpecs, new RoundedBoxGeometry(1, 1, 1, 2, 0.06), platMat);
+  flushBlockInst(trimSpecs, new T.BoxGeometry(1, 1, 1), trimMat, true);
+
   // ---------- north gate landmark (v1 Guardian GLB) + rotating halo ----------
   {
     let gate;
-    if (T2.Guardian) { gate = T2.Guardian.clone(true); gate.scale.setScalar(4.2); gate.rotation.x = Math.PI / 2; }
-    else gate = new T.Mesh(track(new T.TorusGeometry(9, 1.1, 8, 24)), track(new T.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.5, metalness: 0.5 })));
+    if (T2.Guardian) { gate = T2.Guardian.clone(true); gate.scale.setScalar(4.2); gate.rotation.x = Math.PI / 2; celTree(gate, { rimStrength: 0.25 }); }
+    else gate = new T.Mesh(track(new T.TorusGeometry(9, 1.1, 8, 24)), cel(new T.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 0.5, metalness: 0.5 })));
     gate.position.set(0, 9.5, -46);
     gate.traverse((o) => { if (o.isMesh) o.castShadow = true; });
     group.add(gate);
     const halo = new T.Mesh(track(new T.TorusGeometry(7.2, 0.18, 8, 40)), track(new T.MeshBasicMaterial({ color: pal.horizon, transparent: true, opacity: 0.85 })));
     halo.position.copy(gate.position); group.add(halo);
     rotators.push({ obj: halo, axis: 'z', speed: 0.35 }, { obj: gate, axis: 'z', speed: 0.05 });
+    animRings.push(halo);
     circles.push({ x: 0, z: -46, r: 3.2, topY: 20 });
     lightCone(0, 12, -46, 3.2, 11, pal.horizon, 0.06);
     for (const sd of [-1, 1]) {
@@ -1461,6 +1699,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       sh.scale.setScalar(k === 'VXShip' || k === 'RiftShip' ? 1.35 : 1.5);
       sh.rotation.y = -a + 1.2; sh.rotation.z = 0.06;
       sh.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      celTree(sh, { rimStrength: 0.28 });
       group.add(sh);
       circles.push({ x: sh.position.x, z: sh.position.z, r: 4.2, topY: 3 });
       addBlob(sh.position.x, sh.position.z, 9, 0.3);
@@ -1471,6 +1710,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       sh.position.set(Math.cos(a) * 17, 0, 16 + Math.sin(a) * 10);
       sh.rotation.y = -a + 1.2;
       sh.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+      celTree(sh, { rimStrength: 0.3 });
       group.add(sh);
       circles.push({ x: sh.position.x, z: sh.position.z, r: 4.2, topY: 3 });
       addBlob(sh.position.x, sh.position.z, 9, 0.3);
@@ -1489,7 +1729,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
         ctx.closePath(); ctx.fill();
       }
     }));
-    const padBaseMat = track(new T.MeshStandardMaterial({ color: 0x1c2436, roughness: 0.4, metalness: 0.6, envMapIntensity: 0.8 }));
+    const padBaseMat = cel(new T.MeshStandardMaterial({ color: 0x1c2436, roughness: 0.4, metalness: 0.6 }), { rimStrength: 0.25 });
     for (let i = 0; i < 4; i++) {
       const a = Math.PI / 4 + i * Math.PI / 2;
       const x = Math.cos(a) * 27.5, z = Math.sin(a) * 27.5;
@@ -1511,10 +1751,46 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
   }
 
+  // ---------- arena micro-gravity pads (opts.gravPads -> world.gravPads) ----------
+  const gravPadBaseMat = cel(new T.MeshStandardMaterial({ color: 0x162438, roughness: 0.42, metalness: 0.55 }), { rimColor: 0x63e6ff, rimStrength: 0.4 });
+  const gravPadRoot = new T.Group();
+  group.add(gravPadRoot);
+  function setGravPads(list) {
+    while (gravPadRoot.children.length) gravPadRoot.remove(gravPadRoot.children[0]);
+    gravPads.length = 0;
+    const specs = Array.isArray(list) ? list : [];
+    for (const item of specs) {
+      const x = Array.isArray(item) ? item[0] : (item?.x ?? 0);
+      const z = Array.isArray(item) ? item[1] : (item?.z ?? 0);
+      const dirX = Array.isArray(item) ? (item[2] ?? 0) : (item?.dirX ?? 0);
+      const dirZ = Array.isArray(item) ? (item[3] ?? 0) : (item?.dirZ ?? 0);
+      const power = Array.isArray(item) ? (item[4] ?? 1) : (item?.power ?? 1);
+      const g = new T.Group();
+      const gy = groundHeight(x, z, 999);
+      const base = new T.Mesh(track(new T.CylinderGeometry(1.9, 2.25, 0.24, 8)), gravPadBaseMat);
+      base.position.y = 0.12; base.receiveShadow = true; base.userData.isPadBase = true;
+      addInkOutline(base, 0.022, 0x0b0d14);
+      g.add(base);
+      const ringOuterMat = track(new T.MeshBasicMaterial({ color: 0x35e0ff }));
+      const ringOuter = new T.Mesh(track(new T.TorusGeometry(1.85, 0.09, 6, 24)), ringOuterMat);
+      ringOuter.rotation.x = Math.PI / 2; ringOuter.position.y = 0.28; g.add(ringOuter);
+      const ringInnerMat = track(new T.MeshBasicMaterial({ color: 0xffd27a }));
+      const ringInner = new T.Mesh(track(new T.TorusGeometry(1.15, 0.07, 6, 20)), ringInnerMat);
+      ringInner.rotation.x = Math.PI / 2; ringInner.position.y = 0.6; g.add(ringInner);
+      const plume = new T.Mesh(track(new T.CylinderGeometry(0.85, 1.35, 2.4, 8, 1, true)),
+        track(new T.MeshBasicMaterial({ color: 0x63e6ff, transparent: true, opacity: 0.22, alphaMap: coneAlpha, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })));
+      plume.position.y = 1.35; plume.renderOrder = 3; g.add(plume);
+      g.position.set(x, gy, z);
+      gravPadRoot.add(g);
+      gravPads.push({ x, y: gy, z, dirX, dirZ, power, radius: 2.35, cd: 0, group: g, ringOuter, ringInner, ringOuterMat, ringInnerMat });
+    }
+  }
+  setGravPads(opts.gravPads !== undefined ? opts.gravPads : [[-15, 16, 0.35, -0.94, 1], [15, -18, -0.35, 0.94, 1]]);
+
   // Each chest owns its collider so the upper chest can fall independently.
   const hazTex = track(regionTex(trimBase, 0, 0, 3, 1));
   const crateSpots = [[-12, -20], [14, -14], [20, 18], [-20, 12], [4, 26], [-6, -30], [28, -6], [-28, -2], [10, 38], [-38, 8]];
-  for (const [x, z] of crateSpots) {
+  if (T2.Lockbox) for (const [x, z] of crateSpots) {
     const n = rng() > 0.45 ? 2 : 1;
     let support=null;
     for(let i=0;i<n;i++){
@@ -1522,6 +1798,8 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       m.position.set(x+i*.17,.58+i*1.15,z+i*.11);
       m.rotation.y=rng()*.5;
       m.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;});
+      celTree(m, { rimStrength: 0.25 });
+      addInkOutlines(m, 0.02, 0x0b0d14);
       group.add(m);
       const {x:cx,y,z:cz}=m.position;
       const prop={mesh:m,x:cx,y,z:cz,hp:22,alive:true,kind:'crate',support,vy:0};
@@ -1532,13 +1810,32 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     }
     addBlob(x, z, 2.4, 0.35);
   }
-  const barrelMat = track(new T.MeshStandardMaterial({ map: hazTex, roughness: 0.45, metalness: 0.4, envMapIntensity: 0.7 }));
+  const barrelMat = cel(new T.MeshStandardMaterial({ map: hazTex, roughness: 0.45, metalness: 0.4 }), { rimColor: 0xffb13c, rimStrength: 0.3 });
   for (const [x, z] of [[-18, -16], [-15, -18], [18, 14], [16, 17], [26, -18], [-26, 20], [0, 20]]) {
     const m = new T.Mesh(track(new T.CylinderGeometry(0.48, 0.48, 1.25, 12)), barrelMat);
-    m.position.set(x, 0.63, z); m.castShadow = true; group.add(m);
+    m.position.set(x, 0.63, z); m.castShadow = true;
+    addInkOutline(m, 0.02, 0x0b0d14);
+    group.add(m);
     barrels.push({ mesh: m, x, z, y: 0.7, hp: 14, alive: true, kind: 'barrel' });
     circles.push({ x, z, r: 0.62, topY: 1.3, breakRef: barrels[barrels.length - 1] });
     addBlob(x, z, 1.6, 0.4);
+  }
+
+  // Flush all static contact blobs into 1 instanced draw call
+  if (staticBlobs.length) {
+    const bTex = blobTexture();
+    const bInst = new T.InstancedMesh(track(new T.PlaneGeometry(1, 1)),
+      track(new T.MeshBasicMaterial({ map: bTex, transparent: true, opacity: 0.34, depthWrite: false })), staticBlobs.length);
+    const bd = new T.Object3D();
+    staticBlobs.forEach((b, i) => {
+      bd.position.set(b.x, b.y, b.z);
+      bd.rotation.set(-Math.PI / 2, 0, 0);
+      bd.scale.set(b.sx, b.sy, 1);
+      bd.updateMatrix();
+      bInst.setMatrixAt(i, bd.matrix);
+    });
+    bInst.renderOrder = 2; bInst.instanceMatrix.needsUpdate = true;
+    group.add(bInst);
   }
 
   function spawnPoints(count, minR = 20, maxR = 46, avoid = []) {
@@ -1561,12 +1858,14 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     const g = new T.Group();
     const base = new T.Mesh(track(new T.CylinderGeometry(1.6, 2.1, 0.7, 12)), trimMat); base.position.y = 0.35; base.castShadow = true; g.add(base);
     const pyl = new T.Mesh(track(new T.CylinderGeometry(0.4, 0.65, 2.6, 8)), wallMat); pyl.position.y = 1.9; pyl.castShadow = true; g.add(pyl);
-    const coreM = new T.Mesh(track(new T.OctahedronGeometry(0.55)), track(new T.MeshStandardMaterial({ color: 0x081018, emissive: 0x35e0ff, emissiveIntensity: 2.4, flatShading: true })));
+    const coreM = new T.Mesh(track(new T.OctahedronGeometry(0.55)), cel(new T.MeshStandardMaterial({ color: 0x081018, emissive: 0x35e0ff, emissiveIntensity: 2.4, flatShading: true }), { rim: false, halftone: false }));
     coreM.position.y = 3.5; g.add(coreM);
     const ring1 = new T.Mesh(track(new T.TorusGeometry(1.15, 0.09, 8, 28)), track(new T.MeshBasicMaterial({ color: 0x63e6ff })));
     ring1.position.y = 3.5; g.add(ring1);
     const ring2 = ring1.clone(); ring2.scale.setScalar(1.35); g.add(ring2);
     const light = new T.PointLight(0x35c8ff, 60, 22, 2); light.position.y = 3.5; g.add(light); // physical falloff
+    addInkOutline(base, 0.024, 0x0b0d14);
+    addInkOutline(pyl, 0.022, 0x0b0d14);
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
     relay = { group: g, core: coreM, ring1, ring2, x, z, label };
@@ -1704,6 +2003,15 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
         pad.mat.color.setRGB(1 * pulse, 0.63 * pulse, 0.19 * pulse);
       }
     }
+    for (const gp of gravPads) {
+      if (gp.cd > 0) gp.cd = Math.max(0, gp.cd - dt);
+      gp.ringOuter.rotation.z += dt * 1.4;
+      gp.ringInner.rotation.z -= dt * 2.2;
+      gp.ringInner.position.y = 0.6 + Math.sin(t * 4.2 + gp.x) * 0.14;
+      const ready = gp.cd <= 0;
+      gp.ringOuterMat.color.setHex(ready ? 0x35e0ff : 0x206878);
+      gp.ringInnerMat.color.setHex(ready ? 0xffd27a : 0x806a3e);
+    }
     if (relay) {
       relay.ring1.rotation.x += dt * 1.8; relay.ring1.rotation.y += dt * 0.7;
       relay.ring2.rotation.y -= dt * 1.3; relay.ring2.rotation.z += dt * 0.9;
@@ -1719,7 +2027,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const nav = new GridNav({ circles, boxes, bounds: ARENA_R + 6, cell: 2 });
   function setReflections(on) {
     if (plazaMirror) plazaMirror.visible = on;
-    mirrorWeight.value=on?1:0;
+    mirrorWeight.value = (on && plazaMirror) ? 1 : 0;
   }
   function dispose() {
     if (plazaMirror) { plazaMirror.getRenderTarget().dispose(); plazaMirror.material.dispose(); }
@@ -1728,7 +2036,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
   }
   return {
-    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, spawnPoints, nav, setReflections, rumbleStrips,
+    group, pal, circles, boxes, platforms, breakables, barrels, boostPads, gravPads, setGravPads, animRings, spawnPoints, nav, setReflections, rumbleStrips,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
     update, dispose, skyInfo: pal,

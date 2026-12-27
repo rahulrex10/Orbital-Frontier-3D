@@ -1,6 +1,7 @@
 // Each stationary set of plates is batched per joint. Local axes face +Z.
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {toCelMaterial,addInkOutlines} from './toon.js';
 
 const colors={iron:0x27304a,red:0xa52b38,gold:0xe7a55d,clay:0xf2dbc0,light:0xff5239};
 
@@ -97,11 +98,16 @@ export function dressEnemy(model,kind){
   else rim(body,'gold',0,.62,.1,.33,.032);
   for(const [parent,byGlow] of groups)byGlow.forEach((list,lit)=>{
     if(!list.length)return;
-    const mat=new T.MeshStandardMaterial({vertexColors:true,metalness:.59,roughness:.41,
-      emissive:lit?0xfc4218:0,emissiveIntensity:lit?1.75:1});
+    const mat=toCelMaterial(new T.MeshStandardMaterial({vertexColors:true,metalness:.59,roughness:.41,
+      emissive:lit?0xfc4218:0,emissiveIntensity:lit?1.75:1}),{
+        rimColor:lit?0xff9455:0xff6a48,rimStrength:lit?.18:.36,halftone:!lit
+      });
     const part=new T.Mesh(mergeGeometries(list),mat);
     part.name=kind+'Plating';part.castShadow=!lit;parent.add(part);
   });
+  const skipMats=new Set([model.parts.core?.material,model.parts.eye?.material].filter(Boolean));
+  addInkOutlines(model.group,kind==='boss'||kind==='brute'?.028:.021,0x0b0d14,
+    o=>!skipMats.has(o.material)&&!(o.material?.emissiveIntensity>1.5));
 }
 
 // Restore the base pose before each update, including rigs that only write

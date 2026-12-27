@@ -4,6 +4,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {applyCelToTree,addInkOutlines,toonGradient} from './toon.js';
 
 const names={
   Idle:['Guard','PistolIdle'], RunForward:['JogFront','Running','Run'],
@@ -107,6 +108,8 @@ function install(model,gltf){
     }
   }
   model.removeSkin?.();
+  applyCelToTree(scene,{preservePbrMapsIfPresent:true,rimColor:0x7ce6ff,rimStrength:.32});
+  addInkOutlines(scene,.018,0x0b0d14);
   model.group.add(root);
   const mounts=[];
   for(const name of ['Sabre','Sidearm','Offhand']){
@@ -119,7 +122,7 @@ function install(model,gltf){
     if(embedded)embedded.visible=false;
   }
   const stock=['FlightSuit','Mantle','Sunbreak','Unmasked','Helmet','Crown'];
-  let current,previous,weight=0;
+  let current,previous,weight=0,mixerAcc=0;
   const headRest=bones.Head.quaternion.clone();
   model.skinUpdate=(dt,s)=>{
     for(const name of stock)source[name].visible=false;
@@ -139,7 +142,18 @@ function install(model,gltf){
       const stride=state==='Walk'?1.49:state==='Sprint'?3.66:2.72;
       current.timeScale=T.MathUtils.clamp(s.speed*current.getClip().duration/stride,.35,2);
     }
-    mixer.update(dt);
+    if(s.stepped12===true&&s.meleeT<0){
+      mixerAcc+=dt;
+      const step=1/12;
+      if(mixerAcc>=step){
+        const ticks=Math.floor(mixerAcc/step);
+        mixer.update(ticks*step);
+        mixerAcc-=ticks*step;
+      }
+    }else{
+      mixerAcc=0;
+      mixer.update(dt);
+    }
     if(!current){
       bones.Head.quaternion.copy(headRest).multiply(source.Head.quaternion);
       bones.Hips.position.y=hipsY+(source.Hips.position.y-.939)/root.scale.x;
@@ -173,12 +187,14 @@ function install(model,gltf){
   return Object.keys(actions).length;
 }
 function dispose(scene){
+  const grad=toonGradient();
   scene.traverse(o=>{
-    if(!o.isMesh)return;
+    if(!o.isMesh||o.userData?.isOutline)return;
     o.geometry.dispose();
     o.skeleton?.dispose();
     for(const m of [o.material].flat()){
-      for(const t of Object.values(m))if(t?.isTexture)t.dispose();
+      if(m.userData?.isOutline)continue;
+      for(const t of Object.values(m))if(t?.isTexture&&t!==grad)t.dispose();
       m.dispose();
     }
   });

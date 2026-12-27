@@ -14,7 +14,7 @@ import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { skyway } from './skyway.js';
 import {bindAvatar} from './avatar.js';
-import { equipPilot } from './wayfinder.js';
+import { equipPilot, styleCast } from './wayfinder.js';
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import {dressEnemy,react} from './sentinels.js';
@@ -22,7 +22,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
+import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp, hostilesLabel, formatRankBonus } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -35,7 +35,7 @@ function defaultSave() {
   return {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
-    ranks: {}, best: {},
+    ranks: {}, best: {}, choices: {},
     settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
@@ -46,16 +46,50 @@ function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 
 // ---------------- DOM helpers ----------------
 function show(el, on = true) { if (el) el.classList.toggle('hidden', !on); }
-function toast(msg, dur = 2400) {
-  const t = $('toast'); if (!t) return; t.textContent = msg; show(t, true);
-  clearTimeout(toast._t); toast._t = setTimeout(() => show(t, false), dur);
+// Central alert priority queue: Boss Phase/Telegraph (3) > Overheat (2) > Wave (1)
+const alertState = { priority: 0, until: 0 };
+function syncToastAnchor() {
+  const t = $('toast'); if (!t) return;
+  const bw = $('bossWrap');
+  if (bw && !bw.classList.contains('hidden')) {
+    const r = bw.getBoundingClientRect();
+    if (r.height > 0) t.style.top = Math.max(88, Math.round(r.bottom + 8)) + 'px';
+    else t.style.top = '';
+  } else {
+    t.style.top = '';
+  }
+}
+function toast(msg, dur = 2400, priority = 1) {
+  const t = $('toast'); if (!t) return;
+  if (priority < alertState.priority && elapsed < alertState.until) return;
+  alertState.priority = priority;
+  alertState.until = elapsed + dur / 1000;
+  syncToastAnchor();
+  t.textContent = msg; show(t, true);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { show(t, false); if (elapsed >= alertState.until - 0.05) alertState.priority = 0; }, dur);
 }
 let bannerTimer = null;
-function banner(title, sub = '', dur = 2300) {
-  const b = $('banner'); if (!b) return; $('bannerTitle').textContent = title; $('bannerSub').textContent = sub;
+function banner(title, sub = '', dur = 2300, priority = 2) {
+  const b = $('banner'); if (!b) return;
+  if (priority < alertState.priority && elapsed < alertState.until) return;
+  if (priority >= 3) show($('toast'), false);
+  alertState.priority = priority;
+  alertState.until = elapsed + dur / 1000;
+  $('bannerTitle').textContent = title; $('bannerSub').textContent = sub;
   show(b, true);
   const el = $('bannerTitle'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-  clearTimeout(bannerTimer); bannerTimer = setTimeout(() => show(b, false), dur);
+  clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(() => { show(b, false); if (elapsed >= alertState.until - 0.05) alertState.priority = 0; }, dur);
+}
+let waveBadgeTimer = null;
+function showWaveBadge(label, dur = 3200) {
+  const wb = $('waveBadge'); if (!wb) return;
+  wb.textContent = label;
+  show(wb, true);
+  wb.style.animation = 'none'; void wb.offsetWidth; wb.style.animation = '';
+  clearTimeout(waveBadgeTimer);
+  waveBadgeTimer = setTimeout(() => show(wb, false), dur);
 }
 
 // ---------------- audio / input (created after DOM) ----------------
@@ -94,8 +128,12 @@ if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { r
 // HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
 const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
 composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(new T.Vector2(window.innerWidth, window.innerHeight), 0.38, 0.48, 1.14);
+const bloomPass = new UnrealBloomPass(
+  new T.Vector2(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Math.floor(window.innerHeight / 2))),
+  0.38, 0.48, 1.14
+);
 composer.addPass(bloomPass);
+bloomPass.setSize(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Math.floor(window.innerHeight / 2)));
 // Filmic color grade: split-tone (per-district), contrast, lifted blacks,
 // vignette, animated grain, and speed-scaled chromatic aberration.
 const gradePass = new ShaderPass({
@@ -168,9 +206,12 @@ function applyEnvironment(pal) {
 }
 
 let perfScale = 1, perfAccT = 0, perfAccN = 0, perfWarmT = 0, perfEvalT = 3;
+function currentPixelRatio() {
+  return save.settings.ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, 1.5) * perfScale;
+}
 function applyPixelRatio() {
   const ps2 = save.settings.ps2;
-  const pr = ps2 ? 0.55 : Math.min(window.devicePixelRatio || 1, input.isTouch?1.15:1.75) * perfScale;
+  const pr = currentPixelRatio();
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
   sun.shadow.mapSize.set(ps2 ? 512 : 1024, ps2 ? 512 : 1024);
@@ -180,8 +221,14 @@ function applyPixelRatio() {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   if (!(w > 0) || !(h > 0)) return; // mobile chrome can report 0x0 mid-rotate
+  const pr = currentPixelRatio();
+  renderer.setPixelRatio(pr);
   renderer.setSize(w, h, false);
+  composer._pixelRatio = pr;
   composer.setSize(w, h);
+  const bw = Math.max(1, Math.floor(w / 2)), bh = Math.max(1, Math.floor(h / 2));
+  bloomPass.resolution.set(bw, bh);
+  bloomPass.setSize(bw, bh);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
@@ -268,7 +315,7 @@ function launchCourse(free, opts = {}){
   course=skyway(templates,scene.environment,route,opts);
   const sim = course.sim;
   $('routeBadge').textContent = (sim.label || sim.mode.toUpperCase()) + ' · ' + course.biome.name;
-  audio.setMood(sim.mode === 'race' || sim.mode === 'dogfight' ? 4 : sim.biome % 3);
+  audio.setMood(4);
   state='playing';
   document.body.classList.add('inFlight');
   showScreen(null);
@@ -293,7 +340,7 @@ function fly(dt){
       const fireMissile = input.heavyHeld || input.padHeavy || input.pressed.has('lock') || input.aimHeld;
       sim.advance(dt,input.moveX,input.moveY,input.firing,input.pressed.has('dash'),fireMissile);
       for(const e of sim.events){
-        if(e==='slingshot'){shakeMag=Math.min(0.45,shakeMag+0.12);audio.sfx('slingshot');}
+        if(e==='slingshot'){shakeMag=Math.min(0.45,shakeMag+0.12);run.slingshots++;audio.sfx('slingshot');}
         else if(e==='gate')audio.sfx('gate');
         else if(e==='missile')audio.sfx('missile');
         else if(e==='lockChirp')audio.sfx('lockChirp');
@@ -329,18 +376,35 @@ function fly(dt){
   shakeMag = Math.max(0, shakeMag - frameRealDt * 2.2);
   course.draw(renderer, camera.aspect, save.settings.shake ? shakeMag : 0);
 
-  // Project auto-locked targets & next gate diamond to HUD
+  // Project auto-locked targets & next gate diamond to HUD (with >= 28px overlap separation)
   const fl = $('flightLocks');
   if (fl) {
     const { locks, gate } = course.projectLocks(window.innerWidth, window.innerHeight);
+    const placed = [];
+    const declutter = (sx, sy) => {
+      let x = clamp(sx, 28, window.innerWidth - 28);
+      let y = clamp(sy, 52, window.innerHeight - 52);
+      for (let pass = 0; pass < 3; pass++) {
+        for (const p of placed) {
+          if (Math.abs(x - p.x) < 64 && Math.abs(y - p.y) < 28) {
+            y = y >= p.y ? p.y + 28 : p.y - 28;
+          }
+        }
+      }
+      y = clamp(y, 52, window.innerHeight - 52);
+      placed.push({ x, y });
+      return { x, y };
+    };
     let html = '';
     for (const lk of locks) {
+      const p = declutter(lk.sx, lk.sy);
       const cls = 'fLock' + (lk.primary ? ' primary' : '') + (lk.kind === 'rival' ? ' rival' : lk.kind === 'mine' ? ' mine' : '');
-      html += '<div class="' + cls + '" style="left:' + lk.sx.toFixed(1) + 'px;top:' + lk.sy.toFixed(1) + 'px"><span>' + lk.label + '</span><em>' + lk.dist + 'm</em></div>';
+      html += '<div class="' + cls + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px"><span>' + lk.label + '</span><em>' + lk.dist + 'm</em></div>';
     }
     if (gate && gate.dist < 160) {
+      const gp = declutter(gate.sx, gate.sy);
       const gcls = 'fGateMark' + (gate.kind === 'boost' ? ' boost' : gate.kind === 'finish' ? ' finish' : '');
-      html += '<div class="' + gcls + '" style="left:' + clamp(gate.sx, 28, window.innerWidth - 28).toFixed(1) + 'px;top:' + clamp(gate.sy, 52, window.innerHeight - 52).toFixed(1) + 'px"></div>';
+      html += '<div class="' + gcls + '" style="left:' + gp.x.toFixed(1) + 'px;top:' + gp.y.toFixed(1) + 'px"></div>';
     }
     fl.innerHTML = html;
   }
@@ -391,19 +455,134 @@ let _prevAutoId = null;
 const run = {
   phaseIdx: 0, groupIdx: 0, groups: [], relayHp: 0, relayMax: 0, rescueIdx: 0,
   phaseStartPos: SPAWN.clone(), bossRef: null, bossBarks: new Set(),
-  score: 0, combo: 0, comboT: 0, kills: 0, shots: 0, hits: 0, damageTaken: 0,
+  score: 0, combo: 0, maxCombo: 0, comboT: 0, kills: 0, shots: 0, hits: 0, damageTaken: 0,
   creditsEarned: 0, startT: 0, deaths: 0, finished: false,
+  spawnGraceT: 0, slingshots: 0, disruption: null, choice: null, choiceOutcome: null,
+  lastFewHintT: 0, lastFewCount: 0,
 };
-let radioQueue = [], radioT = 0;
-function radio(name, text, dur = 3.4) { radioQueue.push({ name, text, dur }); }
+// Priority radio queue: Strategic (3) > Chorus (2) > Situational (1)
+let radioQueue = [], radioT = 0, radioSeq = 0;
+const radioCooldowns = new Map();
+function radioFaction(name = '') {
+  const s = String(name).toUpperCase();
+  if (s.startsWith('VERRIN')) return 'verrin';
+  if (s.startsWith('JORA')) return 'jora';
+  if (s.startsWith('CAEL')) return 'cael';
+  if (s.startsWith('LIRA')) return 'lira';
+  if (s.startsWith('ASTRO')) return 'astronomer';
+  if (s.startsWith('TARO') || s.startsWith('CHILD')) return 'taro';
+  return 'lira';
+}
+function radioPriorityOf(name = '', text = '', opt = {}) {
+  if (typeof opt.priority === 'number') return opt.priority;
+  const s = (name + ' ' + text).toUpperCase();
+  if (s.includes('WARDEN') || s.includes('CORE') || s.includes('RELAY') || s.includes('SKYSHACKLE') || s.includes('SURGE') || s.includes('SHELTER') || s.includes('SHIELD')) return 3;
+  if (s.startsWith('ASTRO') || s.startsWith('JORA') || s.startsWith('CAEL') || s.startsWith('TARO')) return 2;
+  return 1;
+}
+function formatRadioText(raw = '') {
+  const clean = String(raw).replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const words = clean.split(' ');
+  const lines = [''];
+  for (const w of words) {
+    const cur = lines[lines.length - 1];
+    const cand = cur ? cur + ' ' + w : w;
+    if (cand.length <= 36) {
+      lines[lines.length - 1] = cand;
+    } else if (lines.length < 2) {
+      lines.push(w.slice(0, 36));
+    } else {
+      let last = lines[1].slice(0, 35);
+      if (last.length >= 35) last = last.replace(/\s+\S*$/, '') || last;
+      lines[1] = last.slice(0, 35) + '…';
+      break;
+    }
+  }
+  return lines.join('\n');
+}
+function clearRadio(stopDuck = true) {
+  radioQueue = [];
+  radioT = 0;
+  show($('radioBox'), false);
+  if (stopDuck) audio.setRadioDuck(false);
+}
+function radio(name, text, dur = 3.4, opt = {}) {
+  const key = name + ':' + text;
+  const cdUntil = radioCooldowns.get(key) ?? -99;
+  if (elapsed < cdUntil) return;
+  radioCooldowns.set(key, elapsed + (opt.cooldown ?? 10));
+  const priority = radioPriorityOf(name, text, opt);
+  const ttl = opt.ttl ?? (priority >= 3 ? 12 : priority === 2 ? 9 : 6);
+  radioQueue.push({ name, text: formatRadioText(text), dur, priority, seq: radioSeq++, expiresAt: elapsed + ttl });
+  radioQueue.sort((a, b) => (b.priority - a.priority) || (a.seq - b.seq));
+  if (radioQueue.length > 6) radioQueue.length = 6;
+}
 function updateRadio(dt) {
-  if (radioT > 0) { radioT -= dt; if (radioT <= 0) show($('radioBox'), false); return; }
+  if (radioT > 0) {
+    radioT -= dt;
+    if (radioT <= 0) {
+      show($('radioBox'), false);
+      audio.sfx('radioOff');
+    } else {
+      return;
+    }
+  }
+  while (radioQueue.length && radioQueue[0].expiresAt < elapsed) radioQueue.shift();
   const next = radioQueue.shift();
-  if (!next) return;
+  if (!next) {
+    if (audio._radioDuckActive) audio.setRadioDuck(false);
+    return;
+  }
+  const box = $('radioBox'), port = $('radioPortrait');
+  const fac = radioFaction(next.name);
+  if (box) box.className = fac;
+  if (port) { port.className = fac; port.textContent = (next.name[0] || 'V').toUpperCase(); }
   $('radioName').textContent = next.name;
-  $('radioPortrait').textContent = (next.name[0] || 'V').toUpperCase();
   $('radioText').textContent = next.text;
-  show($('radioBox'), true); radioT = next.dur;
+  show(box, true);
+  radioT = next.dur;
+  audio.setRadioDuck(true);
+  audio.sfx('radioOn');
+}
+
+// ---------------- directional hit arcs ----------------
+const hitArcs = [];
+function spawnHitArc(fromPos) {
+  const layer = $('hitArcLayer'); if (!layer || !fromPos) return;
+  const dx = fromPos.x - hero.pos.x, dz = fromPos.z - hero.pos.z;
+  const len = Math.hypot(dx, dz);
+  if (len < 0.05) return;
+  const fwdX = Math.sin(camYaw), fwdZ = Math.cos(camYaw);
+  const rightComp = (dx / len) * -Math.cos(camYaw) + (dz / len) * Math.sin(camYaw);
+  const fwdComp = (dx / len) * fwdX + (dz / len) * fwdZ;
+  const ang = Math.atan2(rightComp, fwdComp) * 180 / Math.PI;
+  const el = document.createElement('div');
+  el.className = 'hitArc';
+  el.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
+  el.style.opacity = '1';
+  layer.appendChild(el);
+  hitArcs.push({ el, life: 0.5, max: 0.5 });
+  if (hitArcs.length > 8) {
+    const old = hitArcs.shift();
+    old.el.remove();
+  }
+}
+function updateHitArcs(dt) {
+  for (let i = hitArcs.length - 1; i >= 0; i--) {
+    const a = hitArcs[i];
+    a.life -= dt;
+    if (a.life <= 0) {
+      a.el.remove();
+      hitArcs.splice(i, 1);
+    } else {
+      a.el.style.opacity = String(clamp(a.life / a.max, 0, 1));
+    }
+  }
+}
+function clearHitArcs() {
+  for (const a of hitArcs) a.el.remove();
+  hitArcs.length = 0;
 }
 
 // ---------------- damage numbers ----------------
@@ -450,7 +629,17 @@ function spawnEnemy(kind, x, z) {
   else if (statKind === 'turret') model = buildTurret();
   else model = buildBrute(statKind === 'boss');
   dressEnemy(model,kind);
-  model.group.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); const m = o.material; if (m.emissive) { m.userData.be = m.emissive.getHex(); m.userData.bi = m.emissiveIntensity ?? 1; } } });
+  model.group.traverse((o) => {
+    if (!o.isMesh) return;
+    if (o.userData?.isOutline === true) { o.castShadow = false; return; }
+    const cloneMat = (m) => {
+      if (!m) return m;
+      const cm = m.clone();
+      if (cm.emissive) { cm.userData = cm.userData || {}; cm.userData.be = cm.emissive.getHex(); cm.userData.bi = cm.emissiveIntensity ?? 1; }
+      return cm;
+    };
+    o.material = Array.isArray(o.material) ? o.material.map(cloneMat) : cloneMat(o.material);
+  });
   const base = ENEMIES[kind] || ENEMIES[statKind] || ENEMIES.drone; // variant stats win; unknown kind never throws
   const elite = kind !== 'boss' && kind !== 'brute' && Math.random() < threatNow.eliteChance;
   let dmgMul = threatNow.dmgMul * (elite ? 1.35 : 1);
@@ -474,7 +663,12 @@ function spawnEnemy(kind, x, z) {
     animState: {},
   };
   e.maxHp = e.hp;
-  model.group.traverse((o) => { if (o.isMesh && o.material && o.material.emissive) e.mats.push(o.material); });
+  model.group.traverse((o) => {
+    if (!o.isMesh || o.userData?.isOutline === true || !o.material) return;
+    for (const m of (Array.isArray(o.material) ? o.material : [o.material])) {
+      if (m && m.emissive) e.mats.push(m);
+    }
+  });
   const blobSizes = { drone: [3.0, 0.22], walker: [3.4, 0.5], turret: [2.6, 0.5], brute: [6.2, 0.55], boss: [7.2, 0.55] };
   const bs = blobSizes[statKind] || [3, 0.4];
   e.blob = makeBlobShadow(bs[0], bs[1]);
@@ -529,17 +723,17 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   }
   audio.sfx(crit ? 'kill' : 'hit', { v: crit ? 0.9 : 0.7 });
   hitmarker(crit ? 'crit' : '');
-  run.combo++; run.comboT = 3;
+  run.combo++; run.maxCombo = Math.max(run.maxCombo, run.combo); run.comboT = 3;
   run.score += Math.round(dmg * 2);
   if (e.hp <= 0) killEnemy(e, crit, hitPos);
   else if ((e.kind === 'boss' || e.kind === 'brute') && !e.enraged && e.hp < e.maxHp * 0.5) {
     e.enraged = true; e.speed *= 1.3; run.bossBarks.delete('50');
-    banner('WARDEN ENRAGED', e.kind === 'boss' ? 'Core exposed — finish it!' : '', 1600);
+    banner('WARDEN ENRAGED', e.kind === 'boss' ? 'Core exposed — finish it!' : '', 1600, 3);
     audio.sfx('boss');
     effects.shockwave(V(e.pos.x, e.pos.y + 0.3, e.pos.z), 7, 0xff5030);
   } else if ((e.kind === 'boss' || e.kind === 'brute') && !e.enraged2 && e.hp < e.maxHp * 0.25) {
     e.enraged2 = true; e.speed *= 1.18; run.bossBarks.delete('25');
-    banner('CORE CRITICAL', 'It\'s desperate — stay mobile!', 1600);
+    banner('CORE CRITICAL', 'It\'s desperate — stay mobile!', 1600, 3);
     effects.shockwave(V(e.pos.x, e.pos.y + 0.3, e.pos.z), 6, 0xffb13c);
   }
 }
@@ -622,10 +816,21 @@ function updatePickups(dt) {
     if (p.t > 22) { scene.remove(p.mesh); pickups.splice(i, 1); }
   }
 }
+let healFlashT = 0;
 function collectPickup(p) {
   if (p.kind === 'credit') { save.credits += p.value; run.creditsEarned += p.value; persist(); audio.sfx('credit'); }
-  else if (p.kind === 'health') { hero.hp = clamp(hero.hp + p.value, 0, hero.stats.maxHp); audio.sfx('pickup'); effects.burst(p.pos, { count: 10, colors: [0x4dff7a, 0xffffff], speed: 3, life: 0.4, size: 5, grav: 0 }); }
-  else { hero.energy = clamp(hero.energy + p.value, 0, hero.stats.maxEnergy); audio.sfx('pickup'); }
+  else if (p.kind === 'health') {
+    hero.hp = clamp(hero.hp + p.value, 0, hero.stats.maxHp);
+    audio.sfx('pickup');
+    effects.burst(p.pos, { count: 14, colors: [0x4dff7a, 0xffffff], speed: 3.6, life: 0.45, size: 5.5, grav: 0 });
+    dmgNumber(_v1.set(hero.pos.x, hero.pos.y + 1.85, hero.pos.z), '+' + Math.round(p.value) + ' HULL', 'heal');
+    healFlashT = 0.45;
+    document.querySelector('.hpBar')?.classList.add('healflash');
+  } else {
+    hero.energy = clamp(hero.energy + p.value, 0, hero.stats.maxEnergy);
+    ventWeaponHeat(25);
+    audio.sfx('pickup');
+  }
 }
 
 // ---------------- props: crates & barrels ----------------
@@ -674,7 +879,8 @@ function loadMissionWorld(idx) {
   const mission = MISSIONS[idx];
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift });
+  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [] });
+  world.setGravPads?.(mission.gravPads || []);
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
@@ -682,14 +888,15 @@ function loadMissionWorld(idx) {
   if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
   const seen=new Set();
   world.group.traverse(o=>{
-    if(!o.isMesh)return;
+    if(!o.isMesh||o.userData?.isOutline)return;
     for(const mat of Array.isArray(o.material)?o.material:[o.material]){
-      if(!mat?.isMeshStandardMaterial||seen.has(mat)||mat.userData.haze)continue;
+      if((!mat?.isMeshStandardMaterial&&!mat?.isMeshToonMaterial)||mat.userData?.isOutline||seen.has(mat)||mat.userData.haze)continue;
       seen.add(mat);mat.userData.haze=true;
       const original=mat.onBeforeCompile;
-      mat.customProgramCacheKey=()=>original.toString()+'-haze';
+      const prevKey=mat.customProgramCacheKey?.bind(mat);
+      mat.customProgramCacheKey=()=> (prevKey ? prevKey() : '') + '-haze';
       mat.onBeforeCompile=(shader,r)=>{
-        original.call(mat,shader,r);
+        if(original)original.call(mat,shader,r);
         shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
           #if defined(USE_FOG) && defined(FOG_EXP2)
             float altitude=cameraPosition.y-dot(vViewPosition,viewMatrix[1].xyz);
@@ -698,6 +905,7 @@ function loadMissionWorld(idx) {
             gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,haze);
           #endif`);
       };
+      mat.needsUpdate=true;
     }
   });
   scene.background = new T.Color(pal.skyMid);
@@ -737,11 +945,52 @@ function currentObjectivePos() {
 function setObjective(title, text, sub = '') {
   $('objTitle').textContent = title; $('objText').textContent = text; $('objSub').textContent = sub;
 }
+// Live moral choice world beacons (emerald zoneA / amber zoneB)
+const choiceMarkers = [0, 1].map((idx) => {
+  const g = new T.Group();
+  const col = idx === 0 ? 0x34d399 : 0xffb13c;
+  const ring = new T.Mesh(new T.TorusGeometry(2.6, 0.14, 6, 28), new T.MeshBasicMaterial({ color: col }));
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.25; g.add(ring);
+  const pil = new T.Mesh(new T.CylinderGeometry(0.45, 0.8, 12, 10, 1, true),
+    new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending }));
+  pil.position.y = 6; g.add(pil);
+  const dia = new T.Mesh(new T.OctahedronGeometry(0.6), new T.MeshBasicMaterial({ color: col }));
+  dia.position.y = 2.4; g.add(dia);
+  g.visible = false;
+  scene.add(g);
+  return { group: g, dia, ring };
+});
+function hideChoiceUI() {
+  show($('choiceHud'), false);
+  for (const cm of choiceMarkers) cm.group.visible = false;
+}
+function resolveChoice(branch, timedOut = false) {
+  if (!run.choice || run.choice.resolved) return;
+  const c = run.choice;
+  c.resolved = true;
+  hideChoiceUI();
+  const isA = branch === 'A';
+  const flag = isA ? c.flagA : c.flagB;
+  const reward = isA ? c.rewardA : c.rewardB;
+  const bark = isA ? c.barkA : c.barkB;
+  const title = isA ? c.titleA : c.titleB;
+  save.choices = save.choices || {};
+  save.choices[c.id] = flag;
+  save.credits += reward;
+  run.creditsEarned += reward;
+  persist();
+  run.choiceOutcome = { id: c.id, title, flag, reward };
+  audio.sfx('gate');
+  effects.starburst(V(hero.pos.x, hero.pos.y + 1.2, hero.pos.z), 1.6, isA ? 0x34d399 : 0xffb13c);
+  toast((timedOut ? 'AUTO-BRANCH: ' : 'CHOICE: ') + title.toUpperCase() + ' (+◈' + reward + ')', 2200, 3);
+  radio('LIRA / RADIO', bark, 3.2, { priority: 3 });
+}
 function spawnGroup(groupIdx) {
   const m = MISSIONS[missionIdx];
   const ph = m.phases[run.phaseIdx];
   const groups = ph.groups || [];
   if (groupIdx >= groups.length) return;
+  run.spawnGraceT = 2.0;
   const [kind, count] = groups[groupIdx];
   const relayAvoid = ph.type === 'defend' && world.relay ? [[world.relay.x, world.relay.z]] : [];
   const pts=groupIdx===0&&ph.openingGuard?[ph.openingGuard]:world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
@@ -753,29 +1002,71 @@ function spawnGroup(groupIdx) {
     const key=({touch:'CUT',ps:'R1',xbox:'RB'})[input.device]||'E';
     toast('Tap '+key+' three times as the guard closes',2400);
   }
-  if (groupIdx > 0) { banner('WAVE ' + (groupIdx + 1), ph.text, 1700); audio.sfx('wave'); }
+  if (groupIdx > 0) {
+    showWaveBadge('WAVE ' + (groupIdx + 1) + ' — ' + count + ' HOSTILES');
+    audio.sfx('wave');
+  } else {
+    showWaveBadge('WAVE 1 — ' + count + ' HOSTILES', 2200);
+  }
 }
 function startPhase(idx) {
   run.phaseIdx = idx; run.groupIdx = 0; run.rescueIdx = 0; run.surgeFired = false;
+  run.spawnGraceT = 2.0;
   run.phaseStartPos.copy(hero.pos);
+  run.lastFewCount = 0;
   const m = MISSIONS[missionIdx];
   const ph = m.phases[idx];
   marker.visible = false;
   show($('bossWrap'), false);
+  show($('enemyEdgeArrow'), false);
   $('targetWrap').classList.add('hidden');
   if (world.relay) world.removeRelay();
-  // hide rescue beacons
+  // hide rescue beacons & live choice HUD
   world.beacons.forEach((b, i) => world.setBeacon(i, 0, 0, false));
+  run.disruption = (m.disruption && m.disruption.phaseIdx === idx)
+    ? { ...m.disruption, cd: m.disruption.intervalSec || 15, warnT: 0 }
+    : null;
+  if (m.choice && m.choice.phaseIdx === idx) {
+    const c = m.choice;
+    run.choice = { ...c, leftT: c.timeoutSec || 14, resolved: false };
+    $('choiceLabelA').textContent = c.titleA;
+    $('choiceLabelB').textContent = c.titleB;
+    $('choiceTimerText').textContent = Math.ceil(run.choice.leftT) + 's';
+    $('choiceTimerFill').style.width = '100%';
+    show($('choiceHud'), true);
+    const pts = [c.zoneA, c.zoneB];
+    choiceMarkers.forEach((cm, k) => {
+      const [zx, zz] = pts[k];
+      cm.group.position.set(zx, world.groundHeight(zx, zz, 999), zz);
+      cm.group.visible = true;
+    });
+  } else {
+    run.choice = null;
+    hideChoiceUI();
+  }
+  if (idx === 0 && m.choiceReactions && save.choices) {
+    for (const [cid, reactMap] of Object.entries(m.choiceReactions)) {
+      const chosen = save.choices[cid];
+      if (chosen && reactMap[chosen]) {
+        const [rName, rText] = reactMap[chosen];
+        radio(rName, rText, 3.4, { priority: 3 });
+      }
+    }
+  }
   if (ph.type === 'crossing') {
+    hideChoiceUI();
     launchCourse(false, { mode: ph.mode || 'transit', biome: ph.biome ?? m.biome ?? m.district, label: ph.label });
   } else if (ph.type === 'wave') {
+    audio.setMood(m.district);
     run.groups = ph.groups; spawnGroup(0);
     setObjective('INTERCEPT', ph.text, enemiesLeftText());
   } else if (ph.type === 'reach') {
+    audio.setMood(m.district);
     marker.position.set(ph.pos[0], world.groundHeight(ph.pos[0], ph.pos[1]) + 2.4, ph.pos[1]);
     marker.visible = true;
     setObjective('OBJECTIVE — ' + ph.marker.toUpperCase(), ph.text, 'Follow the gold marker');
   } else if (ph.type === 'defend') {
+    audio.setMood(m.district);
     const spots = [[0, -14], [20, -6], [-20, 10], [8, 20]];
     const s = spots[(missionIdx + idx) % spots.length];
     world.createRelay(s[0], s[1], ph.targetName);
@@ -787,10 +1078,12 @@ function startPhase(idx) {
     run.groups = ph.groups; spawnGroup(0);
     radio('LIRA / RADIO', ph.targetName + ' is exposed. Hold the ring, Verrin.', 3);
   } else if (ph.type === 'rescue') {
+    audio.setMood(m.district);
     ph.points.forEach(([x, z], i) => world.setBeacon(i, x, z, true));
     setObjective('RESCUE', ph.text, 'Shelter 1 of ' + ph.points.length + ' — follow the green beacon');
     radio('LIRA / RADIO', 'Survivor shelters marked green. Reach each one.', 3);
   } else if (ph.type === 'boss') {
+    audio.setMood(3);
     setObjective(ph.name, ph.text, 'Watch the telegraphs · hit the glowing core');
     const gx = clamp(hero.pos.x * -0.4, -12, 12), gz = -26;
     const boss = spawnEnemy(ph.kind, gx === 0 ? 0 : gx, gz);
@@ -811,9 +1104,9 @@ function startPhase(idx) {
     }
     $('bossName').textContent = ph.name;
     show($('bossWrap'), true);
-    banner(ph.name, ph.text, 2600);
+    banner(ph.name, ph.text, 2600, 3);
     audio.sfx('boss');
-    radio('LIRA / RADIO', ph.skyshackle ? 'Magnetic signature — a machine that OWNS metal! Its shield eats shots, and the pull drags you in. DASH to break free!' : 'Warden-class signature! Core is the weak point — keep moving!', 3.4);
+    radio('LIRA / RADIO', ph.skyshackle ? 'Magnetic signature — a machine that OWNS metal! Its shield eats shots, and the pull drags you in. DASH to break free!' : 'Warden-class signature! Core is the weak point — keep moving!', 3.4, { priority: 3 });
   }
 }
 function enemiesLeftText() {
@@ -821,23 +1114,74 @@ function enemiesLeftText() {
   const m = MISSIONS[missionIdx]; const ph = m.phases[run.phaseIdx];
   if (ph && ph.groups) {
     const remaining = ph.groups.slice(run.groupIdx + 1).reduce((a, g) => a + g[1], 0);
-    return alive + remaining > 0 ? (alive + remaining) + ' hostiles remain' : '';
+    return hostilesLabel(alive + remaining);
   }
-  return alive > 0 ? alive + ' hostiles remain' : '';
+  return hostilesLabel(alive);
 }
 function completePhase() {
   audio.sfx('wave');
   save.credits += 30; run.creditsEarned += 30;
   const m = MISSIONS[missionIdx];
   if (run.phaseIdx + 1 >= m.phases.length) { missionComplete(); return; }
-  banner('OBJECTIVE COMPLETE', '+30 salvage credits', 1600);
+  banner('OBJECTIVE COMPLETE', '+30 salvage credits', 1600, 2);
   startPhase(run.phaseIdx + 1);
 }
 function updatePhase(dt) {
   const m = MISSIONS[missionIdx];
   const ph = m.phases[run.phaseIdx];
   if (!ph) return;
-  const aliveCount = enemies.filter((e) => !e.dead).length;
+  if (run.choice && !run.choice.resolved) {
+    const c = run.choice;
+    c.leftT = Math.max(0, c.leftT - dt);
+    $('choiceTimerText').textContent = Math.ceil(c.leftT) + 's';
+    $('choiceTimerFill').style.width = clamp(c.leftT / (c.timeoutSec || 14) * 100, 0, 100) + '%';
+    for (const cm of choiceMarkers) {
+      cm.dia.rotation.y += dt * 2.5;
+      cm.ring.rotation.z += dt * 1.4;
+    }
+    const dA = Math.hypot(hero.pos.x - c.zoneA[0], hero.pos.z - c.zoneA[1]);
+    const dB = Math.hypot(hero.pos.x - c.zoneB[0], hero.pos.z - c.zoneB[1]);
+    if (dA < 3.5) resolveChoice('A', false);
+    else if (dB < 3.5) resolveChoice('B', false);
+    else if (c.leftT <= 0) resolveChoice(c.defaultBranch || 'A', true);
+  }
+  if (run.disruption && run.spawnGraceT <= 0) {
+    const d = run.disruption;
+    if (d.warnT > 0) {
+      d.warnT -= dt;
+      if (d.warnT <= 0) {
+        d.warnT = 0;
+        d.cd = d.intervalSec || 15;
+        audio.sfx('slam', { v: 0.75 });
+        shakeMag = Math.min(0.55, shakeMag + 0.22);
+        effects.shockwave(V(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), 8.5, 0x63e6ff);
+        effects.starburst(V(hero.pos.x, hero.pos.y + 0.6, hero.pos.z), 1.4, 0x63e6ff);
+        if (hero.grounded && hero.dashT <= 0 && hero.iframesT <= 0 && hero.deadT < 0) {
+          damageHero(8, V(0, hero.pos.y, 0));
+          hero.vel.y = Math.max(hero.vel.y, 5.2);
+        }
+      }
+    } else {
+      d.cd -= dt;
+      if (d.cd <= 0) {
+        d.warnT = d.warnSec || 2.5;
+        toast('⚠ ' + (d.label || 'ARENA SURGE') + ' — USE GRAV-PADS!', 2000, 3);
+        if (d.bark) radio('LIRA / RADIO', d.bark, 2.8, { priority: 3 });
+      }
+    }
+  }
+  const alive = enemies.filter((e) => !e.dead);
+  const aliveCount = alive.length;
+  // <= 2 remaining hostiles rim highlight pulse in wave/defend
+  if ((ph.type === 'wave' || ph.type === 'defend') && (!ph.groups || run.groupIdx >= ph.groups.length - 1) && aliveCount > 0 && aliveCount <= 2) {
+    if (run.lastFewCount !== aliveCount || elapsed > run.lastFewHintT) {
+      run.lastFewCount = aliveCount;
+      run.lastFewHintT = elapsed + 2.2;
+      for (const e of alive) e.flashT = Math.max(e.flashT, 0.45);
+    }
+  } else {
+    run.lastFewCount = 0;
+  }
   if (ph.type === 'wave') {
     $('objSub').textContent = enemiesLeftText();
     if (aliveCount === 0) {
@@ -853,13 +1197,14 @@ function updatePhase(dt) {
       completePhase();
     }
   } else if (ph.type === 'defend') {
-    $('objSub').textContent = enemiesLeftText() + '  ·  Relay hull ' + Math.max(0, Math.ceil(run.relayHp)) + '/' + run.relayMax;
+    const leftTxt = enemiesLeftText();
+    $('objSub').textContent = (leftTxt ? leftTxt + '  ·  ' : '') + 'Relay hull ' + Math.max(0, Math.ceil(run.relayHp)) + '/' + run.relayMax;
     $('targetBarFill').style.width = clamp(run.relayHp / run.relayMax * 100, 0, 100) + '%';
     if (ph.surge && !run.surgeFired && run.relayMax > 0 && run.relayHp < run.relayMax * 0.55) {
       // scripted incursion beat: the collapsing sky throws a wreckage surge at the Core
       run.surgeFired = true;
-      banner('⚠ INCURSION SURGE', 'The core is being pulled — hold!', 2000);
-      radio('LIRA / RADIO', 'Surge wave inbound! The sky is falling on the Core — hold the ring, Verrin!', 3.6);
+      banner('⚠ INCURSION SURGE', 'The core is being pulled — hold!', 2000, 3);
+      radio('LIRA / RADIO', 'Surge wave inbound! The sky is falling on the Core — hold the ring, Verrin!', 3.6, { priority: 3 });
       audio.sfx('boss');
       shakeMag = Math.min(0.6, shakeMag + 0.35);
       for (const [x, z] of world.spawnPoints(5, 16, 40, [[hero.pos.x, hero.pos.z]])) spawnEnemy(Math.random() < 0.3 ? 'walker' : 'drone', x, z);
@@ -869,7 +1214,7 @@ function updatePhase(dt) {
       }
     }
     if (run.relayHp <= 0) {
-      banner('RELAY DESTROYED', 'Systems rebooting the phase…', 2000);
+      banner('RELAY DESTROYED', 'Systems rebooting the phase…', 2000, 3);
       audio.sfx('defeat');
       const tok = runToken; // if the player restarts/quits first, this timer is stale
       setTimeout(() => { if (state === 'playing' && tok === runToken) restartPhase(true); }, 900);
@@ -898,7 +1243,7 @@ function updatePhase(dt) {
       $('bossBarFill').style.width = clamp(b.hp / b.maxHp * 100, 0, 100) + '%';
       const frac = b.hp / b.maxHp;
       for (const [th, line] of [[0.75, 'Core shielding dropping — keep the pressure on!'], [0.25, 'It\'s cracking open! One last push!']]) {
-        if (frac < th && !run.bossBarks.has(th)) { run.bossBarks.add(th); radio('LIRA / RADIO', line, 3); }
+        if (frac < th && !run.bossBarks.has(th)) { run.bossBarks.add(th); radio('LIRA / RADIO', line, 3, { priority: 3 }); }
       }
       if (b.dead && b.removeMe) completePhase();
       else if (b.dead && b.deadT > 1.1) b.removeMe = true;
@@ -907,6 +1252,9 @@ function updatePhase(dt) {
 }
 function restartPhase(silent = false) {
   resetCombat();
+  clearHitArcs();
+  clearRadio();
+  hideChoiceUI();
   runToken++; // invalidate any pending restart/death/outro timers from the old phase
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
@@ -932,10 +1280,13 @@ function startMission(idx, skipCutscene = false) {
   loadMissionWorld(idx);
   resetHero(SPAWN.clone());
   hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
-  run.score = 0; run.combo = 0; run.comboT = 0; run.kills = 0; run.shots = 0; run.hits = 0;
+  run.score = 0; run.combo = 0; run.maxCombo = 0; run.comboT = 0; run.kills = 0; run.shots = 0; run.hits = 0;
   run.damageTaken = 0; run.creditsEarned = 0; run.startT = elapsed; run.deaths = 0; run.finished = false;
+  run.slingshots = 0; run.choiceOutcome = null; run.disruption = null; run.choice = null;
   run.phaseStartPos.copy(SPAWN);
-  radioQueue = [];
+  clearRadio();
+  clearHitArcs();
+  hideChoiceUI();
   const m = MISSIONS[idx];
   $('missionTag').textContent = 'MISSION ' + String(idx + 1).padStart(2, '0') + ' · ' + DISTRICTS[m.district].name;
   audio.setMood(m.district);
@@ -943,12 +1294,14 @@ function startMission(idx, skipCutscene = false) {
   show($('hud'), true);
   updateTouchVisibility();
   const begin = () => {
+    camera.fov = 62; camera.updateProjectionMatrix();
     state = 'playing';
     show($('cutscene'), false);
     show($('hud'), true);
     updateTouchVisibility();
-    banner('MISSION ' + (idx + 1), m.title.toUpperCase(), 2400);
+    banner('MISSION ' + (idx + 1), m.title.toUpperCase(), 2400, 1);
     startPhase(0);
+    run.spawnGraceT = 2.0;
     input.requestLock();
   };
   if (skipCutscene || !m.intro) begin();
@@ -957,6 +1310,12 @@ function startMission(idx, skipCutscene = false) {
 function missionComplete() {
   if (run.finished) return;
   run.finished = true;
+  clearRadio();
+  clearHitArcs();
+  hideChoiceUI();
+  show($('waveBadge'), false);
+  show($('meleePrompt'), false);
+  show($('enemyEdgeArrow'), false);
   const m = MISSIONS[missionIdx];
   const timeSec = elapsed - run.startT;
   const accuracy = run.shots > 0 ? run.hits / run.shots : 0;
@@ -977,14 +1336,23 @@ function missionComplete() {
   $('resKicker').textContent = missionIdx === MISSIONS.length - 1 ? '★ CAMPAIGN COMPLETE — EVERY ROAD OPEN ★' : 'MISSION COMPLETE';
   $('resTitleText').textContent = 'Mission ' + (missionIdx + 1) + ' — ' + m.title;
   $('resRank').textContent = rank;
+  const branchText = run.choiceOutcome
+    ? run.choiceOutcome.title
+    : (m.choice && save.choices?.[m.choice.id]
+      ? (save.choices[m.choice.id] === m.choice.flagA ? m.choice.titleA : m.choice.titleB)
+      : (missionIdx === MISSIONS.length - 1 && save.choices && Object.keys(save.choices).length
+        ? Object.keys(save.choices).length + ' branches logged' : ''));
   $('resStats').innerHTML =
     '<div><span>Time</span><b>' + formatTime(timeSec) + '</b></div>' +
     '<div><span>KOs</span><b>' + run.kills + '</b></div>' +
     '<div><span>Score</span><b>' + run.score.toLocaleString() + '</b></div>' +
     '<div><span>Accuracy</span><b>' + Math.round(accuracy * 100) + '%</b></div>' +
+    '<div><span>Max Combo</span><b>' + run.maxCombo + '×</b></div>' +
+    '<div><span>Slingshots</span><b>' + run.slingshots + '</b></div>' +
     '<div><span>Damage taken</span><b>' + Math.round(run.damageTaken) + '</b></div>' +
-    '<div><span>Deaths</span><b>' + run.deaths + '</b></div>';
-  $('resCredits').textContent = '+' + run.creditsEarned + ' ◈ SALVAGE CREDITS (incl. ●' + rank + ' bonus ' + rankBonus + ')';
+    '<div><span>Deaths</span><b>' + run.deaths + '</b></div>' +
+    (branchText ? '<div style="grid-column:1/-1"><span>Story Branch</span><b>' + branchText + '</b></div>' : '');
+  $('resCredits').textContent = '+' + run.creditsEarned + ' ◈ SALVAGE CREDITS (' + formatRankBonus(rank, rankBonus) + ')';
   $('btnNextMission').style.display = missionIdx < MISSIONS.length - 1 ? '' : 'none';
   show($('hud'), false); updateTouchVisibility();
   show($('resultScreen'), true);
@@ -992,6 +1360,12 @@ function missionComplete() {
 }
 function failMissionToTitle() {
   exitCourse();
+  clearRadio();
+  clearHitArcs();
+  hideChoiceUI();
+  show($('waveBadge'), false);
+  show($('meleePrompt'), false);
+  show($('enemyEdgeArrow'), false);
   runToken++;
   input.exitLock();
   state = 'title';
@@ -1011,7 +1385,11 @@ function damageHero(dmg, fromPos) {
   const v = $('dmgVignette'); v.style.opacity = '1'; setTimeout(() => { if (hero.hp > 30) v.style.opacity = '0'; }, 160);
   audio.sfx('hurt');
   shakeMag = Math.min(0.55, shakeMag + 0.18);
-  if (fromPos) { _v1.subVectors(hero.pos, fromPos); _v1.y = 0; if (_v1.lengthSq() > 0.01) { _v1.normalize(); hero.vel.x += _v1.x * 4; hero.vel.z += _v1.z * 4; } }
+  if (fromPos) {
+    spawnHitArc(fromPos);
+    _v1.subVectors(hero.pos, fromPos); _v1.y = 0;
+    if (_v1.lengthSq() > 0.01) { _v1.normalize(); hero.vel.x += _v1.x * 4; hero.vel.z += _v1.z * 4; }
+  }
   dmgNumber(_v1.set(hero.pos.x, hero.pos.y + 1.8, hero.pos.z), '-' + Math.round(dmg), 'hurt');
   if (hero.hp <= 0) {
     hero.hp = 0; hero.deadT = 0; run.deaths++;
@@ -1021,6 +1399,7 @@ function damageHero(dmg, fromPos) {
     const tok = runToken;
     setTimeout(() => {
       if (tok === runToken && hero.deadT >= 0 && state === 'playing') {
+        clearRadio();
         state = 'dead'; show($('deadScreen'), true); updateTouchVisibility();
       }
     }, 1250);
@@ -1288,7 +1667,8 @@ function updateHero(dt) {
     if (hasMove) hero.dashDir.copy(_moveDir);
     else hero.dashDir.set(Math.sin(hero.yaw), 0, Math.cos(hero.yaw));
     if (!hero.grounded) hero.airDashUsed = true;
-    // keep vertical momentum a touch when dashing in air
+    // Dash vents weapon heat (-45, clears overheat)
+    ventWeaponHeat(45);
     audio.sfx('dash');
 
     fovKick = 9;
@@ -1392,7 +1772,7 @@ function updateHero(dt) {
       hero.grounded = false;
     }
   }
-  // booster pads: launch along pad direction with dash physics + energy refill
+  // booster pads & energy rings: launch along pad direction + energy refill + heat vent
   if (hero.grounded && hero.deadT < 0&&!hero.duel) {
     for (const pad of world.boostPads) {
       if (pad.cd > 0) continue;
@@ -1404,10 +1784,39 @@ function updateHero(dt) {
         hero.vel.y = Math.max(hero.vel.y, 4.2);
         hero.grounded = false; hero.jumps = 1;
         hero.energy = clamp(hero.energy + 25, 0, hero.stats.maxEnergy);
+        ventWeaponHeat(45);
+        run.slingshots++;
         fovKick = 13;
         audio.sfx('jet'); audio.sfx('dash');
         effects.burst(_v1.set(pad.x, 0.4, pad.z), { count: 20, colors: [0xffb13c, 0xff8c2e, 0xffffff], speed: 6, life: 0.45, size: 6, grav: -2 });
-        if (!run.boostSeen) { run.boostSeen = true; toast('⚡ BOOST PAD — +ENERGY', 1800); }
+        if (!run.boostSeen) { run.boostSeen = true; toast('⚡ BOOST PAD — +ENERGY', 1800, 1); }
+      }
+    }
+  }
+  // arena micro-gravity sling pads: vertical + directional impulse, heat vent, starburst + slingshot SFX
+  if (hero.deadT < 0 && !hero.duel && world.gravPads) {
+    for (const gp of world.gravPads) {
+      if (gp.cd > 0) continue;
+      if (Math.hypot(hero.pos.x - gp.x, hero.pos.z - gp.z) < (gp.radius || 2.35) && Math.abs(hero.pos.y - gp.y) < 2.4) {
+        gp.cd = 1.5;
+        let dx = gp.dirX || 0, dz = gp.dirZ || 0;
+        const dl = Math.hypot(dx, dz);
+        if (dl > 0.01) { dx /= dl; dz /= dl; }
+        else { dx = Math.sin(hero.yaw); dz = Math.cos(hero.yaw); }
+        const pwr = clamp((gp.power ?? 20) / 20, 0.85, 1.3);
+        hero.dashT = 0.36;
+        hero.dashDir.set(dx, 0, dz);
+        hero.vel.y = Math.max(hero.vel.y, 10.4 * pwr);
+        hero.grounded = false; hero.jumps = 1; hero.airDashUsed = false;
+        hero.iframesT = Math.max(hero.iframesT, 0.42);
+        hero.energy = clamp(hero.energy + 30, 0, hero.stats.maxEnergy);
+        ventWeaponHeat(45);
+        run.slingshots++;
+        fovKick = 14;
+        audio.sfx('slingshot');
+        effects.starburst(_v1.set(gp.x, gp.y + 0.65, gp.z), 1.65, 0x63e6ff);
+        effects.burst(_v1.set(gp.x, gp.y + 0.5, gp.z), { count: 18, colors: [0x63e6ff, 0xffd27a, 0xffffff], speed: 7, life: 0.45, size: 5.5, grav: -2 });
+        if (!run.gravPadSeen) { run.gravPadSeen = true; toast('⚡ GRAV-PAD SLINGSHOT', 1500, 1); }
       }
     }
   }
@@ -1436,7 +1845,11 @@ function updateHero(dt) {
     hero.fireCd=1/(st.fireRate*(hero.weapon===1?1.64:1))+(elapsed-hero.lastFireT<.24?Math.max(-dt,hero.fireCd):0);
     hero.lastFireT = elapsed;
     hero.heat += hero.weapon===1?5.2:6.2;
-    if (hero.heat >= 100) { hero.heat = 100; hero.overheated = true; audio.sfx('overheat'); toast('⚠ BLASTER OVERHEATED — VENTING', 1200); }
+    if (hero.heat >= 100) {
+      hero.heat = 100; hero.overheated = true; audio.sfx('overheat');
+      const bossActive = run.bossRef && !run.bossRef.dead && (run.bossRef.charging || run.bossRef.state === 'chargeTele' || run.bossRef.state === 'magTele' || run.bossRef.state === 'slam' || run.bossRef.shieldT > 0);
+      if (!bossActive) toast('⚠ BLASTER OVERHEATED — DASH TO VENT', 1200, 2);
+    }
 
   }
   // --- heavy pulse charge
@@ -1510,11 +1923,19 @@ function updateHero(dt) {
     jetting: hero.jetT > 0.4, aimPitch,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
     turnRate: heroTurnRate, combo:hero.combo,weapon:hero.weapon,offhand:hero.offhand,
-    charging:hero.charge>0||pulse>0,
+    charging:hero.charge>0||pulse>0, stepped12:true,
   });
   heroModel.group.updateMatrixWorld(true);
   if(hero.meleeT>=0)sweepBlade();
   if(shoot||pulse>0)fireWeapon(aiming,pulse);
+}
+function ventWeaponHeat(amount = 45) {
+  if (hero.heat <= 0 && !hero.overheated) return false;
+  const wasOver = hero.overheated;
+  hero.heat = Math.max(0, hero.heat - amount);
+  if (hero.heat < 100) hero.overheated = false;
+  if (wasOver && !hero.overheated) toast('💨 HEAT VENTED', 900, 1);
+  return true;
 }
 function fireWeapon(aiming,charge){
   const heavy=charge>0,st=hero.stats,speed=heavy?46:82;
@@ -1615,9 +2036,15 @@ function updateEnemy(e, dt) {
     if (e.deadT > 1.15) e.removeMe = true;
     return;
   }
+  const grace = run.spawnGraceT > 0;
   e.touchCd -= dt;
-  e.fireCd -= dt;
-  e.attackCd -= dt;
+  if (!grace) {
+    e.fireCd -= dt;
+    e.attackCd -= dt;
+  } else {
+    e.chargeWarn = 0;
+    e.burstLeft = 0;
+  }
   e.strafeT -= dt;
   if (e.strafeT <= 0) { e.strafeT = 2 + Math.random() * 3; e.strafeDir *= -1; }
   const targetPos = e.targetRelay && world.relay ? _v1.set(world.relay.x, 3.4, world.relay.z) : null;
@@ -1648,11 +2075,11 @@ function updateEnemy(e, dt) {
     speedNow = e.speed * enrageMul;
     moveX = tx / tl; moveZ = tz / tl;
     faceToward(e, goalX, goalZ, dt, 8);
-    // hover fire
-    if (e.fireCd <= 0 && !e.targetRelay && dh < 36 && hero.deadT < 0) {
+    // hover fire (paused during spawn grace)
+    if (!grace && e.fireCd <= 0 && !e.targetRelay && dh < 36 && hero.deadT < 0) {
       if (!e.chargeWarn) { e.chargeWarn = 0.45; e.charging = true; }
     }
-    if (e.chargeWarn > 0) {
+    if (!grace && e.chargeWarn > 0) {
       e.chargeWarn -= dt; e.charging = true;
       if (e.chargeWarn <= 0) {
         e.chargeWarn = 0; e.fireCd = randRange(Math.random, 1.7, 2.6) / (enrageMul * threatNow.aggression);
@@ -1660,7 +2087,7 @@ function updateEnemy(e, dt) {
         enemyFireBolt(e, _v2, { dmg: ENEMIES.drone.dmg * e.dmgMul, speed: 27, spread: 0.06 });
       }
     }
-    if (e.targetRelay && e.fireCd <= 0 && distGoal < 30) {
+    if (!grace && e.targetRelay && e.fireCd <= 0 && distGoal < 30) {
       if (!e.chargeWarn) e.chargeWarn = 0.5;
       if (e.chargeWarn > 0) { e.chargeWarn -= dt; e.charging = true; if (e.chargeWarn <= 0) { e.chargeWarn = 0; e.fireCd = 2.2 / threatNow.aggression; enemyFireBolt(e, _v2.set(goalX, 3.3, goalZ), { dmg: 16 * e.dmgMul, speed: 26, spread: 0.03 }); } }
     }
@@ -1669,7 +2096,7 @@ function updateEnemy(e, dt) {
     if (distGoal > want) { const nd = navSteerDir(e, goalX, goalZ, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = dx / distGoal; moveZ = dz / distGoal; } speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
     else faceToward(e, goalX, goalZ, dt, 7);
     // lunge when hero close and hero is goal
-    if (!e.targetRelay && dh < 4.2 && e.attackCd <= 0 && hero.deadT < 0) {
+    if (!grace && !e.targetRelay && dh < 4.2 && e.attackCd <= 0 && hero.deadT < 0) {
       e.attackCd = 2.4; e.stateT = 0.45;
       _v2.set(Math.sin(e.yaw), 0, Math.cos(e.yaw));
       e.vel.x += _v2.x * 13; e.vel.z += _v2.z * 13;
@@ -1677,7 +2104,7 @@ function updateEnemy(e, dt) {
     }
     e.stateT -= dt;
     // ranged
-    if (e.fireCd <= 0 && distGoal < 34 && (e.targetRelay || hero.deadT < 0)) {
+    if (!grace && e.fireCd <= 0 && distGoal < 34 && (e.targetRelay || hero.deadT < 0)) {
       if (!e.chargeWarn) e.chargeWarn = 0.55;
       if (e.chargeWarn > 0) {
         e.chargeWarn -= dt; e.charging = true;
@@ -1692,14 +2119,14 @@ function updateEnemy(e, dt) {
     }
   } else if (e.kind === 'turret') {
     faceToward(e, hero.pos.x, hero.pos.z, dt, 4);
-    if (e.fireCd <= 0 && dh < 38 && hero.deadT < 0) {
+    if (!grace && e.fireCd <= 0 && dh < 38 && hero.deadT < 0) {
       if (!e.chargeWarn) e.chargeWarn = 0.65;
       if (e.chargeWarn > 0) {
         e.chargeWarn -= dt; e.charging = true;
         if (e.chargeWarn <= 0 && e.burstLeft <= 0) { e.burstLeft = 3; e.burstT = 0; e.chargeWarn = 0; }
       }
     }
-    if (e.burstLeft > 0) {
+    if (!grace && e.burstLeft > 0) {
       e.burstT -= dt;
       if (e.burstT <= 0) {
         e.burstT = 0.14; e.burstLeft--;
@@ -1721,11 +2148,11 @@ function updateEnemy(e, dt) {
     }
     if (e.skyshackle) {
       if (e.magRings) { e.magRings.rotation.x += dt * 0.9; e.magRings.rotation.y += dt * 1.35; }
-      e.skyCd = (e.skyCd ?? 11) - dt / threatNow.aggression;
-      if (e.skyCd <= 0) {
+      if (!grace) e.skyCd = (e.skyCd ?? 11) - dt / threatNow.aggression;
+      if (!grace && e.skyCd <= 0) {
         // the collapsing sky keeps dropping wreckage around you — visual threat, dodged by moving
         e.skyCd = randRange(Math.random, 11, 15);
-        toast('☄ SKY COLLAPSE — WATCH THE FALL!', 1300);
+        toast('☄ SKY COLLAPSE — WATCH THE FALL!', 1300, 3);
         shakeMag = Math.min(0.55, shakeMag + 0.18);
         for (let i = 0; i < 3; i++) {
           const a = Math.random() * TAU, r = 9 + Math.random() * 9;
@@ -1755,9 +2182,9 @@ function updateEnemy(e, dt) {
           hero.vel.x += ((e.pos.x - hero.pos.x) / dh) * 15;
           hero.vel.z += ((e.pos.z - hero.pos.z) / dh) * 15;
           hero.vel.y = Math.max(hero.vel.y, 2.5);
-          toast('🧲 MAGNETIC PULL!', 1200);
+          toast('🧲 MAGNETIC PULL!', 1200, 3);
           shakeMag = Math.min(0.55, shakeMag + 0.22);
-        } else if (hero.deadT < 0) toast('🧲 PULL BROKEN — NICE DASH!', 1100);
+        } else if (hero.deadT < 0) toast('🧲 PULL BROKEN — NICE DASH!', 1100, 2);
       }
     } else if (e.state === 'charging') {
       e.stateT -= dt;
@@ -1772,7 +2199,7 @@ function updateEnemy(e, dt) {
       }
       if (e.stateT <= 0 || Math.hypot(e.pos.x, e.pos.z) > ARENA_R - 3) {
         e.state = 'stunned'; e.stateT = 1.4; e.attack = 'idle'; e.attackT = -1;
-        toast('💥 WARDEN STUNNED — HIT THE CORE!', 1600);
+        toast('💥 WARDEN STUNNED — HIT THE CORE!', 1600, 3);
         audio.sfx('slam');
         effects.shockwave(V(e.pos.x, e.pos.y + 0.4, e.pos.z), 5, 0xffb13c);
         shakeMag = Math.min(0.5, shakeMag + 0.2);
@@ -1785,29 +2212,29 @@ function updateEnemy(e, dt) {
       if (dh > 4.4) { const nd = navSteerDir(e, hero.pos.x, hero.pos.z, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = (hero.pos.x - e.pos.x) / dh; moveZ = (hero.pos.z - e.pos.z) / dh; } speedNow = e.speed * enrageMul; }
       faceToward(e, hero.pos.x, hero.pos.z, dt, 3.2);
       e.attack = 'idle'; e.attackT = -1;
-      if (e.skyshackle) {
+      if (!grace && e.skyshackle) {
         e.magCd = (e.magCd ?? 5) - dt / threatNow.aggression;
         if (e.magCd <= 0 && hero.deadT < 0) {
           e.magFlip = !e.magFlip;
           if (e.magFlip && dh < 26) {
             e.state = 'magTele'; e.stateT = 0.75; e.magCd = 7;
-            toast('⚠ MAGNETIC SURGE CHARGING — MOVE!', 1100);
+            toast('⚠ MAGNETIC SURGE CHARGING — MOVE!', 1100, 3);
           } else {
             e.shieldT = 2.4; e.magCd = randRange(Math.random, 5.5, 7.5);
-            toast('🧲 POLARITY SHIELD UP — HOLD FIRE!', 1400);
+            toast('🧲 POLARITY SHIELD UP — HOLD FIRE!', 1400, 3);
             audio.sfx('boss', { v: 0.7 });
             effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 6, 0x66ccff);
           }
         }
       }
-      if (e.attackCd <= 0 && hero.deadT < 0 && e.state === 'chase') {
+      if (!grace && e.attackCd <= 0 && hero.deadT < 0 && e.state === 'chase') {
         if (dh < 3.9 * (isBoss ? 1.3 : 1)) {
           // slam
           e.state = 'slam'; e.stateT = 0.95; e.attack = 'slam'; e.attackT = 0; e.attackCd = randRange(Math.random, 2.6, 3.6) / enrageMul;
           audio.sfx('boss', { v: 0.8 });
         } else if (dh > 9 && dh < 24 && Math.random() < 0.6) {
           e.state = 'chargeTele'; e.stateT = 0.65; e.attackCd = randRange(Math.random, 3.2, 4.6) / enrageMul;
-          toast('⚠ WARDEN CHARGING — DODGE!', 1100); audio.sfx('boss', { v: 0.6 });
+          toast('⚠ WARDEN CHARGING — DODGE!', 1100, 3); audio.sfx('boss', { v: 0.6 });
         } else if (isBoss && dh > 13 && dh < 34) {
           e.state = 'shoot'; e.stateT = 0.9; e.attack = 'shoot'; e.attackT = 0; e.attackCd = randRange(Math.random, 3.4, 4.6) / enrageMul;
           e.charging = true;
@@ -1870,7 +2297,7 @@ function updateEnemy(e, dt) {
   const reach=hero.pos.y<e.pos.y+e.height && hero.pos.y+1.87>e.pos.y &&
     Math.hypot(hero.pos.x-e.pos.x,hero.pos.z-e.pos.z)<e.radius+.86 &&
     cover(enemyCenter(e,V()),V(hero.pos.x,hero.pos.y+1,hero.pos.z),world).t>1;
-  if (!paired&&!e.stagger&&e.kind==='walker' && reach && e.touchCd<=0 && hero.deadT<0){
+  if (!paired&&!e.stagger&&!grace&&e.kind==='walker' && reach && e.touchCd<=0 && hero.deadT<0){
     e.touchCd=1.1;
     const facing=(e.pos.x-hero.pos.x)*Math.sin(hero.yaw)+(e.pos.z-hero.pos.z)*Math.cos(hero.yaw);
     if(hero.meleeT>=.1 && hero.meleeT<=.59 && (hero.combo===2||facing>0)){
@@ -1928,7 +2355,42 @@ function toggleLock() {
   const source=hero.pos.clone();source.y+=1.47;
   const best=autoLockTarget&&!autoLockTarget.dead?autoLockTarget:acquire(source,heroAimDir(),source,enemies,world,.95,null,48);
   if (best) { hiddenFor=0;lockedTarget = best; audio.sfx('lock'); }
-  else toast('NO TARGET IN SIGHT', 900);
+  else {
+    let obstructed = null;
+    const fwd = heroAimDir();
+    for (const e of enemies) {
+      if (e.dead) continue;
+      const c = enemyCenter(e, _v2);
+      const delta = _v3.subVectors(c, source);
+      const d = delta.length(), along = delta.dot(fwd);
+      if (d > 48 || along <= 0) continue;
+      const err = Math.sqrt(Math.max(0, d * d - along * along)) / along;
+      if (err <= 0.95) { obstructed = e; break; }
+    }
+    if (obstructed) {
+      obstructed.flashT = Math.max(obstructed.flashT, 0.95);
+      toast('TARGET OBSTRUCTED', 950, 1);
+    } else {
+      toast('NO TARGET IN SIGHT', 900, 1);
+    }
+  }
+}
+function separateMarkerFromTargets(el, x, y) {
+  const blockers = [];
+  for (const id of ['targetWrap', 'objArrowWrap']) {
+    const b = $(id);
+    if (!b || b.classList.contains('hidden') || b.style.display === 'none') continue;
+    const r = b.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) blockers.push({ x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height });
+  }
+  let sy = y;
+  for (const blk of blockers) {
+    if (Math.abs(x - blk.x) < 64 && Math.abs(sy - blk.y) < Math.max(28, blk.h * 0.5 + 16)) {
+      sy = sy >= blk.y ? blk.y + Math.max(28, blk.h * 0.5 + 16) : blk.y - Math.max(28, blk.h * 0.5 + 16);
+    }
+  }
+  el.style.left = clamp(x, 28, window.innerWidth - 28).toFixed(1) + 'px';
+  el.style.top = clamp(sy, 40, window.innerHeight - 40).toFixed(1) + 'px';
 }
 function updateLock(dt) {
   const el = $('lockReticle');
@@ -1961,8 +2423,7 @@ function updateLock(dt) {
       _v1.project(camera);
       if (_v1.z <= 1) {
         autoEl.style.display = 'block';
-        autoEl.style.left = ((_v1.x * 0.5 + 0.5) * window.innerWidth) + 'px';
-        autoEl.style.top = ((-_v1.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+        separateMarkerFromTargets(autoEl, (_v1.x * 0.5 + 0.5) * window.innerWidth, (-_v1.y * 0.5 + 0.5) * window.innerHeight);
         autoEl.querySelector('.arDist').textContent = 'AUTO ' + Math.round(dist) + 'm';
         const hpBar = autoEl.querySelector('.arHp i');
         if (hpBar) hpBar.style.width = clamp((autoLockTarget.hp / autoLockTarget.maxHp) * 100, 0, 100) + '%';
@@ -1978,8 +2439,7 @@ function updateLock(dt) {
   _v1.project(camera);
   if (_v1.z > 1) { el.style.display = 'none'; return; }
   el.style.display = 'block';
-  el.style.left = ((_v1.x * 0.5 + 0.5) * window.innerWidth) + 'px';
-  el.style.top = ((-_v1.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+  separateMarkerFromTargets(el, (_v1.x * 0.5 + 0.5) * window.innerWidth, (-_v1.y * 0.5 + 0.5) * window.innerHeight);
   el.querySelector('.lrDist').textContent = Math.round(dist) + 'm';
 }
 
@@ -2074,6 +2534,35 @@ function updateHUD(dt) {
   $('heatBarFill').style.width = hero.heat + '%';
   $('heatWrap').classList.toggle('overheated', hero.overheated || hero.heat > 82);
   setText('heatText', hero.overheated ? 'HOT!' : '');
+  // Reticle radial heat arc around crosshair
+  const rh = $('reticleHeat'), rhArc = $('reticleHeatArc');
+  if (rh) {
+    const heatFrac = clamp(hero.heat / 100, 0, 1);
+    rh.style.setProperty('--heat', heatFrac.toFixed(3));
+    if (rhArc) rhArc.style.strokeDashoffset = (163.36 * (1 - heatFrac)).toFixed(2);
+    rh.classList.toggle('active', hero.heat > 1);
+    rh.classList.toggle('overheated', !!hero.overheated);
+  }
+  if (healFlashT > 0) {
+    healFlashT -= dt;
+    if (healFlashT <= 0) document.querySelector('.hpBar')?.classList.remove('healflash');
+  }
+  updateHitArcs(dt);
+  // Diegetic "CUT!" finisher prompt (<= 6m) & touch melee button glow (<= 4.5m)
+  let minFinisherDist = Infinity;
+  if (state === 'playing' && hero.deadT < 0) {
+    for (const e of enemies) {
+      if (e.dead) continue;
+      const fin = e.stagger > 0 || e.state === 'stunned' ||
+        (e.kind === 'walker' && e.hp <= e.maxHp * 0.38) ||
+        ((e.kind === 'boss' || e.kind === 'brute') && (e.state === 'stunned' || e.hp <= e.maxHp * 0.25));
+      if (!fin) continue;
+      const d = Math.hypot(e.pos.x - hero.pos.x, e.pos.z - hero.pos.z);
+      if (d < minFinisherDist) minFinisherDist = d;
+    }
+  }
+  show($('meleePrompt'), minFinisherDist <= 6.0);
+  document.querySelector('.tbtn.melee')?.classList.toggle('ready', minFinisherDist <= 4.5);
   $('dmgVignette').classList.toggle('lowhp', hero.hp <= 30 && hero.hp > 0 && state === 'playing');
   if (hero.hp > 30) $('dmgVignette').style.opacity = '0';
   // dash pips
@@ -2124,6 +2613,42 @@ function updateHUD(dt) {
       $('targetBarFill').style.width = clamp(lockedTarget.hp / lockedTarget.maxHp * 100, 0, 100) + '%';
     } else tw.classList.add('hidden');
   }
+  // <= 2 remaining hostiles edge locator arrow in wave/defend
+  const eArrow = $('enemyEdgeArrow');
+  if (eArrow) {
+    const alive = enemies.filter((e) => !e.dead);
+    const inFinalWave = ph && (ph.type === 'wave' || ph.type === 'defend') && (!ph.groups || run.groupIdx >= ph.groups.length - 1);
+    if (inFinalWave && alive.length > 0 && alive.length <= 2 && state === 'playing') {
+      let nearest = alive[0], nd = Infinity;
+      for (const e of alive) {
+        const d = Math.hypot(e.pos.x - hero.pos.x, e.pos.z - hero.pos.z);
+        if (d < nd) { nd = d; nearest = e; }
+      }
+      enemyCenter(nearest, _v1);
+      _v1.project(camera);
+      let sx = _v1.x, sy = _v1.y;
+      const behind = _v1.z > 1;
+      if (behind) { sx = -sx; sy = -sy; }
+      const offScreen = behind || Math.abs(sx) > 0.72 || Math.abs(sy) > 0.72;
+      if (offScreen || nd > 16) {
+        const dx = sx, dy = -sy;
+        const ang = Math.atan2(dy, dx);
+        const w = window.innerWidth, h = window.innerHeight;
+        const rx = w * 0.5 - 52, ry = h * 0.5 - 64;
+        const c = Math.cos(ang), s = Math.sin(ang);
+        const t = Math.min(Math.abs(c) > 1e-4 ? rx / Math.abs(c) : 1e6, Math.abs(s) > 1e-4 ? ry / Math.abs(s) : 1e6);
+        const px = clamp(w * 0.5 + c * t, 46, w - 46);
+        const py = clamp(h * 0.5 + s * t, 56, h - 56);
+        eArrow.style.left = px.toFixed(1) + 'px';
+        eArrow.style.top = py.toFixed(1) + 'px';
+        const chev = eArrow.querySelector('.eeaChev');
+        if (chev) chev.style.transform = 'rotate(' + (ang * 180 / Math.PI).toFixed(1) + 'deg)';
+        const distEl = eArrow.querySelector('.eeaDist');
+        if (distEl) distEl.textContent = Math.round(nd) + 'm';
+        show(eArrow, true);
+      } else show(eArrow, false);
+    } else show(eArrow, false);
+  }
   drawRadar();
 }
 const radarCtx = $('radar').getContext('2d');
@@ -2139,18 +2664,27 @@ function drawRadar() {
   const scale = R / 46;
   const fwdX = Math.sin(camYaw), fwdZ = Math.cos(camYaw);
   const rightX = -fwdZ, rightZ = fwdX; // camera-relative right
-  const plot = (wx, wz, color, size, shape) => {
+  const plot = (wx, wz, color, size, shape, pulseRing = false) => {
     const dx = wx - hero.pos.x, dz = wz - hero.pos.z;
     const rx = dx * rightX + dz * rightZ;
     const ry = dx * fwdX + dz * fwdZ;
     let px = C + rx * scale, py = C - ry * scale;
     const d = Math.hypot(px - C, py - C);
     if (d > R - 5) { const k = (R - 5) / d; px = C + (px - C) * k; py = C + (py - C) * k; }
+    if (pulseRing) {
+      const pr = 5 + ((elapsed * 2.5) % 1) * 7;
+      ctx.strokeStyle = 'rgba(255,105,75,' + (1 - ((elapsed * 2.5) % 1)).toFixed(2) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, TAU); ctx.stroke();
+    }
     ctx.fillStyle = color;
     if (shape === 'diamond') { ctx.save(); ctx.translate(px, py); ctx.rotate(Math.PI / 4); ctx.fillRect(-size / 2, -size / 2, size, size); ctx.restore(); }
     else { ctx.beginPath(); ctx.arc(px, py, size, 0, TAU); ctx.fill(); }
   };
-  for (const e of enemies) if (!e.dead) plot(e.pos.x, e.pos.z, '#ff5540', e.kind === 'boss' || e.kind === 'brute' ? 5 : 3, 'dot');
+  const aliveEnemies = enemies.filter((e) => !e.dead);
+  const m = MISSIONS[missionIdx]; const ph = m?.phases?.[run.phaseIdx];
+  const lastFew = ph && (ph.type === 'wave' || ph.type === 'defend') && (!ph.groups || run.groupIdx >= ph.groups.length - 1) && aliveEnemies.length > 0 && aliveEnemies.length <= 2;
+  for (const e of aliveEnemies) plot(e.pos.x, e.pos.z, '#ff5540', e.kind === 'boss' || e.kind === 'brute' ? 5 : 3, 'dot', lastFew);
   const op = currentObjectivePos();
   if (op) plot(op.x, op.z, '#ffd27a', 6, 'diamond');
   if (world && world.relay) plot(world.relay.x, world.relay.z, '#35e0ff', 5, 'diamond');
@@ -2201,6 +2735,7 @@ function csAdvance() {
   cs.i++;
   if (cs.i >= cs.lines.length) {
     const done = cs.onDone; cs = null;clearGuest();
+    camera.fov = 62; camera.updateProjectionMatrix();
     show($('cutscene'), false);
     if (done) done();
     return;
@@ -2237,11 +2772,20 @@ function updateCutscene(dt) {
   const two=cs.i===0;
   const focus=other?guest.position:hero.pos;
   const side=other?-1:1;
-  const portraitPull = camera.aspect < 1 ? 1.55 : 1;
+  const portrait = camera.aspect < 1;
+  const portraitPull = portrait ? 1.55 : 1;
+  // Subtle 50mm -> 85mm lens cut: establishing beat uses 50mm-equivalent FOV, reaction/solo shots tighten to 85mm-equivalent FOV
+  const tightShot = !two && (cs.i % 2 === 1 || cs.i === cs.lines.length - 1);
+  const wantFov = tightShot ? (portrait ? 44 : 34) : (portrait ? 56 : 46);
+  if (Math.abs(camera.fov - wantFov) > 0.05) {
+    camera.fov = wantFov;
+    camera.updateProjectionMatrix();
+  }
+  const lensPush = tightShot ? 1.38 : 1.15;
   const dolly=Math.min(.35,cs.t*.109);
-  camera.position.set(two?hero.pos.x+.69:focus.x+side*(.84-dolly)*portraitPull,
+  camera.position.set(two?hero.pos.x+.69:focus.x+side*(.84-dolly)*portraitPull*lensPush,
     hero.pos.y+(two?1.38:1.58)+Math.sin(cs.t*.57)*.071,
-    hero.pos.z+(two?2.23*portraitPull:(1.15*portraitPull)-dolly));
+    hero.pos.z+(two?2.23*portraitPull*lensPush:(1.15*portraitPull*lensPush)-dolly));
   camera.lookAt(two?hero.pos.x+.78:focus.x,hero.pos.y+(two?1.29:1.42*(other?guest.scale.y:1)),hero.pos.z);
   heroModel.group.rotation.y = .76;
   if(guest){
@@ -2257,7 +2801,7 @@ function updateCutscene(dt) {
       wrist.rotation.x=damp(wrist.rotation.x,.39+1.06*gesture+.06*Math.cos(elapsed*3),9,dt);
     }
   }
-  heroModel.animate(dt, { speed: 0, grounded: true, aiming: false, deadT: -1,lookYaw:guest?.65:0,talking:!other });
+  heroModel.animate(dt, { speed: 0, grounded: true, aiming: false, deadT: -1, holstered: true, lookYaw:guest?.65:0, talking:!other });
   if (input.pressed.has('confirm')) { cs.holdT = 0; csAdvance(); return; }
   // auto-play panels: after the line finishes typing, hold one beat, then cut
   if (cs.chars >= cs.full.length && cs.holdT > cs.full.length / 42 + 2.0) csAdvance();
@@ -2348,21 +2892,30 @@ function openBrief(idx) {
   state = 'brief';
   showScreen($('briefScreen'));
 }
+let shopReturn = 'title'; // 'title' | 'results'
+function openShop(from = 'title') {
+  shopReturn = from;
+  state = 'shop';
+  inspectUpgrade('jet');
+  renderShop();
+  showScreen($('shopScreen'));
+}
 function renderShop() {
   $('shopCredits').textContent = '◈ ' + save.credits;
   const g = $('shopGrid'); g.innerHTML = '';
   for (const [key, u] of Object.entries(UPGRADES)) {
     const lvl = save.upgrades[key] || 0;
     const cost = upgradeCost(key, lvl);
+    const affordable = lvl < u.max && save.credits >= cost;
     const card = document.createElement('div');
-    card.className = 'uCard';
+    card.className = 'uCard' + (affordable ? ' affordable' : '');
     card.addEventListener('pointerdown',()=>inspectUpgrade(key));
     card.innerHTML = '<h4>' + u.name + '</h4><p>' + u.desc + '</p><div class="uPips">' +
       Array.from({ length: u.max }, (_, i) => '<i class="' + (i < lvl ? 'on' : '') + '"></i>').join('') + '</div>';
     const btn = document.createElement('button');
     btn.className = 'uBuy';
     btn.textContent = lvl >= u.max ? 'MAXED OUT ★' : 'UPGRADE — ◈ ' + cost;
-    btn.disabled = lvl >= u.max || save.credits < cost;
+    btn.disabled = !affordable;
     btn.onclick = () => {
       if (save.credits < cost) return;
       save.credits -= cost; save.upgrades[key] = lvl + 1;
@@ -2469,6 +3022,7 @@ function openSettings(from) {
 function openPause() {
   if (state !== 'playing') return;
   state = 'paused';
+  audio.setRadioDuck(false);
   input.exitLock();
   $('pauseMission').textContent = 'MISSION ' + (missionIdx + 1) + ' — ' + MISSIONS[missionIdx].title.toUpperCase();
   showScreen($('pauseMenu'));
@@ -2477,6 +3031,7 @@ function openPause() {
 function closePause() {
   showScreen(null);
   state = 'playing';
+  if (radioT > 0) audio.setRadioDuck(true);
   updateTouchVisibility();
   input.requestLock();
 }
@@ -2499,8 +3054,19 @@ function bindUI() {
   click('btnContinue', () => { audio.sfx('ui'); const idx = clamp(save.unlocked - 1, 0, MISSIONS.length - 1); startMission(save.started ? idx : 0); });
   click('btnMissions', () => { audio.sfx('ui'); state = 'missions'; renderMissionGrid(); showScreen($('missionScreen')); });
   click('btnMissionBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
-  click('btnShop', () => { audio.sfx('ui'); state = 'shop'; inspectUpgrade('jet'); renderShop(); showScreen($('shopScreen')); });
-  click('btnShopBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
+  click('btnShop', () => { audio.sfx('ui'); openShop('title'); });
+  click('btnResShop', () => { audio.sfx('ui'); openShop('results'); });
+  click('btnShopBack', () => {
+    audio.sfx('uiBack');
+    if (shopReturn === 'results') {
+      state = 'results';
+      showScreen($('resultScreen'));
+    } else {
+      state = 'title';
+      showScreen($('titleScreen'));
+      refreshTitle();
+    }
+  });
   click('btnSettings', () => { audio.sfx('ui'); openSettings('title'); });
   click('btnHelp', () => { audio.sfx('ui'); state = 'help'; showScreen($('helpScreen')); });
   click('btnHelpBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); });
@@ -2512,7 +3078,7 @@ function bindUI() {
   click('btnQuitTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   click('btnRespawn', () => { audio.sfx('ui'); show($('deadScreen'), false); state = 'playing'; showScreen(null); show($('hud'), true); restartPhase(); input.requestLock(); });
   click('btnDeadQuit', () => { audio.sfx('uiBack'); failMissionToTitle(); });
-  click('btnNextMission', () => { audio.sfx('ui'); startMission(clamp(missionIdx + 1, 0, MISSIONS.length - 1)); });
+  click('btnNextMission', () => { audio.sfx('ui'); openBrief(clamp(missionIdx + 1, 0, MISSIONS.length - 1)); });
   click('btnReplay', () => { audio.sfx('ui'); startMission(missionIdx, true); });
   click('btnResTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   $('btnSkipCut').addEventListener('click', (e) => { e.stopPropagation(); audio.init(); if (cs) { cs.chars = cs.full.length; cs.i = cs.lines.length - 1; csAdvance(); } });
@@ -2590,12 +3156,13 @@ function finiteOrReset(v, fb) {
   if (!Number.isFinite(v.x) || !Number.isFinite(v.y) || !Number.isFinite(v.z)) { v.copy(fb); return true; }
   return false;
 }
-let lastT = performance.now();
+const timer = new T.Timer();
+timer.connect?.(document);
 let menuAngle = 0;
-function frame(now) {
+function frame() {
   requestAnimationFrame(frame);
-  let dt = clamp(finite((now - lastT) / 1000, 1 / 60), 0, 0.05); // clock hiccups / tab-switch: never negative or huge
-  lastT = now;
+  timer.update();
+  let dt = clamp(finite(timer.getDelta(), 1 / 60), 0, 0.05); // clock hiccups / tab-switch: never negative or huge
   let timeScale = 1;
   if (hitStopT > 0) { hitStopT -= dt; timeScale = hitStopScale; if (hitStopT <= 0) hitStopScale = 1; }
   frameRealDt = dt;
@@ -2628,6 +3195,7 @@ function frame(now) {
     renderer.render(bench,benchCam);input.postUpdate();return;
   }
   if (state === 'playing') {
+    if (run.spawnGraceT > 0) run.spawnGraceT = Math.max(0, run.spawnGraceT - gdt);
     input.poll(gdt);
     updateLook(dt);
     if (input.pressed.has('pause')) { openPause(); }
@@ -2665,16 +3233,20 @@ function frame(now) {
     if (world) world.update(dt, elapsed);
     updateDmgNumbers(dt);
   } else if (state === 'title' || state === 'brief' || state === 'shop' || state === 'missions' || state === 'help' || state === 'settings') {
-    // menu orbit camera around idle hero
-    if(camera.fov!==62){camera.fov=62;camera.updateProjectionMatrix();}
+    // menu orbit camera around idle hero — framed cleanly in both portrait & landscape so Sabre never clips
+    const portrait = camera.aspect < 1;
+    const menuFov = portrait ? 68 : 62;
+    if (Math.abs(camera.fov - menuFov) > 0.05) { camera.fov = menuFov; camera.updateProjectionMatrix(); }
     menuAngle += dt * .42;
-    const az=.26+.095*Math.sin(menuAngle), radius=1.99;
-    const cx=hero.pos.x+Math.sin(az)*radius, cz=hero.pos.z+Math.cos(az)*radius;
-    camera.position.set(cx,hero.pos.y+1.24+.08*Math.sin(menuAngle),cz);
-    camera.lookAt(hero.pos.x-.41*camera.aspect,hero.pos.y+1.21,hero.pos.z);
+    const az = .26 + .095 * Math.sin(menuAngle);
+    const radius = portrait ? 3.25 : 2.62;
+    const cx = hero.pos.x + Math.sin(az) * radius, cz = hero.pos.z + Math.cos(az) * radius;
+    camera.position.set(cx, hero.pos.y + (portrait ? 1.15 : 1.18) + .06 * Math.sin(menuAngle), cz);
+    const lookOffX = portrait ? -0.14 : -0.44 * Math.min(camera.aspect, 1.75);
+    camera.lookAt(hero.pos.x + lookOffX, hero.pos.y + (portrait ? 0.96 : 1.04), hero.pos.z);
     heroModel.group.position.copy(hero.pos);
     heroModel.group.rotation.y = .04;
-    heroModel.animate(dt, { speed: 0, grounded: true, deadT: -1, aiming: false,showcase:true });
+    heroModel.animate(dt, { speed: 0, grounded: true, deadT: -1, aiming: false, showcase: true });
     effects.update(dt, null);
     if (world) world.update(dt, elapsed);
     updateDmgNumbers(dt);
@@ -2745,6 +3317,7 @@ async function boot() {
   equipPilot(heroModel,pilot.scene);heroModel.helmet=save.settings.helmet;
   await bindAvatar(heroModel);
   for(const name of ['Jora','Cael','Lira','Astronomer','Taro'])cast[name.toUpperCase()]=actors.scene.getObjectByName(name);
+  styleCast(cast);
   templates.Citadel = actors.scene.getObjectByName('Citadel');
   for(const name of ['Thorn','Lockbox'])templates[name]=actors.scene.getObjectByName(name);
   for(const obj of foundry.scene.children) templates[obj.name]=obj;
@@ -2757,6 +3330,7 @@ async function boot() {
   showScreen($('titleScreen'));
   show($('loading'), false);
   // start renders behind menus
+  timer.reset();
   requestAnimationFrame(frame);
   // music after first interaction (autoplay policy handled in pointerdown init)
   const kickMusic = () => { audio.init(); if (!audio.playing) audio.startMusic(MISSIONS[missionIdx].district); window.removeEventListener('pointerdown', kickMusic); };

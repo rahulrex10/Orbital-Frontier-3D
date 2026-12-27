@@ -113,10 +113,34 @@ export function variantFor(district, kind, roll = 0.5) {
   if (district === 1 && kind === 'walker' && roll < 0.3) return 'siege';
   return kind;
 }
+const SAFE_CHOICE_RE = /^[a-z0-9_]{1,32}$/;
+const MAX_CHOICES = 64;
+const DEFAULT_SAVE_FALLBACK = {
+  unlocked: 1, credits: 0,
+  upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
+  ranks: {}, best: {}, choices: {},
+  settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: false, grade: true },
+  started: false,
+};
+
 // Validate untrusted save JSON into a known-good shape (corrupt/old saves
 // fall back per-field instead of crashing boot or poisoning stats with NaN).
-export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
-  const out = JSON.parse(JSON.stringify(dflt));
+export function sanitizeSaveData(raw, dflt = DEFAULT_SAVE_FALLBACK, maxUnlocked = 16) {
+  if (typeof dflt === 'number') { maxUnlocked = dflt; dflt = DEFAULT_SAVE_FALLBACK; }
+  const base = (dflt && typeof dflt === 'object') ? dflt : DEFAULT_SAVE_FALLBACK;
+  const out = JSON.parse(JSON.stringify(base));
+  const cleanChoices = {};
+  const mergeChoices = (src) => {
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return;
+    for (const [k, v] of Object.entries(src)) {
+      if (Object.keys(cleanChoices).length >= MAX_CHOICES) break;
+      if (typeof k === 'string' && SAFE_CHOICE_RE.test(k) && typeof v === 'string' && SAFE_CHOICE_RE.test(v)) {
+        cleanChoices[k] = v;
+      }
+    }
+  };
+  mergeChoices(out.choices);
+  out.choices = cleanChoices;
   if (!raw || typeof raw !== 'object') return out;
   out.unlocked = clamp(Math.round(finite(raw.unlocked, 1)), 1, Math.max(1, Math.floor(finite(maxUnlocked, 16))));
   out.credits = clamp(Math.floor(finite(raw.credits)), 0, 999999);
@@ -130,6 +154,7 @@ export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
   if (raw.best && typeof raw.best === 'object') {
     for (const [k, v] of Object.entries(raw.best)) { const n = finite(v); if (n > 0) out.best[k] = Math.floor(n); }
   }
+  mergeChoices(raw.choices);
   if (raw.settings && typeof raw.settings === 'object') {
     const s = raw.settings, d = out.settings;
     s.volume !== undefined && (d.volume = clamp(finite(s.volume, d.volume), 0, 1));
@@ -142,6 +167,16 @@ export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
     }
   }
   return out;
+}
+export function hostilesLabel(n) {
+  const count = Math.floor(finite(n, 0));
+  if (count <= 0) return '';
+  return count === 1 ? '1 hostile remains' : `${count} hostiles remain`;
+}
+export function formatRankBonus(rank, bonus) {
+  const r = (typeof rank === 'string' && rank.trim()) ? rank.trim().toUpperCase() : 'C';
+  const b = Math.max(0, Math.round(finite(bonus, 0)));
+  return `${r}-Rank Bonus: +${b} Salvage`;
 }
 // Damage falloff with range for the blaster (full up close, 60% at 45m).
 export function falloff(dist) {

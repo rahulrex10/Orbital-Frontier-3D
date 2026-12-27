@@ -1,9 +1,81 @@
-// Pooled particles, energy bolts, shockwaves, melee arcs. PS2-style juice:
-// additive sparks, hit-stop-friendly bursts, screen-shake drivers live in game.
+// Pooled particles, energy bolts, comic smoke puffs, ink starbursts, inked shard debris, melee arcs.
+// 100% DOM-free (uses DataTexture only, no document.createElement).
 import * as T from 'three';
 import { makeBody, stepBody } from './physics.js';
+import { toCelMaterial } from './toon.js';
 
 const CAP = 2600;
+
+function makeComicSmokeTexture() {
+  const S = 128;
+  const data = new Uint8Array(S * S * 4);
+  const lobes = [
+    [0.50, 0.52, 0.30],
+    [0.34, 0.56, 0.21],
+    [0.66, 0.54, 0.22],
+    [0.44, 0.36, 0.21],
+    [0.60, 0.38, 0.19],
+  ];
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const u = (x + 0.5) / S;
+      const v = (y + 0.5) / S;
+      let d = 999;
+      for (const [cx, cy, r] of lobes) {
+        const ld = Math.hypot(u - cx, v - cy) - r;
+        if (ld < d) d = ld;
+      }
+      const idx = (y * S + x) * 4;
+      if (d > 0.025) {
+        data[idx] = data[idx + 1] = data[idx + 2] = data[idx + 3] = 0;
+      } else if (d > -0.028) {
+        // Crisp comic ink rim
+        const a = Math.max(0, Math.min(255, Math.round((1 - Math.max(0, d) / 0.025) * 235)));
+        data[idx] = 18; data[idx + 1] = 20; data[idx + 2] = 28; data[idx + 3] = a;
+      } else {
+        // Flat two-tone cel cloud fill
+        const shade = v < 0.48 ? 248 : 210;
+        data[idx] = shade; data[idx + 1] = shade; data[idx + 2] = shade; data[idx + 3] = 240;
+      }
+    }
+  }
+  const tex = new T.DataTexture(data, S, S, T.RGBAFormat, T.UnsignedByteType);
+  tex.minFilter = T.LinearFilter;
+  tex.magFilter = T.LinearFilter;
+  tex.generateMipmaps = false;
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function makeShardGeometry() {
+  const geo = new T.CylinderGeometry(0.14, 0.56, 1.15, 5, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    pos.setXYZ(i, x + y * 0.18, y * (x > 0 ? 1.08 : 0.92), z - y * 0.12);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function makeStarburstGeometry(points = 10, outerR = 1.0, innerR = 0.42, holeR = 0.22) {
+  const shape = new T.Shape();
+  for (let i = 0; i < points * 2; i++) {
+    const a = (i / (points * 2)) * Math.PI * 2;
+    const r = i % 2 === 0 ? outerR : innerR;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  if (holeR > 0) {
+    const hole = new T.Path();
+    hole.absarc(0, 0, holeR, 0, Math.PI * 2, true);
+    shape.holes.push(hole);
+  }
+  return new T.ShapeGeometry(shape);
+}
+
 export class Effects {
   constructor(scene) {
     this.scene = scene;
@@ -49,6 +121,21 @@ export class Effects {
       m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m);
       this.rings.push({ mesh: m, t: 0, dur: 0, maxR: 1 });
     }
+    // --- comic ink starburst rings ---
+    this.starbursts = [];
+    const starOuterGeo = makeStarburstGeometry(10, 1.0, 0.44, 0.16);
+    const starInkGeo = makeStarburstGeometry(10, 1.13, 0.50, 0.12);
+    for (let i = 0; i < 12; i++) {
+      const grp = new T.Group();
+      const ink = new T.Mesh(starInkGeo, new T.MeshBasicMaterial({ color: 0x0b0d14, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      ink.userData.isOutline = true;
+      const core = new T.Mesh(starOuterGeo, new T.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
+      core.position.z = 0.01;
+      grp.add(ink, core);
+      grp.visible = false;
+      scene.add(grp);
+      this.starbursts.push({ grp, ink, core, t: 0, dur: 0.24, maxScale: 1 });
+    }
     // --- melee slash arcs ---
     this.slashes = [];
     const slashGeo = new T.TorusGeometry(1.7, 0.09, 6, 22, Math.PI * 1.15);
@@ -68,34 +155,40 @@ export class Effects {
       const grp = new T.Group(); grp.add(core, halo); grp.visible = false; scene.add(grp);
       this.bolts.push({ grp, core, halo, active: false, vel: new T.Vector3(), life: 0, dmg: 0, fromPlayer: true, heavy: false, onHit: null, prev: new T.Vector3() });
     }
-    // --- voxel debris pool: instanced chunks on rigid bodies (destructibles crumble) ---
+    // --- faceted inked shard debris pool (replaces untextured cubes) ---
     this.voxCap = 260;
-    this.voxMesh = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1),
-      new T.MeshStandardMaterial({ roughness: 0.75, metalness: 0.08, flatShading: true }), this.voxCap);
+    const shardGeo = makeShardGeometry();
+    this.voxMesh = new T.InstancedMesh(shardGeo,
+      toCelMaterial(new T.MeshStandardMaterial({ roughness: 0.7, metalness: 0.14 }), { rimColor: 0xffd27a, rimStrength: 0.25, halftone: false }),
+      this.voxCap);
     this.voxMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     this.voxMesh.castShadow = true;
     this.voxMesh.frustumCulled = false;
     scene.add(this.voxMesh);
+    this.voxOutlineMesh = new T.InstancedMesh(shardGeo,
+      new T.MeshBasicMaterial({ color: 0x0b0d14, side: T.BackSide }), this.voxCap);
+    this.voxOutlineMesh.userData.isOutline = true;
+    this.voxOutlineMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    this.voxOutlineMesh.castShadow = false;
+    this.voxOutlineMesh.frustumCulled = false;
+    scene.add(this.voxOutlineMesh);
     this.vox = []; this._voxHead = 0;
     this._voxDummy = new T.Object3D();
     this._zeroM = new T.Matrix4().makeScale(0, 0, 0);
     for (let i = 0; i < this.voxCap; i++) {
       this.vox.push({ body: null, life: 0, maxLife: 1, size: 0.3, rx: 0, ry: 0, rz: 0, wx: 0, wy: 0, wz: 0 });
       this.voxMesh.setMatrixAt(i, this._zeroM);
+      this.voxOutlineMesh.setMatrixAt(i, this._zeroM);
       this.voxMesh.setColorAt(i, this._tmpC.setHex(0xffffff));
     }
     if (this.voxMesh.instanceColor) this.voxMesh.instanceColor.setUsage(T.DynamicDrawUsage);
-    // --- smoke sprite pool (Effekseer-style soft billboards) ---
-    const sc = document.createElement('canvas'); sc.width = sc.height = 128;
-    { const sx = sc.getContext('2d'); const gg = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
-      gg.addColorStop(0, 'rgba(255,255,255,0.85)'); gg.addColorStop(0.55, 'rgba(255,255,255,0.38)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
-      sx.fillStyle = gg; sx.fillRect(0, 0, 128, 128); }
+    // --- flat comic smoke sprite pool (DOM-free DataTexture) ---
     this.smokes = []; this._smokeHead = 0;
-    const smokeTex = new T.CanvasTexture(sc);
+    const smokeTex = makeComicSmokeTexture();
     for (let i = 0; i < 44; i++) {
       const m = new T.SpriteMaterial({ map: smokeTex, transparent: true, opacity: 0, depthWrite: false });
       const sp = new T.Sprite(m); sp.visible = false; scene.add(sp);
-      this.smokes.push({ sp, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, size: 2, end: 5, peak: 0.3 });
+      this.smokes.push({ sp, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, size: 2, end: 5, peak: 0.82 });
     }
     // --- persistent ground trail ribbon (skid / dash marks, one draw call) ---
     this.trailPts = []; this.trailMax = 90;
@@ -134,13 +227,17 @@ export class Effects {
         colors[(Math.random() * colors.length) | 0], grav, 1.2);
     }
   }
-  sparks(pos, dir, count = 10) { this.burst(pos, { count, colors: [0xffe9a0, 0xffb340, 0xffffff], speed: 9, life: 0.28, size: 4, grav: -6, dir, spread: 0.7 }); }
+  sparks(pos, dir, count = 10) {
+    this.burst(pos, { count, colors: [0xffe9a0, 0xffb340, 0xffffff], speed: 9, life: 0.28, size: 4, grav: -6, dir, spread: 0.7 });
+    if (count >= 12) this.starburst(pos, 0.9, 0xffe490);
+  }
   explosion(pos, scale = 1, color = 0xff9040) {
     this.burst(pos, { count: Math.round(38 * scale), colors: [color, 0xffd27a, 0xffffff, 0xff5020], speed: 11 * scale, life: 0.7, size: 7 * scale, grav: -5 });
     this.burst(pos, { count: Math.round(12 * scale), colors: [0x555566, 0x333340], speed: 4 * scale, life: 1.1, size: 11 * scale, grav: 2 });
-    this.smokePuff(pos, { count: Math.round(6 * scale), color: 0x6b5a48, size: 2.6 * scale, life: 1.5, spread: 1.6 * scale, peak: 0.34 });
+    this.smokePuff(pos, { count: Math.round(6 * scale), color: 0xc2b8a8, size: 2.2 * scale, life: 1.35, spread: 1.5 * scale, peak: 0.85 });
     this.flashLight.position.copy(pos); this.flashLight.intensity = 110 * scale; this.flashLight.color.setHex(color);
     this.shockwave(pos, 4.5 * scale, color);
+    this.starburst(pos, 1.9 * scale, color);
   }
   puff(pos, color = 0xcfc4b0, n = 2, size = 6) {
     for (let i = 0; i < n; i++)
@@ -172,8 +269,8 @@ export class Effects {
     }
     if (this.voxMesh.instanceColor) this.voxMesh.instanceColor.needsUpdate = true;
   }
-  // Soft smoke billboards that grow, drift up and fade (explosions, impacts, landings).
-  smokePuff(pos, { count = 5, color = 0x8a7a66, size = 2.4, life = 1.1, spread = 1.3, up = 1.7, peak = 0.32 } = {}) {
+  // Flat comic smoke billboards with crisp ink contours (explosions, impacts, landings).
+  smokePuff(pos, { count = 5, color = 0xc8bca8, size = 2.1, life = 1.0, spread = 1.3, up = 1.7, peak = 0.82 } = {}) {
     for (let k = 0; k < count; k++) {
       const i = this._smokeHead; this._smokeHead = (this._smokeHead + 1) % this.smokes.length;
       const s = this.smokes[i];
@@ -181,14 +278,27 @@ export class Effects {
       s.sp.position.set(pos.x + (Math.random() - 0.5) * spread, pos.y + Math.random() * 0.5, pos.z + (Math.random() - 0.5) * spread);
       s.sp.material.color.setHex(color);
       s.sp.material.rotation = Math.random() * 6.3;
-      s.size = size * (0.5 + Math.random() * 0.6);
-      s.end = s.size * (2.2 + Math.random() * 1.2);
+      s.size = size * (0.55 + Math.random() * 0.55);
+      s.end = s.size * (1.85 + Math.random() * 0.9);
       s.vx = (Math.random() - 0.5) * 1.6; s.vz = (Math.random() - 0.5) * 1.6; s.vy = up * (0.5 + Math.random());
-      s.maxLife = s.life = life * (0.7 + Math.random() * 0.7);
-      s.peak = peak;
+      s.maxLife = s.life = life * (0.7 + Math.random() * 0.6);
+      s.peak = Math.max(peak, 0.72);
       s.sp.scale.set(s.size, s.size, 1);
       s.sp.material.opacity = 0;
     }
+  }
+  starburst(pos, scale = 1, color = 0xffd27a) {
+    const sb = this.starbursts.find((x) => !x.grp.visible) || this.starbursts[0];
+    sb.grp.visible = true;
+    sb.grp.position.set(pos.x, Math.max(0.25, pos.y), pos.z);
+    sb.grp.rotation.set(Math.random() * 0.8 - 0.4, Math.random() * Math.PI * 2, Math.random() * 0.5 - 0.25);
+    sb.core.material.color.setHex(color);
+    sb.core.material.opacity = 0.95;
+    sb.ink.material.opacity = 0.95;
+    sb.t = 0;
+    sb.dur = 0.24;
+    sb.maxScale = Math.max(0.4, scale);
+    sb.grp.scale.setScalar(0.2 * sb.maxScale);
   }
   // Drop a persistent ground-trail point (dash skid marks, brute charge trails).
   addTrailPoint(x, y, z, w = 0.7, colorHex = 0x0a0a0d, life = 6) {
@@ -252,6 +362,19 @@ export class Effects {
       const s = 0.3 + (r.maxR - 0.3) * (1 - (1 - k) * (1 - k));
       r.mesh.scale.setScalar(s); r.mesh.material.opacity = 0.85 * (1 - k);
     }
+    // comic starburst rings
+    for (const sb of this.starbursts) {
+      if (!sb.grp.visible) continue;
+      sb.t += dt;
+      const k = sb.t / sb.dur;
+      if (k >= 1) { sb.grp.visible = false; continue; }
+      const ease = 1 - (1 - k) * (1 - k);
+      sb.grp.scale.setScalar((0.25 + ease * 0.95) * sb.maxScale);
+      sb.grp.rotation.z += dt * 4.2;
+      const op = 1 - k * k;
+      sb.core.material.opacity = 0.95 * op;
+      sb.ink.material.opacity = 0.95 * op;
+    }
     for (const s of this.slashes) {
       if (!s.mesh.visible) continue;
       s.t += dt; const k = s.t / 0.22;
@@ -275,24 +398,36 @@ export class Effects {
       if (onMove && onMove(b, b.prev, b.grp.position)) { b.active = false; b.grp.visible = false; continue; }
       if (b.life <= 0) { b.active = false; b.grp.visible = false; }
     }
-    // voxel debris rigid-body simulation
+    // inked faceted shard debris rigid-body simulation
     let voxDirty = false;
     for (let i = 0; i < this.voxCap; i++) {
       const v = this.vox[i];
       if (v.life <= 0) continue;
       v.life -= dt;
-      if (v.life <= 0) { this.voxMesh.setMatrixAt(i, this._zeroM); voxDirty = true; continue; }
+      if (v.life <= 0) {
+        this.voxMesh.setMatrixAt(i, this._zeroM);
+        this.voxOutlineMesh.setMatrixAt(i, this._zeroM);
+        voxDirty = true;
+        continue;
+      }
       stepBody(v.body, dt, 0);
       v.rx += v.wx * dt; v.ry += v.wy * dt; v.rz += v.wz * dt;
       const d = this._voxDummy, b = v.body;
+      const sc = Math.max(0.001, v.size * (v.life < 0.3 ? v.life / 0.3 : 1));
       d.position.set(b.x, b.y, b.z);
       d.rotation.set(v.rx, v.ry, v.rz);
-      d.scale.setScalar(Math.max(0.001, v.size * (v.life < 0.3 ? v.life / 0.3 : 1)));
+      d.scale.setScalar(sc);
       d.updateMatrix();
       this.voxMesh.setMatrixAt(i, d.matrix);
+      d.scale.setScalar(sc * 1.16);
+      d.updateMatrix();
+      this.voxOutlineMesh.setMatrixAt(i, d.matrix);
       voxDirty = true;
     }
-    if (voxDirty) this.voxMesh.instanceMatrix.needsUpdate = true;
+    if (voxDirty) {
+      this.voxMesh.instanceMatrix.needsUpdate = true;
+      this.voxOutlineMesh.instanceMatrix.needsUpdate = true;
+    }
     // smoke sprites
     for (const s of this.smokes) {
       if (s.life <= 0) continue;

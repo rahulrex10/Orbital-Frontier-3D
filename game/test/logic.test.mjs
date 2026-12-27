@@ -2,7 +2,7 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { MISSIONS, DISTRICTS } from '../src/story.js';
-import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, variantFor, sanitizeSaveData } from '../src/tuning.js';
+import { playerStats, upgradeCost, missionRank, enemyHp, falloff, formatTime, UPGRADES, ENEMIES, clamp, lerp, damp, finite, threatForMission, variantFor, sanitizeSaveData, hostilesLabel, formatRankBonus } from '../src/tuning.js';
 
 assert.equal(MISSIONS.length, 18, 'campaign must have 18 missions (canonical 12 + Act II + incursion + finale)');
 const KINDS = new Set(Object.keys(ENEMIES));
@@ -314,3 +314,123 @@ console.log('Kestrel flight tests passed');
   assert.ok(portFov > 75 && portFov <= 92, `portrait FOV widens safely (${portFov.toFixed(1)})`);
 }
 console.log('Storyboard, Grav Race, Dogfight, Escort, Auto-lock & Mobile FOV tests passed');
+
+// ---- M7: HUD labels, save choices, story metadata, centripetal gravity, audio ducking & contracts ----
+{
+  // 1. Pure HUD helpers + choices sanitization (maxUnlocked = 18)
+  assert.equal(hostilesLabel(-2), '');
+  assert.equal(hostilesLabel(0), '');
+  assert.equal(hostilesLabel(1), '1 hostile remains');
+  assert.equal(hostilesLabel(2), '2 hostiles remain');
+  assert.equal(hostilesLabel(6), '6 hostiles remain');
+  assert.equal(formatRankBonus('A', 180), 'A-Rank Bonus: +180 Salvage');
+  assert.equal(formatRankBonus('s', 300), 'S-Rank Bonus: +300 Salvage');
+
+  const dflt18 = {
+    unlocked: 1, credits: 0,
+    upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
+    ranks: {}, best: {}, choices: {},
+    settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: true, grade: true },
+    started: false,
+  };
+  const sv18 = sanitizeSaveData({
+    unlocked: 18,
+    choices: {
+      ch03_shuttle: 'saved_shuttle',
+      ch14_choir: 'archived_choir',
+      'BAD-KEY!': 'ok',
+      ch04_chart: 42,
+      ch05_timestamp: 'bad value!',
+    },
+  }, dflt18, 18);
+  assert.equal(sv18.unlocked, 18, 'maxUnlocked = 18 preserved');
+  assert.deepEqual(sv18.choices, { ch03_shuttle: 'saved_shuttle', ch14_choir: 'archived_choir' },
+    'choices sanitization keeps valid keys/flags and drops invalid keys/types');
+
+  // 2. Story live choices (M03, M04, M05, M14), gravPads, disruption & choiceReactions
+  for (const [idx, expectedId] of [[2, 'ch03_shuttle'], [3, 'ch04_chart'], [4, 'ch05_timestamp'], [13, 'ch14_choir']]) {
+    const m = MISSIONS[idx];
+    assert.ok(m.choice && m.choice.id === expectedId, `mission ${idx + 1} choice id ${expectedId}`);
+    assert.ok(Number.isInteger(m.choice.phaseIdx) && m.choice.phaseIdx >= 0 && m.choice.phaseIdx < m.phases.length);
+    assert.ok(Math.hypot(m.choice.zoneA[0], m.choice.zoneA[1]) <= 58, `mission ${idx + 1} zoneA inside arena`);
+    assert.ok(Math.hypot(m.choice.zoneB[0], m.choice.zoneB[1]) <= 58, `mission ${idx + 1} zoneB inside arena`);
+    assert.ok(['A', 'B'].includes(m.choice.defaultBranch) && m.choice.timeoutSec > 0);
+    assert.ok(m.disruption && m.disruption.intervalSec > 0, `mission ${idx + 1} disruption scripted`);
+  }
+  for (const idx of [3, 4]) {
+    assert.ok(Array.isArray(MISSIONS[idx].gravPads) && MISSIONS[idx].gravPads.length >= 3, `mission ${idx + 1} gravPads non-empty`);
+  }
+  MISSIONS.forEach((m, idx) => {
+    if (m.gravPads) for (const [x, z, dx, dz] of m.gravPads) {
+      assert.ok(Math.hypot(x, z) <= 58, `mission ${idx + 1} gravPad inside arena`);
+      assert.ok(Number.isFinite(dx) && Number.isFinite(dz) && Math.hypot(dx, dz) > 0.1, `mission ${idx + 1} gravPad dir valid`);
+    }
+  });
+  assert.ok(MISSIONS[3].choiceReactions?.ch03_shuttle?.saved_shuttle, 'M04 reacts to M03 choice');
+  assert.ok(MISSIONS[4].choiceReactions?.ch04_chart?.kept_old_branch, 'M05 reacts to M04 choice');
+  assert.ok(MISSIONS[13].choiceReactions?.ch05_timestamp?.broadcast_raw, 'M14 reacts to M05 choice');
+  assert.ok(MISSIONS[17].choiceReactions?.ch03_shuttle && MISSIONS[17].choiceReactions?.ch14_choir, 'M18 reacts to campaign choices');
+
+  // 3. Centripetal gravity well deflection + Oberth burst + outward cushion across race/dogfight/escort
+  for (const mode of ['race', 'dogfight', 'escort']) {
+    const sim = new Crossing(0, { mode, biome: 0 });
+    const w = sim.wells[0];
+    const startSpeed = sim.speed;
+    sim.s = w.s - 10;
+    sim.x = w.x + 8.5;
+    sim.y = w.y;
+    sim.vx = 0; sim.vy = 0;
+    for (let i = 0; i < 45; i++) sim.advance(1 / 60, 0, 0, false, false);
+    assert.ok(w.bendRad >= 0.314, `${mode}: orbital bend >= 18deg (${w.bendRad.toFixed(3)})`);
+    assert.ok(sim.slingshotChain >= 1 && sim.slingshotTimer > 0 && sim.slingshotSpeed > 0, `${mode}: Oberth burst triggered`);
+    assert.ok(sim.events.includes('slingshot'), `${mode}: slingshot audio event emitted`);
+    assert.ok(sim.speed >= startSpeed, `${mode}: forward speed preserved/boosted (${sim.speed.toFixed(2)} >= ${startSpeed})`);
+
+    // Outward repulsion cushion near w.r + 2.2 prevents moon clipping/stalling
+    const cush = new Crossing(0, { mode, biome: 0 });
+    const cw = cush.wells[0];
+    cush.s = cw.s;
+    const radialDir = cw.x > 0 ? -1 : 1;
+    cush.x = cw.x + radialDir * (cw.r + 1.0);
+    cush.y = cw.y;
+    cush.vx = 0; cush.vy = 0;
+    cush.advance(1 / 30, 0, 0, false, false);
+    assert.ok(cush.vx * radialDir > 0, `${mode}: outward cushion pushes radially away from moon (vx=${cush.vx.toFixed(2)})`);
+  }
+
+  // 4. Audio radio ducking, squelch & zero chiptune square arps in _scheduleStep
+  const { GameAudio } = await import('../src/audio.js');
+  const au = new GameAudio();
+  au.setRadioDuck(true);
+  assert.equal(au._radioDuckActive, true);
+  assert.ok(au._radioDuck > 0 && au._radioDuck <= 0.5, 'radio duck attenuates bus (~-7.5 dB)');
+  au.setRadioDuck(false);
+  assert.equal(au._radioDuckActive, false);
+  assert.equal(au._radioDuck, 1);
+  au.sfx('radioOn');
+  au.sfx('radioOff');
+  const audioSrc = readFileSync(new URL('../src/audio.js', import.meta.url), 'utf8');
+  const stepIdx = audioSrc.indexOf('_scheduleStep(');
+  assert.ok(stepIdx > 0, '_scheduleStep present in audio.js');
+  const stepEnd = audioSrc.indexOf('\n  }', stepIdx);
+  const stepBody = audioSrc.slice(stepIdx, stepEnd);
+  assert.ok(!/['"]square['"]/.test(stepBody), '_scheduleStep contains no harsh square chiptune oscillator calls');
+
+  // 5. Structural / DOM-contract checks across index.html, style.css, and game.js
+  const htmlSrc = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const id of ['waveBadge', 'reticleHeat', 'hitArcLayer', 'enemyEdgeArrow', 'meleePrompt', 'choiceHud', 'btnResShop']) {
+    assert.ok(htmlSrc.includes(`id="${id}"`), `index.html contains #${id}`);
+  }
+  const cssSrc = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+  assert.ok(cssSrc.includes('env(safe-area-inset-top)') && cssSrc.includes('env(safe-area-inset-bottom)'), 'style.css uses env(safe-area-inset-*)');
+  assert.ok(!/#bottomLeft\s*\{[^}]*left:\s*155px/.test(cssSrc), 'landscape #bottomLeft left:155px overlap removed');
+  assert.ok(cssSrc.includes('rgba(15, 23, 42, 0.85)'), '#radioBox slate 0.85 backing present');
+
+  const gSrc = readFileSync(new URL('../src/game.js', import.meta.url), 'utf8');
+  assert.ok(gSrc.includes('spawnGraceT'), 'game.js tracks spawnGraceT');
+  assert.ok(gSrc.includes('new T.Timer()'), 'game.js uses THREE.Timer');
+  assert.ok(gSrc.includes('Math.min(window.devicePixelRatio || 1, 1.5)'), 'game.js caps DPR at 1.5');
+  assert.ok(gSrc.includes('window.innerWidth / 2') && gSrc.includes('window.innerHeight / 2'), 'game.js sizes bloom at half resolution');
+  assert.ok(gSrc.includes('setRadioDuck'), 'game.js wires audio.setRadioDuck');
+}
+console.log('M7 HUD labels, choices, centripetal gravity, audio ducking & DOM-contract tests passed');
