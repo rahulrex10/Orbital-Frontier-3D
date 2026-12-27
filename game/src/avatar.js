@@ -1,0 +1,227 @@
+// Optional local avatars. The stock pilot remains the physical reference for
+// foot placement, weapon sockets and the combat pose if a clip is missing.
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+
+const names={
+  Idle:['Guard','PistolIdle'], RunForward:['JogFront','Running','Run'],
+  RunBack:['JogBack','Backpedal'], StrafeLeft:['JogLeft'], StrafeRight:['JogRight'],
+  Walk:['Walking'], Sprint:[], AimFire:['BraceAndFire','PistolAim'],
+  MeleeCombo1:['DrawCut'],MeleeCombo2:['ReturnCut'],MeleeCombo3:['OrbitCut'],
+  Dash:['Roll','Dodge'], JetHover:['JetBoots','Hover','Jump'],HitReact:['Stagger'],
+  Fall:['Death'], RisingKick:[]
+};
+const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^mixamorig[0-9]*/,'');
+const aliases={Hips:'hips',Spine:'spine',Spine1:'chest',Chest:'upperChest',Neck:'neck',Head:'head'};
+for(const side of ['L','R']){
+  const prefix=side==='L'?'left':'right';
+  for(const [name,role] of Object.entries({Clavicle:'Shoulder',UpperArm:'UpperArm',Forearm:'LowerArm',
+    Hand:'Hand',Thigh:'UpperLeg',Shin:'LowerLeg',Foot:'Foot',Toe:'Toes'}))aliases[name+side]=prefix+role;
+}
+const mixamo={upperarm:'arm',lowerarm:'forearm',upperleg:'upleg',lowerleg:'leg',toes:'toebase'};
+const vec=()=>new T.Vector3(),quat=()=>new T.Quaternion();
+function humanoid(gltf){
+  const raw=gltf.parser.json,ext=raw.extensions||{};
+  const roles=ext.VRMC_vrm?.humanoid?.humanBones||
+    Object.fromEntries((ext.VRM?.humanoid?.humanBones||[]).map(x=>[x.bone,x]));
+  const byIndex=new Map(),byName=new Map(),bones={};
+  let skinned=false;
+  gltf.scene.traverse(o=>{
+    if(o.isSkinnedMesh){skinned=true;o.frustumCulled=false;}
+    if(o.isMesh)o.castShadow=true;
+    if(o.isBone){
+      byIndex.set(gltf.parser.associations.get(o)?.nodes,o);
+      byName.set(clean(o.name),o);
+    }
+  });
+  for(const [key,role] of Object.entries(aliases)){
+    const name=clean(role);
+    const alt=name.replace(/upperarm|lowerarm|upperleg|lowerleg|toes/,s=>mixamo[s]);
+    const bone=byIndex.get(roles[role]?.node) || byName.get(clean(key)) ||
+      byName.get(name)||byName.get(alt)||(key==='Chest'&&byName.get('spine2'));
+    if(bone?.isBone)bones[key]=bone;
+  }
+  if(!skinned||['Hips','Head','HandR','HandL','FootL','FootR'].some(k=>!bones[k]))
+    throw Error('Choose a skinned humanoid with hips, head, hands and feet.');
+  return bones;
+}
+
+export function motion(s){
+  if(s.deadT>=0)return 'Fall';
+  if(s.finish>0)return 'RisingKick';
+  if(s.meleeT>=0)return 'MeleeCombo'+(1+(s.combo||0));
+  if(s.hurtT>.1)return 'HitReact';
+  if(s.dashing)return 'Dash';
+  if(!s.grounded)return 'JetHover';
+  if(s.speed>.45){
+    if(Math.abs(s.sideways)>Math.abs(s.forward))return s.sideways<0?'StrafeRight':'StrafeLeft';
+    if(s.forward<0)return 'RunBack';
+    return s.speed<2.8?'Walk':s.speed>8?'Sprint':'RunForward';
+  }
+  return s.aiming?'AimFire':'Idle';
+}
+
+function install(model,gltf){
+  const bones=humanoid(gltf),source=model.bones;
+  const root=new T.Group(),scene=gltf.scene;
+  root.add(scene);
+  // Imported rigs may face either Z direction, use the anatomical right hand.
+  const pos=o=>o.getWorldPosition(vec());
+  const across=pos(bones.HandR).sub(pos(bones.HandL));
+  if(across.length()<.001)throw Error('Invalid hand spacing');
+  root.rotation.y=Math.atan2(across.z,across.x)+Math.PI;
+  const height=pos(bones.Head).y-(pos(bones.FootL).y+pos(bones.FootR).y)*.5;
+  if(!(height>.001))throw Error('Use a standing Y-up humanoid');
+  root.scale.setScalar(1.55/height);
+  const base=pos(bones.Hips),hipsY=bones.Hips.position.y;
+  root.position.set(-base.x,.939-base.y,-base.z);
+  const mixer=new T.AnimationMixer(scene),actions={};
+  for(const [name,other] of Object.entries(names)){
+    const clip=gltf.animations.find(c=>[name,...other].some(a=>clean(c.name)===clean(a)));
+    if(!clip)continue;
+    // Discard root travel. In-place clips may still bob vertically.
+    const local=clip.clone();
+    local.tracks=local.tracks.filter(t=>!t.name.endsWith('.position')||t.name===bones.Hips.name+'.position');
+    for(const t of local.tracks)if(t.name.endsWith('.position')){
+      for(let i=0;i<t.values.length;i+=3){
+        t.values[i]=bones.Hips.position.x;t.values[i+2]=bones.Hips.position.z;
+      }
+    }
+    const action=mixer.clipAction(local);
+    if(/Melee|Fall|HitReact|Dash|RisingKick/.test(name)){
+      action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;
+    }
+    actions[name]=action;
+  }
+  // A T-pose VRM may have no clips. Aim each long bone at the matching
+  // reference segment, accounting for arbitrary local joint axes and roll.
+  const pairs=[];
+  for(const side of ['L','R']){
+    for(const chain of [['Thigh','Shin','Foot'],['UpperArm','Forearm','Hand']]){
+      for(let i=0;i<2;i++){
+        const a=chain[i]+side,b=chain[i+1]+side;
+        if(bones[a]&&bones[b])pairs.push({a,b,rest:bones[a].quaternion.clone()});
+      }
+    }
+  }
+  model.removeSkin?.();
+  model.group.add(root);
+  const mounts=[];
+  for(const name of ['Sabre','Sidearm','Offhand']){
+    const key=name==='Sidearm'?'HandR':'HandL';
+    const item=source[name],parent=item.parent;
+    const anchor=new T.Group();
+    bones[key].add(anchor);anchor.add(item);
+    mounts.push({anchor,parent,item,key});
+    const embedded=scene.getObjectByName(name);
+    if(embedded)embedded.visible=false;
+  }
+  const stock=['FlightSuit','Mantle','Sunbreak','Unmasked','Helmet','Crown'];
+  let current,previous,weight=0;
+  const headRest=bones.Head.quaternion.clone();
+  model.skinUpdate=(dt,s)=>{
+    for(const name of stock)source[name].visible=false;
+    const state=motion(s);
+    const next=actions[state]||(['Walk','Sprint'].includes(state)?actions.RunForward:null);
+    if(next!==current){
+      if(previous&&previous!==next)previous.stop();
+      previous=current;
+      current?.fadeOut(.15);
+      current=next;
+      current?.reset().fadeIn(.15).play();
+      weight=0;
+    }
+    weight=Math.min(1,weight+dt/.15);
+    if(weight>=1&&previous){previous.stop();previous=null;}
+    if(current&&['Walk','Sprint','RunForward','RunBack','StrafeLeft','StrafeRight'].includes(state)){
+      const stride=state==='Walk'?1.49:state==='Sprint'?3.66:2.72;
+      current.timeScale=T.MathUtils.clamp(s.speed*current.getClip().duration/stride,.35,2);
+    }
+    mixer.update(dt);
+    if(!current){
+      bones.Head.quaternion.copy(headRest).multiply(source.Head.quaternion);
+      bones.Hips.position.y=hipsY+(source.Hips.position.y-.939)/root.scale.x;
+    }
+    for(const {a,b,rest} of pairs){
+      const arm=a.startsWith('UpperArm')||a.startsWith('Forearm');
+      const influence=!current?1:arm&&s.aiming&&s.meleeT<0?1:0;
+      if(!influence)continue;
+      const bone=bones[a];
+      bone.quaternion.copy(rest);
+      const before=pos(bones[b]).sub(pos(bone)).normalize();
+      const after=pos(source[b]).sub(pos(source[a])).normalize();
+      const parent=bone.parent.getWorldQuaternion(quat());
+      const delta=quat().setFromUnitVectors(before,after);
+      bone.quaternion.premultiply(parent.clone().invert().multiply(delta).multiply(parent));
+    }
+    for(const {anchor,key} of mounts){
+      const hand=bones[key];
+      anchor.scale.setScalar(1/hand.getWorldScale(vec()).x);
+      anchor.quaternion.copy(hand.getWorldQuaternion(quat()).invert()).multiply(source[key].getWorldQuaternion(quat()));
+    }
+  };
+  model.removeSkin=()=>{
+    mixer.stopAllAction();mixer.uncacheRoot(scene);
+    for(const {item,parent} of mounts)parent.add(item);
+    root.removeFromParent();
+    dispose(scene);
+    for(const n of stock)source[n].visible=true;
+    model.removeSkin=model.skinUpdate=null;
+  };
+  return Object.keys(actions).length;
+}
+function dispose(scene){
+  scene.traverse(o=>{
+    if(!o.isMesh)return;
+    o.geometry.dispose();
+    o.skeleton?.dispose();
+    for(const m of [o.material].flat()){
+      for(const t of Object.values(m))if(t?.isTexture)t.dispose();
+      m.dispose();
+    }
+  });
+}
+
+export function bindAvatar(model){
+  const file=document.getElementById('avatarFile'),label=document.getElementById('avatarStatus');
+  const helmet=document.getElementById('setHelmet');
+  let request=0;
+  async function load(data,name,id){
+    if(data.byteLength>64*1024*1024)throw Error('Choose a file under 64 MB');
+    const view=new DataView(data);
+    if(view.getUint32(0,true)!==0x46546c67)throw Error('Choose a binary GLB or VRM');
+    const json=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,view.getUint32(12,true))));
+    if([...(json.buffers||[]),...(json.images||[])].some(o=>o.uri&&!o.uri.startsWith('data:')))
+      throw Error('Embed textures and buffers in the file');
+    const draco=new DRACOLoader().setDecoderPath('./');
+    try{
+      const loader=new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
+      const gltf=await loader.parseAsync(data,'');
+      if(id!==request){dispose(gltf.scene);return;}
+      let count;
+      try{count=install(model,gltf);}catch(e){dispose(gltf.scene);throw e;}
+      label.textContent=name+' · '+count+' matched clips';
+      helmet.disabled=true;
+    }finally{draco.dispose();}
+  }
+  document.getElementById('loadAvatar').onclick=()=>file.click();
+  document.getElementById('resetAvatar').onclick=()=>{
+    request++;model.removeSkin?.();helmet.disabled=false;label.textContent='Verrin';
+  };
+  file.onchange=async()=>{
+    const selected=file.files[0];
+    if(!selected)return;
+    const id=++request;file.value='';label.textContent='Reading model…';
+    try{
+      if(selected.size>64*1024*1024)throw Error('Choose a file under 64 MB');
+      await load(await selected.arrayBuffer(),selected.name,id);
+    }catch(e){if(id===request)label.textContent=e.message;}
+  };
+  if(document.querySelector('meta[name="verrin"]')){
+    const id=++request;
+    return fetch('verrin.glb').then(r=>r.arrayBuffer()).then(data=>load(data,'verrin.glb',id))
+      .catch(e=>{if(id===request)label.textContent=e.message;});
+  }
+}

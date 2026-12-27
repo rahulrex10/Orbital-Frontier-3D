@@ -2,15 +2,13 @@
 
 Play as courier Verrin across 18 missions. Run, fly with twin boot jets, switch between a pistol, paired blasters and a sword, or chain three sabre cuts. Take the white-and-red Kestrel into the flight corridor in missions 1 and 9, or choose **Kestrel Flight** from the title screen for practice.
 
-![Nocturne terrace in the 0.6 WebGL game](docs/terrace.jpg)
+![Verrin on the Nocturne terrace](docs/vanguard.jpg)
 
-[Dual pistols in ADS](docs/guns.jpg) · [Touch sword controls](docs/sword.jpg) · [Verrin in Blender](docs/verrin.png)
+[Portrait HUD](docs/portrait.jpg) · [Portrait aim](docs/portrait-aim.jpg) · [Animated GLB](assets/characters/Verrin-Draco.glb) · [Character guide](docs/VANGUARD.md)
 
-[Game title screen](docs/verrin-title.jpg) · [Opening sword fight](docs/sabre.jpg) · [Staged combat clip](docs/verrin-combat.mp4) · [Kestrel flight](docs/crossing.jpg)
+[Kestrel flight](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [Mesh library](docs/MESHES.md) · [Fleet dimensions](docs/manifest.json)
 
-[Gameplay clip](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [33-model import guide](docs/MESHES.md) · [Dimensions and triangle counts](docs/manifest.json)
-
-The silent clips use 50 ms simulation frames recorded in Chromium. This is a simulation capture, so the video frame rate cannot predict phone performance. The combat clip shows a development encounter with an extra high-health guard and drone. The shipped opening uses a revised guard model, a wider sabre sweep and a single guard before the drones. The Android app packages the same Three.js game in a local WebView.
+The Android app packages the Three.js game in a local WebView. The captures use Chromium with a fixed 50 ms simulation step. Their playback speed does not measure device performance.
 
 ## Play it
 
@@ -19,13 +17,15 @@ npm ci            # three.js + esbuild
 npm run serve:game   # builds game/dist and serves on http://127.0.0.1:8040
 ```
 
-Open the printed address in a WebGL2 browser. For a production bundle only:
+Open the printed address in a WebGL2 browser. The following commands build and test the game.
 
 ```sh
-npm run build:game   # -> game/dist (index.html, bundle.js, style.css, frontier.glb, barlow.ttf)
+npm run build:game   # -> game/dist
 npm run test:game    # campaign, flight, combat, rig, camera and input tests
 # Optional integration tests require Python Playwright and /usr/bin/chromium
 python tools/smoke_action.py
+python tools/smoke_action.py --portrait
+python tools/capture_duel.py
 python tools/check_audio.py
 ```
 
@@ -55,12 +55,13 @@ The Gamepad API must expose a standard mapping. Use the D-pad to navigate menus,
 
 In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick. The ship advances automatically. Hold fire to intercept approaching craft. Dash spends boost energy and briefly shields the hull. Stay inside at least three rings and survive to the end. Close approaches to moons bend the route. The corridor uses softened gravity, drag and assisted steering at 120 Hz.
 
-![Verrin using the jetpack](docs/jet.jpg)
+### Combat in 0.7
 
-### Combat in 0.6
+- **Walker finisher** · Stay on the same level as a staggered Walker or one with at most 38% health. Cut from within 3.65 m to trigger the paired jet kick and slash.
+- **Pilot model** · Use Settings to toggle the helmet or try a local GLB or VRM for this session. Reset returns to Verrin.
 
 - **Weapon swap** · The single pistol gives you more time before overheating. Dual mode alternates muzzle sockets at 1.64 times the base firing rate and heats up faster. Hold attack in sword mode to chain cuts. A swap requested during a swing happens at recovery.
-- **Camera** · The right-shoulder camera has four views with vertical fields of view of 70° at rest, 49° while aiming, 81° during boosts and 73° for melee or lock. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
+- **Camera** · The right-shoulder camera has four views with vertical fields of view of 70° at rest, 48° while aiming, 81° during boosts and 73° for melee or lock. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
 - **Aim assist** · Look speed slows by up to 43% near visible enemies. Strafing follows a fraction of target motion. Soft projectile correction is capped at 3° from the hip and 4° while aiming. Hard lock is separate.
 
 - **Sword** · Close the gap and tap melee three times. The first two cuts sweep opposite diagonals and the finisher spins. An input up to 145 ms before recovery ends is buffered. The game tests the moving blade against each target once per swing. Cut into an incoming shot to parry it and recover four energy. A timed cut also interrupts a Walker lunge.
@@ -68,7 +69,7 @@ In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick.
 - **Pulse** · Hold for up to 0.6 seconds, then release. A full charge costs 40 energy. Blast damage falls with distance, including elevation. Solid cover blocks the blast. Stand back from explosive barrels. Shoot the bottom of a crate stack to drop the upper box.
 - **Kestrel** · Shoot a red Thorn mine to set off others within 6.5 metres. Moons intercept bolts. Contact deflects the fighter and can cost 23 hull. The moons remain intact.
 
-The pilot is an articulated 40,396-triangle Blender model. Its motion comes from the game at runtime. The GLB contains joint pivots with rigid mesh parts. See [the mesh guide](docs/MESHES.md) for the import convention.
+Verrin uses a continuous 11,800-triangle flight suit on a 59-bone Blender rig. The complete asset includes additional armor, hair, a face, helmet and weapons. The legs follow distance traveled while the upper body aims independently. Each pistol converges at the reticle depth. Cover can still block the barrel and projectiles have travel time.
 
 ## The campaign
 
@@ -90,11 +91,11 @@ barrages, enrage phases).
 
 All real-time 3D, no AI-generated images anywhere. Techniques implemented in-engine:
 
-- **PBR materials** — canvas-generated color + roughness + Sobel **normal maps** for ground/buildings; metalness/roughness tuned per surface (wet plaza is glossy metal-dark, roads semi-gloss)
+- **PBR materials** — canvas-generated color + roughness + Sobel **normal maps** for ground/buildings; metalness/roughness tuned per surface (stone uses a subtle damp sheen, roads semi-gloss)
 - **Image-based lighting** — a PMREM environment is generated from each district's sky (gradient dome + HDR sun) and lights every PBR surface
 - **Emissive + HDR bloom** — lanterns, cores, engine glow and boost chevrons exceed bloom threshold and bleed light (UnrealBloom, toggleable)
 - **Volumetric light cones** — additive gradient cones under lamps/gates sell dusty light shafts
-- **Planar-reflection look** — the plaza/road use low roughness + high env intensity so the sky and lanterns smear across the wet ground
+- **Planar-reflection look** — a roughness mask limits the plaza probe to faint highlights on damp stone
 - **GPU particles** — 650 shader-driven petals/embers/motes drift over the arena (position computed in the vertex shader, zero CPU cost)
 - **Contact shadows** — real shadow-mapped sun shadows **plus** blob AO shadows under hero, enemies, trees, towers and props (they ground everything even in PS2 mode)
 - **Clearcoat paint** — hero jacket/hair/ship paint uses physical clearcoat materials

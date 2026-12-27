@@ -332,3 +332,62 @@ body[data-device=touch] #btnPauseTouch {right:132px;top:12px}
 @media(min-height:550px){#touchBtns{transform:scale(1.19)}}
 #toast {bottom:auto;top:3vh;max-width:41vw;padding:6px 16px;text-align:center;font-size:clamp(11px,1.5vw,15px)}
 body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3px solid #ffbf61;outline-offset:2px}
+
+/* Flow the readouts below the mission, even when a long objective wraps. */
+@media (orientation:portrait) {
+  #hud {display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+    padding:max(12px,env(safe-area-inset-top)) 12px 0}
+  #topLeft,body #bottomLeft,body[data-device=touch] #bottomLeft {
+    position:static;transform:none;width:min(57vw,272px);max-width:57vw}
+  #missionTag {font-size:10px;letter-spacing:1px;padding:3px 8px}
+  #objTitle {font-size:17px;margin-top:3px}
+  #objText,#objSub {font-size:12px}
+  #bottomLeft {padding:5px 8px;background:linear-gradient(90deg,#070e24d9,#08132965);border-left:2px solid #72daff}
+  #heroName {font-size:11px;margin:0}
+  .barRow {gap:4px;margin:2px 0}
+  .barRow label {width:42px;font-size:9px;letter-spacing:1px}
+  .barRow>span {width:23px;font-size:10px}
+  .barRow .barWrap {height:6px}
+  #dashRow {margin:2px 0;gap:4px}
+  #dashPips i,#heavyPips i {width:9px;height:5px}
+  #topRight {top:max(12px,env(safe-area-inset-top));right:10px;flex-direction:column;align-items:end;gap:3px}
+  #radar {width:min(20vw,92px);height:min(20vw,92px)}
+  #scoreBox {line-height:1.1}
+  #creditsText,#comboText {font-size:14px}
+  #scoreText {font-size:10px}
+  body[data-device=touch] #btnPauseTouch,#btnPauseTouch {right:calc(min(20vw,92px) + 15px);top:max(12px,env(safe-area-inset-top));width:38px;height:38px}
+  #objArrowWrap {left:auto;right:9vw;top:calc(max(12px,env(safe-area-inset-top)) + min(20vw,92px) + 56px);transform:translateX(50%)}
+  #bossWrap {position:static;order:3;width:80%;align-self:center;transform:none}
+  #stickBase {bottom:3vh;width:min(28vw,125px)}
+  #moveZone {inset:44% 60% 0 0}
+  #touchBtns {bottom:max(17px,env(safe-area-inset-bottom));right:12px;transform:none;width:172px;height:255px}
+  .tbtn {width:50px;height:50px;font-size:9px}
+  .tbtn svg {width:20px}
+  .tbtn.fire {right:8px;bottom:50px;width:78px;height:78px}
+  .tbtn.fire svg {width:31px}
+  .tbtn.swap {right:0;bottom:0;width:90px;height:42px}
+  .tbtn.aim {right:96px;bottom:61px}
+  .tbtn.heavy {right:101px;bottom:3px;width:49px;height:49px}
+  .tbtn.jump {right:99px;bottom:121px}
+  .tbtn.dash {right:54px;bottom:175px}
+  .tbtn.melee {right:0;bottom:136px}
+  .tbtn.lock {right:0;bottom:196px;width:48px;height:48px}
+  .tbtn.claw {top:41vh;width:48px;height:48px}
+  #padHints {white-space:normal;text-align:right;max-width:88vw}
+  #radioBox {bottom:auto;top:32%;padding:5px;width:90vw;pointer-events:none}
+  #radioPortrait {display:none}
+  #radioText {font-size:12px}
+  #toast {top:33%;max-width:88vw}
+}
+@media (orientation:portrait) and (max-height:640px) {
+  #touchBtns {transform:scale(.88)}
+  #objText,#objSub {font-size:11px}
+}
+#avatarStatus {display:block;overflow-wrap:anywhere;font-size:12px}
+#settingsPanel .avatarRow button {min-width:60px}
+#settingsPanel button:disabled {opacity:.45}
+@media(max-width:450px) {
+  .setList {padding:6px 12px}
+  .setRow {gap:8px;font-size:14px}
+  .setRow input[type=range] {min-width:0}
+}

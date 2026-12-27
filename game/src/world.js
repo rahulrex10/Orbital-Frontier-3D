@@ -131,7 +131,7 @@ export function groundTextures(p) {
   const roughC = pixelCanvas((u, v) => {
     const wetN = nWet.tileFbm(u, v, { basePeriod: 3, octaves: 3 });
     const wet = cl01((0.535 - wetN) / 0.10);
-    let g = 205 - wet * 167 + (nWet.tileNoise(u, v, 48) - 0.5) * 26 + grout(u, v) * 45;
+    let g = 188 - wet * 19 + (nWet.tileNoise(u, v, 48) - 0.5) * 7 + grout(u, v) * 8;
     g = Math.max(28, Math.min(218, g));
     return [g, g, g];
   });
@@ -521,7 +521,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   };
   const plazaMat=track(new T.MeshStandardMaterial({
     map:tile(gt.map),roughnessMap:tile(gt.roughnessMap),normalMap:tile(gt.normalMap),
-    normalScale:new T.Vector2(.44,.44),roughness:1,metalness:.09,envMapIntensity:.76
+    normalScale:new T.Vector2(.44,.44),roughness:1,metalness:.035,envMapIntensity:.48
   }));
   const plaza=new T.Mesh(plazaMirror.geometry,plazaMat);
   plaza.rotation.x=-Math.PI/2;plaza.position.y=.17;plaza.receiveShadow=true;group.add(plaza);
@@ -534,12 +534,12 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       '#include <project_vertex>','#include <project_vertex>\n vProjected = uProject * vec4(position,1.);');
     shader.fragmentShader='uniform sampler2D uProbe; uniform float uMirror; varying vec4 vProjected;\n'+shader.fragmentShader.replace(
       '#include <opaque_fragment>',`
-        float pool = 1.0-smoothstep(.17,.75,roughnessFactor);
+        float pool = 1.0-smoothstep(.645,.743,roughnessFactor);
         vec2 uvMirror=vProjected.xy/vProjected.w;
         vec2 ripple=texture2D(normalMap,vNormalMapUv).rg-.5;
         vec3 reflection=texture2D(uProbe,uvMirror+ripple*.035).rgb;
         float grazing=pow(1.0-max(0.,dot(normal,normalize(vViewPosition))),2.);
-        outgoingLight+=min(reflection,vec3(4.))*(.014+.36*pool)*(.51+.65*grazing)*uMirror;
+        outgoingLight+=min(reflection,vec3(1.3))*(.001+.023*pool)*(.25+.53*grazing)*uMirror;
         #include <opaque_fragment>`);
   };
   const capture=plazaMirror.onBeforeRender;

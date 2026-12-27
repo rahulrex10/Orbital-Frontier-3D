@@ -133,10 +133,6 @@ for i,(name,cloth,accent,hair) in enumerate([
     plate(accent,0,.186,.963,.061,.008,.055)
     for k in (-1,1):
         x=k*(.347 if bulky else .306)
-        shell(cloth,x,0,1.277,.135 if bulky else .104,.127,.359,(0,-k*.23,0))
-        shell(accent,x,.005,1.389,.127,.134,.032,(0,-k*.23,0))
-        shell('graphite',x*1.076,.062,.997,.096,.101,.287,(.38,k*.164,0))
-        shell('ink',x*1.033,.146,.822,.086,.091,.163)
         if i in (0,3):
             plate(accent,k*.098,.187,1.325,.012,.014,.334,(.06,k*.596,0))
             shell(cloth,k*.263,-.154,.789,.154,.134,1.27,(0,-k*.17,0))
@@ -144,6 +140,15 @@ for i,(name,cloth,accent,hair) in enumerate([
             plate('copper',k*.241,.095,.993,.065,.071,.159)
             plate('teal',k*.113,.207,1.277,.092,.027,.134)
     if i==1:
+        # Cael's split parade coat, gold rank cords and high undercollar.
+        for k in [-1,1]:
+            stack('graphite',(k*.161,-.098,0),[(.26,.122,.076,k*.055,-.066),
+                (.52,.156,.117,k*.024,-.052),(.96,.121,.106)],10)
+            plate('ruby',k*.211,-.059,.59,.013,.016,.654,(0,-k*.087,0))
+            plate('steel',k*.156,.159,1.386,.018,.024,.222,(0,k*.89,0))
+            plate('ruby',k*.162,.155,1.526,.031,.062,.162,(.29,-k*.37,0))
+            for j in range(5):
+                shell('trim',k*(.125+.031*j),.186,1.313-.043*m.sin(j*.72),.016,.012,.031)
         plate('ruby',-.094,.186,1.217,.009,.014,.412)
         for j in range(5):shell('trim',-.048,.191,1.109+.061*j,.014,.013,.025)
         for j in range(3):plate('silver',.139,.189,1.315-.034*j,.058,.015,.012)
@@ -153,6 +158,25 @@ for i,(name,cloth,accent,hair) in enumerate([
         for j in range(4):shell('teal',0,0,1.416-j*.056,.34,.215,.076,(0,(-1)**j*.31,0))
     if i==2:plate('carbon',0,.178,1.195,.135,.027,.263)
     finish(unit)
+    for k,side in [(-1,'L'),(1,'R')]:
+        x=k*(.333 if bulky else .292)
+        arm=joint(name+'Arm'+side,(x,0,1.403),unit)
+        stack(cloth,(0,0,0),[(-.344,.071,.078,k*.06,0),(-.24,.087,.098,k*.047,0),
+            (-.127,.101,.111,k*.034,0),(.014,.117,.125),(.073,.085,.094),(.102,.013,.028)],14)
+        for j in range(2 if i==1 else 1):
+            shell(accent,k*.034,0,-.086-j*.039,.112,.124,.023,(0,k*.08,0))
+        if i==1:
+            plate('steel',k*.024,0,.078,.119,.096,.029,(0,k*.21,0))
+            for j in range(3):plate('trim',k*(.015+j*.028),.087,.086,.006,.021,.027)
+        finish(arm)
+        wrist=joint(name+'Wrist'+side,(k*.058,0,-.314),arm)
+        stack('graphite',(0,0,0),[(-.266,.054,.061),(-.204,.061,.067),(-.089,.082,.085),(.014,.068,.075)],12)
+        shell(accent,0,0,-.216,.068,.073,.034)
+        shell('ink',0,0,-.315,.061,.063,.135)
+        for j in range(4):shell('steel',k*.042,.044-j*.026,-.341,.021,.014,.042)
+        shell('ink',-k*.031,.048,-.309,.029,.031,.072)
+        finish(wrist)
+        wrist.rotation_euler.x=.42
     face=joint(name+'Head',(0,0,1.533),unit)
     stack('ink' if i==3 else 'bronzeSkin' if i==4 else 'warm',(0,0,0),[(.02,.057,.084,0,.036),(.103,.127,.14),(.236,.148,.141),(.327,.116,.109),(.354,.04,.051)],16)
     if i==3:
@@ -172,6 +196,17 @@ for i,(name,cloth,accent,hair) in enumerate([
         for n in range(8):
             x=(n-3.5)*.033
             stack(hair,(x,.054,.266),[(-.042-.016*m.sin(n),.003,.004,.048,.07),(.031,.049,.061),(.143 if i==1 else .11,.007,.007,-.049,-.085)],7)
+        # Sculpted nose, cheek planes, brows and cut lip.
+        stack('bronzeSkin' if i==4 else 'warm',(0,.139,.099),[(0,.019,.01),(.016,.014,.027),(.065,.009,.009)],9)
+        for k in [-1,1]:
+            plate('lining',k*.024,.141,.078,.021,.006,.005,(0,-k*.09,0))
+            plate(hair,k*.055,.146,.186,.039,.012,.008,(0,-.24*k,-.22*k))
+        if i==1:
+            plate('lining',-.077,.137,.143,.003,.007,.064,(0,.29,0))
+            for k in [-1,1]:
+                stack('silver',(k*.137,.028,.22),[(-.069,.008,.012),(.01,.018,.051),(.061,.011,.047)],7)
+            for j in range(6):
+                stack('hair',(-.11+.043*j,.079,.265),[(0,.016,.039),(.071,.039,.073),(.119,.019,.055,.018,-.084),(.094,.007,.01,.04,-.213)],8)
         if i==2:
             for k in [-1,1]:
                 shell('bronze',k*.081,.123,.305,.073,.033,.137)

@@ -1,10 +1,10 @@
-import {Vector3, MathUtils} from 'three';
-import {cover} from './combat.js';
+import {Vector3, MathUtils, Raycaster} from 'three';
+import {cover,sphere} from './combat.js';
 
 const {damp,clamp}=MathUtils;
 // Right shoulder offset, eye height, boom length, vertical lens, time to 95%.
 export const shots={
-  hip:[.65,1.6,3.4,70,.2], ads:[.55,1.55,1.6,49,.165],
+  hip:[.65,1.55,3.2,70,.2], ads:[.5,1.5,1.7,48,.165],
   boost:[.55,1.55,4.1,81,.22], melee:[.85,1.7,3.9,73,.18]
 };
 
@@ -23,11 +23,16 @@ export class Shoulder {
     this.punch=0;
     this.jolt=0;
   }
-  step(dt,mode,feet,dir,world){
+  step(dt,mode,feet,dir,world,aspect=1){
     const [x,y,z,fov,time]=shots[mode],rate=3/time;
-    this.x=damp(this.x,x,rate,dt);
+    // Reserve the centre of a narrow screen for the reticle. Keep the head
+    // visible while retaining physical shoulder clearance in tight quarters.
+    const narrow=clamp((.93-aspect)/.45,0,1);
+    const reach=z+narrow*(mode==='ads'?1.08:.56);
+    const offset=Math.min(x+(mode==="ads"?.18*narrow:0),reach*Math.tan(fov*Math.PI/360)*aspect*.57);
+    this.x=damp(this.x,offset,rate,dt);
     this.y=damp(this.y,y,rate,dt);
-    this.z=damp(this.z,z,rate,dt);
+    this.z=damp(this.z,reach,rate,dt);
     this.fov=damp(this.fov,fov,rate,dt);
     this.punch*=Math.exp(-13*dt);
     this.jolt*=Math.exp(-18*dt);
@@ -82,4 +87,22 @@ export function findAssist(eye,dir,origin,targets,world,previous,side=0,locked=n
     best=e;score=rank;error=angle;
   }
   return {target:best,slow:best?.43*(1-MathUtils.smoothstep(error,.03,.17)):0,inner:!!best&&error<.079};
+}
+
+// Use the rendered lens (including recoil and shake) and the same collision
+// volumes as moving bolts. Scenery behind the first solid surface is irrelevant.
+const sightRay=new Raycaster(),screenCenter={x:0,y:0},end=new Vector3();
+export function sightPoint(camera,world,enemies,out){
+  camera.updateMatrixWorld();
+  sightRay.setFromCamera(screenCenter,camera);
+  const ray=sightRay.ray;
+  ray.at(100,end);
+  const solid=cover(ray.origin,end,world);
+  let t=Math.min(1,solid.t);
+  for(const e of enemies){
+    if(e.dead)continue;
+    center.copy(e.pos);center.y+=e.centerY;
+    t=Math.min(t,sphere(ray.origin,end,center,e.hitR));
+  }
+  return ray.at(100*t,out);
 }

@@ -67,10 +67,13 @@ import {readFileSync} from 'node:fs';
 import {Group} from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {equipPilot} from '../src/wayfinder.js';
-const bytes=readFileSync(new URL('../../web/wayfinder.glb',import.meta.url));
+globalThis.self=globalThis;
+// Node only exercises the transforms. Chromium decodes the embedded PNGs.
+globalThis.createImageBitmap=async()=>({width:512,height:512});
+const bytes=readFileSync(new URL('../../web/vanguard.glb',import.meta.url));
 const pack=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
 const pilot={group:new Group(),parts:{}};
-const rig=pack.scene.getObjectByName('Root');
+const rig=pack.scene;
 equipPilot(pilot,rig);
 const pose={grounded:true,speed:0,meleeT:-1,deadT:-1,aiming:true,aimPitch:.32,fireNow:true};
 pilot.animate(1/60,pose);
@@ -113,3 +116,64 @@ for(const weapon of [0,1,2,0]){
     assert.ok(left.z>.6&&right.z>.6);
   }
 }
+
+// Detect sleeve or hip vertices accidentally following an unrelated bone.
+const suit=rig.getObjectByName('FlightSuit');
+assert.equal(suit.skeleton.bones.length,59);
+assert.ok(suit.material.normalMap&&suit.material.roughnessMap&&suit.material.aoMap);
+const pos=suit.geometry.attributes.position,indices=suit.geometry.index.array;
+const rest=Array.from({length:pos.count},(_,i)=>new V().fromBufferAttribute(pos,i));
+function checkPose(sample){
+  for(let i=0;i<24;i++)pilot.animate(1/60,sample);
+  pilot.group.updateMatrixWorld(true);
+  const vertices=rest.map((p,i)=>suit.applyBoneTransform(i,p.clone()));
+  for(let i=0;i<indices.length;i++){
+    const a=indices[i],b=indices[i%3===2?i-2:i+1];
+    const length=vertices[a].distanceTo(vertices[b]);
+    assert.ok(length<=rest[a].distanceTo(rest[b])*5+.002,'skin stretched across adjacent joints');
+  }
+}
+checkPose({...pose,weapon:1});
+checkPose({...pose,weapon:0,ads:true});
+const at=name=>rig.getObjectByName(name).getWorldPosition(new V());
+assert.ok(at('HandL').distanceTo(at('HandR'))<.18);
+checkPose({...pose,weapon:2,meleeT:.32});
+checkPose({...pose,weapon:2,meleeT:.56});
+pilot.helmet=true;
+for(let i=0;i<60;i++)pilot.animate(1/60,{...pose,weapon:0,floor:x=>x>0?.17:0});
+assert.ok(rig.getObjectByName('Helmet').visible&&!rig.getObjectByName('Crown').visible);
+assert.ok(Math.abs(at('FootL').y-at('FootR').y-.17)<.015,'boots planted on two levels');
+console.log('Weighted pilot, material maps, grip, helmet switch and foot IK passed');
+
+import {buildDrone,buildWalker,buildTurret,buildBrute} from '../src/enemies.js';
+import {dressEnemy,react} from '../src/sentinels.js';
+for(const [kind,build] of Object.entries({drone:buildDrone,hunter:buildDrone,walker:buildWalker,
+  siege:buildWalker,turret:buildTurret,brute:buildBrute,boss:()=>buildBrute(true)})){
+  const model=build();
+  dressEnemy(model,kind);
+  assert.ok(model.group.getObjectByName(kind+'Plating'));
+  const e={model,impulse:{x:.29,z:-.3,t:0,duration:.4},yaw:.67,
+    animState:{deadT:-1,attack:'idle',attackT:-1,speed:3,vy:0}};
+  for(let i=0;i<60;i++)react(e,1/60);
+  assert.equal(e.impulse,null);
+  model.group.updateMatrixWorld(true);
+  model.group.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite),kind));
+}
+console.log('Seven enemy variants, armor batching and directional hit recovery passed');
+
+for(const distance of [2.5,14,55]){
+  const aimPoint=new V(.55,2.28,distance);
+  pilot.animate(1/60,{...pose,weapon:1,aimPoint});
+  for(const socket of [pilot.parts.muzzle,pilot.parts.leftMuzzle]){
+    const barrel=socket.parent;
+    const direction=barrel.localToWorld(new V(0,-1,0)).sub(barrel.getWorldPosition(new V())).normalize();
+    const shot=aimPoint.clone().sub(socket.getWorldPosition(new V())).normalize();
+    assert.ok(shot.angleTo(direction)<.002,'pistols converge at reticle depth');
+  }
+}
+for(const hz of [30,60,120]){
+  let steps=0;
+  for(let i=0;i<3*hz;i++)pilot.animate(1/hz,{grounded:true,speed:1.49,distance:1.49/hz,forward:1,footfall:()=>steps++});
+  assert.equal(steps,6);
+}
+console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120 Hz');

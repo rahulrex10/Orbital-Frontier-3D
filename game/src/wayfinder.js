@@ -5,15 +5,14 @@ const pi=Math.PI;
 // The game faces +Z. The Blender actor is authored looking down glTF -Z.
 export function equipPilot(model,root){
   model.group.clear();
-  // Match the imported gun hand to the camera shoulder after the +Z turn.
-  root.scale.x=-Math.abs(root.scale.x);
+  root.rotation.y=pi;
   model.group.add(root);
   const rig={};
   root.traverse(node=>{
     rig[node.name]=node;
     if(node.isMesh){
       node.castShadow=true;
-      if(node.parent.name.startsWith('Tail')) node.material.side=T.DoubleSide;
+      if(node.isSkinnedMesh)node.frustumCulled=false;
     }
   });
   function socket(parent,x,y,z){
@@ -21,9 +20,11 @@ export function equipPilot(model,root){
     parent.add(p);p.position.set(x,y,z);
     return p;
   }
+  model.bones=rig;
   const second=rig.Sidearm.clone();
   second.name='Offhand';
-  rig.ElbowL.add(second);
+  rig.HandL.add(second);
+  rig.Offhand=second;
   model.parts.leftMuzzle=socket(second,0,-.295,-.096);
   const bladeLight=new T.PointLight(0x35dfff,1.7,2.4,2);
   bladeLight.position.set(0,-.63,0);
@@ -81,97 +82,216 @@ export function equipPilot(model,root){
         transparent:true,opacity:outer?.5:.95,blending:T.AdditiveBlending,depthWrite:false});
       const flame=new T.Mesh(plume,mat);
       flame.position.set(0,-.41,.093);
-      rig['Knee'+side].add(flame);
+      rig['Shin'+side].add(flame);
       flames.push(flame);
     }
   }
-  let t=0,phase=0,gait=0,aim=0,lift=0,air=0,bank=0,sideways=0,forward=1;
-  const q=new T.Quaternion(),goal=new T.Quaternion(),angles=new T.Euler();
-  // Counter-rotate parent joints so a bank or torso twist doesn't spoil the shot.
-  const twistRotation=new T.Quaternion(),gripAxis=new T.Vector3(0,1,0);
-  function direct(joint,shoulder,elbow,pitch,yaw,roll,weight){
-    q.copy(rig.Torso.quaternion).multiply(shoulder.quaternion).multiply(elbow.quaternion).invert();
-    goal.setFromEuler(angles.set(pitch,yaw,0,'YXZ'));
-    // Both weapons extend along local -Y. Twist the edge about the grip.
-    goal.multiply(twistRotation.setFromAxisAngle(gripAxis,roll));
-    joint.quaternion.slerp(q.multiply(goal),weight);
+  model.helmet=false;
+  const V=(...args)=>new T.Vector3(...args);
+  const Q=(x=0,y=0,z=0)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'));
+  // Solve in author space. Recompute from the authored lengths and each
+  // joint's current parent frame, including any spine twist or hip lean.
+  function relative(joint){
+    return joint.parent.getWorldQuaternion(new T.Quaternion()).invert()
+      .multiply(root.getWorldQuaternion(new T.Quaternion()));
+  }
+  function orient(joint,rotation){
+    joint.quaternion.copy(relative(joint).multiply(rotation));
+  }
+  function position(joint){return root.worldToLocal(joint.getWorldPosition(V()));}
+  function reach(a,b,end,target,pole){
+    const p=position(a),axis=target.clone().sub(p);
+    const l=b.position.length(),m=end.position.length();
+    const d=clamp(axis.length(),Math.abs(l-m)+.001,l+m-.0001);
+    axis.normalize();
+    const h=(l*l-m*m+d*d)/(2*d);
+    const bend=pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+    const first=axis.clone().multiplyScalar(h).addScaledVector(bend,Math.sqrt(Math.max(0,l*l-h*h)));
+    const last=axis.multiplyScalar(d).sub(first);
+    function point(bone,rest,dir){
+      bone.quaternion.setFromUnitVectors(rest.clone().normalize(),dir.normalize().applyQuaternion(relative(bone)));
+    }
+    point(a,b.position,first);point(b,end.position,last);
+  }
+  const feet=[-1,1].map(k=>({k,side:k<0?'L':'R',target:V(),anchor:null}));
+  let t=0,phase=0,gait=0,aim=0,lift=0,air=0,bank=0,forward=1,sideways=0;
+  let brake=0,prevSpeed=0,hipDrop=0,look=0,brace=0;
+  const pitchSpring=Array.from({length:5},(_,i)=>({x:i?.11:.7,v:0}));
+  const yawSpring=pitchSpring.map(()=>({x:0,v:0}));
+  const hair={x:0,v:0};
+  function spring(p,target,dt,hz){
+    const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;
+    for(let i=0;i<n;i++){
+      p.v+=((target-p.x)*hz*hz-1.39*hz*p.v)*h;
+      p.x+=p.v*h;
+    }
+    return p.x;
   }
   model.animate=(dt,s)=>{
     t+=dt;
     const ease=(a,b,rate=13)=>damp(a,b,rate,dt);
-    const run=smoothstep(s.speed,1.6,7.4);
-    const strike=s.meleeT>=0;
-    const progress=strike?s.meleeT:0;
-    const swing=smoothstep(progress,.11,.69);
-    const power=smoothstep(progress,0,.18)*(1-smoothstep(progress,.7,1));
-    const spin=s.combo===2;
-    const reverse=s.combo===1?-1:1;
-    const idle=s.showcase;
-    const dual=s.weapon===1&&!strike&&!s.charging;
+    const speed=s.speed||0,run=smoothstep(speed,1.6,8.8);
+    const progress=s.meleeT>=0?s.meleeT:0,strike=s.meleeT>=0;
+    const idle=!!s.showcase,dual=s.weapon===1&&!strike&&!s.charging;
+    const armed=s.weapon!==2||s.charging;
     second.visible=dual;
-    rig.Sidearm.visible=idle||s.weapon!==2||!!s.charging;
-    rig.Sabre.visible=!!idle||strike||s.weapon===2||s.weapon===undefined;
-    if(s.grounded)phase+=s.distance!==undefined?s.distance*2*pi/lerp(1.65,3.65,run):0;
-    gait=ease(gait,s.grounded&&!s.dashing?Math.min(1,s.speed/1.8):0);
-    aim=ease(aim,s.aiming&&!strike?1:0,20);
+    rig.Sidearm.visible=!!armed;
+    rig.Sabre.visible=idle||strike||s.weapon===2||s.weapon===undefined;
+    rig.Helmet.visible=model.helmet;
+    rig.Crown.visible=rig.Unmasked.visible=!model.helmet;
+    aim=ease(aim,s.aiming&&!strike&&armed?1:0,21);
     if(s.fireNow)aim=1;
-    air=ease(air,s.grounded?0:1,15);
+    brace=ease(brace,s.ads&&s.weapon===0&&!strike?1:0,22);
+    air=ease(air,s.grounded?0:1);
     lift=ease(lift,s.jetting||s.dashing?1:0);
-    bank=ease(bank,clamp(-(s.turnRate||0)*.042,-.32,.32),7);
-    forward=ease(forward,s.forward??1);
-    sideways=ease(sideways,-(s.sideways||0));
-    const recoil=s.kick||0,land=(s.landT||0)*.44+(s.crouch?.23:0);
-    const breathing=.014*Math.sin(t*2.8);
-    const twist=spin?0:reverse*(2*swing-1)*power*.49;
-    root.rotation.set(s.deadT>=0?Math.min(1.52,s.deadT*3):0,pi+(spin?2*pi*swing:0),0,'YXZ');
-    const stride=Math.sin(phase)*gait;
-    root.position.y=-.009-.17*land+gait*(.036*Math.cos(phase*2)-.026)+breathing*.29;
-    rig.Torso.rotation.set(-.03-.17*run*gait-.43*lift-land*.48+recoil*.055+(s.hurtT||0)*.23+breathing,
-      idle?-.17:twist-.15*stride*(1-aim)-.16*aim,bank*(lift+.5*gait)-sideways*.07*gait-.04*power,'YXZ');
-    rig.Head.rotation.set(-rig.Torso.rotation.x*.78+(s.aimPitch||0)*aim*.78,
-      idle?.18:Math.sin(t*1.34)*.09*(1-aim)-rig.Torso.rotation.y*.61,.032*Math.sin(t*2)-bank*.32);
+    bank=ease(bank,clamp((s.turnRate||0)*.043,-.24,.24),8);
+    look=ease(look,clamp(s.lookYaw||0,-.92,.92),16);
+    const breath=.012*Math.sin(t*2.51),kick=s.kick||0;
+    const swing=smoothstep(progress,.297,.537);
+    const power=smoothstep(progress,0,.21)*(1-smoothstep(progress,.55,1));
+    const hipSwing=smoothstep(progress,.206,.416);
+    const sign=s.combo===1?-1:1;
+    const cut=sign*(2*swing-1)*power;
+    const spin=s.combo===2;
+    const finish=s.finish||0;
+    const kickPose=smoothstep(finish,.06,.3)*(1-smoothstep(finish,.34,.54));
+    const fallen=smoothstep(s.deadT||0,0,.68);
+    root.rotation.set(-1.54*fallen,pi+(spin?2*pi*smoothstep(progress,.16,.61):0),0,'YXZ');
+    root.position.y=.18*fallen;
+    // Travel drives the two anti-phase contact cycles. Forward, reverse and
+    // lateral motion blend on the ground plane, independent of the aim layer.
+    const stride=lerp(1.49,3.66,run);
+    if(s.grounded&&!s.dashing&&!strike){
+      const next=phase+(s.distance||0)/stride;
+      if(speed>.5&&Math.floor(next*2)!==Math.floor(phase*2))s.footfall?.();
+      phase=next%1;
+    }
+    if(prevSpeed>1.1&&speed<=1.1&&s.grounded)brake=.25;
+    prevSpeed=speed;brake=Math.max(0,brake-dt);
+    gait=ease(gait,s.grounded&&!s.dashing?Math.min(1,speed/1.9):0,brake?17:13);
+    if(speed>.1){
+      forward=ease(forward,s.forward??1,22);
+      sideways=ease(sideways,s.sideways||0,22);
+    }
+    const step=Math.sin(phase*2*pi)*gait,land=(s.landT||0)*.14;
+    const stance=.117+.048*aim+.045*power;
+    let drop=0;
+    for(const f of feet){
+      const k=f.k,cycle=(phase+(k>0?.5:0))%1;
+      const duty=lerp(.58,.302,run),plant=cycle<duty;
+      const travel=plant?.5-cycle/duty:smoothstep(cycle,duty,1)-.5;
+      const dist=travel*stride*duty*gait;
+      const swingPhase=clamp((cycle-duty)/(1-duty),0,1);
+      const fold=Math.sin(pi*swingPhase)**2*gait;
+      f.roll=plant?.125*(1-smoothstep(cycle,0,.15))-.26*smoothstep(cycle,duty-.13,duty):
+        -.26-.48*run*Math.sin(pi*swingPhase)+.385*smoothstep(swingPhase,.34,1);
+      const toe=f.target.set(k*(stance+.06*air)-sideways*dist,
+        .094+fold*(.105+.237*run)+air*(.19+.09*k),
+        k*(.127+.038*aim)*(1-gait)-dist*forward+air*(.035+.24*k)+power*k*.153);
+      if(k<0){toe.y+=kickPose*.91;toe.z-=kickPose*.67;}
+      const worldFoot=root.localToWorld(toe.clone());
+      if(plant&&s.grounded&&gait>.62&&!strike&&!s.dashing&&Math.abs(bank)<.12){
+        if(!f.anchor||worldFoot.distanceToSquared(f.anchor)>.055)f.anchor=worldFoot.clone();
+        worldFoot.lerp(f.anchor,.92);
+        toe.copy(root.worldToLocal(worldFoot.clone()));
+      }else f.anchor=null;
+      // Arena height queries are downward intersections with the collision deck.
+      if(s.grounded&&s.floor){
+        const base=s.baseY||0;
+        const offset=clamp(s.floor(worldFoot.x,worldFoot.z,base)-base,-.29,.29);
+        toe.y+=offset;drop=Math.min(drop,offset);
+      }
+    }
+    hipDrop=ease(hipDrop,drop,26);
+    const settle=Math.sin(pi*brake/.25)*.048;
+    rig.Hips.position.set(-.028*step,.903+hipDrop-land-settle-.051*power-.042*(s.crouch?1:0)
+      +.026*gait*Math.cos(4*pi*phase)-.13*fallen,.012);
+    // Lower the pelvis only as far as needed to keep the planted sole down.
+    for(const f of feet){
+      const offset=f.target.clone().sub(rig['Thigh'+f.side].position);
+      const span=Math.sqrt(Math.max(.39,.842**2-offset.z**2-(offset.x-rig.Hips.position.x)**2));
+      rig.Hips.position.y=Math.min(rig.Hips.position.y,offset.y+span);
+    }
+    const coil=(2*hipSwing-1)*power*sign;
+    rig.Hips.rotation.set(.01,.154*(1-gait)-.16*step+.46*coil,.054*step);
+    for(const {k,side,target,roll} of feet){
+      reach(rig['Thigh'+side],rig['Shin'+side],rig['Foot'+side],target,V(k*.16,0,-1));
+      orient(rig['Foot'+side],Q(roll*gait*forward-.59*air+(k<0?.9*kickPose:0),-k*.13,0));
+    }
+    // Spine1 and above form a separate pose layer. Set an absolute barrel
+    // direction after solving the elbows, so locomotion never steers a shot.
+    const pitch=s.aimPitch||0;
+    const flinch=s.hurtT||0;
+    rig.Spine.rotation.set(-.06-.23*gait*run-.38*lift-.53*land+.18*flinch,.06*coil,bank*.55);
+    rig.Spine1.rotation.set(.05+.31*pitch*aim+.084*kick,.12*(1-gait)+.32*cut+.33*look,bank*.45);
+    rig.Chest.rotation.set(-.046+breath+.2*pitch*aim,.187*(1-gait)+.27*step+.41*cut-.32*brace,
+      -.046*power+.1*(s.hitSide||0)*flinch,'YXZ');
+    orient(rig.Head,Q(.74*pitch+breath-.082*flinch+(s.talking?.038*Math.sin(10*t):0),
+      look+.096*cut+Math.sin(1.62*t)*.041*(1-aim),.27*bank));
+    for(const {k,side} of feet){
+      const gun=k>0||dual;
+      const recoil=(dual&&(s.offhand?1:-1)!==k)?0:kick;
+      const weight=gun?aim:brace;
+      const clavicle=rig['Clavicle'+side];
+      clavicle.rotation.set(0,k*(.21*weight-.15*recoil+.3*power),k*(.14*weight+.17*power));
+      const shoulder=rig['UpperArm'+side],elbow=rig['Forearm'+side],hand=rig['Hand'+side];
+      const armTarget=V(k*(.314+.102*lift),.897+Math.abs(step)*.163+.17*lift,.055+k*step*.31-.13*gait);
+      let angle=.28+.63*gait-k*step*.63, yaw=-k*.27,roll=0;
+      if(idle&&k>0){armTarget.set(.36,1.18,-.354);angle=1.27;yaw=-.66;}
+      if(gun||brace>.001){
+        const axis=V(k<0&&!dual?.042:dual?k*.443:.124,k<0&&!dual?-.044:.01,
+          (k<0&&!dual?-.441:-.482)+.065*recoil).applyQuaternion(Q(pitch,look));
+        axis.y+=1.437+breath;
+        armTarget.lerp(axis,weight);
+        angle=lerp(angle,pi/2+pitch+.12*recoil,weight);
+        yaw=lerp(yaw,look,weight);
+      }
+      if(k<0&&!dual&&(strike||rig.Sabre.visible)){
+        const arc=(2*swing-1)*sign;
+        armTarget.lerp(V(-.182-.414*Math.sin(arc*1.77),1.36-.29*arc,-.508+.369*arc*arc),power);
+        angle=lerp(1.19,pi/2-.61*arc,power);
+        yaw=lerp(1.26,1.61*arc,power);
+        roll=power*pi*.5;
+        if(!strike&&rig.Sabre.visible){angle=1.18;yaw=1.26;roll=.84;}
+      }
+      reach(shoulder,elbow,hand,armTarget,V(k*.54,-.94,.25));
+      orient(hand,Q(angle,yaw).multiply(Q(0,roll)));
+      // Converge each pistol independently. Its bore runs down local -Y.
+      if(gun&&armed&&s.aimPoint&&aim>.01&&!strike){
+        const socket=k>0?model.parts.muzzle:model.parts.leftMuzzle;
+        const blend=s.fireNow?1:aim*(1-clamp(recoil,0,.95));
+        const goal=s.aimPoint.clone().sub(hand.getWorldPosition(V()));
+        // The barrel is parallel to -Y but offset above the wrist. Rotate
+        // the point along that line at exactly the target's radial distance.
+        const z=socket.position.z;
+        const y=-Math.sqrt(Math.max(0,goal.lengthSq()-z*z));
+        const wrist=hand.getWorldQuaternion(new T.Quaternion());
+        const arm=hand.parent.getWorldQuaternion(new T.Quaternion());
+        const bore=V(0,y,z).normalize().applyQuaternion(wrist);
+        const delta=new T.Quaternion().setFromUnitVectors(bore,goal.normalize());
+        hand.quaternion.slerp(arm.invert().multiply(delta).multiply(wrist),blend);
+      }
+      for(const finger of ['Index','Middle','Ring','Little'])
+        rig[finger+'1'+side].rotation.z=-k*(.11+.17*weight);
+    }
+    // Gravity at rest, aerodynamic lift in motion and delayed follow-through.
+    let previous=.97-.64*gait-.81*lift;
     for(let i=0;i<5;i++){
-      rig['Tail'+i].rotation.set((i===0?.89-.61*gait-.98*lift:.059)+.111*Math.sin(t*7-i),
-        .094*Math.cos(t*4-i*.7)+(i===0?.85+bank:.07),.074*Math.sin(t*3+i));
+      const x=spring(pitchSpring[i],previous,dt,21-i*1.5);
+      const y=spring(yawSpring[i],i?yawSpring[i-1].x:.53+bank*1.88+cut*.58,dt,18-i);
+      orient(rig['Silk'+i],Q(x,y,.18*Math.sin(t*4-i)));
+      previous=x+.105+.047*Math.sin(t*(4+speed)-i);
     }
-    for(const key of ['R','L']){
-      const k=key==='R'?1:-1;
-      const cycle=phase+(k>0?0:pi);
-      const step=Math.sin(cycle)*gait;
-      const fold=Math.max(0,Math.cos(cycle))*gait*(.55+.8*run);
-      const stance=idle?k*.13:k*.044;
-      rig['Hip'+key].rotation.set(.094+stance+.49*land+step*(.37+.41*run)*forward+fold*.49
-        +air*(.19-k*.35)-lift*.25+power*(.19-k*.21),k*.06,-k*(.085+.07*power+.14*air)+step*.47*sideways,'ZXY');
-      rig['Knee'+key].rotation.x=-.177-fold-land-air*(.5-.1*k)-power*.26;
-    }
-    const shoulder=rig.ShoulderR,elbow=rig.ElbowR;
-    shoulder.rotation.set(idle?1.21:lerp(-.24-.48*stride-.31*lift,1.34+(s.aimPitch||0)-rig.Torso.rotation.x,aim),
-      idle?.55:(dual?.38:.28)*aim,idle?-.15:-.14-.31*lift*(1-aim)-power*.54,'YXZ');
-    const rightKick=dual&&!s.offhand?0:recoil;
-    elbow.rotation.x=idle?.37:lerp(.52+.76*run*gait,.219,aim)+.15*rightKick+breathing;
-    rig.Sidearm.rotation.set(0,0,0);
-    direct(rig.Sidearm,shoulder,elbow,pi/2+(s.aimPitch||0)+.13*rightKick,0,0,aim);
-    const arm=rig.ShoulderL,forearm=rig.ElbowL;
-    const sweep=spin?-.74:reverse*(2*swing-1)*1.46;
-    arm.rotation.set(lerp(-.24+.27*stride-.47*lift,1.31,power),
-      sweep*.76*power,lerp(idle?.78:.32+.25*lift,.12,power),'YXZ');
-    forearm.rotation.x=.39+breathing+.26*gait*(1-power);
-    rig.Sabre.rotation.set(idle?.1:-.59,0,idle?.36:1.08);
-    direct(rig.Sabre,arm,forearm,pi/2+(spin?-.08:(.5-swing)*reverse*1.15),sweep,pi/2,power);
-    if(dual){
-      const kick=s.offhand?0:recoil;
-      arm.rotation.set(lerp(.14+.41*stride,1.34+(s.aimPitch||0)-rig.Torso.rotation.x,aim),-.32*aim,.17,'YXZ');
-      forearm.rotation.x=lerp(.51,.23,aim)+kick*.13;
-      second.rotation.set(0,0,0);
-      direct(second,arm,forearm,pi/2+(s.aimPitch||0)+.13*kick,0,0,aim);
-    }
+    const bounce=spring(hair,bank*.7+.68*land-.17*lift-.11*step,dt,19);
+    rig.FringeL.rotation.x=bounce;rig.FringeR.rotation.x=bounce*.7;
+    model.skinUpdate?.(dt,s);
     bladeLight.intensity=rig.Sabre.visible?(strike?2.1:.76):0;
     if(bladeLight.intensity)model.group.worldToLocal(lightSocket.getWorldPosition(bladeLight.position));
     updateTrail(dt,progress>.12&&progress<.79);
     flames.forEach((flame,i)=>{
-      flame.visible=lift>.035;
+      flame.visible=lift>.035||kickPose>.07&&i>=2;
       const r=i%2?.034:.056;
-      flame.scale.set(r,lift*(i%2?.51:.78)*(.89+.11*Math.sin(t*69+i)),r);
+      flame.scale.set(r,Math.max(lift,kickPose)*(i%2?.51:.78)*(.89+.11*Math.sin(t*69+i)),r);
       flame.rotation.x=-.22;
     });
   };

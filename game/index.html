@@ -145,6 +145,13 @@
   <div id="settingsPanel" class="screen panelScreen hidden">
     <div class="panelHead"><h2>SETTINGS</h2><button class="backBtn" id="btnSettingsBack">◂ BACK</button></div>
     <div class="setList">
+      <div class="setRow toggleRow"><label for="setHelmet">Verrin’s helmet</label><button class="toggle" id="setHelmet">OFF</button></div>
+      <div class="setRow avatarRow">
+        <label for="avatarFile">Pilot model <small id="avatarStatus" aria-live="polite">Verrin</small></label>
+        <input hidden type="file" accept=".glb,.vrm" id="avatarFile">
+        <button class="toggle" id="loadAvatar">Load</button>
+        <button class="toggle" id="resetAvatar">Reset</button>
+      </div>
       <div class="setRow"><label>Master volume</label><input type="range" id="setVolume" min="0" max="100" value="80"><span id="volVal">80</span></div>
       <div class="setRow"><label>Music volume</label><input type="range" id="setMusic" min="0" max="100" value="50"><span id="musicVal">50</span></div>
       <div class="setRow"><label>Camera sensitivity</label><input type="range" id="setSens" min="40" max="220" value="100"><span id="sensVal">1.0</span></div>

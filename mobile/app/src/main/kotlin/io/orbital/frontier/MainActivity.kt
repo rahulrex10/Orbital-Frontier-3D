@@ -1,6 +1,8 @@
 package io.orbital.frontier
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.webkit.*
 import java.io.ByteArrayInputStream
@@ -10,6 +12,7 @@ import java.io.IOException
 // persistent saves usable without file URL access or a network server.
 class MainActivity : Activity() {
     private lateinit var game: WebView
+    private var picker: ValueCallback<Array<Uri>>? = null
     private val host = "appassets.androidplatform.net"
 
     override fun onCreate(state: Bundle?) {
@@ -22,6 +25,21 @@ class MainActivity : Activity() {
             allowFileAccess = false
             allowContentAccess = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+        }
+        game.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(view: WebView, result: ValueCallback<Array<Uri>>,
+                                           params: FileChooserParams): Boolean {
+                if (picker != null || view.url != "https://$host/index.html") return false
+                picker = result
+                val pick = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                try { startActivityForResult(pick, 7) }
+                catch (_: android.content.ActivityNotFoundException) {
+                    picker = null
+                    return false
+                }
+                return true
+            }
         }
         game.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = true
@@ -37,7 +55,6 @@ class MainActivity : Activity() {
                         "html" -> "text/html"
                         "glb" -> "model/gltf-binary"
                         "json" -> "application/json"
-                        "css" -> "text/css"
                         "png" -> "image/png"
                         "ttf" -> "font/ttf"
                         else -> "application/octet-stream"
@@ -53,11 +70,18 @@ class MainActivity : Activity() {
         game.loadUrl("https://$host/index.html")
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != 7) return
+        val selected = data?.data?.takeIf { resultCode == RESULT_OK && it.scheme == "content" }
+        picker?.onReceiveValue(selected?.let { arrayOf(it) })
+        picker = null
+    }
     override fun onPause() {
         game.evaluateJavascript("window.dispatchEvent(new Event('flightpause'))",null)
         game.onPause()
         super.onPause()
     }
     override fun onResume() { super.onResume(); game.onResume() }
-    override fun onDestroy() { game.destroy(); super.onDestroy() }
+    override fun onDestroy() { picker?.onReceiveValue(null); picker = null; game.destroy(); super.onDestroy() }
 }

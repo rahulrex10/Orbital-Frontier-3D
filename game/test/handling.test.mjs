@@ -9,9 +9,9 @@ const frames=[30,60,120].map(hz=>{
   const cam=new Shoulder();
   cam.step(1/hz,'hip',feet,forward,world);
   near(cam.eye.x,.65);
-  near(cam.eye.z,3.4);
+  near(cam.eye.z,3.2);
   for(let i=0;i<hz/6;i++)cam.step(1/hz,'ads',feet,forward,world);
-  assert.ok(cam.fov>=49&&cam.fov<50.1);
+  assert.ok(cam.fov>=48&&cam.fov<49.2);
   return cam;
 });
 for(const frame of frames.slice(1)){
@@ -43,3 +43,29 @@ assert.deepEqual(stick(.05,-.1,2.1),[0,0]);
 near(stick(-.56,0,2.1)[0],-(.5**2.1));
 near(Math.hypot(...stick(1,1)),1);
 console.log('Shoulder easing, camera collision, reticle assist, flick selection and stick response passed');
+
+import {PerspectiveCamera} from 'three';
+import {sightPoint} from '../src/shoulder.js';
+import {motion} from '../src/avatar.js';
+for(const aspect of [390/844,16/9]){
+  const camera=new PerspectiveCamera(48,aspect,.1,300);
+  camera.position.set(.61,1.5,3.2);
+  camera.lookAt(.25,1.82,-10);
+  const empty={boxes:[],circles:[]};
+  const point=sightPoint(camera,empty,[],new V());
+  near(point.distanceTo(camera.position),100);
+  const enemy={pos:camera.position.clone().lerp(point,.14),centerY:0,hitR:.66};
+  const hit=sightPoint(camera,empty,[enemy],new V());
+  near(hit.distanceTo(camera.position),13.34);
+  near(hit.clone().project(camera).x,0);
+  near(hit.clone().project(camera).y,0);
+  empty.boxes.push({minX:-2,maxX:2,minZ:-4,maxZ:-3,top:4});
+  near(sightPoint(camera,empty,[enemy],new V()).z,-3);
+}
+const run={speed:6,grounded:true,forward:1,sideways:0};
+for(const [state,expected] of [[{},'RunForward'],[{forward:-1},'RunBack'],[{sideways:-1,forward:0},'StrafeRight'],
+  [{meleeT:.3,combo:2},'MeleeCombo3'],[{speed:0,aiming:true},'AimFire'],[{dashing:true},'Dash'],
+  [{speed:0},'Idle'],[{grounded:false},'JetHover'],[{hurtT:.3},'HitReact']]){
+  assert.equal(motion({...run,...state}),expected);
+}
+console.log('Reticle ray, cover depth, portrait projection and clip selection passed');

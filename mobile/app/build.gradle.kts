@@ -9,8 +9,8 @@ android {
         applicationId = "io.orbital.frontier"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -23,7 +23,7 @@ tasks.named("preBuild") {
     doFirst {
         // The web build ships the meshoptimized pack when present (the game
         // loader prefers it and falls back to the raw GLB) — accept either.
-        check(file("../../game/dist/wayfinder.glb").isFile && file("../../game/dist/foundry.glb").isFile && (file("../../game/dist/frontier-opt.glb").isFile || file("../../game/dist/frontier.glb").isFile) && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
+        check(file("../../game/dist/vanguard.glb").isFile && file("../../game/dist/wayfinder.glb").isFile && file("../../game/dist/foundry.glb").isFile && (file("../../game/dist/frontier-opt.glb").isFile || file("../../game/dist/frontier.glb").isFile) && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
             "Build the game bundle with npm run build:game first"
         }
     }

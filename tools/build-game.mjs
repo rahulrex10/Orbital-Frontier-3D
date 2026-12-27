@@ -1,7 +1,7 @@
 // Build the standalone third-person game into game/dist/ (single bundle + assets).
 // Output is fully self-contained: index.html, bundle.js, style.css, barlow.ttf, frontier.glb
 import * as esbuild from 'esbuild';
-import { copyFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, unlinkSync, copyFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,7 +19,18 @@ await esbuild.build({
   outfile: join(out, 'bundle.js'),
   logLevel: 'info',
 });
-copyFileSync(join(root, 'game', 'index.html'), join(out, 'index.html'));
+let html=readFileSync(join(root,'game','index.html'),'utf8');
+const avatar=join(root,'web','verrin.glb');
+const built=join(out,'verrin.glb');
+if(existsSync(avatar)){
+  copyFileSync(avatar,built);
+  html=html.replace('</head>','<meta name="verrin" content="verrin.glb"></head>');
+}else if(existsSync(built))unlinkSync(built);
+writeFileSync(join(out,'index.html'),html);
+for(const file of ['draco_wasm_wrapper.js','draco_decoder.wasm']){
+  copyFileSync(join(root,'node_modules/three/examples/jsm/libs/draco/gltf',file),join(out,file));
+}
+copyFileSync(join(root,'web/DRACO-LICENSE.txt'),join(out,'DRACO-LICENSE.txt'));
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));
 // Meshoptimizer pack (web/frontier-opt.glb) preferred when generated —
@@ -31,7 +42,7 @@ else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
 const glb2 = join(root, 'web', 'frontier-v2.glb');
 if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
 console.log('game/dist ready:', out);
-for (const name of ['wayfinder.glb','foundry.glb','THREE-LICENSE.txt','favicon.png']) {
+for (const name of ['vanguard.glb','wayfinder.glb','foundry.glb','THREE-LICENSE.txt','favicon.png']) {
   copyFileSync(join(root,'web',name),join(out,name));
 }
 copyFileSync(join(root,'assets','OFL.txt'),join(out,'OFL.txt'));

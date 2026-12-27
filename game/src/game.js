@@ -1,7 +1,7 @@
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
-import {Shoulder,bend,findAssist} from './shoulder.js';
+import {Shoulder,bend,findAssist,sightPoint} from './shoulder.js';
 import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -13,14 +13,16 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { skyway } from './skyway.js';
+import {bindAvatar} from './avatar.js';
 import { equipPilot } from './wayfinder.js';
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
+import {dressEnemy,react} from './sentinels.js';
 import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { randRange, clamp, lerp, damp, angleLerp, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
+import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -34,7 +36,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: .64, music: .36, fx:.73, gyro:0, claw:false, sens: 1, assist: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
+    settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
 }
@@ -206,7 +208,30 @@ const hero = {
 };
 const SPAWN = V(0, 0, 11);
 const heroBlob = makeBlobShadow(2.7, 0.55);
-scene.add(heroBlob);
+const footprints=[makeBlobShadow(.64,.55),makeBlobShadow(.64,.55)];
+scene.add(heroBlob,...footprints);
+function contactShadows(){
+  { // contact blob shadow tracks the ground under the hero
+    const bgy = world.groundHeight(hero.pos.x, hero.pos.z, hero.pos.y);
+    const hover = Math.max(0, hero.pos.y - bgy);
+    heroBlob.position.set(hero.pos.x, bgy + 0.02, hero.pos.z);
+    const bs = 1.8 * (1 + hover * 0.14);
+    heroBlob.scale.set(bs, bs*.75, 1);
+    heroBlob.material.opacity = clamp(0.55 - hover * 0.07, 0.12, 0.55);
+  }
+
+  const visible=heroModel.group.visible&&!document.body.classList.contains('inFlight');
+  heroBlob.visible=visible;
+  footprints.forEach((shadow,i)=>{
+    shadow.visible=visible;
+    if(!visible)return;
+    const foot=heroModel.bones[i?'FootR':'FootL'];
+    const p=foot.getWorldPosition(shadow.position);
+    const ground=world.groundHeight(p.x,p.z,hero.pos.y);
+    shadow.material.opacity=.55*(1-T.MathUtils.smoothstep(p.y-ground,.11,.44));
+    p.y=ground+.021;
+  });
+}
 
 // objective marker (gold diamond + light pillar)
 const marker = new T.Group();
@@ -358,6 +383,7 @@ function spawnEnemy(kind, x, z) {
   else if (statKind === 'walker') model = buildWalker();
   else if (statKind === 'turret') model = buildTurret();
   else model = buildBrute(statKind === 'boss');
+  dressEnemy(model,kind);
   model.group.traverse((o) => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); const m = o.material; if (m.emissive) { m.userData.be = m.emissive.getHex(); m.userData.bi = m.emissiveIntensity ?? 1; } } });
   const base = ENEMIES[kind] || ENEMIES[statKind] || ENEMIES.drone; // variant stats win; unknown kind never throws
   const elite = kind !== 'boss' && kind !== 'brute' && Math.random() < threatNow.eliteChance;
@@ -417,6 +443,15 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   if (e.shieldT > 0) { dmg *= 0.3; if (hitPos) effects.sparks(hitPos, null, 10); } // Skyshackle polarity shield
   if (crit) triggerHitStop(0.055, 0.14);        // core hit: medium tier
   if (opts.heavy) triggerHitStop(0.09, 0.08);   // heavy thump: large tier
+  const breaksGuard=e.hp>e.maxHp*.42&&e.hp-dmg<=e.maxHp*.42&&!e.shieldT;
+  if(dir){
+    const power=breaksGuard?.49:opts.blade?.32:opts.heavy?.38:.13;
+    e.impulse={x:dir.x*power,z:dir.z*power,t:0,duration:breaksGuard?.54:.24};
+    if(breaksGuard&&e.kind==='walker'){
+      e.stagger=.48;e.stateT=0;e.chargeWarn=0;
+      effects.sparks(enemyCenter(e,V()),dir,17);
+    }
+  }
   e.hp -= dmg;
   e.hurtT = 0.4; e.flashT = 1;
   // knockback (drones/walkers budge, brutes barely)
@@ -904,6 +939,7 @@ function failMissionToTitle() {
 function damageHero(dmg, fromPos) {
   if (hero.deadT >= 0 || hero.iframesT > 0 || state !== 'playing') return;
   hero.hp -= dmg; run.damageTaken += dmg;
+  hero.hitSide=fromPos?Math.sign((hero.pos.x-fromPos.x)*Math.cos(hero.yaw)-(hero.pos.z-fromPos.z)*Math.sin(hero.yaw)):0;
   hero.hurtT = 1; hero.iframesT = Math.max(hero.iframesT, 0.45);
   run.combo = 0;
   const v = $('dmgVignette'); v.style.opacity = '1'; setTimeout(() => { if (hero.hp > 30) v.style.opacity = '0'; }, 160);
@@ -931,7 +967,7 @@ let assisted=null;
 const struck=new Set(), lastTip=V(), lastGuard=V();
 function resetCombat(){
   recoil.reset();assisted=focus=null;struck.clear();
-  boom.reset();hiddenFor=0;
+  boom.reset();hiddenFor=0;hero.duel=null;hero.rush=null;
   Object.assign(hero,{weapon:0,pendingWeapon:null,offhand:false,dashBuffer:0,fireBuffer:0,sprinting:false});
   updateWeapon();
   Object.assign(hero,{fireCd:0,meleeCd:0,charge:0,buffer:0,stepDist:0,landT:0,jumpBufferT:0,
@@ -1024,17 +1060,27 @@ function heavyImpact(pos,bolt){
 function tryMelee(){
   hero.combo=hero.chain>0?(hero.combo+1)%3:0;
   hero.chain=.92;hero.buffer=0;hero.charge=0;
-  hero.meleeT=0;hero.meleeCd=hero.combo===2?.55:.36;
+  hero.meleeT=0;hero.meleeCd=hero.combo===2?.46:.4;
   struck.clear();
   const chest=hero.pos.clone();chest.y+=1.17;
   const dir=V(Math.sin(camYaw),0,Math.cos(camYaw));
-  const near=acquire(chest,dir,chest,enemies,world,1.4,lockedTarget,3.9);
+  const near=acquire(chest,dir,chest,enemies,world,1.4,lockedTarget,4.5);
+  const distance=near?Math.hypot(near.pos.x-hero.pos.x,near.pos.z-hero.pos.z):0;
+  hero.duel=null;
+  if(near?.kind==='walker'&&hero.grounded&&distance<3.65&&Math.abs(near.pos.y-hero.pos.y)<.28&&
+      (near.hp<=near.maxHp*.38||near.stagger>0)){
+    hero.duel={enemy:near,t:0};
+    hero.meleeCd=1;hero.combo=1;hero.iframesT=1;
+    near.vel.set(0,0,0);near.stateT=0;
+  }
+  const spacing=hero.duel?1.57:Math.max(2,(near?.radius||0)+.59);
+  hero.rush={enemy:near,spacing,travel:near?clamp(distance-spacing,0,2.48):1.51,used:0};
   hero.slashYaw=near?Math.atan2(near.pos.x-hero.pos.x,near.pos.z-hero.pos.z):camYaw;
   audio.sfx('melee');
 }
 function sweepBlade(){
   const tip=heroModel.parts.tip.getWorldPosition(V()),guard=heroModel.parts.guard.getWorldPosition(V());
-  if(hero.meleeT>=.13&&hero.meleeT<=.77){
+  if(hero.meleeT>=.28&&hero.meleeT<=.575){
     const chest=hero.pos.clone();chest.y+=1.25;
     const finisher=hero.combo===2;
     const slices=Math.max(1,Math.ceil(lastTip.distanceTo(tip)/.22));
@@ -1051,8 +1097,11 @@ function sweepBlade(){
       if(e.dead)continue;
       const p=enemyCenter(e,V());
       if(!contact(e,p,e.hitR))continue;
-      damageEnemy(e,[27,34,54][hero.combo],p,p.clone().sub(chest).normalize(),{knock:finisher?17:4,blade:true});
-      triggerHitStop(finisher?.045:.034,.08);
+      const paired=hero.duel?.enemy===e;
+      const force=p.clone().sub(chest).normalize().addScaledVector(
+        V(Math.cos(hero.yaw),0,-Math.sin(hero.yaw)),hero.combo===1?.39:-.39).normalize();
+      damageEnemy(e,paired?e.hp:[27,34,54][hero.combo],p,force,{knock:finisher||paired?15:3,blade:true});
+      triggerHitStop(finisher?.048:.035,.08);
       boom.punch=finisher?2.8:1.2;
       boom.jolt=hero.combo===1?-.023:.023;
     }
@@ -1069,6 +1118,7 @@ function sweepBlade(){
 }
 
 // ---------------- hero update ----------------
+const aimPoint=new T.Vector3();
 const _aimDir = new T.Vector3(), _moveDir = new T.Vector3(), _camPos = new T.Vector3(), _chest = new T.Vector3();
 function heroAimDir() {
   const yaw=camYaw+recoil.x, pitch=camPitch+recoil.y;
@@ -1106,8 +1156,21 @@ function updateHero(dt) {
   if (hero.meleeCd < 0) hero.meleeCd = 0;
   recoil.step(dt);
   hero.buffer=Math.max(0,hero.buffer-dt);
-  if(hero.meleeT>=0){
-    hero.meleeT+=dt/(hero.combo===2?.55:.36);
+  if(hero.duel){
+    const duel=hero.duel,e=duel.enemy;
+    duel.t+=dt;
+    hero.meleeT=clamp((duel.t-.425)/.48,0,.999);
+    if(!duel.kicked&&duel.t>=.27&&!e.dead){
+      duel.kicked=true;
+      if(e.pos.distanceTo(hero.pos)<2.3&&cover(hero.pos.clone().add(V(0,1,0)),enemyCenter(e,V()),world).t>1){
+        e.impulse={x:.49*Math.sin(hero.slashYaw),z:.49*Math.cos(hero.slashYaw),duration:.41,t:0};
+        effects.sparks(enemyCenter(e,V()),null,15);audio.sfx('hit');
+        triggerHitStop(.04,.03);
+      }
+    }
+    if(duel.t>=1){hero.duel=null;hero.meleeT=-1;}
+  }else if(hero.meleeT>=0){
+    hero.meleeT+=dt/(hero.combo===2?.46:.4);
     if(hero.meleeT>=1)hero.meleeT=-1;
   }
   if (hero.deadT >= 0) {
@@ -1150,6 +1213,9 @@ function updateHero(dt) {
 
   // --- dash
   hero.dashBuffer=input.pressed.has('dash')?.14:Math.max(0,hero.dashBuffer-dt);
+  if(hero.dashBuffer>0&&hero.meleeT>.63&&!hero.duel&&hero.charges>0&&(hero.grounded||!hero.airDashUsed)){
+    hero.meleeT=-1;hero.meleeCd=0;hero.buffer=0;
+  }
   if (hero.dashBuffer>0 && hero.meleeT<0 && hero.dashT<=0 && hero.charges > 0 && hero.deadT < 0 && (!hero.grounded ? !hero.airDashUsed : true)) {
     hero.dashBuffer=0;hero.charges--; hero.dashT = 0.22;
     hero.iframesT = Math.max(hero.iframesT, 0.38);
@@ -1165,7 +1231,7 @@ function updateHero(dt) {
 
 
   // --- jump / jetpack (double jump)
-  if (input.pressed.has('jump')) hero.jumpBufferT = 0.13;
+  if (input.pressed.has('jump')&&!hero.duel) hero.jumpBufferT = 0.13;
   if (hero.jumpBufferT > 0 && hero.deadT < 0) {
     if (hero.grounded || hero.coyoteT > 0) {
       hero.vel.y = 8.9; hero.grounded = false; hero.jumps = 1; hero.coyoteT = 0; hero.jumpCutDone = false; hero.jumpBufferT = 0;
@@ -1183,7 +1249,7 @@ function updateHero(dt) {
   if(input.pressed.has('melee')||(hero.weapon===2&&trigger)){
     hero.buffer=.145;hero.fireBuffer=0;
   }
-  if(hero.buffer>0 && hero.meleeCd<=0 && hero.dashT<=0)tryMelee();
+  if(hero.buffer>0&&!hero.duel&&hero.dashT<=0&&(hero.meleeCd<=0||hero.meleeT>.73))tryMelee();
 
   // --- horizontal velocity
   if (hero.dashT > 0) {
@@ -1201,7 +1267,16 @@ function updateHero(dt) {
     }
   }
   // Keep each collision step below a quarter metre even during a dash.
+  // Integrate the change in root displacement, once per simulation step.
   const slices=Math.max(1,Math.ceil(dt*120)),h=dt/slices;
+  const rush=hero.meleeT>=0?hero.rush:null;
+  let advance=0;
+  if(rush){
+    const phase=hero.duel?hero.duel.t*1.82:hero.meleeT;
+    const travel=rush.travel*T.MathUtils.smoothstep(phase,.074,.394);
+    advance=Math.max(0,travel-rush.used)/slices;
+    rush.used=travel;
+  }
   for(let i=0;i<slices;i++){
     const wasGrounded=hero.grounded;
     hero.flight=(input.jumpHeld||(hero.sprinting&&hero.flight))&&!hero.grounded&&hero.energy>0&&(hero.vel.y<5||hero.jumps===2||hero.flight);
@@ -1217,9 +1292,16 @@ function updateHero(dt) {
       const speed=hasMove?maxSpeed*Math.min(moveLen,1):0;
       hero.vel.x=damp(hero.vel.x,_moveDir.x*speed,accel,h);
       hero.vel.z=damp(hero.vel.z,_moveDir.z*speed,accel,h);
-      if(hero.meleeT>=0&&hero.meleeT<.36){
-        hero.vel.x=damp(hero.vel.x,Math.sin(hero.slashYaw)*5,32,h);
-        hero.vel.z=damp(hero.vel.z,Math.cos(hero.slashYaw)*5,32,h);
+      if(rush&&(hero.meleeT<.59||hero.duel)){
+        hero.vel.x=hero.vel.z=0;
+        const e=rush.enemy;
+        if(e&&!e.dead){
+          const x=e.pos.x-hero.pos.x,z=e.pos.z-hero.pos.z,d=Math.hypot(x,z);
+          hero.slashYaw=angleLerp(hero.slashYaw,Math.atan2(x,z),1-Math.exp(-24*h));
+          advance=Math.min(advance,Math.max(0,d-rush.spacing));
+        }
+        hero.pos.x+=Math.sin(hero.slashYaw)*advance;
+        hero.pos.z+=Math.cos(hero.slashYaw)*advance;
       }
     }
     if(hero.flight){
@@ -1245,7 +1327,7 @@ function updateHero(dt) {
     }
   }
   // booster pads: launch along pad direction with dash physics + energy refill
-  if (hero.grounded && hero.deadT < 0) {
+  if (hero.grounded && hero.deadT < 0&&!hero.duel) {
     for (const pad of world.boostPads) {
       if (pad.cd > 0) continue;
       if (Math.hypot(hero.pos.x - pad.x, hero.pos.z - pad.z) < 2.0) {
@@ -1264,17 +1346,19 @@ function updateHero(dt) {
     }
   }
 
+  // Solve camera after movement but before pose and ballistics, once per frame.
+  updateCamera(dt);
+  sightPoint(camera,world,enemies,aimPoint);
+  const sightDelta=aimPoint.clone().sub(hero.pos);
+  const sightYaw=Math.atan2(sightDelta.x,sightDelta.z);
+  const ready=aiming||trigger||input.heavyHeld||input.padHeavy||hero.charge>0||
+    !!lockedTarget||elapsed-hero.lastFireT<.25;
   // --- facing
   let desiredYaw = hero.yaw;
   if(hero.meleeT>=0)desiredYaw=hero.slashYaw;
-  else if (lockedTarget && !lockedTarget.dead) {
-    desiredYaw = Math.atan2(lockedTarget.pos.x - hero.pos.x, lockedTarget.pos.z - hero.pos.z);
-  } else if (aiming || trigger || input.heavyHeld || input.padHeavy || hero.charge>0) {
-    desiredYaw = Math.atan2(Math.sin(camYaw), Math.cos(camYaw));
-  } else if (hasMove) {
-    desiredYaw = Math.atan2(_moveDir.x, _moveDir.z);
-  }
-  const turnRate=hero.meleeT>=0?29:(aiming||trigger)?19:12;
+  else if(ready||!hasMove)desiredYaw=sightYaw;
+  else desiredYaw=Math.atan2(_moveDir.x,_moveDir.z);
+  const turnRate=hero.meleeT>=0?29:ready?14:hasMove?12:6;
   hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-turnRate * dt));
 
   // --- fire blaster
@@ -1309,9 +1393,6 @@ function updateHero(dt) {
   const distance=Math.hypot(dx,dz);
   const hSpeed=distance/Math.max(dt,.0001);
   if(hero.grounded&&hSpeed>.5&&hero.dashT<=0){
-    hero.stepDist+=distance;
-    const stride=lerp(.825,1.825,T.MathUtils.smoothstep(hSpeed,1.6,7.4));
-    if(hero.stepDist>=stride){audio.sfx('step');hero.stepDist%=stride;}
     if (Math.random() < dt * 6) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.08, hero.pos.z), 0xb8a888, 1, 4);
   }
   if (hero.jetT > 0 && hero.jetT < 0.9) effects.burst(_v1.set(hero.pos.x - Math.sin(hero.yaw) * 0.2, hero.pos.y + 0.16, hero.pos.z - Math.cos(hero.yaw) * 0.2), { count: 2, colors: [0xff9a3c, 0xffd27a], speed: 2.5, life: 0.3, size: 5, grav: 3 });
@@ -1321,18 +1402,10 @@ function updateHero(dt) {
   }
   if (hero.deadT >= 0) hero.deadT += dt;
 
-  { // contact blob shadow tracks the ground under the hero
-    const bgy = world.groundHeight(hero.pos.x, hero.pos.z, 999);
-    const hover = Math.max(0, hero.pos.y - bgy);
-    heroBlob.position.set(hero.pos.x, bgy + 0.06, hero.pos.z);
-    const bs = 2.7 * (1 + hover * 0.14);
-    heroBlob.scale.set(bs, bs, 1);
-    heroBlob.material.opacity = clamp(0.55 - hover * 0.07, 0.12, 0.55);
-  }
   // --- apply to model
   heroModel.group.position.copy(hero.pos);
   heroModel.group.rotation.y = hero.yaw;
-  heroAimDir(); const aimPitch = Math.asin(clamp(_aimDir.y, -1, 1));
+  const aimPitch=Math.atan2(sightDelta.y-1.44,Math.max(.35,Math.hypot(sightDelta.x,sightDelta.z)));
   const _yawDelta = ((hero.yaw - (hero._prevYaw ?? hero.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
   hero._prevYaw = hero.yaw;
   const heroTurnRate = dt > 0 ? _yawDelta / dt : 0;
@@ -1361,10 +1434,12 @@ function updateHero(dt) {
     }
   }
   heroModel.animate(dt, {
+    footfall:()=>audio.sfx('step'),floor:world.groundHeight,ads:aiming,lookYaw:ready?angleDelta(hero.yaw,sightYaw):0,aimPoint:ready?aimPoint:null,
+    finish:hero.duel?.t,hitSide:hero.hitSide,
     speed:hSpeed,grounded:hero.grounded,vy:hero.vel.y,distance,kick:recoil.kick,fireNow:shoot||pulse>0,
     forward:distance?(dx*Math.sin(hero.yaw)+dz*Math.cos(hero.yaw))/distance:1,
     sideways:distance?(dx*Math.cos(hero.yaw)-dz*Math.sin(hero.yaw))/distance:0,
-    aiming: aiming || firing || hero.charge>0 || elapsed-hero.lastFireT<.17, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
+    aiming:ready, firing, meleeT: hero.meleeT >= 0 ? hero.meleeT : -1,
     dashing: hero.dashT > 0, hurtT: hero.hurtT, deadT: hero.deadT,
     jetting: hero.jetT > 0.4, aimPitch,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
@@ -1381,47 +1456,23 @@ function fireWeapon(aiming,charge){
   const left=hero.weapon===1&&hero.offhand&&!heavy;
   const muzzle=(left?heroModel.parts.leftMuzzle:heroModel.parts.muzzle).getWorldPosition(V());
   const from=cover(chest,muzzle,world).t<=1?chest:muzzle;
-  const ray=heroAimDir().clone();
-  const eye=boom.ready?boom.eye.clone():chest.clone();
-  const sight=ray.clone();
-  const end=eye.clone().addScaledVector(sight,90);
-  const obstacle=cover(eye,end,world);
-  // Zero both barrels at the reticle depth, even when aim assist is off.
-  let distance=Math.min(1,obstacle.t);
-  const centerRay=V();
-  for(const enemy of enemies){
-    if(enemy.dead)continue;
-    distance=Math.min(distance,sphere(eye,end,enemyCenter(enemy,centerRay),enemy.hitR));
-  }
-  const point=eye.clone().lerp(end,distance);
+  const eye=camera.position,sight=camera.getWorldDirection(V());
   const cone=(aiming?.079:.048)*(input.isTouch||input.padFire?1.55:1);
   assisted=save.settings.assist?acquire(eye,sight,from,enemies,world,cone,assisted):null;
   const lock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
   const target=lock?lockedTarget:assisted;
-  let dir=point.sub(from).normalize();
-  if(dir.dot(ray)<.12)dir=ray;
-  if(target){
+  const dir=aimPoint.clone().sub(from).normalize();
+  if(dir.dot(sight)<.1)dir.copy(sight);
+  // Centre hits win over nearby targets. Recoil has already moved the lens.
+  if(target&&sphere(eye,aimPoint,enemyCenter(target,V()),target.hitR)===Infinity){
     const center=enemyCenter(target,V());
     const next=lead(from,center,target.vel,speed);
     const desired=(cover(from,next,world).t>1?next:center).sub(from).normalize();
-    if(lock)dir=desired;
-    else {
-      // Converge from the muzzle at the target's depth, then pull part-way.
-      const depth=sight.dot(center.sub(eye));
-      dir.copy(eye).addScaledVector(sight,depth).sub(from).normalize();
-      bend(dir,desired,T.MathUtils.degToRad(aiming?4:3));
-    }
-    dir.y+=recoil.y*(lock?.17:.44);
-    dir.addScaledVector(V(Math.cos(camYaw),0,-Math.sin(camYaw)),recoil.x*.5);
+    bend(dir,desired,T.MathUtils.degToRad(aiming?4:3));
   }
-  const motion=Math.min(1,hero.vel.length()/8);
-  const spread=(aiming?.0019:.005)*(1+motion+2.1*recoil.bloom);
-  const theta=Math.random()*TAU,r=spread*Math.sqrt(Math.random());
-  dir.addScaledVector(V(Math.cos(camYaw),0,-Math.sin(camYaw)),r*Math.cos(theta));
-  dir.y+=r*Math.sin(theta);dir.normalize();
   const dmg=heavy?st.heavyDmg*(.45+.55*charge):st.blasterDmg*(aiming?1.1:1);
   const color=heavy?0xffb13c:0x63e6ff;
-  const bolt=effects.fireBolt(from,dir,speed,{color,dmg,fromPlayer:true,heavy,len:heavy?2.2:1.55});
+  const bolt=effects.fireBolt(from,dir,speed,{color,dmg,fromPlayer:true,heavy,len:heavy?2.2:2.6});
   if(!bolt)return;
   if(hero.weapon===1&&!heavy)hero.offhand=!left;
   heroModel.parts.flash.position.copy(from);
@@ -1511,7 +1562,12 @@ function updateEnemy(e, dt) {
   let moveX = 0, moveZ = 0, speedNow = 0;
   e.charging = false;
 
-  if (e.kind === 'drone') {
+  const paired=hero.duel?.enemy===e;
+  e.stagger=Math.max(0,(e.stagger||0)-dt);
+  if(paired||e.stagger>0){
+    faceToward(e,hero.pos.x,hero.pos.z,dt,18);
+    if(paired)e.vel.set(0,0,0);
+  }else if (e.kind === 'drone') {
     // hover-strafe around goal at mid range
     const want = e.targetRelay ? 11 : 12;
     let tx = 0, tz = 0;
@@ -1592,7 +1648,8 @@ function updateEnemy(e, dt) {
     if (e.shieldT > 0) {
       e.shieldT -= dt;
       if (Math.random() < dt * 24) effects.spawnParticle(e.pos.x + (Math.random() - 0.5) * 3.4, e.pos.y + e.centerY + (Math.random() - 0.5) * 2.5, e.pos.z + (Math.random() - 0.5) * 3.4, 0, 0.4, 0, 0.5, 4, 0x66ccff, 0, 1);
-      if (e.shieldT <= 0) { e.shieldT = 0; effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 4, 0x66ccff); }
+      if (e.shieldT <= 0) { e.shieldT = 0;
+        e.impulse={x:-.46*Math.sin(e.yaw),z:-.46*Math.cos(e.yaw),duration:.62,t:0}; effects.shockwave(V(e.pos.x, e.pos.y + 1.5, e.pos.z), 4, 0x66ccff); }
     }
     if (e.skyshackle) {
       if (e.magRings) { e.magRings.rotation.x += dt * 0.9; e.magRings.rotation.y += dt * 1.35; }
@@ -1735,7 +1792,7 @@ function updateEnemy(e, dt) {
   else e.pos.y = world.groundHeight(e.pos.x, e.pos.z, 999);
   // separation
   for (const o of enemies) {
-    if (o === e || o.dead) continue;
+    if (paired || o === e || o.dead) continue;
     const sx = e.pos.x - o.pos.x, sz = e.pos.z - o.pos.z;
     const sd = Math.hypot(sx, sz), min = e.radius + o.radius + 0.3;
     if (sd > 0.01 && sd < min) { e.pos.x += (sx / sd) * (min - sd) * 0.5; e.pos.z += (sz / sd) * (min - sd) * 0.5; }
@@ -1745,16 +1802,27 @@ function updateEnemy(e, dt) {
   const reach=hero.pos.y<e.pos.y+e.height && hero.pos.y+1.87>e.pos.y &&
     Math.hypot(hero.pos.x-e.pos.x,hero.pos.z-e.pos.z)<e.radius+.86 &&
     cover(enemyCenter(e,V()),V(hero.pos.x,hero.pos.y+1,hero.pos.z),world).t>1;
-  if (e.kind==='walker' && reach && e.touchCd<=0 && hero.deadT<0){
+  if (!paired&&!e.stagger&&e.kind==='walker' && reach && e.touchCd<=0 && hero.deadT<0){
     e.touchCd=1.1;
     const facing=(e.pos.x-hero.pos.x)*Math.sin(hero.yaw)+(e.pos.z-hero.pos.z)*Math.cos(hero.yaw);
     if(hero.meleeT>=.1 && hero.meleeT<=.59 && (hero.combo===2||facing>0)){
       e.vel.x+=Math.sin(hero.yaw)*6;e.vel.z+=Math.cos(hero.yaw)*6;
-      e.stateT=0;effects.sparks(enemyCenter(e,V()),null,12);
+      e.stagger=.38;e.impulse={x:.4*Math.sin(hero.yaw),z:.4*Math.cos(hero.yaw),duration:.39,t:0};
+      triggerHitStop(.04,.03);e.stateT=0;effects.sparks(enemyCenter(e,V()),null,12);
     }else damageHero(12*e.dmgMul,e.pos);
   }
   if ((e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && reach && e.touchCd <= 0 && hero.deadT < 0) {
     e.touchCd = 0.9; damageHero(20 * e.dmgMul, e.pos);
+  }
+  // Keep the contact hull outside the pilot after lunges or a parry.
+  if(e.kind==='walker'&&hero.pos.y<e.pos.y+e.height){
+    const x=e.pos.x-hero.pos.x,z=e.pos.z-hero.pos.z,d=Math.hypot(x,z);
+    const min=hero.rush?.enemy===e&&hero.meleeT>=0?hero.rush.spacing:e.radius+.49;
+    if(d<min){
+      e.pos.x=hero.pos.x+min*(d>.001?x/d:Math.sin(hero.yaw));
+      e.pos.z=hero.pos.z+min*(d>.001?z/d:Math.cos(hero.yaw));
+      world.resolveXZ(e.pos,e.radius*.8,e.pos.y);
+    }
   }
   // --- pose model
   e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0), e.pos.z);
@@ -1778,7 +1846,12 @@ function updateEnemy(e, dt) {
     attack: e.attack, attackT: e.attackT, enraged: e.enraged,
     lungeT: e.animState.lungeT || 0, yaw: 0,
   };
-  e.model.animate(dt, e.animState);
+  react(e,dt);
+  const head=e.model.parts.head;
+  if(head&&e.kind!=='turret'){
+    const azimuth=angleDelta(e.yaw,Math.atan2(hero.pos.x-e.pos.x,hero.pos.z-e.pos.z));
+    head.rotation.y=damp(head.rotation.y,dh<12?clamp(azimuth,-.6,.6):0,8,dt);
+  }
 }
 
 // ---------------- lock-on ----------------
@@ -1832,13 +1905,13 @@ function updateLook(dt){
     }
   }
   camYaw-=input.lookDX*sensitivity;
-  camPitch=clamp(camPitch-input.lookDY*sensitivity,-1.15,1);
+  camPitch=clamp(camPitch-input.lookDY*sensitivity,-25*Math.PI/180,35*Math.PI/180);
   if(lockedTarget&&hiddenFor===0){
     const p=enemyCenter(lockedTarget,V()).sub(hero.pos);
     const range=Math.hypot(p.x,p.z);
     const yaw=Math.atan2(p.x,p.z)+Math.asin(clamp(boom.x/Math.max(1.7,range),0,.52));
     camYaw=angleLerp(camYaw,yaw,1-Math.exp(-9*dt));
-    camPitch=damp(camPitch,clamp(Math.atan2(p.y-boom.y,Math.max(1,range)),-1.12,.94),9,dt);
+    camPitch=damp(camPitch,clamp(Math.atan2(p.y-boom.y,Math.max(1,range)),-25*Math.PI/180,35*Math.PI/180),9,dt);
   }
 }
 
@@ -1847,7 +1920,7 @@ function updateCamera(dt){
   const mode=hero.meleeT>=0?'melee':aiming?'ads':
     hero.dashT>0||hero.flight||hero.sprinting?'boost':lockedTarget?'melee':'hip';
   const dir=heroAimDir();
-  boom.step(dt,mode,hero.pos,dir,world);
+  boom.step(dt,mode,hero.pos,dir,world,camera.aspect);
   camera.position.copy(boom.eye);
   fovKick=damp(fovKick,0,12,dt);
   shakeMag=Math.max(0,shakeMag-frameRealDt*1.8);
@@ -1856,11 +1929,23 @@ function updateCamera(dt){
     target.addScaledVector(boom.right,boom.jolt+Math.sin(elapsed*101)*shakeMag*.027);
     target.y+=Math.cos(elapsed*79)*shakeMag*.02;
   }
+  let close=0;
+  if(hero.duel){
+    const {t,enemy}=hero.duel;
+    close=T.MathUtils.smoothstep(t,0,.24)*(1-T.MathUtils.smoothstep(t,.69,1));
+    const pivot=hero.pos.clone().lerp(enemy.pos,.5);pivot.y+=1.245;
+    const angle=hero.slashYaw+.89+.29*t;
+    const side=pivot.clone().add(V(-3.87*Math.sin(angle),.43,-3.87*Math.cos(angle)));
+    camera.position.lerp(side,close);
+    camera.position.lerpVectors(pivot,camera.position,Math.min(1,cover(pivot,camera.position,world,null,false,.25).t));
+    target.lerp(pivot,close);
+  }
   camera.lookAt(target);
-  const fov=boom.fov+boom.punch;
+  const fov=lerp(boom.fov+boom.punch,52,close);
   if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
   // crosshair spread states
   const ch = $('crosshair');
+  ch.style.opacity=hero.duel?'0':'1';
   ch.classList.toggle('aiming', aiming);
   ch.style.transform='translate(-50%,-50%) scale('+((aiming?.68:1)+recoil.bloom*.52)+')';
   ch.classList.toggle('tracking',!!(assisted&&!assisted.dead&&elapsed-hero.lastFireT<.19));
@@ -2054,9 +2139,17 @@ function updateCutscene(dt) {
   if(guest){
     const face=guest.getObjectByName(guest.name+'Head');
     face.rotation.x=Math.sin(elapsed*(other?7:2))*(other?.058:.03);
-    face.rotation.y=.16+.09*Math.cos(elapsed*2);
+    const toHero=angleDelta(guest.rotation.y+Math.PI,Math.atan2(hero.pos.x-guest.position.x,hero.pos.z-guest.position.z));
+    face.rotation.y=damp(face.rotation.y,clamp(toHero,-.56,.56)+.052*Math.cos(elapsed*2),9,dt);
+    for(const side of ['R','L']){
+      const arm=guest.getObjectByName(guest.name+'Arm'+side);
+      const wrist=guest.getObjectByName(guest.name+'Wrist'+side);
+      const gesture=other&&side===(cs.i%2?'R':'L')?Math.sin(Math.min(1,cs.t/1.58)*Math.PI):0;
+      arm.rotation.x=damp(arm.rotation.x,.04+.44*gesture,8,dt);
+      wrist.rotation.x=damp(wrist.rotation.x,.39+1.06*gesture+.06*Math.cos(elapsed*3),9,dt);
+    }
   }
-  heroModel.animate(dt, { speed: 0, grounded: true, aiming: false, deadT: -1 });
+  heroModel.animate(dt, { speed: 0, grounded: true, aiming: false, deadT: -1,lookYaw:guest?.65:0,talking:!other });
   if (input.pressed.has('confirm')) { cs.holdT = 0; csAdvance(); return; }
   // auto-play panels: after the line finishes typing, hold one beat, then cut
   if (cs.chars >= cs.full.length && cs.holdT > cs.full.length / 42 + 2.0) csAdvance();
@@ -2187,6 +2280,8 @@ function applySettings() {
   $('musicVal').textContent = Math.round(save.settings.music * 100);
   $('sensVal').textContent = save.settings.sens.toFixed(1);
   const tog = (id, on, label) => { const el = $(id); el.classList.toggle('on', on); if (label) el.textContent = label; };
+  heroModel.helmet=save.settings.helmet;
+  tog('setHelmet',heroModel.helmet,heroModel.helmet?'ON':'OFF');
   tog('setClaw',save.settings.claw,save.settings.claw?'ON':'OFF');
   tog('setGyro',!!save.settings.gyro,['OFF','ADS ONLY','ALWAYS'][save.settings.gyro]);
   tog('setAssist',save.settings.assist,save.settings.assist?'ON':'OFF');
@@ -2214,9 +2309,9 @@ function bindSettings() {
     applySettings();
   };
   input.enableGyro(save.settings.gyro).then(ok=>{if(!ok){save.settings.gyro=0;applySettings();}});
-  const flipMap = { setClaw:'claw',setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
+  const flipMap = { setHelmet:'helmet',setClaw:'claw',setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setClaw');flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
+  flip('setHelmet');flip('setClaw');flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -2417,7 +2512,7 @@ function frame(now) {
       safeStep('booms', () => updatePendingBooms(gdt));
       safeStep('phase', () => updatePhase(gdt));
       if (run.comboT > 0) { run.comboT -= gdt; if (run.comboT <= 0) run.combo = 0; }
-      updateCamera(gdt);
+      if(hero.deadT>=0)updateCamera(gdt);
       updateLock(gdt);
       updateHUD(gdt);
       updateDmgNumbers(gdt);
@@ -2454,6 +2549,7 @@ function frame(now) {
   // outro cutscene world anims even on results screen behind panel
   if (state === 'results' && world) world.update(dt, elapsed);
   updateFlybys(dt);
+  contactShadows();
   heroModel.parts.flash.intensity*=Math.exp(-16*dt);
   keyLight.position.copy(hero.pos).add(_v1.set(.86,2.8,1.84));
   sun.position.set(hero.pos.x + sunDirV.x * 85, hero.pos.y + sunDirV.y * 85, hero.pos.z + sunDirV.z * 85);
@@ -2469,6 +2565,14 @@ function frame(now) {
 
 // ---------------- boot ----------------
 async function boot() {
+  if(new URLSearchParams(location.search).has('debug')){
+    window.combatStatus=()=>({
+      sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
+      kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
+        kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger
+      }))
+    });
+  }
   bindUI(); bindSettings(); applySettings(); applyPixelRatio(); resize();
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
@@ -2497,8 +2601,9 @@ async function boot() {
     }
     if (templates.VXShip || templates.RiftShip) console.log('Blender v2 assets loaded');
   } catch (_) { /* v2 pack not generated yet — procedural equivalents are built in */ }
-  const [actors, foundry] = await Promise.all(['wayfinder.glb','foundry.glb'].map(url=>makeLoader().loadAsync(url)));
-  equipPilot(heroModel, actors.scene.getObjectByName('Root'));
+  const [actors, foundry, pilot] = await Promise.all(['wayfinder.glb','foundry.glb','vanguard.glb'].map(url=>makeLoader().loadAsync(url)));
+  equipPilot(heroModel,pilot.scene);heroModel.helmet=save.settings.helmet;
+  await bindAvatar(heroModel);
   for(const name of ['Jora','Cael','Lira','Astronomer','Taro'])cast[name.toUpperCase()]=actors.scene.getObjectByName(name);
   templates.Citadel = actors.scene.getObjectByName('Citadel');
   for(const name of ['Thorn','Lockbox'])templates[name]=actors.scene.getObjectByName(name);
