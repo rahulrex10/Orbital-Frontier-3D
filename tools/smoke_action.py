@@ -96,9 +96,14 @@ with sync_playwright() as playwright:
         for w,h in [(320,568),(360,740),(412,915),(390,844)]:
             page.set_viewport_size({'width':w,'height':h})
             check()
-        page.evaluate("document.getElementById('btnPauseTouch').click()")
+        tap('btnPauseTouch')
         assert page.locator('#btnResume').is_visible()
-        page.evaluate("document.getElementById('resetAvatar').click();document.getElementById('btnResume').click()")
+        tap('btnPauseSettings')
+        assert page.locator('#setHelmet').is_disabled()
+        tap('resetAvatar')
+        assert page.locator('#avatarStatus').text_content()=='Verrin'
+        tap('btnSettingsBack')
+        tap('btnResume')
         snap('portrait',3)
         tap('touchBtns .aim')
         snap('portrait-aim',10)

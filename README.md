@@ -4,7 +4,7 @@ Play as courier Verrin across 18 missions. Run, fly with twin boot jets, switch 
 
 ![Verrin on the Nocturne terrace](docs/vanguard.jpg)
 
-[Portrait HUD](docs/portrait.jpg) · [Portrait aim](docs/portrait-aim.jpg) · [Animated GLB](assets/characters/Verrin-Draco.glb) · [Character guide](docs/VANGUARD.md)
+[Walker finisher](docs/walker-duel.mp4) · [Portrait HUD](docs/portrait.jpg) · [Portrait aim](docs/portrait-aim.jpg) · [Animated GLB](assets/characters/Verrin-Draco.glb) · [Character guide](docs/VANGUARD.md)
 
 [Kestrel flight](docs/kestrel.mp4) · [Blender fleet render](docs/flight-line.png) · [Mesh library](docs/MESHES.md) · [Fleet dimensions](docs/manifest.json)
 
