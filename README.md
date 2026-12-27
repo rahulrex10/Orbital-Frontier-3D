@@ -27,6 +27,7 @@ Open the printed address in a WebGL2 browser. The following commands build and t
 npm run build:game   # -> game/dist
 npm run test:game    # campaign, flight, combat, rig, camera and input tests
 # Optional integration tests require Python Playwright and /usr/bin/chromium
+python tools/smoke_action.py --relay  # Sunstone touch hover, landing and HUD bounds
 python tools/smoke_action.py
 python tools/smoke_action.py --portrait
 python tools/capture_duel.py
@@ -47,7 +48,7 @@ settings) saves to `localStorage`.
 | Switch weapons | R or 1 / 2 / 3 | L3, Y / Triangle, D-pad left or right | Tap the weapon below FIRE |
 | Fire or swing | Left mouse | RT / R2 | FIRE or SLASH |
 | Aim | Right mouse | LT / L2 | AIM toggles |
-| Jump and hold for jets | Space | A / Cross | JET |
+| Toggle hover | Space | A / Cross | JET / LAND |
 | Dash | Shift | B / Circle | DASH |
 | Lock | Q / Tab / middle-click | R3 | LOCK |
 | Change locked target | Release and reacquire | Flick right stick sideways | Flick sideways |
@@ -61,15 +62,19 @@ In **Kestrel Flight**, steer horizontally and vertically with WASD or the stick.
 
 ### Combat in 0.7
 
+Tap **JET** once to rise about four metres above the deck. Drag to aim while hovering. Tap **LAND** or dash backward to descend. Hover costs ten energy per second and each elimination restores fifteen, up to the energy cap. **Settings → Auto-fire on target** is off by default. Enable it for pistol or dual fire on visible targets near the reticle while airborne, aiming or locked on.
+
+In Sunstone, the top bar shows relay health. A pulsing red chevron marks each visible attacker for 1.6 seconds after it hits the relay.
+
 - **Walker finisher** · Stay on the same level as a staggered Walker or one with at most 38% health. Cut from within 3.65 m to trigger the paired jet kick and slash.
 - **Pilot model** · Use Settings to toggle the helmet or try a local GLB or VRM for this session. Reset returns to Verrin.
 
 - **Weapon swap** · The single pistol gives you more time before overheating. Dual mode alternates muzzle sockets at 1.64 times the base firing rate and heats up faster. Hold attack in sword mode to chain cuts. A swap requested during a swing happens at recovery.
-- **Camera** · The right-shoulder camera has four views with vertical fields of view of 70° at rest, 48° while aiming, 81° during boosts and 73° for melee or lock. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
-- **Aim assist** · Look speed slows by up to 43% near visible enemies. Strafing follows a fraction of target motion. Soft projectile correction is capped at 3° from the hip and 4° while aiming. Hard lock is separate.
+- **Camera** · The right-shoulder camera has five views with vertical fields of view of 70° on foot, 52° while aiming, 76° in the air, 81° during ground boosts and 73° for melee or lock. Air framing takes priority over aim. Portrait screens use wider lenses. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
+- **Aim assist** · Look speed slows by up to 35% near visible enemies. Strafing follows a fraction of target motion. Soft projectile correction is capped at 3° from the hip, 4° while aiming and 5° while airborne or locked.
 
 - **Sword** · Close the gap and tap melee three times. The first two cuts sweep opposite diagonals and the finisher spins. An input up to 145 ms before recovery ends is buffered. The game tests the moving blade against each target once per swing. Cut into an incoming shot to parry it and recover four energy. A timed cut also interrupts a Walker lunge.
-- **Blaster** · Aim down sights for lower sensitivity and less kick. Fire in bursts to control climb and let the weapon cool. The gold reticle indicates assisted fire. You can turn off soft targeting under Settings → Aim assist. Manual lock remains available. Cover immediately blocks assisted tracking and shots. Lock expires after 1.5 seconds out of sight.
+- **Blaster** · Aim down sights for lower sensitivity and less kick. Fire in bursts to control climb and let the weapon cool. The cyan diamond marks a soft target and gold indicates manual lock. Settings lets you disable both soft targeting and aim assist. Manual lock remains available. Cover immediately blocks assisted tracking and shots. Lock expires after 1.5 seconds out of sight.
 - **Pulse** · Hold for up to 0.6 seconds, then release. A full charge costs 40 energy. Blast damage falls with distance, including elevation. Solid cover blocks the blast. Stand back from explosive barrels. Shoot the bottom of a crate stack to drop the upper box.
 - **Kestrel** · Shoot a red Thorn mine to set off others within 6.5 metres. Moons intercept bolts. Contact deflects the fighter and can cost 23 hull. The moons remain intact.
 
@@ -105,7 +110,7 @@ All real-time 3D, no AI-generated images anywhere. Techniques implemented in-eng
 - **Clearcoat paint** — hero jacket/hair/ship paint uses physical clearcoat materials
 - **Motion/speed blur** — afterimage pass kicks in on dashes and boost pads, with FOV stretch
 - **Optimization set** — frustum culling (engine), instanced lantern strings, pooled bolts/particles/damage numbers, trim-sheet texture atlas, tree-shaken esbuild bundle, synthesized audio, seeded procedural districts (whole arenas from a number)
-- **Physics & movement** — camera-relative acceleration curves, coyote time, jump buffering, variable jump height, jetpack double-jump, i-frame dashes, knockback, landing squash, step-up platforms, circle/AABB colliders
+- **Physics & movement** — camera-relative acceleration curves, toggle hover, terrain-relative altitude control, i-frame dashes, knockback, landing squash, step-up platforms, circle/AABB colliders
 
 ### Blender assets (`tools/models_v2.py`)
 

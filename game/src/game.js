@@ -1,6 +1,7 @@
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
+import {toggleJet,jetStep,WINDUP} from './hover.js';
 import {Shoulder,bend,findAssist,sightPoint} from './shoulder.js';
 import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -36,7 +37,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {}, choices: {},
-    settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
+    settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
 }
@@ -100,7 +101,7 @@ input.sensitivity = save.settings.sens; input.invertY = save.settings.invert;
 window.addEventListener('pointerdown', () => { audio.init(); }, { once: false });
 
 // ---------------- three setup ----------------
-const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new T.WebGLRenderer({ canvas, antialias: !matchMedia("(pointer: coarse)").matches, powerPreference: 'high-performance' });
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = T.SRGBColorSpace;
@@ -250,7 +251,7 @@ const hero = {
   hp: 100, energy: 100, heat: 0, overheated: false, lastFireT: -9,
   fireCd: 0, meleeT: -1, meleeCd: 0, buffer: 0,
   dashT: 0, dashDir: V(), charges: 1, chargeT: 0, iframesT: 0, hurtT: 0,
-  jumps: 0, coyoteT: 0, airDashUsed: false, jetT: 0, jumpCutDone: false, landT: 0, jumpBufferT: 0,
+  flight: false, takeoff: 0, airDashUsed: false, jetT: 0, landT: 0,
   charge: 0, deadT: -1, stats: playerStats(save),
 };
 const SPAWN = V(0, 0, 11);
@@ -300,6 +301,7 @@ function exitCourse(){
   course?.dispose();
   course=null;
   document.body.classList.remove('inFlight');
+  document.querySelector('.tbtn.heavy span').textContent='PULSE';
   if(hero.weapon!==undefined)updateWeapon();
   show($('routeHUD'),false);
   const fl = $('flightLocks'); if (fl) fl.innerHTML = '';
@@ -413,7 +415,6 @@ function fly(dt){
     const wasTraining=training;
     const prevOpts = courseOpts;
     exitCourse();
-    document.querySelectorAll('.tbtn.heavy span').forEach(el=>el.textContent='PULSE');
     if(!sim.won){
       audio.sfx('defeat');
       launchCourse(wasTraining, prevOpts);
@@ -451,7 +452,7 @@ function triggerHitStop(dur, slow = 0.08) {
 }
 let lockedTarget = null;
 let autoLockTarget = null;
-let _prevAutoId = null;
+const jetButton = document.querySelector(".tbtn.jump");
 const run = {
   phaseIdx: 0, groupIdx: 0, groups: [], relayHp: 0, relayMax: 0, rescueIdx: 0,
   phaseStartPos: SPAWN.clone(), bossRef: null, bossBarks: new Set(),
@@ -740,6 +741,7 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
 function killEnemy(e, crit, hitPos) {
   e.dead = true; e.deadT = 0; e.hp = 0;
   run.kills++;
+  hero.energy = Math.min(hero.stats.maxEnergy, hero.energy + 15);
   const mult = run.combo >= 30 ? 3 : run.combo >= 15 ? 2 : run.combo >= 7 ? 1.5 : 1;
   const est = ENEMIES[e.variant || e.kind] || ENEMIES[e.kind];
   const pts = Math.round(est.score * mult * (crit ? 1.25 : 1) * (e.elite ? 1.5 : 1));
@@ -923,7 +925,7 @@ function resetHero(pos) {
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy;
   hero.heat = 0; hero.overheated = false; hero.charges = hero.stats.dashCharges; hero.chargeT = 0;
   hero.deadT = -1; hero.dashT = 0; hero.iframesT = 0; hero.hurtT = 0; hero.meleeT = -1; hero.charge = 0;
-  hero.yaw = Math.PI; hero.grounded = true; hero.jumps = 0; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
+  hero.yaw = Math.PI; hero.grounded = true; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
   camYaw = Math.PI; camPitch = -0.06; boom.reset();
 }
 // ---------------- phases ----------------
@@ -1020,6 +1022,7 @@ function startPhase(idx) {
   show($('bossWrap'), false);
   show($('enemyEdgeArrow'), false);
   $('targetWrap').classList.add('hidden');
+  $('relayThreats').replaceChildren();
   if (world.relay) world.removeRelay();
   // hide rescue beacons & live choice HUD
   world.beacons.forEach((b, i) => world.setBeacon(i, 0, 0, false));
@@ -1198,7 +1201,8 @@ function updatePhase(dt) {
     }
   } else if (ph.type === 'defend') {
     const leftTxt = enemiesLeftText();
-    $('objSub').textContent = (leftTxt ? leftTxt + '  ·  ' : '') + 'Relay hull ' + Math.max(0, Math.ceil(run.relayHp)) + '/' + run.relayMax;
+    setText('objSub', leftTxt);
+    setText('targetName', ph.targetName.toUpperCase()+'  '+Math.max(0,Math.ceil(run.relayHp))+' / '+run.relayMax);
     $('targetBarFill').style.width = clamp(run.relayHp / run.relayMax * 100, 0, 100) + '%';
     if (ph.surge && !run.surgeFired && run.relayMax > 0 && run.relayHp < run.relayMax * 0.55) {
       // scripted incursion beat: the collapsing sky throws a wreckage surge at the Core
@@ -1261,7 +1265,7 @@ function restartPhase(silent = false) {
   lockedTarget = null;
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy; hero.heat = 0; hero.overheated = false;
   hero.deadT = -1; hero.vel.set(0, 0, 0);
-  hero.flight=false;hero.grounded=true;hero.jumps=0;hero.airDashUsed=false;
+  hero.flight=false;hero.grounded=true;hero.airDashUsed=false;
   hero.chain=0;hero.meleeT=-1;hero.dashT=0;hero.jetT=0;
   hero.pos.copy(run.phaseStartPos);
   hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
@@ -1411,11 +1415,11 @@ const recoil=new Recoil();
 let assisted=null;
 const struck=new Set(), lastTip=V(), lastGuard=V();
 function resetCombat(){
-  recoil.reset();assisted=focus=null;autoLockTarget=null;_prevAutoId=null;struck.clear();
+  recoil.reset();assisted=focus=null;autoLockTarget=null;struck.clear();
   boom.reset();hiddenFor=0;hero.duel=null;hero.rush=null;
   Object.assign(hero,{weapon:0,pendingWeapon:null,offhand:false,dashBuffer:0,fireBuffer:0,sprinting:false});
   updateWeapon();
-  Object.assign(hero,{fireCd:0,meleeCd:0,charge:0,buffer:0,stepDist:0,landT:0,jumpBufferT:0,
+  Object.assign(hero,{fireCd:0,meleeCd:0,charge:0,buffer:0,stepDist:0,landT:0,takeoff:0,flight:false,
     iframesT:0,lastFireT:-9,airDashUsed:false,_prevYaw:undefined});
   for(const prop of world.barrels)prop.primed=false;
 }
@@ -1445,7 +1449,11 @@ function onBoltMove(bolt,prev,pos){
     if(hero.deadT<0)damageHero(bolt.dmg,prev);
     effects.sparks(hit,null,8);
   }else if(!bolt.fromPlayer){
-    if(wall.object?.relay){run.relayHp-=bolt.dmg*1.5;audio.sfx('hit');}
+    if(wall.object?.relay){
+      run.relayHp-=bolt.dmg*1.5;
+      if(bolt.owner)bolt.owner.relayHitUntil=elapsed+1.6;
+      audio.sfx('hit');
+    }
     effects.sparks(hit,null,6);
   }else if(bolt.heavy){
     heavyImpact(hit,bolt);
@@ -1563,7 +1571,7 @@ function sweepBlade(){
 }
 
 // ---------------- hero update ----------------
-const aimPoint=new T.Vector3();
+const aimPoint=new T.Vector3(),reticleHit={enemy:null};
 const _aimDir = new T.Vector3(), _moveDir = new T.Vector3(), _camPos = new T.Vector3(), _chest = new T.Vector3();
 function heroAimDir() {
   const yaw=camYaw+recoil.x, pitch=camPitch+recoil.y;
@@ -1595,9 +1603,8 @@ function updateHero(dt) {
   const st = hero.stats;
   hero.chain -= dt;
   hero.fireCd -= dt; hero.meleeCd -= dt; hero.iframesT -= dt; hero.hurtT = Math.max(0, hero.hurtT - dt * 2.4);
-  hero.coyoteT -= dt; hero.jetT = Math.max(0, hero.jetT - dt * 2);
-  hero.landT = Math.max(0, hero.landT - dt * 3.4);
-  hero.jumpBufferT = Math.max(0, hero.jumpBufferT - dt);
+  hero.jetT = Math.max(0, hero.jetT - dt * 2);
+  hero.landT = Math.max(0, hero.landT - dt / .15);
   if (hero.meleeCd < 0) hero.meleeCd = 0;
   recoil.step(dt);
   hero.buffer=Math.max(0,hero.buffer-dt);
@@ -1639,7 +1646,7 @@ function updateHero(dt) {
   selectWeapon();
   if(input.pressed.has('fire'))hero.fireBuffer=.12;
   else hero.fireBuffer=Math.max(0,hero.fireBuffer-dt);
-  const trigger=input.firing||hero.fireBuffer>0;
+  let trigger=input.firing||hero.fireBuffer>0;
   vent(hero,dt,elapsed-hero.lastFireT);
   const oldX=hero.pos.x,oldZ=hero.pos.z;
   const aiming = input.aim;
@@ -1656,6 +1663,10 @@ function updateHero(dt) {
   const speedMul=(hero.sprinting?1.42:1)*st.speedMul*(input.keys.has("KeyC")?.32:(aiming&&!hero.flight)?.55:1);
 
 
+  if (input.pressed.has('jump') && !hero.duel) {
+    toggleJet(hero);
+    if (hero.takeoff || hero.flight) audio.sfx(hero.takeoff ? 'jump' : 'jet');
+  }
   // --- dash
   hero.dashBuffer=input.pressed.has('dash')?.14:Math.max(0,hero.dashBuffer-dt);
   if(hero.dashBuffer>0&&hero.meleeT>.63&&!hero.duel&&hero.charges>0&&(hero.grounded||!hero.airDashUsed)){
@@ -1667,6 +1678,8 @@ function updateHero(dt) {
     if (hasMove) hero.dashDir.copy(_moveDir);
     else hero.dashDir.set(Math.sin(hero.yaw), 0, Math.cos(hero.yaw));
     if (!hero.grounded) hero.airDashUsed = true;
+    if (input.moveY < -.55 && (hero.flight || hero.takeoff)) toggleJet(hero);
+    hero.landT = 0;
     // Dash vents weapon heat (-45, clears overheat)
     ventWeaponHeat(45);
     audio.sfx('dash');
@@ -1675,21 +1688,6 @@ function updateHero(dt) {
     effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 12, colors: [0x63e6ff, 0xffffff], speed: 4, life: 0.35, size: 6, grav: 0 });
   }
 
-
-  // --- jump / jetpack (double jump)
-  if (input.pressed.has('jump')&&!hero.duel) hero.jumpBufferT = 0.13;
-  if (hero.jumpBufferT > 0 && hero.deadT < 0) {
-    if (hero.grounded || hero.coyoteT > 0) {
-      hero.vel.y = 8.9; hero.grounded = false; hero.jumps = 1; hero.coyoteT = 0; hero.jumpCutDone = false; hero.jumpBufferT = 0;
-      audio.sfx('jump');
-      effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 5);
-    } else if (hero.jumps < 2) {
-      hero.vel.y = Math.max(hero.vel.y, 8.0); hero.jumps = 2; hero.jetT = 1; hero.jumpCutDone = false; hero.jumpBufferT = 0;
-      audio.sfx('jet');
-      effects.burst(_v1.set(hero.pos.x, hero.pos.y + 0.2, hero.pos.z), { count: 14, colors: [0xff9a3c, 0x63e6ff], speed: 5, life: 0.35, size: 6, grav: 2 });
-    }
-  }
-  if (!input.jumpHeld && hero.vel.y > 3.5 && !hero.jumpCutDone && hero.jumps > 0) { hero.vel.y *= 0.55; hero.jumpCutDone = true; }
 
   // --- melee
   if(input.pressed.has('melee')||(hero.weapon===2&&trigger)){
@@ -1725,7 +1723,6 @@ function updateHero(dt) {
   }
   for(let i=0;i<slices;i++){
     const wasGrounded=hero.grounded;
-    hero.flight=(input.jumpHeld||(hero.sprinting&&hero.flight))&&!hero.grounded&&hero.energy>0&&(hero.vel.y<5||hero.jumps===2||hero.flight);
     if(hero.dashT>0){
       const burstSpeed=25*(.55+.45*hero.dashT/.22);
       hero.vel.x=hero.dashDir.x*burstSpeed;
@@ -1750,25 +1747,23 @@ function updateHero(dt) {
         hero.pos.z+=Math.cos(hero.slashYaw)*advance;
       }
     }
-    if(hero.flight){
-      hero.jetT=1;
-      hero.energy=Math.max(0,hero.energy-18*h);
-      hero.vel.y=damp(hero.vel.y,clamp((14-hero.pos.y)*2.1,-4.5,7.2),7.5,h);
-    }else hero.vel.y-=24*h;
+    const launching = hero.takeoff > 0;
+    const floor = hero.flight || launching ? world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y) : 0;
+    jetStep(hero,floor,h);
+    if (launching && hero.flight) audio.sfx('jet');
     const prevVy=hero.vel.y;
     hero.pos.addScaledVector(hero.vel,h);
     world.resolveXZ(hero.pos,.45,hero.pos.y);
     const gh=world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y);
-    if(hero.pos.y<=gh&&hero.vel.y<=.5){
+    if(!hero.flight&&hero.pos.y<=gh&&hero.vel.y<=.5){
       if (!wasGrounded) {
         if (prevVy < -11) { audio.sfx('land'); effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.15, hero.pos.z), 0xcfc4b0, 8, 7); effects.smokePuff(_v1.set(hero.pos.x, hero.pos.y + 0.3, hero.pos.z), { count: 6, color: 0xb09a78, size: 2.0, life: 1.0, spread: 1.4, peak: 0.32 }); shakeMag = Math.min(0.4, shakeMag + 0.08); }
         else if (prevVy < -4) effects.puff(_v1.set(hero.pos.x, hero.pos.y + 0.1, hero.pos.z), 0xcfc4b0, 3);
-        hero.jumps = 0; hero.airDashUsed = false;
-        if (prevVy < -4) hero.landT = clamp(-prevVy / 15, 0.3, 1);
+        hero.airDashUsed = false;
+        if (prevVy < -4) hero.landT = 1;
       }
-      hero.pos.y = gh; hero.vel.y = 0; hero.grounded = true; hero.coyoteT = 0.12;
+      hero.pos.y = gh; hero.vel.y = 0; hero.grounded = true;
     } else if (hero.pos.y > gh + 0.03) {
-      if (wasGrounded) hero.coyoteT = 0.12;
       hero.grounded = false;
     }
   }
@@ -1782,7 +1777,7 @@ function updateHero(dt) {
         hero.dashDir.set(pad.dirX, 0, pad.dirZ);
         hero.iframesT = Math.max(hero.iframesT, 0.35);
         hero.vel.y = Math.max(hero.vel.y, 4.2);
-        hero.grounded = false; hero.jumps = 1;
+        hero.grounded = false;
         hero.energy = clamp(hero.energy + 25, 0, hero.stats.maxEnergy);
         ventWeaponHeat(45);
         run.slingshots++;
@@ -1807,7 +1802,7 @@ function updateHero(dt) {
         hero.dashT = 0.36;
         hero.dashDir.set(dx, 0, dz);
         hero.vel.y = Math.max(hero.vel.y, 10.4 * pwr);
-        hero.grounded = false; hero.jumps = 1; hero.airDashUsed = false;
+        hero.grounded = false; hero.airDashUsed = false;
         hero.iframesT = Math.max(hero.iframesT, 0.42);
         hero.energy = clamp(hero.energy + 30, 0, hero.stats.maxEnergy);
         ventWeaponHeat(45);
@@ -1823,18 +1818,32 @@ function updateHero(dt) {
 
   // Solve camera after movement but before pose and ballistics, once per frame.
   updateCamera(dt);
-  sightPoint(camera,world,enemies,aimPoint);
+  sightPoint(camera,world,enemies,aimPoint,reticleHit);
+  // Acquire against the current rendered ray, before consuming the trigger.
+  const automatic = save.settings.autoFire && hero.weapon!==2 &&
+    (!hero.grounded || aiming || lockedTarget);
+  const soft = save.settings.autoLock && !lockedTarget;
+  const chest=hero.pos.clone().add(V(0,1.47,0));
+  const direct=reticleHit.enemy;
+  const candidate=direct ? (cover(chest,enemyCenter(direct,V()),world).t>1 ? direct : null)
+    : (soft || save.settings.assist || lockedTarget)
+      ? acquire(camera.position,camera.getWorldDirection(V()),chest,enemies,world,.053,autoLockTarget,56)
+      : null;
+  autoLockTarget = soft ? candidate : null;
+  assisted = save.settings.assist ? candidate : null;
+  if (automatic && candidate && (!lockedTarget || (candidate===lockedTarget && !hiddenFor))) {
+    const muzzle = hero.weapon===1 && hero.offhand ? heroModel.parts.leftMuzzle : heroModel.parts.muzzle;
+    if (cover(muzzle.getWorldPosition(V()),enemyCenter(candidate,V()),world).t>1) trigger=true;
+  }
   const sightDelta=aimPoint.clone().sub(hero.pos);
   const sightYaw=Math.atan2(sightDelta.x,sightDelta.z);
   const ready=aiming||trigger||input.heavyHeld||input.padHeavy||hero.charge>0||
     !!lockedTarget||elapsed-hero.lastFireT<.25;
   // --- facing
-  let desiredYaw = hero.yaw;
-  if(hero.meleeT>=0)desiredYaw=hero.slashYaw;
-  else if(ready||!hasMove)desiredYaw=sightYaw;
-  else desiredYaw=Math.atan2(_moveDir.x,_moveDir.z);
-  const turnRate=hero.meleeT>=0?29:ready?14:hasMove?12:6;
-  hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-turnRate * dt));
+  // Travel stays camera-relative. Backpedalling and strafing change the
+  // foot cycle, never the heading by a quarter turn on a trigger edge.
+  const desiredYaw = hero.meleeT>=0 ? hero.slashYaw : ready ? sightYaw : camYaw;
+  hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-(hero.meleeT>=0?29:12)*dt));
 
   // --- fire blaster
   const firing = hero.weapon!==2 && trigger && hero.deadT < 0 && hero.meleeT < 0;
@@ -1885,7 +1894,7 @@ function updateHero(dt) {
   heroModel.group.position.copy(hero.pos);
   heroModel.group.rotation.y = hero.yaw;
   const aimPitch=Math.atan2(sightDelta.y-1.44,Math.max(.35,Math.hypot(sightDelta.x,sightDelta.z)));
-  const _yawDelta = ((hero.yaw - (hero._prevYaw ?? hero.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+  const _yawDelta = angleDelta(hero._prevYaw ?? hero.yaw,hero.yaw);
   hero._prevYaw = hero.yaw;
   const heroTurnRate = dt > 0 ? _yawDelta / dt : 0;
   { // Night Shift stems: continuous jetpack engine + surface scuff, driven per frame
@@ -1923,7 +1932,7 @@ function updateHero(dt) {
     jetting: hero.jetT > 0.4, aimPitch,
     crouch: aiming && hSpeed < 0.6 && hero.grounded, baseY: hero.pos.y, landT: hero.landT,
     turnRate: heroTurnRate, combo:hero.combo,weapon:hero.weapon,offhand:hero.offhand,
-    charging:hero.charge>0||pulse>0, stepped12:true,
+    charging:hero.charge>0||pulse>0, takeoff:hero.takeoff/WINDUP,
   });
   heroModel.group.updateMatrixWorld(true);
   if(hero.meleeT>=0)sweepBlade();
@@ -1943,21 +1952,21 @@ function fireWeapon(aiming,charge){
   const left=hero.weapon===1&&hero.offhand&&!heavy;
   const muzzle=(left?heroModel.parts.leftMuzzle:heroModel.parts.muzzle).getWorldPosition(V());
   const from=cover(chest,muzzle,world).t<=1?chest:muzzle;
-  const eye=camera.position,sight=camera.getWorldDirection(V());
-  const cone=(aiming?.088:.058)*(hero.flight?1.65:1)*(input.isTouch||input.padFire?1.55:1);
-  assisted=save.settings.assist?acquire(eye,sight,from,enemies,world,cone,assisted):null;
-  const hardLock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
-  const softAuto=save.settings.autoLock&&autoLockTarget&&!autoLockTarget.dead&&cover(from,enemyCenter(autoLockTarget,V()),world).t>1;
-  const target=hardLock?lockedTarget:softAuto?autoLockTarget:assisted;
+  const sight=camera.getWorldDirection(V());
+  const hardLock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0;
+  const target=hardLock?lockedTarget:autoLockTarget||assisted;
   const dir=aimPoint.clone().sub(from).normalize();
   if(dir.dot(sight)<.1)dir.copy(sight);
-  // Centre hits win over nearby targets. Auto-lock & flight expand smooth tracking.
-  if(target&&sphere(eye,aimPoint,enemyCenter(target,V()),target.hitR)===Infinity){
+  // Preserve direct shots at stationary weak points. Moving targets can
+  // leave the ray during the bolt's travel, so lead within the same cap.
+  if(target && (!reticleHit.enemy || (target===reticleHit.enemy && target.vel.lengthSq()>1))){
     const center=enemyCenter(target,V());
-    const next=lead(from,center,target.vel,speed);
-    const desired=(cover(from,next,world).t>1?next:center).sub(from).normalize();
-    const maxBendDeg = hardLock ? 9 : hero.flight ? 8.5 : softAuto ? 6.5 : aiming ? 4 : 3;
-    bend(dir,desired,T.MathUtils.degToRad(maxBendDeg));
+    if(cover(from,center,world).t>1){
+      const next=lead(from,center,target.vel,speed);
+      const desired=(cover(from,next,world).t>1?next:center).sub(from).normalize();
+      const maxBendDeg = !hero.grounded || hardLock ? 5 : aiming ? 4 : 3;
+      bend(dir,desired,T.MathUtils.degToRad(maxBendDeg));
+    }
   }
   const dmg=heavy?st.heavyDmg*(.45+.55*charge):st.blasterDmg*(aiming?1.1:1);
   const color=heavy?0xffb13c:0x63e6ff;
@@ -1987,7 +1996,7 @@ function enemyFireBolt(e, targetPos, { dmg, speed, color = 0xff5040, spread = 0.
     _v1.subVectors(targetPos, from).normalize();
     _v1.x += (Math.random() - 0.5) * spread; _v1.y += (Math.random() - 0.5) * spread * 0.6; _v1.z += (Math.random() - 0.5) * spread;
     _v1.normalize();
-    effects.fireBolt(from, _v1.clone(), speed, { color, dmg, fromPlayer: false, len: 1.4 });
+    effects.fireBolt(from, _v1.clone(), speed, { color, dmg, fromPlayer: false, len: 1.4, owner:e });
   }
   audio.sfx('enemyShoot', { v: 0.8 });
 }
@@ -2079,7 +2088,7 @@ function updateEnemy(e, dt) {
     if (!grace && e.fireCd <= 0 && !e.targetRelay && dh < 36 && hero.deadT < 0) {
       if (!e.chargeWarn) { e.chargeWarn = 0.45; e.charging = true; }
     }
-    if (!grace && e.chargeWarn > 0) {
+    if (!grace && !e.targetRelay && e.chargeWarn > 0) {
       e.chargeWarn -= dt; e.charging = true;
       if (e.chargeWarn <= 0) {
         e.chargeWarn = 0; e.fireCd = randRange(Math.random, 1.7, 2.6) / (enrageMul * threatNow.aggression);
@@ -2273,9 +2282,16 @@ function updateEnemy(e, dt) {
     }
   }
   // --- integrate movement + knockback decay
-  const kv = 1 - Math.exp(-7 * dt);
-  e.vel.x += ((moveX * speedNow) - e.vel.x * (speedNow > 0 ? 0.4 : 1)) * kv * 1.4;
-  e.vel.z += ((moveZ * speedNow) - e.vel.z * (speedNow > 0 ? 0.4 : 1)) * kv * 1.4;
+  // Drones used to converge to 2.5x their authored speed, outrunning
+  // both the targeting cone and the available projectile lead.
+  if(e.kind==='drone'){
+    e.vel.x=damp(e.vel.x,moveX*speedNow,7,dt);
+    e.vel.z=damp(e.vel.z,moveZ*speedNow,7,dt);
+  }else{
+    const kv = 1 - Math.exp(-7 * dt);
+    e.vel.x += ((moveX * speedNow) - e.vel.x * (speedNow > 0 ? 0.4 : 1)) * kv * 1.4;
+    e.vel.z += ((moveZ * speedNow) - e.vel.z * (speedNow > 0 ? 0.4 : 1)) * kv * 1.4;
+  }
   if (e.stateT && e.kind === 'walker') e.animState.lungeT = clamp(e.stateT / 0.45, 0, 1) * (e.stateT > 0 ? 1 : 0);
   else e.animState.lungeT = 0;
   e.pos.x += e.vel.x * dt; e.pos.z += e.vel.z * dt;
@@ -2395,41 +2411,23 @@ function separateMarkerFromTargets(el, x, y) {
 function updateLock(dt) {
   const el = $('lockReticle');
   const autoEl = $('autoLockReticle');
-  const fBadge = $('flightBadge');
-  if (fBadge) show(fBadge, !!(hero.flight && state === 'playing'));
-
-  // Continuous auto-detect targeting (wider cone & range while airborne/flying)
-  if (save.settings.autoLock && !lockedTarget && state === 'playing' && hero.deadT < 0) {
-    const src = _v3.set(hero.pos.x, hero.pos.y + 1.47, hero.pos.z);
-    const cone = hero.flight ? 0.65 : input.aim ? 0.48 : 0.42;
-    const range = hero.flight ? 56 : 44;
-    autoLockTarget = acquire(camera.position, heroAimDir(), src, enemies, world, cone, autoLockTarget, range);
-    if (autoLockTarget && autoLockTarget !== _prevAutoId) {
-      audio.sfx('lockChirp', { v: 0.65 });
-      _prevAutoId = autoLockTarget;
-    } else if (!autoLockTarget) {
-      _prevAutoId = null;
-    }
-  } else {
-    autoLockTarget = null;
-    if (!save.settings.autoLock) _prevAutoId = null;
+  const active = hero.flight || hero.takeoff>0;
+  show($('flightBadge'), !!(active && state==='playing'));
+  jetButton.classList.toggle('toggled',active);
+  const jetLabel = active ? 'LAND' : 'JET';
+  if(jetButton.getAttribute('aria-label')!==jetLabel){
+    jetButton.setAttribute('aria-label',jetLabel);
+    jetButton.querySelector('span').textContent=jetLabel;
   }
 
-  // Cyan auto-lock diamond
-  if (autoEl) {
-    if (autoLockTarget && !autoLockTarget.dead && (!lockedTarget || lockedTarget.dead)) {
-      enemyCenter(autoLockTarget, _v1);
-      const dist = _v1.distanceTo(hero.pos);
-      _v1.project(camera);
-      if (_v1.z <= 1) {
-        autoEl.style.display = 'block';
-        separateMarkerFromTargets(autoEl, (_v1.x * 0.5 + 0.5) * window.innerWidth, (-_v1.y * 0.5 + 0.5) * window.innerHeight);
-        autoEl.querySelector('.arDist').textContent = 'AUTO ' + Math.round(dist) + 'm';
-        const hpBar = autoEl.querySelector('.arHp i');
-        if (hpBar) hpBar.style.width = clamp((autoLockTarget.hp / autoLockTarget.maxHp) * 100, 0, 100) + '%';
-      } else autoEl.style.display = 'none';
-    } else autoEl.style.display = 'none';
+  // Soft targeting never steers the camera or draws a second health bar.
+  const tracked=autoLockTarget&&!autoLockTarget.dead&&!lockedTarget;
+  if(tracked){
+    enemyCenter(autoLockTarget,_v1).project(camera);
+    autoEl.style.left=(50+50*_v1.x)+'%';
+    autoEl.style.top=(50-50*_v1.y)+'%';
   }
+  autoEl.style.display=tracked&&Math.abs(_v1.z)<=1?'block':'none';
 
   // Gold manual hard-lock reticle
   if (!lockedTarget || lockedTarget.dead) { el.style.display = 'none'; if (lockedTarget && lockedTarget.dead) lockedTarget = null; return; }
@@ -2484,8 +2482,8 @@ function updateLook(dt){
 
 function updateCamera(dt){
   const aiming=input.aim;
-  const mode=hero.meleeT>=0?'melee':aiming?'ads':
-    hero.dashT>0||hero.flight||hero.sprinting?'boost':lockedTarget?'melee':'hip';
+  const mode=!hero.grounded||hero.flight?'air':hero.meleeT>=0?'melee':aiming?'ads':
+    hero.dashT>0||hero.sprinting?'boost':lockedTarget?'melee':'hip';
   const dir=heroAimDir();
   boom.step(dt,mode,hero.pos,dir,world,camera.aspect);
   camera.position.copy(boom.eye);
@@ -2508,6 +2506,7 @@ function updateCamera(dt){
     target.lerp(pivot,close);
   }
   camera.lookAt(target);
+  heroModel.fadeNearCamera(boom.length,dt);
   const fov=lerp(boom.fov+boom.punch,52,close);
   if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
   // crosshair spread states
@@ -2521,6 +2520,22 @@ function updateCamera(dt){
 // ---------------- HUD ----------------
 const hudCache = {};
 function setText(id, txt) { if (hudCache[id] !== txt) { hudCache[id] = txt; $(id).textContent = txt; } }
+function markRelayAttackers(){
+  const layer=$('relayThreats');
+  let count=0;
+  for(const e of enemies){
+    if(e.dead || !(e.relayHitUntil>elapsed))continue;
+    const p=enemyCenter(e,_v1);
+    p.y+=e.hitR+.32;
+    p.project(camera);
+    if(Math.abs(p.x)>1||Math.abs(p.y)>1||Math.abs(p.z)>1)continue;
+    const arrow=layer.children[count++] || layer.appendChild(document.createElement('i'));
+    arrow.style.left=(50+50*p.x)+'%';
+    arrow.style.top=(50-50*p.y)+'%';
+  }
+  while(layer.childElementCount>count)layer.lastChild.remove();
+}
+
 function updateHUD(dt) {
   const st = hero.stats;
   const hpFrac = clamp(hero.hp / st.maxHp, 0, 1);
@@ -2606,6 +2621,7 @@ function updateHUD(dt) {
   // locked target mini bar
   const tw = $('targetWrap');
   const m = MISSIONS[missionIdx]; const ph = m.phases[run.phaseIdx];
+  if (ph?.type==='defend') markRelayAttackers();
   if (ph && ph.type !== 'defend') {
     if (lockedTarget && !lockedTarget.dead) {
       tw.classList.remove('hidden');
@@ -2967,6 +2983,7 @@ function applySettings() {
   tog('setClaw',save.settings.claw,save.settings.claw?'ON':'OFF');
   tog('setGyro',!!save.settings.gyro,['OFF','ADS ONLY','ALWAYS'][save.settings.gyro]);
   tog('setAssist',save.settings.assist,save.settings.assist?'ON':'OFF');
+  tog('setAutoFire',save.settings.autoFire,save.settings.autoFire?'ON':'OFF');
   tog('setAutoLock',save.settings.autoLock,save.settings.autoLock?'ON':'OFF');
   tog('setInvert', save.settings.invert, save.settings.invert ? 'ON' : 'OFF');
   tog('setShake', save.settings.shake, save.settings.shake ? 'ON' : 'OFF');
@@ -2992,9 +3009,9 @@ function bindSettings() {
     applySettings();
   };
   input.enableGyro(save.settings.gyro).then(ok=>{if(!ok){save.settings.gyro=0;applySettings();}});
-  const flipMap = { setHelmet:'helmet',setClaw:'claw',setAssist:'assist',setAutoLock:'autoLock', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
+  const flipMap = { setHelmet:'helmet',setClaw:'claw',setAssist:'assist',setAutoLock:'autoLock',setAutoFire:'autoFire', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setHelmet');flip('setClaw');flip('setAssist',()=>{assisted=null;});flip('setAutoLock',()=>{autoLockTarget=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
+  flip('setHelmet');flip('setClaw');flip('setAssist',()=>{assisted=null;});flip('setAutoFire');flip('setAutoLock',()=>{autoLockTarget=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -3159,9 +3176,9 @@ function finiteOrReset(v, fb) {
 const timer = new T.Timer();
 timer.connect?.(document);
 let menuAngle = 0;
-function frame() {
+function frame(timestamp) {
   requestAnimationFrame(frame);
-  timer.update();
+  timer.update(timestamp);
   let dt = clamp(finite(timer.getDelta(), 1 / 60), 0, 0.05); // clock hiccups / tab-switch: never negative or huge
   let timeScale = 1;
   if (hitStopT > 0) { hitStopT -= dt; timeScale = hitStopScale; if (hitStopT <= 0) hitStopScale = 1; }
@@ -3194,6 +3211,7 @@ function frame() {
     benchCam.setViewOffset(innerWidth,innerHeight,innerWidth*.30,0,innerWidth,innerHeight);
     renderer.render(bench,benchCam);input.postUpdate();return;
   }
+  if (state !== 'playing' && state !== 'paused') heroModel.fadeNearCamera(Infinity,dt);
   if (state === 'playing') {
     if (run.spawnGraceT > 0) run.spawnGraceT = Math.max(0, run.spawnGraceT - gdt);
     input.poll(gdt);
@@ -3279,6 +3297,8 @@ function frame() {
 async function boot() {
   if(new URLSearchParams(location.search).has('debug')){
     window.combatStatus=()=>({
+      flight:hero.flight,altitude:hero.pos.y-world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y),
+      energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
         kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger

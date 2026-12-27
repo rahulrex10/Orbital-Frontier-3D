@@ -20,7 +20,7 @@ export class Input {
     this.locked = false;
     this.isTouch = ('ontouchstart' in window) || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
     this.padPrev = [];
-    this.padFire = false; this.padAim = false; this.padHeavy = false; this.padJump = false;
+    this.padFire = false; this.padAim = false; this.padHeavy = false;
     this._stick = { x: 0, y: 0, id: null };
     this._touchBtns = {};
     this.flick=0;
@@ -52,7 +52,7 @@ export class Input {
     window.addEventListener('blur', () => {
       this.clearHeld();this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
       this._dragLook = false; this._stick.id = null; this._stick.x = 0; this._stick.y = 0;
-      this._touchBtns = {}; this.padFire = false; this.padAim = false; this.padHeavy = false; this.padJump = false;
+      this._touchBtns = {}; this.padFire = false; this.padAim = false; this.padHeavy = false;
     });
   }
   _bindMouse() {
@@ -106,8 +106,14 @@ export class Input {
       this.setDevice('touch');
       field.setPointerCapture(e.pointerId);
       st.id=e.pointerId;
-      st.cx=e.clientX;st.cy=e.clientY;
-      base.style.left=st.cx+'px';base.style.top=st.cy+'px';
+      const radius=base.offsetWidth*.5;
+      const status=document.getElementById('bottomLeft').getBoundingClientRect();
+      st.cx=e.clientX;
+      st.cy=e.clientY;
+      // Clamp only the drawing. A thumb landing near the status strip
+      // must still start at zero input instead of tripping sprint.
+      base.style.left=Math.max(radius,st.cx)+'px';
+      base.style.top=Math.min(innerHeight-radius,Math.max(st.cy,status.bottom+radius+6))+'px';
       base.style.transform='translate(-50%,-50%)';
       e.preventDefault();
     });
@@ -148,14 +154,12 @@ export class Input {
         }else if(name==='heavy')this.heavyHeld=true;
         else {
           this.pressed.add(name);
-          if(name==='jump')this._touchBtns.jump=true;
         }
       });
       const up=e=>{
         el.classList.remove('active');
         if(name==='fire')fireIds.delete(e.pointerId);
         if(name==='heavy')this.heavyHeld=false;
-        if(name==='jump')this._touchBtns.jump=false;
       };
       for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,up);
     }
@@ -224,7 +228,6 @@ export class Input {
   }
   exitLock() { if (document.pointerLockElement) document.exitPointerLock(); }
   get aim() { return this.aimHeld || this.padAim || !!this._touchBtns.aim; }
-  get jumpHeld() { return this.keys.has('Space') || !!this._touchBtns.jump || !!this.padJump; }
   get stickActive() { return Math.abs(this._stick.x) > 0.12 || Math.abs(this._stick.y) > 0.12; }
   gamepad(){
     try{
@@ -304,9 +307,9 @@ export class Input {
         if(B(i)&&!this.padPrev[i])this.pressed.add(name);
         this.padPrev[i]=B(i);
       }
-      this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);this.padJump=B(0);
+      this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);
     }else{
-      this.padSprint=this.padFire=this.padHeavy=this.padAim=this.padJump=this.stickFlick=false;
+      this.padSprint=this.padFire=this.padHeavy=this.padAim=this.stickFlick=false;
       this.padPrev=[];
     }
     if(this.cruise&&this._stick.id===null){x=0;y=1;}

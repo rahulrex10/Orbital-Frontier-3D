@@ -119,7 +119,7 @@ const DEFAULT_SAVE_FALLBACK = {
   unlocked: 1, credits: 0,
   upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
   ranks: {}, best: {}, choices: {},
-  settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: false, grade: true },
+  settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: false, grade: true },
   started: false,
 };
 
@@ -162,7 +162,7 @@ export function sanitizeSaveData(raw, dflt = DEFAULT_SAVE_FALLBACK, maxUnlocked 
     s.sens !== undefined && (d.sens = clamp(finite(s.sens, d.sens), 0.2, 2.5));
     if(Number.isFinite(s.fx))d.fx=clamp(s.fx,0,1);
     if([0,1,2].includes(s.gyro))d.gyro=s.gyro;
-    for (const k of ['helmet','claw','assist','autoLock', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
+    for (const k of ['helmet','claw','assist','autoLock','autoFire', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
       if (typeof s[k] === 'boolean') d[k] = s[k];
     }
   }

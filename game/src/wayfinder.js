@@ -109,6 +109,28 @@ export function equipPilot(model,root){
       flames.push(flame);
     }
   }
+  // Outlines share a material across actors. Hide only this actor's outline
+  // nodes and preserve original alpha for additive flame and trail materials.
+  const original=new WeakMap();
+  let opacity=1;
+  model.fadeNearCamera=(length,dt)=>{
+    const target=smoothstep(length,.25,1.2);
+    if(target===1&&opacity===1)return;
+    opacity=Math.min(target,damp(opacity,target,20,dt));
+    if(opacity>.995)opacity=1;
+    model.group.traverse(node=>{
+      if(!node.isMesh)return;
+      if(node.userData.isOutline){node.visible=opacity===1;return;}
+      for(const mat of [node.material].flat()){
+        if(!original.has(mat))original.set(mat,{opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite});
+        const rest=original.get(mat);
+        const transparent=rest.transparent||opacity<1;
+        if(mat.transparent!==transparent){mat.transparent=transparent;mat.needsUpdate=true;}
+        mat.depthWrite=opacity===1&&rest.depthWrite;
+        mat.opacity=rest.opacity*opacity;
+      }
+    });
+  };
   model.helmet=false;
   const V=(...args)=>new T.Vector3(...args);
   const Q=(x=0,y=0,z=0)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,z,'YXZ'));
@@ -139,9 +161,8 @@ export function equipPilot(model,root){
   const feet=[-1,1].map(k=>({k,side:k<0?'L':'R',target:V(),anchor:null}));
   let t=0,phase=0,gait=0,aim=0,lift=0,air=0,bank=0,forward=1,sideways=0;
   let brake=0,prevSpeed=0,hipDrop=0,look=0,brace=0;
-  let stepAcc=0,hasSteppedPose=false;
-  const preAimQuat={L:new T.Quaternion(),R:new T.Quaternion()};
-  const pitchSpring=Array.from({length:5},(_,i)=>({x:i?.11:.7,v:0}));
+  let lean=0;
+  const pitchSpring=Array.from({length:5},()=>({x:1.23,v:0}));
   const yawSpring=pitchSpring.map(()=>({x:0,v:0}));
   const hair={x:0,v:0};
   function spring(p,target,dt,hz){
@@ -154,7 +175,8 @@ export function equipPilot(model,root){
   }
   model.animate=(dt,s)=>{
     t+=dt;
-    const speed=s.speed||0,run=smoothstep(speed,1.6,8.8);
+    const speed=s.speed||0,run=smoothstep(speed,2.7,4.1);
+    const sprint=smoothstep(speed,6.35,7.45);
     const progress=s.meleeT>=0?s.meleeT:0,strike=s.meleeT>=0;
     const idle=!!s.showcase,dual=s.weapon===1&&!strike&&!s.charging;
     const armed=s.weapon!==2||s.charging;
@@ -163,39 +185,26 @@ export function equipPilot(model,root){
     rig.Sabre.visible=s.holstered===true?false:(idle||strike||s.weapon===2||s.weapon===undefined);
     rig.Helmet.visible=model.helmet;
     rig.Crown.visible=rig.Unmasked.visible=!model.helmet;
-    // Travel drives the two anti-phase contact cycles even when stepped12 is active.
-    const stride=lerp(1.49,3.66,run);
-    if(s.grounded&&!s.dashing&&!strike){
-      const next=phase+(s.distance||0)/stride;
+    // The contact interval scales with stride so a planted boot travels back
+    // at ground speed. Shorten the step itself for tiny analog inputs.
+    const stride=lerp(1.49,2.82,run)+.84*sprint;
+    const stepScale=clamp(speed/1.49,.25,1);
+    if(s.grounded&&!s.dashing&&!strike&&speed>=.25){
+      const next=phase+(s.distance||0)/(stride*stepScale);
       if(speed>.5&&Math.floor(next*2)!==Math.floor(phase*2))s.footfall?.();
       phase=next%1;
     }
-    let poseDt=dt,solvePose=true;
-    if(s.stepped12===true&&!strike&&!s.fireNow&&!(s.deadT>=0)){
-      stepAcc+=dt;
-      const step=1/12;
-      if(hasSteppedPose&&stepAcc<step){
-        solvePose=false;
-      }else{
-        poseDt=hasSteppedPose?Math.min(step*2,stepAcc):dt;
-        stepAcc%=step;
-        hasSteppedPose=true;
-      }
-    }else{
-      stepAcc=0;
-      hasSteppedPose=false;
-    }
-    const ease=(a,b,rate=13)=>damp(a,b,rate,poseDt);
+    const ease=(a,b,rate=13)=>damp(a,b,rate,dt);
     const pitch=s.aimPitch||0;
     const finish=s.finish||0;
     const kickPose=smoothstep(finish,.06,.3)*(1-smoothstep(finish,.34,.54));
-    if(solvePose){
+    {
       aim=ease(aim,s.aiming&&!strike&&armed?1:0,21);
       if(s.fireNow)aim=1;
       brace=ease(brace,s.ads&&s.weapon===0&&!strike?1:0,22);
       air=ease(air,s.grounded?0:1);
       lift=ease(lift,s.jetting||s.dashing?1:0);
-      bank=ease(bank,clamp((s.turnRate||0)*.043,-.24,.24),8);
+      bank=ease(bank,clamp((s.turnRate||0)*.033+.085*sideways*gait,-.20,.20),8);
       look=ease(look,clamp(s.lookYaw||0,-.92,.92),16);
       const breath=.012*Math.sin(t*2.51),kick=s.kick||0;
       const swing=smoothstep(progress,.297,.537);
@@ -208,30 +217,37 @@ export function equipPilot(model,root){
       root.rotation.set(-1.54*fallen,pi+(spin?2*pi*smoothstep(progress,.16,.61):0),0,'YXZ');
       root.position.y=.18*fallen;
       if(prevSpeed>1.1&&speed<=1.1&&s.grounded)brake=.25;
-      prevSpeed=speed;brake=Math.max(0,brake-poseDt);
-      gait=ease(gait,s.grounded&&!s.dashing?Math.min(1,speed/1.9):0,brake?17:13);
+      prevSpeed=speed;brake=Math.max(0,brake-dt);
+      gait=ease(gait,s.grounded&&!s.dashing&&speed>=.25?stepScale:0,brake?17:13);
       if(speed>.1){
         forward=ease(forward,s.forward??1,22);
         sideways=ease(sideways,s.sideways||0,22);
       }
-      const step=Math.sin(phase*2*pi)*gait,land=(s.landT||0)*.14;
-      const stance=.117+.048*aim+.045*power;
+      const step=Math.sin(phase*2*pi)*gait;
+      const land=Math.sin(pi*(s.landT||0))*(1-.8*gait)*.085;
+      const load=Math.sin(pi*(s.takeoff||0))*.087;
+      const stance=.104+.014*aim+.037*power;
       let drop=0;
       for(const f of feet){
         const k=f.k,cycle=(phase+(k>0?.5:0))%1;
-        const duty=lerp(.58,.302,run),plant=cycle<duty;
+        const lateral=Math.abs(sideways);
+        const duty=lerp(.54,.255,run)-.079*sprint;
+        const plant=cycle<duty;
         const travel=plant?.5-cycle/duty:smoothstep(cycle,duty,1)-.5;
         const dist=travel*stride*duty*gait;
+        const gather=lateral*gait;
         const swingPhase=clamp((cycle-duty)/(1-duty),0,1);
         const fold=Math.sin(pi*swingPhase)**2*gait;
         f.roll=plant?.125*(1-smoothstep(cycle,0,.15))-.26*smoothstep(cycle,duty-.13,duty):
           -.26-.48*run*Math.sin(pi*swingPhase)+.385*smoothstep(swingPhase,.34,1);
-        const toe=f.target.set(k*(stance+.06*air)-sideways*dist,
-          .094+fold*(.105+.237*run)+air*(.19+.09*k),
-          k*(.127+.038*aim)*(1-gait)-dist*forward+air*(.035+.24*k)+power*k*.153);
+        const toe=f.target.set(k*(stance+.025*air+.043*gather)-sideways*dist*(1-.66*lateral),
+          .094+fold*(.079+.174*run+.062*sprint)+air*(.152+.078*k),
+          k*(.063+.028*aim)*(1-gait)-dist*forward+air*(.135+.20*k)+power*k*.153);
+        // A crossing step should pass beside the other boot, never through it.
+        toe.x=k*Math.max(.059,k*toe.x);
         if(k<0){toe.y+=kickPose*.91;toe.z-=kickPose*.67;}
         const worldFoot=root.localToWorld(toe.clone());
-        if(plant&&s.grounded&&gait>.62&&!strike&&!s.dashing&&Math.abs(bank)<.12){
+        if(plant&&s.grounded&&gait>.62&&!strike&&!s.dashing&&Math.abs(bank)<.12&&lateral<.3){
           if(!f.anchor||worldFoot.distanceToSquared(f.anchor)>.055)f.anchor=worldFoot.clone();
           worldFoot.lerp(f.anchor,.92);
           toe.copy(root.worldToLocal(worldFoot.clone()));
@@ -244,27 +260,36 @@ export function equipPilot(model,root){
         }
       }
       hipDrop=ease(hipDrop,drop,26);
-      const settle=Math.sin(pi*brake/.25)*.048;
-      rig.Hips.position.set(-.028*step,.903+hipDrop-land-settle-.051*power-.042*(s.crouch?1:0)
-        +.026*gait*Math.cos(4*pi*phase)-.13*fallen,.012);
-      // Lower the pelvis only as far as needed to keep the planted sole down.
-      for(const f of feet){
-        const offset=f.target.clone().sub(rig['Thigh'+f.side].position);
-        const span=Math.sqrt(Math.max(.39,.842**2-offset.z**2-(offset.x-rig.Hips.position.x)**2));
-        rig.Hips.position.y=Math.min(rig.Hips.position.y,offset.y+span);
+      const settle=Math.sin(pi*brake/.25)*.027;
+      const standing=.931+hipDrop;
+      const bob=gait*(.034+.017*run)*(1+Math.cos(4*pi*phase));
+      rig.Hips.position.set(-.017*step,standing-bob-load-land-settle-.054*power
+        -.014*(s.crouch?1:0)-.13*fallen,.006);
+      // Bound the pelvis correction. An outlying toe cannot pull the whole
+      // body into a squat during strafes or a sudden reversal.
+      if(s.grounded&&!fallen){
+        for(const f of feet){
+          const offset=f.target.clone().sub(rig['Thigh'+f.side].position);
+          const span=Math.sqrt(Math.max(.39,.844**2-offset.z**2-(offset.x-rig.Hips.position.x)**2));
+          rig.Hips.position.y=Math.min(rig.Hips.position.y,offset.y+span);
+        }
+        rig.Hips.position.y=Math.max(standing-.115,rig.Hips.position.y);
       }
       const coil=(2*hipSwing-1)*power*sign;
-      rig.Hips.rotation.set(.01,.154*(1-gait)-.16*step+.46*coil,.054*step);
+      rig.Hips.rotation.set(.01,.154*(1-gait)-.115*step+.46*coil,.025*step);
       for(const {k,side,target,roll} of feet){
-        reach(rig['Thigh'+side],rig['Shin'+side],rig['Foot'+side],target,V(k*.16,0,-1));
-        orient(rig['Foot'+side],Q(roll*gait*forward-.59*air+(k<0?.9*kickPose:0),-k*.13,0));
+        reach(rig['Thigh'+side],rig['Shin'+side],rig['Foot'+side],target,V(k*.06,0,-1));
+        orient(rig['Foot'+side],Q(roll*gait*forward-.46*air+(k<0?.9*kickPose:0),-k*.058,0));
       }
       // Spine1 and above form a separate pose layer. Set an absolute barrel
       // direction after solving the elbows, so locomotion never steers a shot.
       const flinch=s.hurtT||0;
-      rig.Spine.rotation.set(-.06-.23*gait*run-.38*lift-.53*land+.18*flinch,.06*coil,bank*.55);
+      const groundLean=.046+.036*gait+.179*run+.168*sprint;
+      const flightLean=lerp(-.055,.44,smoothstep(speed,.25,6));
+      lean=ease(lean,s.dashing?.46:lerp(groundLean,flightLean,air),15);
+      rig.Spine.rotation.set(-lean-.75*(land+load)+.18*flinch,.06*coil,bank*.55);
       rig.Spine1.rotation.set(.05+.31*pitch*aim+.084*kick,.12*(1-gait)+.32*cut+.33*look,bank*.45);
-      rig.Chest.rotation.set(-.046+breath+.2*pitch*aim,.187*(1-gait)+.27*step+.41*cut-.32*brace,
+      rig.Chest.rotation.set(-.046+breath+.2*pitch*aim,.187*(1-gait)+.21*step+.41*cut-.32*brace,
         -.046*power+.1*(s.hitSide||0)*flinch,'YXZ');
       orient(rig.Head,Q(.74*pitch+breath-.082*flinch+(s.talking?.038*Math.sin(10*t):0),
         look+.096*cut+Math.sin(1.62*t)*.041*(1-aim),.27*bank));
@@ -296,22 +321,24 @@ export function equipPilot(model,root){
         }
         reach(shoulder,elbow,hand,armTarget,V(k*.54,-.94,.25));
         orient(hand,Q(angle,yaw).multiply(Q(0,roll)));
-        preAimQuat[side].copy(hand.quaternion);
       }
       // Gravity at rest, aerodynamic lift in motion and delayed follow-through.
-      let previous=.97-.64*gait-.81*lift;
+      // Author-space +Z is behind the pilot. Follow velocity with spring
+      // lag down the chain, keeping even the fastest dash below the lens.
+      const wind=smoothstep(speed,0,10);
+      let previous=1.23-.75*wind-.16*lift+.12*Math.max(0,-forward)*wind;
+      let lateral=.23+sideways*wind*1.14+bank*1.9+cut*.42;
       for(let i=0;i<5;i++){
-        const x=spring(pitchSpring[i],previous,poseDt,21-i*1.5);
-        const y=spring(yawSpring[i],i?yawSpring[i-1].x:.53+bank*1.88+cut*.58,poseDt,18-i);
-        orient(rig['Silk'+i],Q(x,y,.18*Math.sin(t*4-i)));
-        previous=x+.105+.047*Math.sin(t*(4+speed)-i);
+        const x=clamp(spring(pitchSpring[i],previous,dt,23-i*1.5),.31,1.42);
+        const y=clamp(spring(yawSpring[i],lateral,dt,20-i),-1.32,1.32);
+        orient(rig['Silk'+i],Q(x,y,.13*Math.sin(t*4-i)));
+        previous=x+.035+.034*Math.sin(t*(4+speed*.44)-i);
+        lateral=y+.036*Math.sin(4*t-i);
       }
-      const bounce=spring(hair,bank*.7+.68*land-.17*lift-.11*step,poseDt,19);
+      const bounce=spring(hair,bank*.7+.68*land-.17*lift-.11*step,dt,19);
       rig.FringeL.rotation.x=bounce;rig.FringeR.rotation.x=bounce*.7;
-    }else{
-      for(const {side} of feet)rig['Hand'+side].quaternion.copy(preAimQuat[side]);
     }
-    // Always converge pistols toward aimPoint smoothly (never degraded by stepped12).
+    // Final wrist alignment follows the rendered sight ray.
     const kickVal=s.kick||0;
     for(const {k,side} of feet){
       const gun=k>0||dual;

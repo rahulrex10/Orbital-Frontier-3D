@@ -181,7 +181,7 @@ for(const hz of [30,60,120]){
 }
 console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120 Hz');
 
-// ---- M7: toon.js cel-ramp/outlines, holstered & stepped12, styleCast, and boss outlines ----
+// ---- M7: toon.js cel-ramp/outlines, holstered & locomotion, styleCast, and boss outlines ----
 {
   const grad=toonGradient();
   assert.equal(grad,toonGradient(),'toonGradient returns cached singleton');
@@ -209,14 +209,27 @@ console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120
   pilot.animate(1/60,{...pose,weapon:2,holstered:false});
   assert.equal(sabre.visible,true,'Sabre visible again when unholstered on weapon 2');
 
-  // stepped12 preserves exact distance footfalls (30/60/120 Hz) and melee reach
-  for(const hz of [30,60,120]){
-    let steps=0;
-    for(let i=0;i<3*hz;i++)pilot.animate(1/hz,{grounded:true,speed:1.49,distance:1.49/hz,forward:1,stepped12:true,footfall:()=>steps++});
-    assert.equal(steps,6,`stepped12 preserves 6 footfalls at ${hz} Hz`);
+  // Sample the whole travel cycle, including diagonal and pure strafe.
+  for(const [speed,sideways] of [[.26,1],[1.49,0],[4,.707],[6.8,-1],[9,0]]){
+    const forward=Math.sqrt(1-sideways**2);
+    for(let i=0;i<120;i++){
+      pilot.group.position.x-=sideways*speed/60;
+      pilot.group.position.z+=forward*speed/60;
+      pilot.animate(1/60,{...pose,speed,distance:speed/60,forward,sideways});
+      const hips=at('Hips');
+      assert.ok(hips.y>=.815&&hips.y<=.94,'hip height bounded while moving');
+      for(const side of ['L','R'])assert.ok(Math.abs(at('Foot'+side).x-hips.x)<.36,'no splayed stance');
+    }
   }
-  pilot.animate(1/60,{...pose,aiming:false,fireNow:false,meleeT:10/24,combo:0,stepped12:true});
-  assert.ok(pilot.parts.tip.getWorldPosition(new V()).z>1.7,'stepped12 preserves melee reach');
+  pilot.group.position.set(0,0,0);
+  for(let i=0;i<90;i++)pilot.animate(1/60,pose);
+  assert.ok(at('Silk0').y-at('Silk4').y>.56,'scarf drapes down when still');
+  pilot.fadeNearCamera(.5,1/60);
+  assert.ok(suit.material.transparent && suit.material.opacity<.3);
+  for(let i=0;i<40;i++)pilot.fadeNearCamera(3,1/60);
+  assert.ok(!suit.material.transparent && suit.material.opacity===1,'restore opaque armor');
+  pilot.animate(1/60,{...pose,aiming:false,fireNow:false,meleeT:10/24,combo:0});
+  assert.ok(pilot.parts.tip.getWorldPosition(new V()).z>1.7,'melee reach after movement');
 
   // styleCast applies cel materials and ink outlines on cast actors (including Jora)
   const jora=new TGroup();jora.name='Jora';
@@ -238,4 +251,4 @@ console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120
   assert.ok(bossToon>=1,'buildBrute(true) uses MeshToonMaterial');
   assert.ok(bossOutlines>=1,'buildBrute(true) + dressEnemy tags outlines with userData.isOutline');
 }
-console.log('M7 toon cel/outline, holstered/stepped12, styleCast & boss outline tests passed');
+console.log('M7 toon cel/outline, holstered/locomotion, styleCast & boss outline tests passed');

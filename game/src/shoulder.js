@@ -4,7 +4,8 @@ import {cover,sphere} from './combat.js';
 const {damp,clamp}=MathUtils;
 // Right shoulder offset, eye height, boom length, vertical lens, time to 95%.
 export const shots={
-  hip:[.65,1.55,3.2,70,.2], ads:[.5,1.5,1.7,48,.165],
+  hip:[.75,1.70,3.8,70,.2], ads:[.65,1.60,2.3,52,.165],
+  air:[.95,1.95,4.8,76,.21],
   boost:[.55,1.55,4.1,81,.22], melee:[.85,1.7,3.9,73,.18]
 };
 
@@ -95,13 +96,14 @@ export function findAssist(eye,dir,origin,targets,world,previous,side=0,locked=n
     if(rank>=score||cover(origin,center,world).t<=1||cover(eye,center,world).t<=1)continue;
     best=e;score=rank;error=angle;
   }
-  return {target:best,slow:best?.43*(1-MathUtils.smoothstep(error,.03,.17)):0,inner:!!best&&error<.079};
+  return {target:best,slow:best?.35*(1-MathUtils.smoothstep(error,.03,.17)):0,inner:!!best&&error<.079};
 }
 
 // Use the rendered lens (including recoil and shake) and the same collision
 // volumes as moving bolts. Scenery behind the first solid surface is irrelevant.
 const sightRay=new Raycaster(),screenCenter={x:0,y:0},end=new Vector3();
-export function sightPoint(camera,world,enemies,out){
+export function sightPoint(camera,world,enemies,out,hit){
+  if(hit)hit.enemy=null;
   camera.updateMatrixWorld();
   sightRay.setFromCamera(screenCenter,camera);
   const ray=sightRay.ray;
@@ -111,7 +113,11 @@ export function sightPoint(camera,world,enemies,out){
   for(const e of enemies){
     if(e.dead)continue;
     center.copy(e.pos);center.y+=e.centerY;
-    t=Math.min(t,sphere(ray.origin,end,center,e.hitR));
+    const entry=sphere(ray.origin,end,center,e.hitR);
+    if(entry<t){
+      t=entry;
+      if(hit)hit.enemy=e;
+    }
   }
   return ray.at(100*t,out);
 }

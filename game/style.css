@@ -242,9 +242,10 @@ button { font-family:inherit; cursor:pointer; }
 #bossName { font-size:clamp(16px,3vw,24px); font-weight:900; font-style:italic; letter-spacing:3px; color:#ffb0a0; text-shadow:0 0 16px rgba(255,60,30,.7), 0 2px 0 #000; }
 .bossBar { height:17px; border-color:#ff8a70; margin-top:4px; }
 .bossBar i { background:linear-gradient(90deg,#c81e12,#ff7a3c,#ffc95e); }
-#targetWrap { position:absolute; left:50%; top:58%; transform:translateX(-50%); width:150px; text-align:center; }
-#targetName { font-size:11px; font-weight:900; letter-spacing:1.5px; color:#ffd9c0; text-shadow:0 1px 3px #000; }
-.miniBar { height:8px; margin-top:2px; }
+#targetWrap { position:absolute; left:50%; top:var(--sa-top); transform:translateX(-50%); width:clamp(130px,23vw,208px);
+  padding:4px 10px 6px; text-align:center; background:#070f21da; border-radius:4px; }
+#targetName { font-size:10px; font-weight:900; letter-spacing:1.5px; color:#ffd9c0; text-shadow:0 1px 3px #000; }
+.miniBar { height:5px; margin-top:2px; }
 .miniBar i { background:linear-gradient(90deg,#ff8c2e,#ffc95e); }
 #crosshair { position:absolute; left:50%; top:50%; width:44px; height:44px; transform:translate(-50%,-50%); transition:transform .08s; }
 #crosshair .ch { position:absolute; background:#bff3ff; box-shadow:0 0 6px rgba(99,230,255,.9), 0 0 2px #000; }
@@ -419,12 +420,12 @@ body[data-device=touch] #radioPortrait { display:flex; width:48px; height:48px; 
 .fGateMark {position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border:2px solid #ffde7a;border-radius:50%;box-shadow:0 0 12px rgba(255,210,110,.6);pointer-events:none}
 .fGateMark.boost {border-color:#ff922e}
 .fGateMark.finish {border-color:#62ffe0}
-#autoLockReticle {position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);pointer-events:none;display:none}
-#autoLockReticle .arShape {position:absolute;inset:9px;border:2px solid #5ee6ff;transform:rotate(45deg);box-shadow:0 0 10px rgba(94,230,255,.75)}
-#autoLockReticle .arDist {position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-size:9.5px;font-weight:900;color:#8df3ff;text-shadow:0 1px 3px #000;white-space:nowrap}
-#autoLockReticle .arHp {position:absolute;left:12%;right:12%;bottom:-7px;height:3px;background:rgba(0,0,0,.6)}
-#autoLockReticle .arHp i {display:block;height:100%;background:#5ee6ff}
-#flightBadge {position:absolute;left:50%;top:108px;transform:translateX(-50%);background:rgba(8,30,44,.8);border:1px solid #5ee6ff;color:#9ef6ff;font-size:10px;font-weight:900;letter-spacing:2px;padding:2px 12px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#autoLockReticle {position:absolute;width:32px;height:32px;transform:translate(-50%,-50%);pointer-events:none;display:none}
+#autoLockReticle .arShape {position:absolute;inset:3px;border:1px solid #5ee6ff;transform:rotate(45deg);box-shadow:0 0 10px rgba(94,230,255,.75)}
+#flightBadge {float:right;color:#9ef6ff;font-size:9px;letter-spacing:1px}
+#relayThreats i {position:absolute;width:21px;height:15px;margin:-17px 0 0 -10px;
+  background:#ff483e;clip-path:polygon(0 0,50% 28%,100% 0,50% 100%);animation:threat .45s ease-in-out infinite alternate}
+@keyframes threat {to {transform:translateY(-4px);background:#ff9e87}}
 /* Storyboard badges + flight deck cards */
 .mType {display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:1.6px;padding:2px 8px;margin-bottom:4px;background:#1e3568;color:#ffd9a0;transform:skewX(-10deg)}
 .mType.race {background:#ff8c2e;color:#201003}
@@ -472,13 +473,13 @@ body[data-device=touch] #radioPortrait { display:flex; width:48px; height:48px; 
 .tbtn.fire {width:86px;height:86px;bottom:48px;right:24px;color:#fff4dc;border-color:#ffdfa4;background:radial-gradient(#a14b24c9,#352034cc);font-size:12px;opacity:.85}
 .fire svg {width:34px}
 .tbtn.aim {right:124px;bottom:39px}
-.tbtn.jump {right:116px;bottom:111px}
+.tbtn.jump {right:122px;bottom:111px}
 .tbtn.melee {right:57px;bottom:158px}
 .tbtn.melee.ready { opacity:1; border-color:#ffd27a; color:#fff7e6; background:radial-gradient(circle, rgba(234,88,12,.94), rgba(124,45,18,.9));
   box-shadow:0 0 20px rgba(255,177,60,.92); animation:meleeBtnPulse .55s ease-in-out infinite alternate; }
-@keyframes meleeBtnPulse { from { transform:scale(1); } to { transform:scale(1.1); } }
+@keyframes meleeBtnPulse { to { box-shadow:0 0 10px #ffca61; } }
 .tbtn.dash {right:-5px;bottom:136px}
-.tbtn.lock {right:179px;bottom:147px;width:52px;height:52px}
+.tbtn.lock {right:186px;bottom:147px;width:52px;height:52px}
 .tbtn.heavy {right:189px;bottom:78px;width:54px;height:54px}
 .tbtn.swap {right:11px;bottom:-5px;border-radius:9px;width:100px;height:42px;flex-direction:row;gap:6px;opacity:.87}
 .swap svg {width:16px;color:#fbb458}
@@ -558,4 +559,69 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
   .setList {padding:6px 12px}
   .setRow {gap:8px;font-size:14px}
   .setRow input[type=range] {min-width:0}
+}
+
+/* Keep mission status in one measured stack regardless of active input. */
+#hud {display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  padding:var(--sa-top) var(--sa-right) var(--sa-bottom) var(--sa-left)}
+#hud :is(#topLeft,#bottomLeft,#waveBadge,#radioBox) {position:static;transform:none}
+#hud :is(#topLeft,#bottomLeft) {width:min(28vw,286px);max-width:none;max-height:none;
+  background:#091426da;border-radius:4px;padding:5px 9px}
+#hud #bottomLeft {order:1;border-left:3px solid #63e6ff}
+#hud #waveBadge {order:2}
+#hud #radioBox {order:3}
+#hud #objArrowWrap {top:calc(var(--sa-top) + 38px)}
+#hud #choiceHud {top:calc(var(--sa-top) + 42px);width:min(36vw,370px);padding:5px 8px}
+#hud:has(#choiceHud:not(.hidden)) #objArrowWrap {left:35%;top:var(--sa-top)}
+#hud:has(#bossWrap:not(.hidden)) #targetWrap {display:none}
+#hud:has(#choiceHud:not(.hidden)) #banner {display:none}
+@media (orientation:landscape) and (max-height:540px) {
+  #hud :is(#topLeft,#bottomLeft) {width:clamp(163px,29vw,240px);padding:3px 7px}
+  #hud #objTitle {font-size:13px;margin:1px 0}
+  #hud :is(#objText,#objSub) {font-size:10px;line-height:1.12}
+  #hud #missionTag {font-size:9px;padding:1px 5px;letter-spacing:1px}
+  #hud #heroName {font-size:10px;margin-bottom:1px}
+  #hud .barRow {margin:0;line-height:11px}
+  #hud #dashRow {margin:2px 0 1px;gap:3px}
+  #hud #waveBadge {position:absolute;top:var(--sa-top);left:50%;transform:translateX(-50%);animation:none}
+  #hud:has(#waveBadge:not(.hidden)) #targetWrap {top:calc(var(--sa-top) + 22px)}
+  #hud #radioBox {position:absolute;top:auto;bottom:var(--sa-bottom);left:50%;transform:translateX(-50%);
+    width:34vw;padding:4px 6px}
+  #hud #radioPortrait {display:none}
+  #hud #radioText {font-size:10px}
+  #hud .choiceOpt {padding:2px 4px;font-size:10px;gap:3px}
+  #hud #topRight {transform:scale(.63);transform-origin:top right}
+  #hud #btnPauseTouch {right:calc(var(--sa-right) + min(22vw,143px))}
+  #hud #targetWrap {width:22vw}
+  #hud:has(#waveBadge:not(.hidden)) #choiceHud {top:calc(var(--sa-top) + 56px)}
+  .tbtn.claw {top:auto;bottom:36vh;width:44px;height:44px}
+}
+@media (orientation:portrait) {
+  #hud :is(#topLeft,#bottomLeft) {width:min(53vw,248px);padding:4px 6px}
+  #hud #objArrowWrap {top:calc(var(--sa-top) + min(20vw,86px) + 66px)}
+  #hud:has(#targetWrap:not(.hidden)) {padding-top:calc(var(--sa-top) + 36px)}
+  #hud #targetWrap {width:44vw}
+  #hud:has(#targetWrap:not(.hidden)) :is(#topRight,#btnPauseTouch) {top:calc(var(--sa-top) + 36px)}
+  #hud:has(#targetWrap:not(.hidden)) #objArrowWrap {top:calc(var(--sa-top) + min(20vw,86px) + 102px);left:auto}
+  #hud #choiceHud {position:static;order:3;transform:none;width:100%;padding:3px 6px}
+  #hud:has(#choiceHud:not(.hidden)) #objArrowWrap {left:auto;right:calc(var(--sa-right) + min(20vw,86px) + 27px);top:calc(var(--sa-top) + 82px)}
+  #hud:has(#choiceHud:not(.hidden)) #radioBox {position:absolute;top:auto;left:var(--sa-left);width:44vw;
+    bottom:calc(var(--sa-bottom) + min(26vw,112px) + 18px)}
+  #hud:has(#choiceHud:not(.hidden)) #radioPortrait {display:none}
+
+  #hud #radioBox {order:4}
+  #hud .choiceOpt {font-size:10px;padding:2px 4px}
+  #hud #heroName {font-size:10px;letter-spacing:.6px}
+  #hud #heroName span {font-size:9px;letter-spacing:.6px}
+}
+
+@media (orientation:portrait) and (max-height:680px) {
+  #hud :is(#topLeft,#bottomLeft) {padding:2px 5px}
+  #hud :is(#objTitle,#heroName) {margin:0;font-size:11px}
+  #hud .barRow {margin:0;line-height:11px}
+  #hud .choiceHead {margin:0;font-size:9px}
+  #hud .choiceOpts {margin:1px 0 3px}
+  #hud .choiceOpt {padding:1px 2px;font-size:9px}
+  #hud #radioText {font-size:10px}
+  #hud:has(#targetWrap:not(.hidden)) #waveBadge {display:none}
 }

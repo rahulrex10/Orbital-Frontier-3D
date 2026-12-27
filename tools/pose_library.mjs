@@ -25,6 +25,8 @@ async function sample(name,duration,params,loop=false){
     const u=loop?(i+2*frames)%frames/frames:Math.max(0,i/frames);
     const s={speed:0,meleeT:-1,deadT:-1,grounded:true,weapon:0,...params(u)};
     if(!loop&&i<0){s.meleeT=-1;s.finish=0;s.kick=0;s.deadT=-1;s.hurtT=0;}
+    model.group.position.x-=(s.sideways||0)*s.speed*dt;
+    model.group.position.z+=(s.forward??1)*s.speed*dt;
     model.animate(dt,{...s,distance:s.speed*dt});
     if(i<0)continue;
     for(const joint of bones){
@@ -57,9 +59,8 @@ await sample('Guard',2.5,()=>({}),true);
 for(const [i,name] of ['Front','FrontRight','Right','BackRight','Back','BackLeft','Left','FrontLeft'].entries()){
   const a=i*Math.PI/4;
   const speed=5.55;
-  const x=(speed-1.6)/7.2;
-  const stride=1.49+(3.66-1.49)*x*x*(3-2*x);
-  await sample('Jog'+name,stride/speed,()=>({speed,forward:Math.cos(a),sideways:Math.sin(a)}),true);
+  const stride=2.82;
+  await sample('Jog'+name,stride/speed,()=>({speed,forward:Math.cos(a),sideways:-Math.sin(a)}),true);
 }
 await sample('Sprint',3.66/10,()=>({speed:10,forward:1}),true);
 await sample('Dash',.28,u=>({grounded:true,dashing:u<.78,speed:14*(1-u),forward:1}));

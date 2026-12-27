@@ -49,7 +49,7 @@
 
 - **3-Step Cel Shading & Ink Outlines (`game/src/toon.js`)**: DOM-free cached 3-step `DataTexture` (`NearestFilter`) toon gradient, stepped Fresnel rim lighting, Ben-Day halftone shadow band, and selective `BackSide` inverted-hull black ink outlines (`userData.isOutline = true`) on Verrin, cast, enemies, relays, grav-pads, and breakables. `FlightSuit` preserves PBR `normalMap`/`roughnessMap`/`aoMap` via cel `onBeforeCompile`.
 - **Faceted Boss & Enemy Silhouettes (`game/src/enemies.js`)**: `buildBrute` (used by **Relay Warden** and **Gate Sentinel**) features beveled hexagonal chassis plates, angled shoulder pauldrons, collar guards, and a faceted core housing collar.
-- **Stepped Pose Timing & Holstering (`game/src/wayfinder.js`, `game/src/avatar.js`)**: Optional 12fps stepped pose interpolation (`stepped12`) and `holstered: true` support during non-combat cutscenes (`Sabre` sheathed).
+- The pilot uses full-frame movement and a separate upper-body aiming layer. Cutscenes can holster the sabre with `holstered: true`.
 - **Comic VFX (`game/src/effects.js`)**: Replaces cube scatter with instanced faceted inked shard debris, 2D inked comic smoke puffs (`DataTexture`), and expanding comic ink starburst rings (`starburst()`).
 
 ## Shared Gameplay & HUD Systems (`game/index.html`, `game/style.css`, `game/src/game.js`)

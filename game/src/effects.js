@@ -318,10 +318,10 @@ export class Effects {
     s.mesh.rotation.set(Math.PI / 2.3, 0, -yaw + Math.PI / 2); s.t = 0;
     s.mesh.scale.setScalar(0.7);
   }
-  fireBolt(from, dir, speed, { color = 0x63e6ff, dmg = 9, fromPlayer = true, heavy = false, onHit = null, len = 1.6 } = {}) {
+  fireBolt(from, dir, speed, { color = 0x63e6ff, dmg = 9, fromPlayer = true, heavy = false, onHit = null, len = 1.6, owner = null } = {}) {
     const b = this.bolts.find((x) => !x.active);
     if (!b) return null;
-    b.active = true; b.dmg = dmg; b.fromPlayer = fromPlayer; b.heavy = heavy; b.onHit = onHit;
+    b.active = true; b.dmg = dmg; b.fromPlayer = fromPlayer; b.heavy = heavy; b.onHit = onHit; b.owner = owner;
     b.life = heavy ? 2.2 : 1.4;
     b.grp.visible = true;
     b.grp.position.copy(from); b.prev.copy(from);
@@ -395,8 +395,8 @@ export class Effects {
       } else if (Math.random() < dt * 22) {
         this.spawnParticle(b.grp.position.x, b.grp.position.y, b.grp.position.z, 0, 0.2, 0, 0.22, 3.2, b.fromPlayer ? 0x63e6ff : 0xff7a4d, 0, 1);
       }
-      if (onMove && onMove(b, b.prev, b.grp.position)) { b.active = false; b.grp.visible = false; continue; }
-      if (b.life <= 0) { b.active = false; b.grp.visible = false; }
+      if (onMove && onMove(b, b.prev, b.grp.position)) { b.active = false; b.owner = null; b.grp.visible = false; continue; }
+      if (b.life <= 0) { b.active = false; b.owner = null; b.grp.visible = false; }
     }
     // inked faceted shard debris rigid-body simulation
     let voxDirty = false;
@@ -468,5 +468,5 @@ export class Effects {
       }
     }
   }
-  clearBolts() { for (const b of this.bolts) { b.active = false; b.grp.visible = false; } }
+  clearBolts() { for (const b of this.bolts) { b.active = false; b.owner = null; b.grp.visible = false; } }
 }

@@ -1,4 +1,5 @@
 """Exercise the built WebGL action game on a fresh Chromium touch profile."""
+import subprocess
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -43,6 +44,22 @@ with sync_playwright() as playwright:
             for(const cb of q.splice(0))cb(ms);
           }
         };''')
+    relay='--relay' in sys.argv
+    if relay:
+        # This in-memory entry starts directly after the convoy. Keep the
+        # shipped bundle and the player's real campaign progression untouched.
+        fixture=b"""
+          import {MISSIONS} from './game/src/story.js';
+          import './game/src/game.js';
+          const sun=MISSIONS[2];
+          sun.phases.shift();
+          sun.choice.phaseIdx=sun.disruption.phaseIdx=0;
+        """
+        bundle=subprocess.check_output([root/'node_modules/.bin/esbuild','--bundle','--format=esm'],
+                                       input=fixture,cwd=root)
+        page.route('**/bundle.js',lambda route:route.fulfill(body=bundle,content_type='application/javascript'))
+        page.add_init_script("""localStorage.setItem('orbital-frontier-shattered-orbit-v1',
+            JSON.stringify({started:true,unlocked:3}))""")
     page.goto(f'http://127.0.0.1:{server.server_port}/?debug=1')
     page.wait_for_function("!document.querySelector('#titleScreen').classList.contains('hidden')",
                            polling=250, timeout=120000)
@@ -64,30 +81,54 @@ with sync_playwright() as playwright:
         box=page.locator('#'+selector).bounding_box()
         assert box, selector
         page.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
-    if portrait:
-        def check():
-            collisions=page.evaluate("""()=>{
-              const elems=['#bottomLeft','#stickBase','#topLeft','#topRight','#btnPauseTouch','#objArrowWrap','#crosshair',...Array.from(document.querySelectorAll('#touchBtns .tbtn'),b=>'#touchBtns .'+b.classList[1])];
-              const boxes=elems.map(s=>document.querySelector(s).getBoundingClientRect());
-              const hits=[];
-              for(const [i,b] of boxes.entries()){
-                if(!b.width||!b.height)continue;
-                if(b.left<0||b.bottom>innerHeight||b.right>innerWidth||b.top<0)hits.push([elems[i],'clipped']);
-                for(const [j,a] of boxes.slice(0,i).entries()){
-                  if(a.width&&a.height&&a.left<b.right&&a.right>b.left&&a.bottom>b.top&&a.top<b.bottom)hits.push([elems[i],elems[j]]);
-                }
-              }
-              return hits;
-            }""")
-            print('collisions',collisions,flush=True)
-            assert not collisions
+    def check():
+        collisions=page.evaluate("""()=>{
+          const elems=['#bottomLeft','#stickBase','#topLeft','#topRight','#btnPauseTouch','#objArrowWrap','#crosshair',...Array.from(document.querySelectorAll('#touchBtns .tbtn'),b=>'#touchBtns .'+b.classList[1])];
+          if(document.querySelector('#targetWrap:not(.hidden)'))elems.push('#targetWrap','#choiceHud');
+          const boxes=elems.map(s=>document.querySelector(s).getBoundingClientRect());
+          const hits=[];
+          for(const [i,b] of boxes.entries()){
+            if(!b.width||!b.height)continue;
+            if(b.left<0||b.bottom>innerHeight||b.right>innerWidth||b.top<0)hits.push([elems[i],'clipped']);
+            for(const [j,a] of boxes.slice(0,i).entries()){
+              if(a.width&&a.height&&a.left<b.right&&a.right>b.left&&a.bottom>b.top&&a.top<b.bottom)hits.push([elems[i],elems[j]]);
+            }
+          }
+          return hits;
+        }""")
+        print('collisions',collisions,flush=True)
+        assert not collisions
+    if relay:
+        tap('btnSettings')
+        assert page.locator('#setAutoFire').inner_text()=='OFF'
+        page.evaluate("document.getElementById('setAutoFire').click()")
+        assert page.locator('#setAutoFire').inner_text()=='ON'
+        page.evaluate("document.querySelector('#btnSettingsBack').click()")
+        tap('btnContinue')
+        tap('btnSkipCut')
+        snap('sunstone',3)
+        assert 'RELAY' in page.locator('#targetName').inner_text()
+        tap('touchBtns .jump')
+        tap('touchBtns .aim')
+        snap('hover',30)
+        assert page.evaluate('combatStatus().flight && Math.abs(combatStatus().altitude-4)<.1')
+        assert page.evaluate('Math.abs(camera.fov-76)<.1 && combatStatus().energy>=84')
+        assert page.locator('#touchBtns .jump span').inner_text()=='LAND'
+        for w,h in [(320,568),(390,844),(640,320),(860,430)]:
+            page.set_viewport_size({'width':w,'height':h})
+            check()
+        tap('touchBtns .jump')
+        snap('touchdown',20)
+        assert page.evaluate('combatStatus().grounded && !combatStatus().flight')
+        assert page.locator('#touchBtns .jump span').inner_text()=='JET'
+    elif portrait:
         snap('portrait-title',2)
         tap('btnSettings')
         page.locator('#avatarFile').set_input_files(root/'assets/characters/Verrin-Draco.glb')
         page.wait_for_function("!document.getElementById('avatarStatus').textContent.includes('Reading')",polling=250,timeout=60000)
         label=page.locator('#avatarStatus').text_content()
         print(label,flush=True)
-        assert '16 matched clips' in label,label
+        assert '20 matched clips' in label,label
         page.evaluate("document.querySelector('#btnSettingsBack').click()")
         snap('imported',14)
         tap('btnContinue')
@@ -122,8 +163,9 @@ with sync_playwright() as playwright:
         snap('shop')
         tap('btnShopBack')
         tap('btnCrossing')
+        tap('flightModeGrid .fCard:first-child')
         snap('flight')
-        assert 'KESTREL' in page.locator('#routeCount').inner_text()
+        assert 'M/S' in page.locator('#routeCount').inner_text()
         page.keyboard.press('p')
         page.evaluate('step()')
         tap('btnQuitTitle')
@@ -132,6 +174,7 @@ with sync_playwright() as playwright:
         tap('btnSkipCut')
         snap('arena')
         assert 'hostiles' in page.locator('#objSub').inner_text()
+        assert page.locator('#touchBtns .heavy span').text_content()=='PULSE'
         def weapon(label):
             assert page.locator('#touchBtns .swap span').text_content()==label
             assert page.evaluate("scene.getObjectByName('Offhand').visible") == (label=='DUAL')
@@ -139,7 +182,7 @@ with sync_playwright() as playwright:
         tap('touchBtns .swap')
         tap('touchBtns .aim')
         snap('dual',8)
-        assert 45<=page.evaluate('camera.fov')<=52
+        assert 51.9<=page.evaluate('camera.fov')<=52.1
         weapon('DUAL')
         tap('touchBtns .aim')
         tap('touchBtns .swap')
@@ -171,17 +214,19 @@ with sync_playwright() as playwright:
         for i in range(3):
             page.keyboard.press('e')
             snap('sabre'+str(i),4 if i==0 else 8)
-        page.keyboard.down('Space')
+        page.keyboard.press('Space')
         page.keyboard.press('q')
         page.mouse.down()
         snap('jet',12)
         assert page.locator('#enText').inner_text() != '100'
         page.mouse.up()
-        page.keyboard.up('Space')
+        assert page.evaluate('combatStatus().flight')
         page.keyboard.down('f')
         snap('charge',12)
         page.keyboard.up('f')
         snap('pulse',3)
+        page.keyboard.press('Space')
         snap('land',16)
+        assert page.evaluate('combatStatus().grounded')
     browser.close()
 server.shutdown()

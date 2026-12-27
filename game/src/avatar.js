@@ -9,6 +9,7 @@ import {applyCelToTree,addInkOutlines,toonGradient} from './toon.js';
 const names={
   Idle:['Guard','PistolIdle'], RunForward:['JogFront','Running','Run'],
   RunBack:['JogBack','Backpedal'], StrafeLeft:['JogLeft'], StrafeRight:['JogRight'],
+  JogFrontLeft:[],JogFrontRight:[],JogBackLeft:[],JogBackRight:[],
   Walk:['Walking'], Sprint:[], AimFire:['BraceAndFire','PistolAim'],
   MeleeCombo1:['DrawCut'],MeleeCombo2:['ReturnCut'],MeleeCombo3:['OrbitCut'],
   Dash:['Roll','Dodge'], JetHover:['JetBoots','Hover','Jump'],HitReact:['Stagger'],
@@ -49,19 +50,54 @@ function humanoid(gltf){
   return bones;
 }
 
+function travel(s){
+  if(s.dashing)return 'Dash';
+  if(!s.grounded)return 'JetHover';
+  if(s.speed<.25)return 'Idle';
+  const lateral=s.sideways<0?'Right':'Left';
+  if(Math.abs(s.sideways)>.924)return 'Strafe'+lateral;
+  if(Math.abs(s.sideways)>.383)return (s.forward<0?'JogBack':'JogFront')+lateral;
+  if(s.forward<0)return 'RunBack';
+  return s.speed<3.2?'Walk':s.speed>6.8?'Sprint':'RunForward';
+}
+
 export function motion(s){
   if(s.deadT>=0)return 'Fall';
   if(s.finish>0)return 'RisingKick';
   if(s.meleeT>=0)return 'MeleeCombo'+(1+(s.combo||0));
   if(s.hurtT>.1)return 'HitReact';
-  if(s.dashing)return 'Dash';
-  if(!s.grounded)return 'JetHover';
-  if(s.speed>.45){
-    if(Math.abs(s.sideways)>Math.abs(s.forward))return s.sideways<0?'StrafeRight':'StrafeLeft';
-    if(s.forward<0)return 'RunBack';
-    return s.speed<2.8?'Walk':s.speed>8?'Sprint':'RunForward';
-  }
-  return s.aiming?'AimFire':'Idle';
+  return s.aiming?'AimFire':travel(s);
+}
+
+const locomotion=/^(Walk|Run|Sprint|Jog|Strafe)/;
+function poseLayer(){
+  let current,previous,remaining=0;
+  return (next,dt,speed)=>{
+    if(next!==current){
+      previous?.stop();
+      previous=current;
+      current=next;
+      remaining=.15;
+      if(current){
+        current.reset().setEffectiveWeight(1).setEffectiveTimeScale(1).play();
+        if(previous){
+          const from=previous.getClip(),to=current.getClip();
+          const warp=locomotion.test(from.name)&&locomotion.test(to.name);
+          if(warp)current.time=previous.time/from.duration*to.duration;
+          previous.crossFadeTo(current,remaining,warp);
+        }else current.fadeIn(remaining);
+      }else previous?.fadeOut(remaining);
+    }
+    remaining-=dt;
+    if(previous&&remaining<=0){previous.stop();previous=null;}
+    if(current&&locomotion.test(current.getClip().name)){
+      const clip=current.getClip();
+      const stride=clip.name==='Walk'?1.49:clip.name==='Sprint'?3.66:2.82;
+      // setEffectiveTimeScale cancels Three's warp interpolant, so only
+      // adjust the base scale while a phase-matched fade is running.
+      current.timeScale=T.MathUtils.clamp(speed*clip.duration/stride,.75,1.35);
+    }
+  };
 }
 
 function install(model,gltf){
@@ -79,6 +115,8 @@ function install(model,gltf){
   const base=pos(bones.Hips),hipsY=bones.Hips.position.y;
   root.position.set(-base.x,.939-base.y,-base.z);
   const mixer=new T.AnimationMixer(scene),actions={};
+  const upperBones=new Set();
+  (bones.Spine||bones.Spine1||bones.Chest)?.traverse(b=>upperBones.add(b.name));
   for(const [name,other] of Object.entries(names)){
     const clip=gltf.animations.find(c=>[name,...other].some(a=>clean(c.name)===clean(a)));
     if(!clip)continue;
@@ -90,11 +128,17 @@ function install(model,gltf){
         t.values[i]=bones.Hips.position.x;t.values[i+2]=bones.Hips.position.z;
       }
     }
-    const action=mixer.clipAction(local);
-    if(/Melee|Fall|HitReact|Dash|RisingKick/.test(name)){
-      action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;
+    const layers={};
+    for(const layer of ['upper','lower']){
+      const tracks=local.tracks.filter(t=>upperBones.has(t.name.split('.')[0])===(layer==='upper'));
+      if(!tracks.length)continue;
+      const action=mixer.clipAction(new T.AnimationClip(name,local.duration,tracks));
+      if(/Melee|Fall|HitReact|Dash|RisingKick/.test(name)){
+        action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;
+      }
+      layers[layer]=action;
     }
-    actions[name]=action;
+    actions[name]=layers;
   }
   // A T-pose VRM may have no clips. Aim each long bone at the matching
   // reference segment, accounting for arbitrary local joint axes and roll.
@@ -122,45 +166,27 @@ function install(model,gltf){
     if(embedded)embedded.visible=false;
   }
   const stock=['FlightSuit','Mantle','Sunbreak','Unmasked','Helmet','Crown'];
-  let current,previous,weight=0,mixerAcc=0;
+  const upper=poseLayer(),lower=poseLayer();
   const headRest=bones.Head.quaternion.clone();
   model.skinUpdate=(dt,s)=>{
     for(const name of stock)source[name].visible=false;
     const state=motion(s);
-    const next=actions[state]||(['Walk','Sprint'].includes(state)?actions.RunForward:null);
-    if(next!==current){
-      if(previous&&previous!==next)previous.stop();
-      previous=current;
-      current?.fadeOut(.15);
-      current=next;
-      current?.reset().fadeIn(.15).play();
-      weight=0;
-    }
-    weight=Math.min(1,weight+dt/.15);
-    if(weight>=1&&previous){previous.stop();previous=null;}
-    if(current&&['Walk','Sprint','RunForward','RunBack','StrafeLeft','StrafeRight'].includes(state)){
-      const stride=state==='Walk'?1.49:state==='Sprint'?3.66:2.72;
-      current.timeScale=T.MathUtils.clamp(s.speed*current.getClip().duration/stride,.35,2);
-    }
-    if(s.stepped12===true&&s.meleeT<0){
-      mixerAcc+=dt;
-      const step=1/12;
-      if(mixerAcc>=step){
-        const ticks=Math.floor(mixerAcc/step);
-        mixer.update(ticks*step);
-        mixerAcc-=ticks*step;
-      }
-    }else{
-      mixerAcc=0;
-      mixer.update(dt);
-    }
-    if(!current){
-      bones.Head.quaternion.copy(headRest).multiply(source.Head.quaternion);
+    const movement=travel(s);
+    const fallback=movement.startsWith('JogBack')?'RunBack':'RunForward';
+    const base=actions[movement]||(locomotion.test(movement)?actions[fallback]||actions.RunForward:null);
+    const fullBody=state==='Fall'||state==='RisingKick';
+    const legs=fullBody?actions[state]?.lower:base?.lower;
+    const torso=actions[state]?.upper||base?.upper;
+    lower(legs,dt,s.speed);
+    upper(torso,dt,s.speed);
+    mixer.update(dt);
+    if(!torso)bones.Head.quaternion.copy(headRest).multiply(source.Head.quaternion);
+    if(!legs){
       bones.Hips.position.y=hipsY+(source.Hips.position.y-.939)/root.scale.x;
     }
     for(const {a,b,rest} of pairs){
       const arm=a.startsWith('UpperArm')||a.startsWith('Forearm');
-      const influence=!current?1:arm&&s.aiming&&s.meleeT<0?1:0;
+      const influence=arm ? !torso || (s.aiming&&s.meleeT<0&&!fullBody) : !legs;
       if(!influence)continue;
       const bone=bones[a];
       bone.quaternion.copy(rest);

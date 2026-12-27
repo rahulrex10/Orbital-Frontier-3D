@@ -54,7 +54,7 @@
       <div class="barWrap miniBar"><i id="targetBarFill"></i></div>
     </div>
     <div id="bottomLeft">
-      <div id="heroName">VERRIN <span>◆ SCOUT PILOT</span></div>
+      <div id="heroName">VERRIN <span>◆ SCOUT PILOT</span><b id="flightBadge" class="hidden">HOVER</b></div>
       <div class="barRow"><label>HULL</label><div class="barWrap hpBar"><i id="hpBarFill"></i><b class="ghost" id="hpGhost"></b></div><span id="hpText">100</span></div>
       <div class="barRow"><label>ENERGY</label><div class="barWrap enBar"><i id="enBarFill"></i></div><span id="enText">100</span></div>
       <div class="barRow"><label>HEAT</label><div class="barWrap heatBar" id="heatWrap"><i id="heatBarFill"></i></div><span id="heatText"></span></div>
@@ -73,8 +73,8 @@
     <div id="meleePrompt" class="hidden" aria-hidden="true">CUT!</div>
     <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
     <div id="lockReticle"><span class="lrShape"></span><span class="lrDist"></span></div>
-    <div id="autoLockReticle"><span class="arShape"></span><span class="arDist"></span><span class="arHp"><i></i></span></div>
-    <div id="flightBadge" class="hidden">JETPACK · AUTO-LOCK</div>
+    <div id="autoLockReticle"><span class="arShape"></span></div>
+    <div id="relayThreats" aria-hidden="true"></div>
     <div id="objArrowWrap"><div id="objArrow">◆</div><div id="objDist"></div></div>
     <div id="enemyEdgeArrow" class="hidden" aria-hidden="true"><span class="eeaChev">▶</span><span class="eeaDist"></span></div>
     <div id="hitArcLayer" aria-hidden="true"></div>
@@ -225,7 +225,8 @@
       <div class="setRow toggleRow"><label>Gyroscope aim</label><button class="toggle" id="setGyro">OFF</button></div>
       <div class="setRow toggleRow"><label>Extra left fire button</label><button class="toggle" id="setClaw">OFF</button></div>
       <div class="setRow toggleRow"><label>Aim assist</label><button class="toggle" id="setAssist">ON</button></div>
-      <div class="setRow toggleRow"><label>Auto-lock targeting</label><button class="toggle on" id="setAutoLock">ON</button></div>
+      <div class="setRow toggleRow"><label>Soft targeting</label><button class="toggle on" id="setAutoLock">ON</button></div>
+      <div class="setRow toggleRow"><label for="setAutoFire">Auto-fire on target · air, aim or lock</label><button class="toggle" id="setAutoFire">OFF</button></div>
       <div class="setRow toggleRow"><label>Invert camera Y</label><button class="toggle" id="setInvert">OFF</button></div>
       <div class="setRow toggleRow"><label>Screen shake</label><button class="toggle on" id="setShake">ON</button></div>
       <div class="setRow toggleRow"><label>Shadows</label><button class="toggle on" id="setShadows">ON</button></div>
@@ -243,7 +244,7 @@
     <div class="helpGrid">
       <div class="helpCol"><h4>KEYBOARD + MOUSE</h4>
         <div><b>W A S D</b> Move · <b>C</b> Walk</div><div><b>MOUSE</b> Camera (click to lock)</div>
-        <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE ×2</b> Jump · hold for jet flight</div>
+        <div><b>LMB</b> Fire blaster · <b>RMB</b> Aim</div><div><b>SPACE</b> Toggle hover · back + dash to descend</div>
         <div><b>SHIFT</b> Dash (invincible frames)</div><div><b>Q / TAB / MMB</b> Lock-on toggle</div>
         <div><b>E</b> Chain three cuts · <b>F hold/release</b> Pulse cannon</div>
         <div><b>R</b> Swap · <b>1 / 2 / 3</b> Pistol / Dual / Sword · <b>P</b> Pause</div></div>
@@ -255,7 +256,7 @@
         <div>◆ Cut into incoming fire to parry. Push past the stick chevron to sprint, then lift to cruise. Tap to stop.</div></div>
       <div class="helpCol"><h4>TOUCH &amp; GAMEPAD</h4>
         <div>Left stick moves · drag right side to look.</div>
-        <div>On-screen buttons: FIRE / AIM / JET / DASH / CUT / PULSE / LOCK. Tap your weapon to cycle.</div>
+        <div>On-screen buttons: FIRE / AIM / JET / DASH / CUT / PULSE / LOCK. Tap JET to hover, LAND to descend. Tap your weapon to cycle.</div>
         <div>Gamepad · RT fire, LT aim, RB cut, LB pulse, A jet, B dash, R3 lock, flick to switch. Y or L3 swaps gear. Start pauses.</div></div>
     </div>
   </div>
