@@ -1,14 +1,8 @@
 name: Build game + APK
 
-# Runs on main, on PRs targeting main (same-repo PRs use this file from the
-# PR branch, so the APK artifact is available before merging), and manually.
-
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
   pull_request:
     branches: [main]
     paths-ignore:
@@ -23,15 +17,15 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run test:game
       - run: npm run build:game
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: orbital-frontier-3d-web
           path: game/dist
@@ -41,35 +35,57 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts && npm run build:game
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
-      # setup-android@v3 defaulted `packages` to 'tools platform-tools', but
-      # Google has removed the deprecated `tools` package from the SDK
-      # repository, so sdkmanager fails with "Failed to find package 'tools'"
-      # and the apk job dies before building. v4 defaults to platform-tools
-      # only; pin it explicitly so this cannot regress.
+      # Google retired the old "tools" package. Request only what the app uses.
       - uses: android-actions/setup-android@v4
         with:
-          packages: platform-tools
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
           accept-android-sdk-licenses: true
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses
-      - name: Install Android SDK 35
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          log-accepted-android-sdk-licenses: false
       - name: Build debug APK
         working-directory: mobile
-        run: ./gradlew assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
+        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Verify APK signature and game assets
+        run: |
+          apk=mobile/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+          python3 - "$apk" <<'PYTHON'
+          import sys
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          with ZipFile(sys.argv[1]) as apk:
+              for path in Path("game/dist").rglob("*"):
+                  if path.is_file() and apk.read("assets/" + path.relative_to("game/dist").as_posix()) != path.read_bytes():
+                      sys.exit(f"Packaged asset differs from web build: {path}")
+          PYTHON
+          cp "$apk" Orbital-Frontier-3D-debug.apk
+      - name: Upload installable Android APK
+        id: apk
+        uses: actions/upload-artifact@v7
         with:
-          name: orbital-frontier-3d-apk
-          path: mobile/app/build/outputs/apk/debug/app-debug.apk
+          path: Orbital-Frontier-3D-debug.apk
+          archive: false
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
+      - name: Link APK in the run summary
+        env:
+          APK_URL: ${{ steps.apk.outputs.artifact-url }}
+        run: |
+          {
+            echo "### Android debug build"
+            echo "[Download Orbital-Frontier-3D-debug.apk]($APK_URL)"
+            echo
+            echo "Sign in to GitHub to download. Android 8.0 or newer is required."
+            echo
+            sha256sum Orbital-Frontier-3D-debug.apk
+          } >> "$GITHUB_STEP_SUMMARY"
