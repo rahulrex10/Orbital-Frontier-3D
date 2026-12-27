@@ -118,6 +118,17 @@ export class GameAudio {
       case 'pickup': [660, 880, 1320].forEach((f, i) => this._osc('sine', f, f, 0.12, 0.12 * v, i * 0.05)); break;
       case 'credit': this._osc('sine', 700, 885, 0.07, 0.08 * v); break;
       case 'lock': this._osc('sine', 720, 860, 0.05, 0.08 * v); break;
+      case 'lockChirp': this._osc('triangle', 980, 1340, 0.045, 0.055 * v); break;
+      case 'gate': [587, 880, 1175].forEach((f, i) => this._osc('triangle', f, f * 1.02, 0.16, 0.13 * v, i * 0.04)); break;
+      case 'slingshot':
+        this._osc('sawtooth', 160, 860, 0.42, 0.11 * v);
+        this._osc('sine', 330, 990, 0.38, 0.14 * v, 0.03);
+        this._noise(0.36, 0.16 * v, 650, 'bandpass', 0, 3200); break;
+      case 'missile':
+        this._noise(0.32, 0.22 * v, 1400, 'bandpass', 0, 420);
+        this._osc('sawtooth', 240, 92, 0.24, 0.14 * v); break;
+      case 'rivalPass': [523, 784].forEach((f, i) => this._osc('sine', f, f * 1.06, 0.11, 0.11 * v, i * 0.06)); break;
+      case 'aceWarn': [220, 311, 220, 311].forEach((f, i) => this._osc('sawtooth', f, f * 0.94, 0.12, 0.11 * v, i * 0.1)); break;
       case 'ui': this._osc('sine', 700, 700, 0.05, 0.07 * v); break;
       case 'uiBack': this._osc('sine', 440, 380, 0.06, 0.07 * v); break;
       case 'wave': [523, 659, 784].forEach((f, i) => this._osc('triangle', f, f, 0.22, 0.14 * v, i * 0.09)); break;
@@ -303,7 +314,8 @@ export class GameAudio {
     this.playing = true;
     const tick = () => {
       if (!this.playing) return;
-      const spb = 60 / 116 / 4; // 16ths @116bpm
+      const bpm = this.mood === 4 ? 132 : 116;
+      const spb = 60 / bpm / 4; // 16ths @116bpm (132bpm during grav race/dogfight)
       while (this.nextStepTime < this.ctx.currentTime + 0.18) {
         this._scheduleStep(this.step, this.nextStepTime);
         this.nextStepTime += spb; this.step = (this.step + 1) % 64;
@@ -326,12 +338,12 @@ export class GameAudio {
     const roots = [110, 87.3, 98, 130.8];           // A2 F2 G2 C3 (per bar)
     const moods = this.mood;
     const bar = Math.floor(step / 16), s16 = step % 16;
-    const bassRoot = moods === 3 ? 73.4 : roots[bar % 4] * (moods === 1 ? 0.89 : 1);
+    const bassRoot = moods === 3 ? 73.4 : moods === 4 ? [110, 130.8, 98, 146.8][bar % 4] : roots[bar % 4] * (moods === 1 ? 0.89 : 1);
     const when = Math.max(0, t - this.ctx.currentTime);
-    // bass pulse on 8ths
-    if (s16 % 2 === 0) {
+    // bass pulse on 8ths (driving 16ths in racing mood 4)
+    if (moods === 4 ? s16 % 2 === 0 || s16 % 4 === 3 : s16 % 2 === 0) {
       const f = bassRoot * (s16 === 14 ? 1.5 : 1);
-      this._note(f, t, 0.22, 'triangle', moods === 3 ? 0.30 : 0.22);
+      this._note(f, t, 0.22, moods === 4 ? 'sawtooth' : 'triangle', moods === 3 ? 0.30 : moods === 4 ? 0.16 : 0.22);
     }
     // pad chord at bar start (long, quiet)
     if (s16 === 0) {
@@ -339,11 +351,11 @@ export class GameAudio {
       [1, third, fifth].forEach((m) => this._note(bassRoot * 2 * m, t, 60 / 116 * 4, 'sawtooth', 0.028));
     }
     // arp sparkle on off-16ths, mood-dependent density
-    const arpOn = moods === 2 || moods === 3 ? s16 % 2 === 1 : s16 % 4 === 3;
+    const arpOn = moods === 4 ? true : moods === 2 || moods === 3 ? s16 % 2 === 1 : s16 % 4 === 3;
     if (arpOn) {
-      const scale = [1, 1.26, 1.5, 2, 2.52, 3];
+      const scale = moods === 4 ? [1, 1.189, 1.498, 1.782, 2, 2.378] : [1, 1.26, 1.5, 2, 2.52, 3];
       const f = bassRoot * 4 * scale[(step * 3 + bar) % scale.length];
-      this._note(f, t, 0.14, 'square', moods === 3 ? 0.05 : 0.035);
+      this._note(f, t, 0.14, 'square', moods === 3 ? 0.05 : moods === 4 ? 0.032 : 0.035);
     }
     // tiny hat
     if (s16 % 4 === 2 && this.ctx) {

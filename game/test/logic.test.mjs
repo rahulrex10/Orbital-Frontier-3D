@@ -260,3 +260,57 @@ const missed=new Crossing();
 for(let i=0;i<600&&!missed.done;i++)missed.advance(.05,1,1,false,false);
 assert.ok(missed.done&&!missed.won);
 console.log('Kestrel flight tests passed');
+
+// ---- Storyboard variety, Grav Race, Dogfight, Escort, Auto-lock & Mobile FOV ----
+{
+  const flightModes = new Set();
+  const biomes = new Set();
+  MISSIONS.forEach((m, i) => {
+    assert.ok(typeof m.type === 'string' && m.type.length > 0, `mission ${i} needs type badge`);
+    biomes.add(m.biome);
+    m.phases.forEach((p) => { if (p.type === 'crossing') flightModes.add(p.mode || 'transit'); });
+  });
+  assert.ok(flightModes.has('race') && flightModes.has('dogfight') && flightModes.has('escort') && flightModes.has('transit'),
+    'campaign must include race, dogfight, escort, and transit flight modes');
+  assert.ok(biomes.size >= 4, 'campaign must span at least 4 distinct biomes');
+
+  // Grav Race: 3 AI rivals, slingshot boost, homing missile stun
+  const race = new Crossing(0, { mode: 'race', biome: 0 });
+  assert.equal(race.rivals.length, 3);
+  assert.equal(race.totalRacers, 4);
+  assert.equal(race.wells.length, 5);
+  const w0 = race.wells[0];
+  race.s = w0.s - 2; race.x = w0.x + 11; race.y = w0.y;
+  race.advance(0.1, 0, 0, false, false);
+  assert.ok(race.slingshotChain >= 1 && race.slingshotTimer > 0 && race.slingshotSpeed > 0, 'moon slingshot triggers surge');
+  const rv = race.rivals[0];
+  rv.s = race.s + 28; rv.x = race.x; rv.y = race.y;
+  race.updateAutoLock();
+  assert.ok(race.lockedTargets.length >= 1, 'race auto-lock detects rival/threat ahead');
+  assert.ok(race.fireSalvo(), 'race fires homing missile salvo');
+
+  // Dogfight: auto-lock multiple targets, Ace spawns, missiles deal 3x damage
+  const df = new Crossing(4, { mode: 'dogfight', biome: 1 });
+  assert.ok(df.raiders.some((r) => r.kind === 'ace'), 'dogfight includes Ace commander');
+  df.raiders[0].s = df.s + 30; df.raiders[0].x = df.x; df.raiders[0].y = df.y;
+  df.raiders[1].s = df.s + 42; df.raiders[1].x = df.x + 4; df.raiders[1].y = df.y;
+  df.updateAutoLock();
+  assert.ok(df.lockedTargets.length >= 2, 'dogfight auto-locks multiple targets');
+  assert.ok(df.fireSalvo(), 'dogfight fires multi-lock salvo');
+  assert.ok(df.bolts.some((b) => b.homing && b.dmg >= 3), 'homing missiles spawned with 3 dmg');
+
+  // Convoy Escort: ring heals escort, mine damages escort
+  const esc = new Crossing(2, { mode: 'escort', biome: 0 });
+  esc.escortHp = 70;
+  const g0 = esc.gates[0];
+  esc.s = g0.s - 1; esc.x = g0.x; esc.y = g0.y;
+  esc.advance(0.15, 0, 0, false, false);
+  assert.ok(esc.escortHp > 70, 'capturing gate restores convoy shields');
+
+  // Mobile portrait adaptive FOV
+  const { adaptiveFov } = await import('../src/shoulder.js');
+  assert.equal(adaptiveFov(70, 16 / 9), 70, 'landscape FOV unchanged');
+  const portFov = adaptiveFov(70, 390 / 844);
+  assert.ok(portFov > 75 && portFov <= 92, `portrait FOV widens safely (${portFov.toFixed(1)})`);
+}
+console.log('Storyboard, Grav Race, Dogfight, Escort, Auto-lock & Mobile FOV tests passed');

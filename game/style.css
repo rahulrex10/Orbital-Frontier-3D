@@ -278,12 +278,59 @@ button { font-family:inherit; cursor:pointer; }
 .csBar {height:6vh}
 #btnSkipCut {top:8vh;bottom:auto}
 #btnPauseTouch {right:157px}
-.inFlight #hud > :not(#btnPauseTouch),.inFlight .tbtn:not(.dash):not(.fire){display:none!important}
-#routeHUD {position:absolute;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #0c162f;letter-spacing:.1em;font-weight: bold}
-#routeCount,#routeMeter {position:absolute;left:3vw;top:4vh;font-size:clamp(16px,3.6vh,30px)}
-#routeMeter {top:9vh;color:#ffdc9e;font-size:clamp(12px,2.6vh,18px);white-space:pre}
-#routeGuide,#routeHUD small {position:absolute;left:50%;top:17vh;transform:translateX(-50%);font-size:clamp(15px,3vh,24px)}
-#routeHUD small {top:auto;bottom:3vh;max-width:55vw;text-align:center;font-size:clamp(10px,2vh,15px)}
+.inFlight #hud > :not(#btnPauseTouch),.inFlight .tbtn:not(.dash):not(.fire):not(.heavy):not(.lock){display:none!important}
+.inFlight #routeHUD {position:absolute;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #0c162f;letter-spacing:.08em;font-weight:bold;z-index:11}
+#routeTop {position:absolute;left:3vw;top:max(14px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:4px;max-width:60vw}
+#routeBadge {display:inline-block;align-self:flex-start;background:linear-gradient(90deg,#ff8c2e,#ffb13c);color:#201003;font-size:11px;font-weight:900;font-style:italic;letter-spacing:2px;padding:3px 10px;transform:skewX(-12deg)}
+#routeCount {font-size:clamp(16px,3.2vh,28px);font-weight:900;font-style:italic}
+#routeMeter {color:#ffdc9e;font-size:clamp(11px,2.2vh,16px);white-space:pre}
+#routeEscortWrap {display:flex;align-items:center;gap:8px;width:min(260px,52vw);font-size:11px;color:#7bf4ff}
+#routeEscortWrap .miniBar {height:9px;border-color:#4beeff;flex:1}
+#routeEscortFill {background:linear-gradient(90deg,#1ea8d8,#62ffe0)}
+#routePlace {position:absolute;right:3vw;top:max(14px,env(safe-area-inset-top));font-size:clamp(34px,6.5vh,58px);font-weight:900;font-style:italic;color:#ffd978;text-shadow:0 0 18px rgba(255,180,60,.6),0 3px 0 #000}
+#routePlace span {font-size:0.42em;color:#bcd0ff;margin-left:2px}
+#routeGuide {position:absolute;left:50%;top:15vh;transform:translateX(-50%);font-size:clamp(14px,2.6vh,22px);white-space:nowrap}
+#routeSling {position:absolute;left:50%;top:22vh;transform:translateX(-50%);background:rgba(10,36,48,.82);border:1.5px solid #62ffe0;color:#8afff0;padding:5px 18px;font-size:clamp(13px,2.4vh,20px);font-weight:900;font-style:italic;letter-spacing:2px;box-shadow:0 0 24px rgba(98,255,224,.55);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+#routeHUD small {position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);max-width:70vw;text-align:center;font-size:clamp(10px,1.8vh,13px);color:#cfe4ff;background:rgba(6,12,28,.55);padding:3px 10px}
+#flightLocks {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fLock {position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);pointer-events:none}
+.fLock::before {content:'';position:absolute;inset:6px;border:2px solid #5ee6ff;transform:rotate(45deg);box-shadow:0 0 10px rgba(94,230,255,.75)}
+.fLock.primary {width:56px;height:56px}
+.fLock.primary::before {border-color:#ffd27a;box-shadow:0 0 14px rgba(255,190,70,.95);animation:lockSpin 1.4s linear infinite}
+.fLock.rival::before {border-color:#ff6ba0}
+.fLock.mine::before {border-color:#ff6a3c}
+.fLock span {position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-size:9.5px;font-weight:900;color:#ffe6a8;white-space:nowrap;text-shadow:0 1px 3px #000}
+.fLock em {position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-style:normal;font-size:9px;color:#bff4ff;white-space:nowrap;text-shadow:0 1px 3px #000}
+.fGateMark {position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border:2px solid #ffde7a;border-radius:50%;box-shadow:0 0 12px rgba(255,210,110,.6);pointer-events:none}
+.fGateMark.boost {border-color:#ff922e}
+.fGateMark.finish {border-color:#62ffe0}
+#autoLockReticle {position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);pointer-events:none;display:none}
+#autoLockReticle .arShape {position:absolute;inset:9px;border:2px solid #5ee6ff;transform:rotate(45deg);box-shadow:0 0 10px rgba(94,230,255,.75)}
+#autoLockReticle .arDist {position:absolute;left:50%;top:-13px;transform:translateX(-50%);font-size:9.5px;font-weight:900;color:#8df3ff;text-shadow:0 1px 3px #000;white-space:nowrap}
+#autoLockReticle .arHp {position:absolute;left:12%;right:12%;bottom:-7px;height:3px;background:rgba(0,0,0,.6)}
+#autoLockReticle .arHp i {display:block;height:100%;background:#5ee6ff}
+#flightBadge {position:absolute;left:50%;top:108px;transform:translateX(-50%);background:rgba(8,30,44,.8);border:1px solid #5ee6ff;color:#9ef6ff;font-size:10px;font-weight:900;letter-spacing:2px;padding:2px 12px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+/* Storyboard badges + flight deck cards */
+.mType {display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:1.6px;padding:2px 8px;margin-bottom:4px;background:#1e3568;color:#ffd9a0;transform:skewX(-10deg)}
+.mType.race {background:#ff8c2e;color:#201003}
+.mType.dogfight {background:#cf3a54;color:#fff}
+.mType.escort {background:#1ca49e;color:#041c1d}
+.mType.incursion {background:#2b88d8;color:#fff}
+.mType.boss {background:#8c324a;color:#fff}
+.mPhases {display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.mPhases span {font-size:9px;font-weight:800;letter-spacing:.8px;padding:1px 6px;background:rgba(6,12,30,.7);border:1px solid rgba(140,180,255,.3);color:#9cc2ff}
+#briefPhases {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+#briefPhases span {font-size:10.5px;font-weight:800;letter-spacing:1px;padding:4px 9px;background:#0a1636;border-left:3px solid #ffb13c;color:#ffe6b5}
+#flightModeGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:8px 26px 32px;max-width:1160px;margin:0 auto}
+.fCard {background:linear-gradient(160deg,rgba(18,34,76,.94),rgba(8,14,34,.94));border:1px solid rgba(120,160,255,.35);border-top:3px solid #5ee6ff;padding:16px 18px;text-align:left;color:#eef2ff;transition:all .14s}
+.fCard:hover {transform:translateY(-3px);border-top-color:#ffb13c;background:linear-gradient(160deg,rgba(56,36,20,.95),rgba(14,18,44,.95))}
+.fCard h3 {font-size:20px;font-weight:900;font-style:italic;margin:6px 0 6px}
+.fCard p {font-size:13px;line-height:1.42;color:#b8ccf0}
+.fTag {display:inline-block;font-size:10px;font-weight:900;letter-spacing:1.8px;padding:3px 9px;transform:skewX(-12deg)}
+.fTag.race {background:#ff8c2e;color:#201003}
+.fTag.dogfight {background:#cf3a54;color:#fff}
+.fTag.escort {background:#1ca49e;color:#041c1d}
+.fTag.transit {background:#6b4adf;color:#fff}
 #shopScreen {background:linear-gradient(90deg,#141e40aa,#080e20aa 38%,#090d20f5 42%)}
 #shopGrid {width:59%;margin-left:auto;margin-right:0;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));padding:6px 18px 24px}
 #benchTitle {position:absolute;bottom:12%;left:0;width:40%;text-align:center;text-transform:uppercase;color:#ffd684;font-size:clamp(16px,3.3vh,30px);letter-spacing:3px}

@@ -168,11 +168,17 @@ export class Input {
     });
     this.canvas.addEventListener('pointermove',e=>{
       if(drag?.id!==e.pointerId)return;
-      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-      const speed=Math.hypot(dx,dy)/Math.max(4,e.timeStamp-drag.time);
-      const gain=(.0035+.0068*Math.min(1,speed/1.6))*this.sensitivity;
-      this.lookDX+=dx*gain;this.lookDY+=dy*gain*(this.invertY?-1:1);
-      if(!drag.flicked&&Math.abs(e.clientX-drag.start)>42&&Math.abs(dx)>Math.abs(dy)&&speed>.85){
+      const dx=fin(e.clientX-drag.x),dy=fin(e.clientY-drag.y);
+      const dtMs=Math.max(8,e.timeStamp-drag.time);
+      const speed=Math.hypot(dx,dy)/dtMs;
+      // Smooth velocity ramp so mobile camera swipes never spike or snap
+      const gain=(.0032+.0036*Math.min(1,speed/2.2))*this.sensitivity;
+      const smooth=0.65;
+      drag.vx=(drag.vx||0)*(1-smooth)+dx*gain*smooth;
+      drag.vy=(drag.vy||0)*(1-smooth)+dy*gain*smooth;
+      this.lookDX+=Math.max(-0.22,Math.min(0.22,drag.vx));
+      this.lookDY+=Math.max(-0.18,Math.min(0.18,drag.vy))*(this.invertY?-1:1);
+      if(!drag.flicked&&Math.abs(e.clientX-drag.start)>46&&Math.abs(dx)>Math.abs(dy)*1.3&&speed>.9){
         this.flick=Math.sign(dx);drag.flicked=true;
       }
       Object.assign(drag,{x:e.clientX,y:e.clientY,time:e.timeStamp});

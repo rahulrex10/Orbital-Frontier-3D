@@ -137,7 +137,7 @@ export function sanitizeSaveData(raw, dflt, maxUnlocked = 16) {
     s.sens !== undefined && (d.sens = clamp(finite(s.sens, d.sens), 0.2, 2.5));
     if(Number.isFinite(s.fx))d.fx=clamp(s.fx,0,1);
     if([0,1,2].includes(s.gyro))d.gyro=s.gyro;
-    for (const k of ['helmet','claw','assist', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
+    for (const k of ['helmet','claw','assist','autoLock', 'invert', 'shake', 'shadows', 'ps2', 'scan', 'bloom', 'grade']) {
       if (typeof s[k] === 'boolean') d[k] = s[k];
     }
   }

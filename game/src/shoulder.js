@@ -8,6 +8,14 @@ export const shots={
   boost:[.55,1.55,4.1,81,.22], melee:[.85,1.7,3.9,73,.18]
 };
 
+// Preserve comfortable horizontal framing on narrow portrait phone screens
+// while keeping exact reference vertical FOV on landscape/desktop viewports.
+export function adaptiveFov(baseFov, aspect) {
+  if (aspect >= 1) return baseFov;
+  const hRad = 2 * Math.atan(Math.tan((baseFov * Math.PI) / 360) * 1.12);
+  return clamp((2 * Math.atan(Math.tan(hRad / 2) / Math.max(0.42, aspect)) * 180) / Math.PI, baseFov, 92);
+}
+
 export class Shoulder {
   constructor(){
     this.anchor=new Vector3();
@@ -28,12 +36,13 @@ export class Shoulder {
     // Reserve the centre of a narrow screen for the reticle. Keep the head
     // visible while retaining physical shoulder clearance in tight quarters.
     const narrow=clamp((.93-aspect)/.45,0,1);
-    const reach=z+narrow*(mode==='ads'?1.08:.56);
-    const offset=Math.min(x+(mode==="ads"?.18*narrow:0),reach*Math.tan(fov*Math.PI/360)*aspect*.57);
+    const reach=z+narrow*(mode==='ads'?1.18:.72);
+    const targetFov=adaptiveFov(fov,aspect);
+    const offset=Math.min(x+(mode==="ads"?.18*narrow:0),reach*Math.tan(targetFov*Math.PI/360)*aspect*.57);
     this.x=damp(this.x,offset,rate,dt);
     this.y=damp(this.y,y,rate,dt);
     this.z=damp(this.z,reach,rate,dt);
-    this.fov=damp(this.fov,fov,rate,dt);
+    this.fov=damp(this.fov,targetFov,rate,dt);
     this.punch*=Math.exp(-13*dt);
     this.jolt*=Math.exp(-18*dt);
     this.right.set(-dir.z,0,dir.x).normalize();

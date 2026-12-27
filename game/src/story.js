@@ -1,15 +1,17 @@
-// Campaign data: 17 missions in two acts + incursion finale, from assets/story.json (Orbital Frontier
-// "The Hollow Gate"). Dialogue is trimmed for radio/cutscene delivery.
+// Campaign storyboard: 18 missions in two acts + Vale Prime incursion + finale.
+// Interleaves ground action, gravitational slingshot races, convoy escorts,
+// orbital dogfights, rescues, relay defences, and boss encounters so missions
+// never feel like repetitive higher-level reskins.
 export const DISTRICTS = [
-  { name: 'SUNSTONE', sub: 'Lower terraces & launch yard', sky: 0 },
-  { name: 'NOCTURNE', sub: 'Archive terraces • night', sky: 1 },
-  { name: 'LUMEN SKY', sub: 'Crystal platforms • deep sky', sky: 2 },
+  { name: 'SUNSTONE', sub: 'Lower terraces & canyon yard', sky: 0 },
+  { name: 'NOCTURNE', sub: 'Archive terraces · night', sky: 1 },
+  { name: 'LUMEN SKY', sub: 'Crystal platforms · deep sky', sky: 2 },
 ];
 
 export const MISSIONS = [
   {
-    title: 'The Last Order', district: 1, reward: 120,
-    brief: 'Escape the observatory with an unedited log. Patrols have sealed the terraces — clear them and reach extraction.',
+    title: 'The Last Order', district: 1, reward: 120, type: 'INFILTRATION', biome: 1,
+    brief: 'Escape the observatory with an unedited log. Clear the terrace patrols, then launch the Kestrel through the Nocturne orbital rings.',
     intro: [
       ['JORA', 'The record belongs here, Verrin.'],
       ['VERRIN', 'The record belongs to what happened.'],
@@ -23,14 +25,14 @@ export const MISSIONS = [
       ['VERRIN', 'Then we\'re fugitives. Both of us.'],
     ],
     phases: [
-      { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['walker', 1], ['drone', 2], ['drone', 3]], openingGuard:[0,5] },
+      { type: 'wave', text: 'Clear the observatory terrace patrols', groups: [['walker', 1], ['drone', 2], ['drone', 3]], openingGuard: [0, 5] },
       { type: 'reach', pos: [0, -38], text: 'Reach extraction at the north gate', marker: 'Extraction' },
-      { type: 'crossing', text:'Fly the Kestrel out through three rings' },
+      { type: 'crossing', mode: 'transit', biome: 1, label: 'DOCK THREE ESCAPE', text: 'Fly the Kestrel out through three rings' },
     ],
   },
   {
-    title: 'The Paper Glider', district: 0, reward: 140,
-    brief: 'Deliver three survey beacons to the lower terraces. Someone is shooting at the survey crews — drive them off.',
+    title: 'The Paper Glider', district: 0, reward: 150, type: 'GRAV RACE', biome: 0,
+    brief: 'Outrun the patrol couriers through Sunstone\'s canyon gravity wells! Slingshot around moons to build boost, then deliver the survey beacons.',
     intro: [
       ['TARO', 'It keeps falling.'],
       ['VERRIN', 'It\'s folded too tightly. See?'],
@@ -43,14 +45,14 @@ export const MISSIONS = [
       ['VERRIN', 'Then let\'s keep it flying.'],
     ],
     phases: [
-      { type: 'wave', text: 'Protect the survey crews — clear the terrace', groups: [['drone', 4], ['drone', 3], ['walker', 1]] },
+      { type: 'crossing', mode: 'race', biome: 0, label: 'SUNSTONE SLINGSHOT', text: 'Beat the couriers through the canyon gravity wells' },
+      { type: 'wave', text: 'Protect the survey crews — clear the terrace', groups: [['drone', 4], ['walker', 1]] },
       { type: 'reach', pos: [34, 20], text: 'Deliver the beacon to the east terrace', marker: 'East beacon' },
-      { type: 'reach', pos: [-34, 24], text: 'Deliver the beacon to the west terrace', marker: 'West beacon' },
     ],
   },
   {
-    title: 'Sunstone Pass', district: 0, reward: 160,
-    brief: 'Escort the Atlas convoy through the relay corridor and hold the relay until it\'s restored.',
+    title: 'Sunstone Pass', district: 0, reward: 180, type: 'CONVOY ESCORT', biome: 0,
+    brief: 'Fly escort alongside the Atlas freighter through raiders and minefields, then hold the ground relay until it finishes syncing.',
     intro: [
       ['CAEL', 'Why is the southern relay written twice?'],
       ['VERRIN', 'One line is the old language. Five stations still speak it.'],
@@ -61,12 +63,12 @@ export const MISSIONS = [
       ['JORA / RETURN', 'You brought the network back. Both of you.'],
     ],
     phases: [
-      { type: 'wave', text: 'Clear the corridor for the Atlas convoy', groups: [['drone', 4], ['walker', 1], ['drone', 4]] },
+      { type: 'crossing', mode: 'escort', biome: 0, label: 'ATLAS CONVOY RUN', text: 'Shield the Atlas freighter through the raider trench' },
       { type: 'defend', text: 'Hold the relay while Atlas restores it', targetName: 'Relay', hp: 420, groups: [['drone', 4], ['walker', 2], ['drone', 5]] },
     ],
   },
   {
-    title: 'The New Map', district: 2, reward: 200,
+    title: 'The New Map', district: 2, reward: 220, type: 'BOSS', biome: 2,
     brief: 'Calibrate three relays on the upper platforms. The Relay Warden — a rogue gate guardian — has gone hostile.',
     intro: [
       ['JORA', 'Cael handles the new route assignments. Use his chart.'],
@@ -84,8 +86,8 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'Broken Relay', district: 1, reward: 220,
-    brief: 'Recover the exact signal from the gate incident. Sentry turrets guard the archive relay — silence them.',
+    title: 'Broken Relay', district: 1, reward: 240, type: 'DOGFIGHT', biome: 1,
+    brief: 'Sentry turrets guard the archive relay. Silence them, then intercept the enemy interceptor wing trying to scrub the timestamped signal!',
     intro: [
       ['CAEL', 'The relay\'s complete. Look at it.'],
       ['VERRIN', 'That\'s from now. I recorded it at 02:14 — look at the time.'],
@@ -96,13 +98,13 @@ export const MISSIONS = [
       ['VERRIN', 'Both records. Original timestamps. I\'ve got them.'],
     ],
     phases: [
-      { type: 'wave', text: 'Silence the archive sentries', groups: [['turret', 3], ['drone', 4], ['walker', 1]] },
+      { type: 'wave', text: 'Silence the archive sentries', groups: [['turret', 3], ['drone', 4]] },
+      { type: 'crossing', mode: 'dogfight', biome: 1, label: 'SIGNAL INTERCEPT', text: 'Dogfight the interceptor wing & destroy their Ace' },
       { type: 'reach', pos: [0, -40], text: 'Recover the original signal at the archive relay', marker: 'Archive relay' },
-      { type: 'wave', text: 'Fall back — they know what you\'ve got', groups: [['drone', 5], ['walker', 2]] },
     ],
   },
   {
-    title: 'The Unmarked Dead', district: 0, reward: 240,
+    title: 'The Unmarked Dead', district: 0, reward: 260, type: 'RESCUE', biome: 0,
     brief: 'Find the missing lower-terrace service crew. The names are in the evacuation ledger — and someone is guarding the terraces.',
     intro: [
       ['LIRA', 'You thought it was us, didn\'t you?'],
@@ -121,7 +123,7 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'The Hollow Gate', district: 2, reward: 280,
+    title: 'The Hollow Gate', district: 2, reward: 290, type: 'BOSS', biome: 2,
     brief: 'Trace the power routes inside the ancient ring. It isn\'t a weapon — it\'s a distribution map. Hold the chamber.',
     intro: [
       ['VERRIN', 'It\'s not a weapon.'],
@@ -139,8 +141,8 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'The Price of Loyalty', district: 1, reward: 320,
-    brief: 'Leave with the original record. Cael\'s Wardens block the observatory deck — fight through, past him.',
+    title: 'The Price of Loyalty', district: 1, reward: 340, type: 'BOSS + RACE', biome: 1,
+    brief: 'Break past Cael\'s Warden Prime on the observatory deck, then burn out of Nocturne in a high-speed gravitational escape race!',
     intro: [
       ['JORA', 'I read your first record. You were right about the time. Then publish it.'],
       ['CAEL', 'If the board removes me now, we lose the migration.'],
@@ -155,13 +157,14 @@ export const MISSIONS = [
       ['VERRIN', 'Moving.'],
     ],
     phases: [
-      { type: 'wave', text: 'Break through the observatory deck guards', groups: [['walker', 2], ['drone', 5], ['turret', 2]] },
+      { type: 'wave', text: 'Break through the observatory deck guards', groups: [['walker', 2], ['drone', 5]] },
       { type: 'boss', kind: 'boss', name: 'WARDEN PRIME — CAEL\'S GUARD', text: 'Defeat Cael\'s Warden Prime' },
+      { type: 'crossing', mode: 'race', biome: 1, label: 'NOCTURNE BREAKOUT', text: 'Outrun the pursuit squad through the gravity wells' },
     ],
   },
   {
-    title: 'Beyond the Known Sky', district: 2, reward: 360,
-    brief: 'Chart the unknown moon and make contact at its observatory. The sky here is not friendly.',
+    title: 'Beyond the Known Sky', district: 2, reward: 380, type: 'MOON TRANSIT', biome: 2,
+    brief: 'Chart the unknown moon and make contact at its crystal observatory. The gravity wells here bend every approach.',
     intro: [
       ['LIRA', 'Nobody\'s checking our flight plan. Turn it off.'],
       ['ASTRONOMER / TRANSLATION', 'Three paths. One may close. Always leave the others open.'],
@@ -173,15 +176,14 @@ export const MISSIONS = [
       ['VERRIN', 'Three roads. Keep them all open. That\'s the plan.'],
     ],
     phases: [
-      { type: 'wave', text: 'Clear the observatory approach', groups: [['drone', 6], ['drone', 4], ['walker', 2]] },
-      { type: 'crossing', text:'Chart a passage around the moons' },
+      { type: 'wave', text: 'Clear the observatory approach', groups: [['drone', 5], ['walker', 2]] },
+      { type: 'crossing', mode: 'transit', biome: 2, label: 'MOON SLINGSHOT', text: 'Chart a passage around the moons' },
       { type: 'reach', pos: [0, -42], text: 'Reach the crystal observatory', marker: 'Observatory' },
-      { type: 'wave', text: 'Incoming — hold the approach', groups: [['drone', 6], ['turret', 2]] },
     ],
   },
   {
-    title: 'A City on Loan', district: 0, reward: 400,
-    brief: 'Evacuate three groups from the orbital city. Defend each shelter until the shuttles dock.',
+    title: 'A City on Loan', district: 0, reward: 420, type: 'CONVOY EVAC', biome: 0,
+    brief: 'Escort the evacuation freighter through the ambush trench, then defend the remaining ground shelters until every shuttle clears dock.',
     intro: [
       ['JORA', 'Verrin. We need your ship. How many people are still in the lower deck?'],
       ['CAEL', 'We don\'t have a count. Get to the central regulator — there\'s no time.'],
@@ -193,14 +195,14 @@ export const MISSIONS = [
       ['JORA', 'Shelters open. All three roads move.'],
     ],
     phases: [
+      { type: 'crossing', mode: 'escort', biome: 0, label: 'EVACUATION CORRIDOR', text: 'Guard the evac freighter through the minefield' },
       { type: 'defend', text: 'Defend Shelter Alpha', targetName: 'Shelter Alpha', hp: 380, groups: [['drone', 5], ['walker', 1]] },
-      { type: 'defend', text: 'Defend Shelter Bravo', targetName: 'Shelter Bravo', hp: 380, groups: [['drone', 5], ['walker', 2], ['turret', 1]] },
-      { type: 'defend', text: 'Defend Shelter Charlie', targetName: 'Shelter Charlie', hp: 420, groups: [['drone', 6], ['walker', 2]] },
+      { type: 'defend', text: 'Defend Shelter Bravo', targetName: 'Shelter Bravo', hp: 420, groups: [['drone', 6], ['walker', 2]] },
     ],
   },
   {
-    title: 'Three Roads', district: 2, reward: 460,
-    brief: 'Restore three independent routes without cutting the lower settlements. Cael holds north. Lira holds south.',
+    title: 'Three Roads', district: 2, reward: 480, type: 'DOGFIGHT', biome: 2,
+    brief: 'Hold the orbital sky lane in a fierce Lumen Prism dogfight while Cael and Lira lock the poles, then break the Convergence Warden.',
     intro: [
       ['CAEL', 'The outer deck has to go. We were told to cut it.'],
       ['VERRIN', 'There are three roads. We can keep all of them open.'],
@@ -214,12 +216,12 @@ export const MISSIONS = [
       ['VERRIN', 'Final. We\'re clear.'],
     ],
     phases: [
-      { type: 'wave', text: 'Hold the convergence while the roads stabilize', groups: [['drone', 6], ['walker', 3], ['turret', 2], ['drone', 6]] },
+      { type: 'crossing', mode: 'dogfight', biome: 2, label: 'PRISM INTERCEPT', text: 'Clear the raider wing locking down the crystal road' },
       { type: 'boss', kind: 'brute', name: 'CONVERGENCE WARDEN', text: 'Break the Convergence Warden' },
     ],
   },
   {
-    title: 'The Open Horizon', district: 0, reward: 600,
+    title: 'The Open Horizon', district: 0, reward: 600, type: 'ACT I FINALE', biome: 0,
     brief: 'One peaceful departure flight — earned the hard way. The Hollow Warden itself rises over the rebuilt terrace.',
     intro: [
       ['JORA', 'I thought I was keeping the city together. I would like you back.'],
@@ -242,8 +244,8 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'Blank Spots on the Chart', district: 2, reward: 650,
-    brief: 'The chart is full of blank spots — and now something is flying out of them. Chart the unmapped spur beyond the observatory and hold it.',
+    title: 'Blank Spots on the Chart', district: 2, reward: 660, type: 'GRAV RACE', biome: 2,
+    brief: 'Race past rival scouts through Lumen\'s unmapped crystal gravity wells to plant the chart beacon before the spur seals!',
     intro: [
       ['LIRA', 'Flight plan says nowhere. Good. That\'s where we\'re going.'],
       ['VERRIN', 'Three roads are open. This spur was never on any of them.'],
@@ -256,13 +258,13 @@ export const MISSIONS = [
       ['VERRIN', 'Something below the archive. I heard it sing.'],
     ],
     phases: [
-      { type: 'wave', text: 'Drive off the spur sentries', groups: [['drone', 6], ['walker', 2], ['drone', 5]] },
+      { type: 'crossing', mode: 'race', biome: 2, label: 'CRYSTAL GRAND PRIX', text: 'Slingshot around the Lumen wells and place first' },
       { type: 'reach', pos: [0, -42], text: 'Reach the spur observatory and plant the chart beacon', marker: 'Observatory' },
       { type: 'wave', text: 'Hold the spur while the chart uploads', groups: [['turret', 2], ['drone', 6], ['walker', 2]] },
     ],
   },
   {
-    title: 'The Choir Below', district: 1, reward: 720,
+    title: 'The Choir Below', district: 1, reward: 720, type: 'SIEGE + BOSS', biome: 1,
     brief: 'A signal is singing up from the archive vaults — the erased branch, still running. Hold the archive relay while Lira pulls the original recording.',
     intro: [
       ['LIRA / RADIO', 'That\'s not noise. That\'s a loop. Voices, layered. The erased branch kept singing.'],
@@ -282,8 +284,8 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'Three Roads, Rebuilt', district: 0, reward: 800,
-    brief: 'The lower settlements are moving home — but the road back is guarded by old Wardens. Escort the three shelters home and clear the keeper automaton.',
+    title: 'Three Roads, Rebuilt', district: 0, reward: 820, type: 'HOMECOMING', biome: 0,
+    brief: 'Escort the airborne settlement convoy back to Sunstone through ambush mines, then clear the Roadkeeper on the terrace.',
     intro: [
       ['JORA', 'The terraces again. Every shelter that fled now flies home.'],
       ['VERRIN', 'Three roads. I\'ll walk the middle one myself.'],
@@ -295,14 +297,14 @@ export const MISSIONS = [
       ['VERRIN', 'One blank spot left. The Choir\'s door.'],
     ],
     phases: [
-      { type: 'wave', text: 'Clear the homecoming lane', groups: [['drone', 6], ['walker', 2], ['turret', 1]] },
+      { type: 'crossing', mode: 'escort', biome: 0, label: 'HOMECOMING ESCORT', text: 'Protect the returning settlement freighter' },
       { type: 'rescue', text: 'Guide each shelter home', points: [[30, -28], [-32, 6], [6, 34]] },
       { type: 'boss', kind: 'brute', name: 'ROADKEEPER', text: 'Destroy the Roadkeeper blocking the middle road' },
     ],
   },
   {
-    title: 'The Last Blank Spot', district: 2, reward: 1000,
-    brief: 'Below the observatory spur, the Hollow Gate opens its last door. Everything the city erased is singing behind it. End the song — or set it free.',
+    title: 'The Last Blank Spot', district: 2, reward: 1000, type: 'RIFT DOGFIGHT', biome: 4,
+    brief: 'Punch through the crimson Hollow Rift interceptor screen with homing missiles, step through the last gate, and confront the Hollow Choir.',
     intro: [
       ['ASTRONOMER / TRANSLATION', 'The last blank spot. You kept the other roads open. Enter, and close none of them.'],
       ['VERRIN', 'The record belongs to what happened. All of it. Even this.'],
@@ -318,13 +320,13 @@ export const MISSIONS = [
       ['LIRA', 'Magnetosphere collapsing. The whole planet\'s sky is being pulled down. Verrin — that\'s our next road.'],
     ],
     phases: [
-      { type: 'wave', text: 'Break through the Choir\'s outer wardens', groups: [['drone', 6], ['turret', 2], ['walker', 3]] },
+      { type: 'crossing', mode: 'dogfight', biome: 4, label: 'HOLLOW RIFT SCREEN', text: 'Break the crimson rift squadron & their Ace' },
       { type: 'reach', pos: [-30, -30], text: 'Step through the last gate', marker: 'The Last Gate' },
       { type: 'boss', kind: 'boss', name: 'THE HOLLOW CHOIR', text: 'Face the Hollow Choir — set every voice free' },
     ],
   },
   {
-    title: 'When the Sky Falls In', district: 2, reward: 1200, incursion: true,
+    title: 'When the Sky Falls In', district: 2, reward: 1200, incursion: true, type: 'INCURSION', biome: 3,
     brief: 'Incursion on Vale Prime: its magnetosphere — the shield that holds its sky up — is collapsing into the core, and every piece of metal on the planet is being pulled upward. Hold the Shield Core, break the SKYSHACKLE\'s grip, and give a whole planet its sky back.',
     intro: [
       ['LIRA', 'Vale Prime, orbital approach. Their sky is raining upward — ships, towers, everything metal.'],
@@ -348,7 +350,7 @@ export const MISSIONS = [
     ],
   },
   {
-    title: 'The Last Road', district: 0, reward: 1500,
+    title: 'The Last Road', district: 0, reward: 1500, type: 'FINALE', biome: 4,
     brief: 'The Skyshackle is broken — and its chains were the only thing holding the Hollow Gate shut. Beyond it waits the Warden the system built to guard the choice. Break it, open every road, and leave by your own heading.',
     intro: [
       ['LIRA', 'Gate signature just went vertical. Verrin — the Hollow Gate is OPEN, and something huge is coming through.'],

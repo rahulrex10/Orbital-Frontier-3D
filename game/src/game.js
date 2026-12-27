@@ -36,7 +36,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {},
-    settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
+    settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
 }
@@ -248,58 +248,122 @@ let state = 'loading'; // title|brief|shop|settings|help|missions|cutscene|playi
 let templates = null;
 let course = null;
 let training = false;
+let courseOpts = {};
 function exitCourse(){
   course?.dispose();
   course=null;
   document.body.classList.remove('inFlight');
   if(hero.weapon!==undefined)updateWeapon();
   show($('routeHUD'),false);
+  const fl = $('flightLocks'); if (fl) fl.innerHTML = '';
   audio.setEngine({level:0});
 }
-function launchCourse(free){
+function launchCourse(free, opts = {}){
   exitCourse();
   training=free;
+  courseOpts = opts;
   document.querySelectorAll('.tbtn.fire span').forEach(el=>el.textContent='FIRE');
-  course=skyway(templates,scene.environment,free?0:missionIdx);
+  document.querySelectorAll('.tbtn.heavy span').forEach(el=>el.textContent='MSL');
+  const route = free ? (opts.route ?? 0) : missionIdx;
+  course=skyway(templates,scene.environment,route,opts);
+  const sim = course.sim;
+  $('routeBadge').textContent = (sim.label || sim.mode.toUpperCase()) + ' · ' + course.biome.name;
+  audio.setMood(sim.mode === 'race' || sim.mode === 'dogfight' ? 4 : sim.biome % 3);
   state='playing';
   document.body.classList.add('inFlight');
   showScreen(null);
   show($('routeHUD'));
   show($('hud'));
+  show($('routePlace'), sim.mode === 'race');
+  show($('routeEscortWrap'), sim.mode === 'escort');
   updateTouchVisibility();
   input.requestLock();
+  banner(sim.label || sim.mode.toUpperCase(),
+    sim.mode === 'race' ? 'SLINGSHOT MOONS · PLACE TOP 2!' :
+    sim.mode === 'dogfight' ? 'AUTO-LOCK ACTIVE · FIRE MISSILES (F / MSL)' :
+    sim.mode === 'escort' ? 'PROTECT THE CONVOY FREIGHTER' : 'CROSS THREE RINGS TO ESCAPE', 2400);
 }
+const _ord = (n) => n === 1 ? 'ST' : n === 2 ? 'ND' : n === 3 ? 'RD' : 'TH';
 function fly(dt){
   const sim=course.sim;
   if(state==='playing'){
     input.poll(dt);
     if(input.pressed.has('pause'))openPause();
     else {
-      sim.advance(dt,input.moveX,input.moveY,input.firing,input.pressed.has('dash'));
-      for(const e of sim.events)audio.sfx(e);
+      const fireMissile = input.heavyHeld || input.padHeavy || input.pressed.has('lock') || input.aimHeld;
+      sim.advance(dt,input.moveX,input.moveY,input.firing,input.pressed.has('dash'),fireMissile);
+      for(const e of sim.events){
+        if(e==='slingshot'){shakeMag=Math.min(0.45,shakeMag+0.12);audio.sfx('slingshot');}
+        else if(e==='gate')audio.sfx('gate');
+        else if(e==='missile')audio.sfx('missile');
+        else if(e==='lockChirp')audio.sfx('lockChirp');
+        else if(e==='rivalPass'){audio.sfx('rivalPass');toast('OVERTAKE · P'+sim.place,1000);}
+        else audio.sfx(e);
+      }
       sim.events.length=0;
-      audio.setEngine({level:.08,rpm:sim.speed/55,load:.7,boost:sim.boost>0?1:0});
+      audio.setEngine({level:.085,rpm:clamp(sim.speed/68,0.2,1.2),load:.75,boost:(sim.boost>0||sim.slingshotTimer>0)?1:0});
     }
   }
   const next=sim.gates.find(g=>g.s>sim.s);
-  $('routeMeter').textContent='HULL  '+sim.hull+'     /     BOOST  '+Math.floor(sim.cells)+'     /     KILLS  '+sim.kills;
-  $('routeCount').textContent='KESTREL   /   '+sim.captured+' OF 3 RINGS';
-  $('routeGuide').textContent=next ? Math.round(next.s-sim.s)+' M  '+(Math.abs(next.x-sim.x)>4?(next.x>sim.x?'▶':'◀'):'')+(Math.abs(next.y-sim.y)>3?(next.y>sim.y?'▲':'▼'):''):'FINAL APPROACH';
-  $('routeHUD').style.boxShadow=sim.hurt>.2?'inset 0 0 55px #ff3030':'none';
-  course.draw(renderer,camera.aspect);
+  const progress = Math.min(100, Math.round((sim.s / sim.courseLen) * 100));
+  const mslReady = sim.missileCd <= 0 && sim.cells >= 22 ? 'READY' : 'CHRG';
+  if (sim.mode === 'race') {
+    $('routePlace').innerHTML = sim.place + _ord(sim.place) + '<span>/' + sim.totalRacers + '</span>';
+    $('routeCount').textContent = Math.round(sim.speed) + ' M/S   ·   ' + progress + '%   ·   RINGS ' + sim.captured;
+    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + (sim.slingshotChain > 0 ? '   /   SLING ×' + sim.slingshotChain : '');
+  } else if (sim.mode === 'dogfight') {
+    $('routeCount').textContent = 'KILLS ' + sim.kills + ' / ' + sim.targetKills + '   ·   ' + progress + '%';
+    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + '   /   LOCKS ' + sim.lockedTargets.length;
+  } else if (sim.mode === 'escort') {
+    $('routeCount').textContent = 'ESCORT ' + progress + '%   ·   KILLS ' + sim.kills;
+    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   RINGS ' + sim.captured + '   /   MSL ' + mslReady;
+    $('routeEscortFill').style.width = clamp((sim.escortHp / sim.escortMaxHp) * 100, 0, 100) + '%';
+  } else {
+    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   KILLS ' + sim.kills + '   /   MSL ' + mslReady;
+    $('routeCount').textContent = 'KESTREL   /   ' + sim.captured + ' OF 3 RINGS';
+  }
+  show($('routeSling'), sim.slingshotTimer > 0);
+  if (sim.slingshotTimer > 0) $('routeSling').textContent = '⚡ GRAVITY SLINGSHOT ×' + sim.slingshotChain + '  +' + Math.round(sim.slingshotSpeed) + ' M/S';
+  $('routeGuide').textContent = next ? Math.round(next.s - sim.s) + ' M  ' + (Math.abs(next.x - sim.x) > 4 ? (next.x > sim.x ? '▶' : '◀') : '') + (Math.abs(next.y - sim.y) > 3 ? (next.y > sim.y ? '▲' : '▼') : '') + (next.kind === 'boost' ? '  BOOST' : next.kind === 'finish' ? '  FINISH' : '') : 'FINAL APPROACH';
+  $('routeHUD').style.boxShadow = sim.hurt > 0.2 ? 'inset 0 0 55px #ff3030' : sim.slingshotTimer > 0 ? 'inset 0 0 42px rgba(98,255,224,0.38)' : 'none';
+  shakeMag = Math.max(0, shakeMag - frameRealDt * 2.2);
+  course.draw(renderer, camera.aspect, save.settings.shake ? shakeMag : 0);
+
+  // Project auto-locked targets & next gate diamond to HUD
+  const fl = $('flightLocks');
+  if (fl) {
+    const { locks, gate } = course.projectLocks(window.innerWidth, window.innerHeight);
+    let html = '';
+    for (const lk of locks) {
+      const cls = 'fLock' + (lk.primary ? ' primary' : '') + (lk.kind === 'rival' ? ' rival' : lk.kind === 'mine' ? ' mine' : '');
+      html += '<div class="' + cls + '" style="left:' + lk.sx.toFixed(1) + 'px;top:' + lk.sy.toFixed(1) + 'px"><span>' + lk.label + '</span><em>' + lk.dist + 'm</em></div>';
+    }
+    if (gate && gate.dist < 160) {
+      const gcls = 'fGateMark' + (gate.kind === 'boost' ? ' boost' : gate.kind === 'finish' ? ' finish' : '');
+      html += '<div class="' + gcls + '" style="left:' + clamp(gate.sx, 28, window.innerWidth - 28).toFixed(1) + 'px;top:' + clamp(gate.sy, 52, window.innerHeight - 52).toFixed(1) + 'px"></div>';
+    }
+    fl.innerHTML = html;
+  }
+
   if(sim.done){
     const wasTraining=training;
+    const prevOpts = courseOpts;
     exitCourse();
+    document.querySelectorAll('.tbtn.heavy span').forEach(el=>el.textContent='PULSE');
     if(!sim.won){
       audio.sfx('defeat');
-      launchCourse(wasTraining);
-      toast('RETRY   /   CROSS THREE RINGS AND SURVIVE');
+      launchCourse(wasTraining, prevOpts);
+      const retryMsg = sim.mode === 'race' ? 'RETRY · PLACE TOP 2 OR HIT 5 RINGS' :
+        sim.mode === 'dogfight' ? 'RETRY · DESTROY ' + sim.targetKills + ' RAIDERS' :
+        sim.mode === 'escort' ? 'RETRY · PROTECT THE CONVOY' : 'RETRY · CROSS THREE RINGS AND SURVIVE';
+      toast(retryMsg, 2600);
     }else if(wasTraining){
       failMissionToTitle();
-      toast('FLIGHT CLEAR   /   '+sim.captured+' RINGS   +   '+sim.kills+' KILLS');
+      toast(sim.label + ' CLEAR · ' + (sim.mode === 'race' ? 'P' + sim.place + ' · ' : '') + sim.captured + ' RINGS · ' + sim.kills + ' KILLS', 3200);
     }else{
-      run.score+=sim.captured*120+sim.kills*80;
-      run.kills+=sim.kills;
+      run.score += sim.captured * 120 + sim.kills * 95 + (sim.mode === 'race' ? Math.max(0, (5 - sim.place) * 200) : 0);
+      run.kills += sim.kills;
+      audio.setMood(MISSIONS[missionIdx].district);
       completePhase();
     }
   }
@@ -322,6 +386,8 @@ function triggerHitStop(dur, slow = 0.08) {
   hitStopScale = Math.min(hitStopScale, slow);
 }
 let lockedTarget = null;
+let autoLockTarget = null;
+let _prevAutoId = null;
 const run = {
   phaseIdx: 0, groupIdx: 0, groups: [], relayHp: 0, relayMax: 0, rescueIdx: 0,
   phaseStartPos: SPAWN.clone(), bossRef: null, bossBarks: new Set(),
@@ -701,7 +767,7 @@ function startPhase(idx) {
   // hide rescue beacons
   world.beacons.forEach((b, i) => world.setBeacon(i, 0, 0, false));
   if (ph.type === 'crossing') {
-    launchCourse(false);
+    launchCourse(false, { mode: ph.mode || 'transit', biome: ph.biome ?? m.biome ?? m.district, label: ph.label });
   } else if (ph.type === 'wave') {
     run.groups = ph.groups; spawnGroup(0);
     setObjective('INTERCEPT', ph.text, enemiesLeftText());
@@ -966,7 +1032,7 @@ const recoil=new Recoil();
 let assisted=null;
 const struck=new Set(), lastTip=V(), lastGuard=V();
 function resetCombat(){
-  recoil.reset();assisted=focus=null;struck.clear();
+  recoil.reset();assisted=focus=null;autoLockTarget=null;_prevAutoId=null;struck.clear();
   boom.reset();hiddenFor=0;hero.duel=null;hero.rush=null;
   Object.assign(hero,{weapon:0,pendingWeapon:null,offhand:false,dashBuffer:0,fireBuffer:0,sprinting:false});
   updateWeapon();
@@ -1208,7 +1274,7 @@ function updateHero(dt) {
   const hasMove = moveLen > 0.08;
   if (hasMove) _moveDir.normalize();
   hero.sprinting=(input.sprint||input.cruise||input.keys.has('ControlLeft')||input.padSprint)&&hasMove&&!aiming;
-  const speedMul=(hero.sprinting?1.42:1)*st.speedMul*(input.keys.has("KeyC")?.32:aiming?.55:1);
+  const speedMul=(hero.sprinting?1.42:1)*st.speedMul*(input.keys.has("KeyC")?.32:(aiming&&!hero.flight)?.55:1);
 
 
   // --- dash
@@ -1306,8 +1372,8 @@ function updateHero(dt) {
     }
     if(hero.flight){
       hero.jetT=1;
-      hero.energy=Math.max(0,hero.energy-30*h);
-      hero.vel.y=damp(hero.vel.y,clamp((12-hero.pos.y)*2,-5,6.5),7,h);
+      hero.energy=Math.max(0,hero.energy-18*h);
+      hero.vel.y=damp(hero.vel.y,clamp((14-hero.pos.y)*2.1,-4.5,7.2),7.5,h);
     }else hero.vel.y-=24*h;
     const prevVy=hero.vel.y;
     hero.pos.addScaledVector(hero.vel,h);
@@ -1457,18 +1523,20 @@ function fireWeapon(aiming,charge){
   const muzzle=(left?heroModel.parts.leftMuzzle:heroModel.parts.muzzle).getWorldPosition(V());
   const from=cover(chest,muzzle,world).t<=1?chest:muzzle;
   const eye=camera.position,sight=camera.getWorldDirection(V());
-  const cone=(aiming?.079:.048)*(input.isTouch||input.padFire?1.55:1);
+  const cone=(aiming?.088:.058)*(hero.flight?1.65:1)*(input.isTouch||input.padFire?1.55:1);
   assisted=save.settings.assist?acquire(eye,sight,from,enemies,world,cone,assisted):null;
-  const lock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
-  const target=lock?lockedTarget:assisted;
+  const hardLock=lockedTarget&&!lockedTarget.dead&&hiddenFor===0&&cover(from,enemyCenter(lockedTarget,V()),world).t>1;
+  const softAuto=save.settings.autoLock&&autoLockTarget&&!autoLockTarget.dead&&cover(from,enemyCenter(autoLockTarget,V()),world).t>1;
+  const target=hardLock?lockedTarget:softAuto?autoLockTarget:assisted;
   const dir=aimPoint.clone().sub(from).normalize();
   if(dir.dot(sight)<.1)dir.copy(sight);
-  // Centre hits win over nearby targets. Recoil has already moved the lens.
+  // Centre hits win over nearby targets. Auto-lock & flight expand smooth tracking.
   if(target&&sphere(eye,aimPoint,enemyCenter(target,V()),target.hitR)===Infinity){
     const center=enemyCenter(target,V());
     const next=lead(from,center,target.vel,speed);
     const desired=(cover(from,next,world).t>1?next:center).sub(from).normalize();
-    bend(dir,desired,T.MathUtils.degToRad(aiming?4:3));
+    const maxBendDeg = hardLock ? 9 : hero.flight ? 8.5 : softAuto ? 6.5 : aiming ? 4 : 3;
+    bend(dir,desired,T.MathUtils.degToRad(maxBendDeg));
   }
   const dmg=heavy?st.heavyDmg*(.45+.55*charge):st.blasterDmg*(aiming?1.1:1);
   const color=heavy?0xffb13c:0x63e6ff;
@@ -1854,16 +1922,55 @@ function updateEnemy(e, dt) {
   }
 }
 
-// ---------------- lock-on ----------------
+// ---------------- lock-on & auto-detect ----------------
 function toggleLock() {
   if (lockedTarget && !lockedTarget.dead) { lockedTarget = null; audio.sfx('uiBack'); return; }
   const source=hero.pos.clone();source.y+=1.47;
-  const best=acquire(source,heroAimDir(),source,enemies,world,.92,null,46);
+  const best=autoLockTarget&&!autoLockTarget.dead?autoLockTarget:acquire(source,heroAimDir(),source,enemies,world,.95,null,48);
   if (best) { hiddenFor=0;lockedTarget = best; audio.sfx('lock'); }
   else toast('NO TARGET IN SIGHT', 900);
 }
 function updateLock(dt) {
   const el = $('lockReticle');
+  const autoEl = $('autoLockReticle');
+  const fBadge = $('flightBadge');
+  if (fBadge) show(fBadge, !!(hero.flight && state === 'playing'));
+
+  // Continuous auto-detect targeting (wider cone & range while airborne/flying)
+  if (save.settings.autoLock && !lockedTarget && state === 'playing' && hero.deadT < 0) {
+    const src = _v3.set(hero.pos.x, hero.pos.y + 1.47, hero.pos.z);
+    const cone = hero.flight ? 0.65 : input.aim ? 0.48 : 0.42;
+    const range = hero.flight ? 56 : 44;
+    autoLockTarget = acquire(camera.position, heroAimDir(), src, enemies, world, cone, autoLockTarget, range);
+    if (autoLockTarget && autoLockTarget !== _prevAutoId) {
+      audio.sfx('lockChirp', { v: 0.65 });
+      _prevAutoId = autoLockTarget;
+    } else if (!autoLockTarget) {
+      _prevAutoId = null;
+    }
+  } else {
+    autoLockTarget = null;
+    if (!save.settings.autoLock) _prevAutoId = null;
+  }
+
+  // Cyan auto-lock diamond
+  if (autoEl) {
+    if (autoLockTarget && !autoLockTarget.dead && (!lockedTarget || lockedTarget.dead)) {
+      enemyCenter(autoLockTarget, _v1);
+      const dist = _v1.distanceTo(hero.pos);
+      _v1.project(camera);
+      if (_v1.z <= 1) {
+        autoEl.style.display = 'block';
+        autoEl.style.left = ((_v1.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+        autoEl.style.top = ((-_v1.y * 0.5 + 0.5) * window.innerHeight) + 'px';
+        autoEl.querySelector('.arDist').textContent = 'AUTO ' + Math.round(dist) + 'm';
+        const hpBar = autoEl.querySelector('.arHp i');
+        if (hpBar) hpBar.style.width = clamp((autoLockTarget.hp / autoLockTarget.maxHp) * 100, 0, 100) + '%';
+      } else autoEl.style.display = 'none';
+    } else autoEl.style.display = 'none';
+  }
+
+  // Gold manual hard-lock reticle
   if (!lockedTarget || lockedTarget.dead) { el.style.display = 'none'; if (lockedTarget && lockedTarget.dead) lockedTarget = null; return; }
   enemyCenter(lockedTarget, _v1);
   const dist = _v1.distanceTo(hero.pos);
@@ -2130,10 +2237,11 @@ function updateCutscene(dt) {
   const two=cs.i===0;
   const focus=other?guest.position:hero.pos;
   const side=other?-1:1;
+  const portraitPull = camera.aspect < 1 ? 1.55 : 1;
   const dolly=Math.min(.35,cs.t*.109);
-  camera.position.set(two?hero.pos.x+.69:focus.x+side*(.84-dolly),
+  camera.position.set(two?hero.pos.x+.69:focus.x+side*(.84-dolly)*portraitPull,
     hero.pos.y+(two?1.38:1.58)+Math.sin(cs.t*.57)*.071,
-    hero.pos.z+(two?2.23:1.15)-dolly);
+    hero.pos.z+(two?2.23*portraitPull:(1.15*portraitPull)-dolly));
   camera.lookAt(two?hero.pos.x+.78:focus.x,hero.pos.y+(two?1.29:1.42*(other?guest.scale.y:1)),hero.pos.z);
   heroModel.group.rotation.y = .76;
   if(guest){
@@ -2157,7 +2265,7 @@ function updateCutscene(dt) {
 
 // ---------------- screens / menus ----------------
 function showScreen(el) {
-  for (const id of ['titleScreen', 'missionScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'pauseMenu', 'deadScreen', 'resultScreen']) {
+  for (const id of ['titleScreen', 'flightScreen', 'missionScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'pauseMenu', 'deadScreen', 'resultScreen']) {
     show($(id), $(id) === el);
   }
   updateTouchVisibility();
@@ -2191,14 +2299,31 @@ function loadMenuScene(fixedIdx) {
   show($('bossWrap'), false);
   audio.setMood(MISSIONS[idx].district);
 }
+function typeCls(t = '') {
+  const s = t.toLowerCase();
+  if (s.includes('race')) return 'race';
+  if (s.includes('dogfight')) return 'dogfight';
+  if (s.includes('escort') || s.includes('homecoming') || s.includes('evac')) return 'escort';
+  if (s.includes('incursion')) return 'incursion';
+  if (s.includes('boss') || s.includes('finale')) return 'boss';
+  return '';
+}
+function phaseChip(p) {
+  if (p.type === 'crossing') return (p.mode || 'transit').toUpperCase();
+  return p.type.toUpperCase();
+}
 function renderMissionGrid() {
   const g = $('missionGrid'); g.innerHTML = '';
   MISSIONS.forEach((m, i) => {
     const locked = i >= save.unlocked;
     const b = document.createElement('button');
     b.className = 'mCard d' + m.district; b.disabled = locked;
-    b.innerHTML = '<div class="mNum">MISSION ' + String(i + 1).padStart(2, '0') + '</div><div class="mTitle">' + m.title + '</div>' +
+    const badge = m.type ? '<div class="mType ' + typeCls(m.type) + '">' + m.type + '</div>' : '';
+    const chips = '<div class="mPhases">' + m.phases.map((p) => '<span>' + phaseChip(p) + '</span>').join('') + '</div>';
+    b.innerHTML = '<div class="mNum">MISSION ' + String(i + 1).padStart(2, '0') + '</div>' + badge +
+      '<div class="mTitle">' + m.title + '</div>' +
       '<div class="mDist">' + DISTRICTS[m.district].name + ' — ' + DISTRICTS[m.district].sub + '</div>' +
+      chips +
       (save.ranks[i] ? '<div class="mRank">' + save.ranks[i] + '</div>' : '') +
       (locked ? '<div class="mLock">🔒</div>' : '');
     b.onclick = () => { audio.init(); audio.sfx('ui'); openBrief(i); };
@@ -2209,11 +2334,15 @@ function openBrief(idx) {
   missionIdx = idx;
   const m = MISSIONS[idx];
   $('briefKicker').textContent = 'MISSION ' + String(idx + 1).padStart(2, '0');
+  const bt = $('briefType');
+  if (bt) { bt.textContent = m.type || 'OPERATION'; bt.className = 'mType ' + typeCls(m.type || ''); }
   $('briefTitle').textContent = m.title;
   $('briefDistrict').textContent = DISTRICTS[m.district].name + ' — ' + DISTRICTS[m.district].sub;
   $('briefText').textContent = m.brief;
+  const bp = $('briefPhases');
+  if (bp) bp.innerHTML = m.phases.map((p, k) => '<span>0' + (k + 1) + ' ' + phaseChip(p) + (p.label ? ' · ' + p.label : '') + '</span>').join('');
   const phases = m.phases.length;
-  $('briefMeta').innerHTML = '<span>◈ REWARD ' + m.reward + '</span><span>◆ ' + phases + ' OBJECTIVES</span><span>★ BEST RANK: ' + (save.ranks[idx] || '—') + '</span>' + (m.phases.some((p) => p.type === 'boss') ? '<span>⚔ BOSS FIGHT</span>' : '');
+  $('briefMeta').innerHTML = '<span>◈ REWARD ' + m.reward + '</span><span>◆ ' + phases + ' OBJECTIVES</span><span>★ BEST RANK: ' + (save.ranks[idx] || '—') + '</span>' + (m.phases.some((p) => p.type === 'boss') ? '<span>⚔ BOSS FIGHT</span>' : '') + (m.phases.some((p) => p.type === 'crossing') ? '<span>✈ FLIGHT PHASE</span>' : '');
   // backdrop world for briefing
   loadMenuScene(idx);
   state = 'brief';
@@ -2285,6 +2414,7 @@ function applySettings() {
   tog('setClaw',save.settings.claw,save.settings.claw?'ON':'OFF');
   tog('setGyro',!!save.settings.gyro,['OFF','ADS ONLY','ALWAYS'][save.settings.gyro]);
   tog('setAssist',save.settings.assist,save.settings.assist?'ON':'OFF');
+  tog('setAutoLock',save.settings.autoLock,save.settings.autoLock?'ON':'OFF');
   tog('setInvert', save.settings.invert, save.settings.invert ? 'ON' : 'OFF');
   tog('setShake', save.settings.shake, save.settings.shake ? 'ON' : 'OFF');
   tog('setShadows', save.settings.shadows, save.settings.shadows ? 'ON' : 'OFF');
@@ -2309,9 +2439,9 @@ function bindSettings() {
     applySettings();
   };
   input.enableGyro(save.settings.gyro).then(ok=>{if(!ok){save.settings.gyro=0;applySettings();}});
-  const flipMap = { setHelmet:'helmet',setClaw:'claw',setAssist:'assist', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
+  const flipMap = { setHelmet:'helmet',setClaw:'claw',setAssist:'assist',setAutoLock:'autoLock', setInvert: 'invert', setShake: 'shake', setShadows: 'shadows', setPs2: 'ps2', setScan: 'scan', setBloom: 'bloom', setGrade: 'grade' };
   const flip = (key, after) => $(key).addEventListener('click', () => { audio.init(); audio.sfx('ui'); const sk = flipMap[key]; save.settings[sk] = !save.settings[sk]; applySettings(); if (after) after(); });
-  flip('setHelmet');flip('setClaw');flip('setAssist',()=>{assisted=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
+  flip('setHelmet');flip('setClaw');flip('setAssist',()=>{assisted=null;});flip('setAutoLock',()=>{autoLockTarget=null;}); flip('setInvert'); flip('setShake'); flip('setScan'); flip('setBloom'); flip('setGrade');
   flip('setShadows', () => {
     renderer.shadowMap.enabled = save.settings.shadows;
     scene.traverse((o) => { if (o.isMesh && o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((mt) => { mt.needsUpdate = true; }); });
@@ -2355,7 +2485,17 @@ function bindUI() {
   // keep Space from re-triggering focused buttons during gameplay
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
   const click = (id, fn) => $(id).addEventListener('click', () => { audio.init(); fn(); });
-  click('btnCrossing',()=>launchCourse(true));
+  click('btnCrossing', () => { audio.sfx('ui'); state = 'missions'; showScreen($('flightScreen')); });
+  click('btnFlightBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
+  document.querySelectorAll('#flightModeGrid .fCard').forEach((card) => {
+    card.addEventListener('click', () => {
+      audio.init(); audio.sfx('ui');
+      const mode = card.dataset.fmode || 'race';
+      const biome = parseInt(card.dataset.fbiome || '0', 10);
+      const label = (card.querySelector('h3')?.textContent || mode).toUpperCase();
+      launchCourse(true, { mode, biome, label, route: biome });
+    });
+  });
   click('btnContinue', () => { audio.sfx('ui'); const idx = clamp(save.unlocked - 1, 0, MISSIONS.length - 1); startMission(save.started ? idx : 0); });
   click('btnMissions', () => { audio.sfx('ui'); state = 'missions'; renderMissionGrid(); showScreen($('missionScreen')); });
   click('btnMissionBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
@@ -2367,7 +2507,7 @@ function bindUI() {
   click('btnBriefBack', () => { audio.sfx('uiBack'); state = 'title'; loadMenuScene(); showScreen($('titleScreen')); refreshTitle(); });
   click('btnStartMission', () => { audio.sfx('ui'); startMission(missionIdx); });
   click('btnResume', () => { audio.sfx('ui'); closePause(); });
-  click('btnRestart', () => { audio.sfx('ui'); if(course)launchCourse(training);else startMission(missionIdx, true); });
+  click('btnRestart', () => { audio.sfx('ui'); if(course)launchCourse(training, courseOpts);else startMission(missionIdx, true); });
   click('btnPauseSettings', () => { audio.sfx('ui'); openSettings('pause'); });
   click('btnQuitTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   click('btnRespawn', () => { audio.sfx('ui'); show($('deadScreen'), false); state = 'playing'; showScreen(null); show($('hud'), true); restartPhase(); input.requestLock(); });

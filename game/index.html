@@ -16,9 +16,17 @@
   <div id="loading"><div class="loadInner"><div class="loadLogo">ORBITAL FRONTIER <span>3D</span></div><div class="loadBar"><i id="loadFill"></i></div><div id="loadText">ASSEMBLING THE FLEET…</div></div></div>
 
   <div id="routeHUD" class="hidden">
-    <b id="routeCount"></b><span id="routeMeter"></span>
+    <div id="routeTop">
+      <div id="routeBadge">GRAV RACE</div>
+      <b id="routeCount"></b>
+      <span id="routeMeter"></span>
+      <div id="routeEscortWrap" class="hidden"><span>CONVOY HULL</span><div class="barWrap miniBar"><i id="routeEscortFill"></i></div></div>
+    </div>
+    <div id="routePlace" class="hidden">1ST<span>/4</span></div>
     <strong id="routeGuide"></strong>
-    <small>STEER THROUGH THREE RINGS  ·  FIRE TO INTERCEPT  ·  DASH TO BOOST</small>
+    <div id="routeSling" class="hidden">⚡ GRAVITY SLINGSHOT</div>
+    <div id="flightLocks"></div>
+    <small id="routeHint">AUTO-LOCK ACTIVE  ·  FIRE BLASTER  ·  PULSE (F / RMB) MISSILES  ·  DASH BOOST</small>
   </div>
   <!-- ================= HUD ================= -->
   <div id="hud" class="hidden">
@@ -59,6 +67,8 @@
     <div id="crosshair"><i class="ch t"></i><i class="ch b"></i><i class="ch l"></i><i class="ch r"></i><i class="ch dot"></i></div>
     <div id="hitmarker"><i></i><i></i><i></i><i></i></div>
     <div id="lockReticle"><span class="lrShape"></span><span class="lrDist"></span></div>
+    <div id="autoLockReticle"><span class="arShape"></span><span class="arDist"></span><span class="arHp"><i></i></span></div>
+    <div id="flightBadge" class="hidden">JETPACK · AUTO-LOCK</div>
     <div id="objArrowWrap"><div id="objArrow">◆</div><div id="objDist"></div></div>
     <div id="dmgLayer"></div>
     <div id="banner" class="hidden"><div id="bannerTitle">MISSION START</div><div id="bannerSub"></div></div>
@@ -107,7 +117,7 @@
     </div>
     <nav class="menuList">
       <button class="menuBtn primary" id="btnContinue"><b>▶</b><span id="continueLabel">NEW GAME</span><small>Start the campaign</small></button>
-      <button class="menuBtn" id="btnCrossing"><b>✦</b>KESTREL FLIGHT<small>Run the outer corridor</small></button>
+      <button class="menuBtn" id="btnCrossing"><b>✦</b>KESTREL FLIGHT<small>Grav Race · Dogfight · Convoy Escort</small></button>
       <button class="menuBtn" id="btnMissions"><b>◆</b>MISSION SELECT<small>18 operations · Sunstone / Nocturne / Lumen Sky</small></button>
       <button class="menuBtn" id="btnShop"><b>⬢</b>HANGAR UPGRADES<small>Spend salvage credits on Verrin's gear</small></button>
       <button class="menuBtn" id="btnSettings"><b>⚙</b>SETTINGS<small>Camera · sound · PS2 mode</small></button>
@@ -122,13 +132,53 @@
     <div id="missionGrid"></div>
   </div>
 
+  <!-- ================= flight mode picker ================= -->
+  <div id="flightScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>KESTREL FLIGHT DECK</h2><button class="backBtn" id="btnFlightBack">◂ BACK</button></div>
+    <p class="panelNote">Launch directly into any orbital flight mode with auto-lock targeting, homing missiles &amp; gravity slingshots.</p>
+    <div id="flightModeGrid">
+      <button class="fCard" data-fmode="race" data-fbiome="0">
+        <span class="fTag race">GRAV RACE</span>
+        <h3>Sunstone Slingshot</h3>
+        <p>Race 3 rival pilots through canyon boost gates. Curve close to pulsing moons to trigger gravity slingshot surges.</p>
+      </button>
+      <button class="fCard" data-fmode="race" data-fbiome="2">
+        <span class="fTag race">GRAV RACE</span>
+        <h3>Lumen Prism Grand Prix</h3>
+        <p>High-speed crystal nebula circuit with banked turns, sharp wells, and disruptor drones.</p>
+      </button>
+      <button class="fCard" data-fmode="dogfight" data-fbiome="1">
+        <span class="fTag dogfight">DOGFIGHT</span>
+        <h3>Nocturne Intercept</h3>
+        <p>Auto-lock multi-target homing missiles against Firewing waves, Nightjar heavies &amp; their Ace commander.</p>
+      </button>
+      <button class="fCard" data-fmode="dogfight" data-fbiome="4">
+        <span class="fTag dogfight">DOGFIGHT</span>
+        <h3>Hollow Rift Swarm</h3>
+        <p>Intense crimson anomaly combat. Slingshot around moons to recharge missile salvos mid-dogfight.</p>
+      </button>
+      <button class="fCard" data-fmode="escort" data-fbiome="0">
+        <span class="fTag escort">CONVOY ESCORT</span>
+        <h3>Atlas Trench Run</h3>
+        <p>Protect the Atlas freighter from ambush raiders and mines. Fly rings to boost convoy shields.</p>
+      </button>
+      <button class="fCard" data-fmode="transit" data-fbiome="3">
+        <span class="fTag transit">TRANSIT</span>
+        <h3>Vale Storm Crossing</h3>
+        <p>Navigate the shattered magnetosphere corridor through three orbital gates.</p>
+      </button>
+    </div>
+  </div>
+
   <!-- ================= briefing ================= -->
   <div id="briefScreen" class="screen panelScreen hidden">
     <div class="panelHead"><h2 id="briefKicker">MISSION 01</h2><button class="backBtn" id="btnBriefBack">◂ BACK</button></div>
     <div class="briefCard">
+      <div id="briefType" class="mType">INFILTRATION</div>
       <h3 id="briefTitle">The Last Order</h3>
-      <div id="briefDistrict">NOCTURNE — Archive terraces • night</div>
+      <div id="briefDistrict">NOCTURNE — Archive terraces · night</div>
       <p id="briefText"></p>
+      <div id="briefPhases"></div>
       <div id="briefMeta"></div>
       <button class="menuBtn primary wide" id="btnStartMission"><b>▶</b>START MISSION<small>Cutscene · then your controls, pilot</small></button>
     </div>
@@ -159,6 +209,7 @@
       <div class="setRow toggleRow"><label>Gyroscope aim</label><button class="toggle" id="setGyro">OFF</button></div>
       <div class="setRow toggleRow"><label>Extra left fire button</label><button class="toggle" id="setClaw">OFF</button></div>
       <div class="setRow toggleRow"><label>Aim assist</label><button class="toggle" id="setAssist">ON</button></div>
+      <div class="setRow toggleRow"><label>Auto-lock targeting</label><button class="toggle on" id="setAutoLock">ON</button></div>
       <div class="setRow toggleRow"><label>Invert camera Y</label><button class="toggle" id="setInvert">OFF</button></div>
       <div class="setRow toggleRow"><label>Screen shake</label><button class="toggle on" id="setShake">ON</button></div>
       <div class="setRow toggleRow"><label>Shadows</label><button class="toggle on" id="setShadows">ON</button></div>
