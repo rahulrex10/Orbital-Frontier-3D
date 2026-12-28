@@ -1,0 +1,40 @@
+{
+  "id": "VFX.M07.CRYSTAL_RESONANCE@v001",
+  "scope": "M07 native decorative accepted-confirm ring cue only",
+  "renderer": "native-three-js-fallback; not an Effekseer project or binary",
+  "durationSec": 0.75,
+  "reducedDurationSec": 0.5,
+  "maxConcurrent": 2,
+  "palette": {
+    "jade": "#5CA8A4",
+    "sand": "#B8A56A",
+    "dust": "#BFCBC4"
+  },
+  "rings": [
+    {
+      "radius": 1,
+      "width": 0.009,
+      "arc": 1.15,
+      "offset": 0.22,
+      "color": "jade"
+    },
+    {
+      "radius": 1,
+      "width": 0.006,
+      "arc": 0.92,
+      "offset": 3.55,
+      "color": "sand"
+    }
+  ],
+  "dust": {
+    "count": 18,
+    "radiusFrom": 0.97,
+    "radiusTo": 1.03,
+    "heightFrom": 0.005,
+    "heightTo": 0.02,
+    "pointSize": 0.025
+  },
+  "maxOpacity": 0.36,
+  "reducedMotion": "Static matte single arc, no dust, one fade",
+  "depth": "depthTest=true, depthWrite=false, NormalBlending, no additive or distortion, one grouped anchor in existing scene"
+}

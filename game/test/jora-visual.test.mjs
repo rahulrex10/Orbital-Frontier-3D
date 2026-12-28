@@ -1,0 +1,29 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
+import {BASE,ASSET,REQUIRED_PIVOTS,loadJoraVisual,canAttach,attachJoraVisual} from '../src/joraVisual.mjs';
+const loader=new GLTFLoader();const fetchAsset=p=>readFile(new URL('../../web/'+(p===ASSET.file?'Jora_v002_Base.glb':p),import.meta.url));
+const stockFile='wayfinder.glb';
+const setup=async()=>{const raw=await fetchAsset(stockFile);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');assert.equal(hash,ASSET.sourceStockSha);
+ const p=await loader.parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
+ const stockGuest=p.scene.getObjectByName('Jora'),scene=new T.Scene();scene.add(stockGuest);stockGuest.position.set(1,2,3);stockGuest.rotation.y=.72*Math.PI;
+ const bundle=await loadJoraVisual({loader,fetchAsset});
+ const args={query:'?joraVisualLab=1',state:'cutscene',role:'JORA',stockGuest,scene,runToken:'run-1',receipt:{hostAccepted:true,base:BASE,runToken:'run-1',stockAssetSha:hash},bundle};
+ return {args,stockGuest,bundle,scene};};
+const vis=r=>{let a=[];r.traverse(o=>{if(o.isMesh)a.push([o,o.visible]);});return a;};
+const opts={THREE:T,cloneSkeleton:clone};
+test('real stock and native Jora Idle proof, default OFF and source guard',async()=>{const {args,bundle,stockGuest}=await setup();assert.equal(canAttach({...args,query:''}),false);assert.equal(canAttach({...args,state:'playing'}),false);assert.equal(canAttach({...args,role:'CAEL'}),false);assert.equal(canAttach({...args,receipt:{...args.receipt,base:'wrong'}}),false);assert.equal(canAttach(args),true);assert.deepEqual(bundle.stats,{bones:22,primitives:20,triangles:18570});for(const n of REQUIRED_PIVOTS)assert.ok(stockGuest.getObjectByName(n));bundle.dispose();});
+test('stock pivots untouched, exact visibility restored including previously invisible mesh, native idle 30/60 parity',async()=>{
+ const {args,bundle,stockGuest}=await setup();const before=vis(stockGuest);before[0][0].visible=false;before[0][1]=false;const root=stockGuest.matrix.clone();const oldPos=stockGuest.position.clone();const oldRot=stockGuest.quaternion.clone();
+ function cycle(hz){const a=attachJoraVisual(args,opts);assert.ok(a);assert.equal(canAttach(args),false);assert.ok(before.every(([n])=>!n.visible));assert.ok(REQUIRED_PIVOTS.every(n=>stockGuest.getObjectByName(n)));const b=[];a.model.traverse(o=>{if(o.isBone)b.push(o);});
+ for(let i=0;i<hz;i++){// emulate unchanged stock procedural cutscene pivots being updated simultaneously
+ stockGuest.getObjectByName('JoraHead').rotation.x=.03;assert.equal(a.update(1/hz,{state:'cutscene',runToken:'run-1',guest:stockGuest}),true);}
+ const pose=b.flatMap(x=>x.quaternion.toArray());a.close();assert.ok(before.every(([n,v])=>n.visible===v));assert.equal(a.model.parent,null);assert.ok(stockGuest.position.equals(oldPos));assert.ok(stockGuest.quaternion.equals(oldRot));return pose;}
+ const a=cycle(30),b=cycle(60);assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-5));bundle.dispose();
+});
+test('wrong token/guest/scene restores and late bundle dispose waits for live view',async()=>{const {args,bundle,stockGuest}=await setup();let n=0;const before=vis(stockGuest);let geom;bundle.root.traverse(o=>{if(o.isMesh&&!geom)geom=o.geometry;});geom.addEventListener('dispose',()=>n++);
+ const a=attachJoraVisual(args,opts);assert.ok(a);bundle.dispose();assert.equal(n,0);assert.equal(a.update(1/60,{state:'cutscene',runToken:'old',guest:stockGuest}),false);assert.ok(a.closed);assert.equal(n,1);assert.ok(before.every(([x,v])=>x.visible===v));});
+test('shared skeleton/root reject without hiding stock or disposing borrowed template',async()=>{const {args,bundle,stockGuest}=await setup();const before=vis(stockGuest);let d=0;const rs=bundle.root;let geom;rs.traverse(o=>{if(o.isMesh&&!geom)geom=o.geometry;});geom.addEventListener('dispose',()=>d++);assert.equal(attachJoraVisual(args,{THREE:T,cloneSkeleton:x=>x}),null);assert.equal(attachJoraVisual(args,{THREE:T,cloneSkeleton:x=>x.clone(true)}),null);assert.ok(before.every(([x,v])=>x.visible===v));assert.equal(d,0);bundle.dispose();assert.equal(d,1);});
+test('hash/timeout invalid load',async()=>{await assert.rejects(loadJoraVisual({fetchAsset:()=>new Uint8Array(ASSET.bytes),loader}),/hash mismatch/);await assert.rejects(loadJoraVisual({fetchAsset:()=>new Promise(()=>{}),loader,timeoutMs:10}),/timeout/);});
+test('explicit original Jora v004 selects exact pinned rig, native Idle, real overlay and original fallback',async()=>{const {HUMAN_V004,selectJoraVisual}=await import('../src/joraVisual.mjs');const {enabledRuntimeFlag,resolvePreviewSearch}=await import('../src/prototypeRegistry.js');assert(!enabledRuntimeFlag('joraHumanV004',resolvePreviewSearch('?shatteredOrbitPreview=1')));assert(!enabledRuntimeFlag('joraHumanV004','?joraHumanV004=1'));assert(enabledRuntimeFlag('joraHumanV004','?joraHumanV004=1&joraVisualLab=1'));const {args,bundle}=await setup();bundle.dispose();const improved=await selectJoraVisual({preferV004:true,loader,fetchAsset});assert.equal(improved.revision,'v004');assert.deepEqual(improved.stats,{bones:22,primitives:20,triangles:19426});const a=attachJoraVisual({...args,bundle:improved},opts);assert(a);assert(a.model.name.endsWith('v004'));for(let i=0;i<60;i++)assert(a.update(1/60,{state:'cutscene',runToken:'run-1',guest:args.stockGuest}));a.close();improved.dispose();const bad=await selectJoraVisual({preferV004:true,loader,fetchAsset:n=>n===HUMAN_V004.file?new Uint8Array(HUMAN_V004.bytes):fetchAsset(n)});assert.equal(bad.revision,'v002');bad.dispose();});

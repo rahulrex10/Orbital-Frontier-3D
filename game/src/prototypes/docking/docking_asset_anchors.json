@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "engineRevision": "180",
+  "files": {
+    "meridian_prototype/meridian_assembled_scene.glb": {
+      "bytes": 510524,
+      "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+    },
+    "meridian_prototype/meridian_modular_kit.glb": {
+      "bytes": 468936,
+      "sha256": "8f66086d36c2ef94e66fb2a90f1a66cd2920789c5701629ae9c2e2c7dd16517f"
+    },
+    "small_fleet_vehicle_base/Kestrel_base_v001.glb": {
+      "bytes": 44844,
+      "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+    },
+    "small_fleet_vehicle_base/Kestrel_collision_v001.glb": {
+      "bytes": 6700,
+      "sha256": "5a5c37e2bed611c995028e47792a57cd79c61086a1cd75d83627e773aae6b125"
+    }
+  },
+  "station": {
+    "collar": {
+      "name": "DockCollar_120",
+      "position": [
+        -22,
+        0,
+        3
+      ],
+      "bounds": [
+        [
+          -28.332000732421875,
+          0.25,
+          0.7999999523162842
+        ],
+        [
+          -15.612614154815674,
+          12.75,
+          5.200000047683716
+        ]
+      ],
+      "assetId": "ENV.MERIDIAN.DOCK.COLLAR@v001"
+    },
+    "kitModule": {
+      "name": "P_MeridianDockingCollar",
+      "position": [
+        174,
+        0,
+        2
+      ],
+      "bounds": [
+        [
+          167.66799926757812,
+          0.25,
+          -0.20000004768371582
+        ],
+        [
+          180.38738584518433,
+          12.75,
+          4.200000047683716
+        ]
+      ],
+      "assetId": "ENV.MERIDIAN.DOCK.COLLAR@v001"
+    },
+    "collarWorldCenter": [
+      -22,
+      6.5,
+      3
+    ],
+    "axis": "glTF X/Y aperture plane; Z longitudinal axis",
+    "authoredAnimations": 0,
+    "minimumRadialVertexDistanceM": 4.699999742546174,
+    "nominalOpeningDiameterM": 9.4,
+    "latches": [
+      {
+        "name": "P_MeridianDockLatch_121",
+        "position": [
+          -16.8799991607666,
+          6.5,
+          5
+        ],
+        "bounds": [
+          [
+            -16.879999252668057,
+            5.815999881702809,
+            4.543999987602234
+          ],
+          [
+            -15.846398942301187,
+            7.184000065198574,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      },
+      {
+        "name": "P_MeridianDockLatch_122",
+        "position": [
+          -19.440000534057617,
+          10.934049606323242,
+          5
+        ],
+        "bounds": [
+          [
+            -20.032361867055172,
+            10.592049544827818,
+            4.543999987602234
+          ],
+          [
+            -18.396656993101043,
+            12.133173498782252,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      },
+      {
+        "name": "P_MeridianDockLatch_123",
+        "position": [
+          -24.559999465942383,
+          10.934049606323242,
+          5
+        ],
+        "bounds": [
+          [
+            -25.603343006898957,
+            10.592049544827818,
+            4.543999987602234
+          ],
+          [
+            -23.967638132944828,
+            12.133173498782252,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      },
+      {
+        "name": "P_MeridianDockLatch_124",
+        "position": [
+          -27.1200008392334,
+          6.5,
+          5
+        ],
+        "bounds": [
+          [
+            -28.153601057698815,
+            5.815999881702809,
+            4.543999987602234
+          ],
+          [
+            -27.120000747331943,
+            7.184000065198574,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      },
+      {
+        "name": "P_MeridianDockLatch_125",
+        "position": [
+          -24.559999465942383,
+          2.0659499168395996,
+          5
+        ],
+        "bounds": [
+          [
+            -25.603342929081848,
+            0.8668260857606112,
+            4.543999987602234
+          ],
+          [
+            -23.967638148735855,
+            2.4079499361272485,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      },
+      {
+        "name": "P_MeridianDockLatch_126",
+        "position": [
+          -19.440000534057617,
+          2.0659499168395996,
+          5
+        ],
+        "bounds": [
+          [
+            -20.032362166307244,
+            0.8668256071822311,
+            4.543999987602234
+          ],
+          [
+            -18.396656786607338,
+            2.407949938954633,
+            5.456000012397766
+          ]
+        ],
+        "assetId": "ENV.MERIDIAN.DOCK.LATCH@v001"
+      }
+    ],
+    "visualRollSample": [
+      {
+        "name": "P_MeridianDockLatch_121",
+        "original": [
+          -16.8799991607666,
+          6.5,
+          5
+        ],
+        "visualRollSample": [
+          -19.4399995803833,
+          10.934050794173768,
+          5
+        ]
+      },
+      {
+        "name": "P_MeridianDockLatch_122",
+        "original": [
+          -19.440000534057617,
+          10.934049606323242,
+          5
+        ],
+        "visualRollSample": [
+          -24.559999867745123,
+          10.934049374342322,
+          5
+        ]
+      },
+      {
+        "name": "P_MeridianDockLatch_123",
+        "original": [
+          -24.559999465942383,
+          10.934049606323242,
+          5
+        ],
+        "visualRollSample": [
+          -27.11999933368751,
+          6.500000231980923,
+          5
+        ]
+      },
+      {
+        "name": "P_MeridianDockLatch_124",
+        "original": [
+          -27.1200008392334,
+          6.5,
+          5
+        ],
+        "visualRollSample": [
+          -24.5600004196167,
+          2.0659492058262314,
+          5
+        ]
+      },
+      {
+        "name": "P_MeridianDockLatch_125",
+        "original": [
+          -24.559999465942383,
+          2.0659499168395996,
+          5
+        ],
+        "visualRollSample": [
+          -19.43999971930178,
+          2.0659503872390994,
+          5
+        ]
+      },
+      {
+        "name": "P_MeridianDockLatch_126",
+        "original": [
+          -19.440000534057617,
+          2.0659499168395996,
+          5
+        ],
+        "visualRollSample": [
+          -16.8800002533594,
+          6.4999995296004975,
+          5
+        ]
+      }
+    ],
+    "warning": "Collar mesh origin differs from aperture centre. Parent collar and six latch meshes under a new runtime-only center pivot preserving world transforms; current GLB static. This script does not modify or save GLBs."
+  },
+  "kestrel": {
+    "modelDimensionsGltfM": [
+      6.001279830932617,
+      1.2816327214241028,
+      6.519999980926514
+    ],
+    "colliderDimensionsGltfM": [
+      6.1600000858306885,
+      1.199999988079071,
+      6.599999904632568
+    ],
+    "noseLocalAxis": "+X",
+    "approachFacingWorld": [
+      2.220446049250313e-16,
+      0,
+      -1
+    ],
+    "centeredArtCrossSectionRadiusM": 3.2649655343349884,
+    "artClearanceRadiusM": 1.4350342082111855,
+    "anchors": [
+      {
+        "name": "Kestrel_Anchor_Cockpit_or_Lens",
+        "position": [
+          0.11999999731779099,
+          0.550000011920929,
+          0
+        ]
+      },
+      {
+        "name": "Kestrel_Anchor_EngineEffect_1",
+        "position": [
+          -2.9100000858306885,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Kestrel_Anchor_RootPivot",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Kestrel_Anchor_Nav_L",
+        "position": [
+          -2.200000047683716,
+          0.019999999552965164,
+          3.0643999576568604
+        ]
+      },
+      {
+        "name": "Kestrel_Anchor_Nav_R",
+        "position": [
+          -2.200000047683716,
+          0.019999999552965164,
+          -3.0643999576568604
+        ]
+      }
+    ],
+    "warning": "Artwork scale/axis check only, not collision, docking certification, real spacecraft operation or physical guidance."
+  },
+  "status": "pass",
+  "scope": "Actual exported GLB loading, node lookup, visual aperture geometry, proposed static transform math. No trajectory/physics, renderer, input, runtime integration, APK or FPS claim."
+}

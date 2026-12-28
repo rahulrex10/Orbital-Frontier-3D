@@ -1,0 +1,767 @@
+{
+  "schema": 2,
+  "name": "M02 Paper Glider additive branch v002",
+  "source_base": "m02_prototype/m02_sunstone.blend (unchanged)",
+  "coordinates": "Blender +Z up; glTF +Y up, (x,y,z)->(x,z,-y), metres",
+  "existing_source_asset": "M02_Glider_Interaction: P_PaperGlider, no duplication",
+  "actor_role": "Existing Taro named adult helper (TaroVance_base_v001), distinct from epilogue Glider Child; no character model replacement",
+  "visual_objects": [
+    "EntryExtension",
+    "CrossCanalBridge",
+    "WestLanding",
+    "WestWalkLong",
+    "WestStair_1",
+    "WestStair_2",
+    "WestStair_3",
+    "WestStair_4",
+    "GliderApproach",
+    "GliderTerraceFinishCap",
+    "ArchSupports",
+    "WestWalkSupports",
+    "EntryOuter",
+    "EntryShortInner",
+    "SouthLong",
+    "BridgeNorth",
+    "WestOuterLong",
+    "WestInnerLong",
+    "WestStepRail_W1",
+    "WestStepRail_E1",
+    "WestStepRail_W2",
+    "WestStepRail_E2",
+    "WestStepRail_W3",
+    "WestStepRail_E3",
+    "WestStepRail_W4",
+    "WestStepRail_E4",
+    "GliderApproachRail_W",
+    "GliderApproachRail_E",
+    "V002_BridgeEastLamp",
+    "V002_BridgeWestLamp",
+    "V002_GliderApproachLamp"
+  ],
+  "visual_triangles": 7288,
+  "collision": {
+    "objects": 26,
+    "triangles": 312,
+    "proxies": [
+      {
+        "name": "COL_V002_EntryExtension",
+        "kind": "walkable",
+        "blender_center": [
+          9.65,
+          -19.0625,
+          3.91
+        ],
+        "blender_size_xyz": [
+          3.6799999999999993,
+          4.105000000000003,
+          0.3599999999999999
+        ],
+        "gltf_center": [
+          9.65,
+          3.91,
+          19.0625
+        ],
+        "gltf_size_xyz": [
+          3.6799999999999993,
+          0.3599999999999999,
+          4.105000000000003
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_CrossCanalBridge",
+        "kind": "walkable",
+        "blender_center": [
+          1.9125,
+          -19.5,
+          3.91
+        ],
+        "blender_size_xyz": [
+          11.854999999999999,
+          3.2300000000000026,
+          0.3599999999999999
+        ],
+        "gltf_center": [
+          1.9125,
+          3.91,
+          19.5
+        ],
+        "gltf_size_xyz": [
+          11.854999999999999,
+          0.3599999999999999,
+          3.2300000000000026
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestLanding",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -19.5,
+          3.91
+        ],
+        "blender_size_xyz": [
+          3.03,
+          3.2300000000000026,
+          0.3599999999999999
+        ],
+        "gltf_center": [
+          -5.5,
+          3.91,
+          19.5
+        ],
+        "gltf_size_xyz": [
+          3.03,
+          0.3599999999999999,
+          3.2300000000000026
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestWalkLong",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -12.95,
+          3.91
+        ],
+        "blender_size_xyz": [
+          3.03,
+          9.929999999999998,
+          0.3599999999999999
+        ],
+        "gltf_center": [
+          -5.5,
+          3.91,
+          12.95
+        ],
+        "gltf_size_xyz": [
+          3.03,
+          0.3599999999999999,
+          9.929999999999998
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStair_1",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -7.5,
+          4.135
+        ],
+        "blender_size_xyz": [
+          3.024,
+          1.024,
+          0.3599999999999999
+        ],
+        "gltf_center": [
+          -5.5,
+          4.135,
+          7.5
+        ],
+        "gltf_size_xyz": [
+          3.024,
+          0.3599999999999999,
+          1.024
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStair_2",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -6.5,
+          4.359999999999999
+        ],
+        "blender_size_xyz": [
+          3.024,
+          1.024,
+          0.3600000000000003
+        ],
+        "gltf_center": [
+          -5.5,
+          4.359999999999999,
+          6.5
+        ],
+        "gltf_size_xyz": [
+          3.024,
+          0.3600000000000003,
+          1.024
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStair_3",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -5.5,
+          4.584999999999999
+        ],
+        "blender_size_xyz": [
+          3.024,
+          1.024,
+          0.3600000000000003
+        ],
+        "gltf_center": [
+          -5.5,
+          4.584999999999999,
+          5.5
+        ],
+        "gltf_size_xyz": [
+          3.024,
+          0.3600000000000003,
+          1.024
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStair_4",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -4.5,
+          4.8100000000000005
+        ],
+        "blender_size_xyz": [
+          3.024,
+          1.024,
+          0.3600000000000003
+        ],
+        "gltf_center": [
+          -5.5,
+          4.8100000000000005,
+          4.5
+        ],
+        "gltf_size_xyz": [
+          3.024,
+          0.3600000000000003,
+          1.024
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_GliderApproach",
+        "kind": "walkable",
+        "blender_center": [
+          -5.5,
+          -2.8625,
+          4.8100000000000005
+        ],
+        "blender_size_xyz": [
+          3.03,
+          2.3049999999999997,
+          0.3600000000000003
+        ],
+        "gltf_center": [
+          -5.5,
+          4.8100000000000005,
+          2.8625
+        ],
+        "gltf_size_xyz": [
+          3.03,
+          0.3600000000000003,
+          2.3049999999999997
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_GliderTerraceFinishCap",
+        "kind": "walkable",
+        "blender_center": [
+          -7.5,
+          1.4,
+          4.98
+        ],
+        "blender_size_xyz": [
+          6.45,
+          6.15,
+          0.040000000000000036
+        ],
+        "gltf_center": [
+          -7.5,
+          4.98,
+          -1.4
+        ],
+        "gltf_size_xyz": [
+          6.45,
+          0.040000000000000036,
+          6.15
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_EntryOuter",
+        "kind": "barrier",
+        "blender_center": [
+          11.475,
+          -19.0625,
+          4.5
+        ],
+        "blender_size_xyz": [
+          0.28,
+          4.075000000000003,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          11.475,
+          4.5,
+          19.0625
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          4.075000000000003
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_EntryShortInner",
+        "kind": "barrier",
+        "blender_center": [
+          7.825,
+          -17.604999999999997,
+          4.5
+        ],
+        "blender_size_xyz": [
+          0.28,
+          0.5899999999999999,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          7.825,
+          4.5,
+          17.604999999999997
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          0.5899999999999999
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_SouthLong",
+        "kind": "barrier",
+        "blender_center": [
+          2.2375,
+          -21.1,
+          4.5
+        ],
+        "blender_size_xyz": [
+          18.475,
+          0.28,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          2.2375,
+          4.5,
+          21.1
+        ],
+        "gltf_size_xyz": [
+          18.475,
+          0.8200000000000003,
+          0.28
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_BridgeNorth",
+        "kind": "barrier",
+        "blender_center": [
+          1.9125,
+          -17.9,
+          4.5
+        ],
+        "blender_size_xyz": [
+          11.825,
+          0.28,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          1.9125,
+          4.5,
+          17.9
+        ],
+        "gltf_size_xyz": [
+          11.825,
+          0.8200000000000003,
+          0.28
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestOuterLong",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -14.55,
+          4.5
+        ],
+        "blender_size_xyz": [
+          0.28,
+          13.100000000000001,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          4.5,
+          14.55
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          13.100000000000001
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestInnerLong",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -12.95,
+          4.5
+        ],
+        "blender_size_xyz": [
+          0.28,
+          9.899999999999999,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          4.5,
+          12.95
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          9.899999999999999
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_W1",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -7.5,
+          4.725
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          4.725,
+          7.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_E1",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -7.5,
+          4.725
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          4.725,
+          7.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_W2",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -6.5,
+          4.95
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          4.95,
+          6.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_E2",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -6.5,
+          4.95
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          4.95,
+          6.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_W3",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -5.5,
+          5.175
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          5.175,
+          5.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_E3",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -5.5,
+          5.175
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          5.175,
+          5.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_W4",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -4.5,
+          5.4
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          5.4,
+          4.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_WestStepRail_E4",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -4.5,
+          5.4
+        ],
+        "blender_size_xyz": [
+          0.28,
+          1.0,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          5.4,
+          4.5
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          1.0
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_GliderApproachRail_W",
+        "kind": "barrier",
+        "blender_center": [
+          -7.0,
+          -2.8625,
+          5.4
+        ],
+        "blender_size_xyz": [
+          0.28,
+          2.275,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -7.0,
+          5.4,
+          2.8625
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          2.275
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_V002_GliderApproachRail_E",
+        "kind": "barrier",
+        "blender_center": [
+          -4.0,
+          -2.8625,
+          5.4
+        ],
+        "blender_size_xyz": [
+          0.28,
+          2.275,
+          0.8200000000000003
+        ],
+        "gltf_center": [
+          -4.0,
+          5.4,
+          2.8625
+        ],
+        "gltf_size_xyz": [
+          0.28,
+          0.8200000000000003,
+          2.275
+        ],
+        "rotation_about_y": 0
+      }
+    ]
+  },
+  "route_waypoints_gltf": [
+    [
+      9.65,
+      4.08,
+      13.9
+    ],
+    [
+      9.65,
+      4.09,
+      17.7
+    ],
+    [
+      9.65,
+      4.09,
+      19.5
+    ],
+    [
+      -5.5,
+      4.09,
+      19.5
+    ],
+    [
+      -5.5,
+      4.09,
+      8.0
+    ],
+    [
+      -5.5,
+      4.99,
+      4.0
+    ],
+    [
+      -5.5,
+      4.99,
+      1.725
+    ],
+    [
+      -6.35,
+      5.0,
+      0.65
+    ],
+    [
+      -6.35,
+      5.0,
+      -0.5
+    ]
+  ],
+  "target_gltf": [
+    -6.35,
+    5.0,
+    -0.5
+  ],
+  "glider_prop_gltf": [
+    -5.25,
+    5.16,
+    -0.5
+  ],
+  "return_gltf": [
+    9.65,
+    4.08,
+    13.9
+  ],
+  "taro_proposed_position_gltf": [
+    -7.25,
+    5.0,
+    -1.5
+  ],
+  "existing_bypass": "Original right shelf from start through 8 stairs to upper east-beacon remains unchanged.",
+  "interaction": "Separate proposed local fold \u2192 release \u2192 return state; no bonus credits or save schema modifications."
+}

@@ -155,6 +155,8 @@ function install(model,gltf){
   applyCelToTree(scene,{preservePbrMapsIfPresent:true,rimColor:0x7ce6ff,rimStrength:.32});
   addInkOutlines(scene,.018,0x0b0d14);
   model.group.add(root);
+  // Optional game-feel candidate reads the rendered contact joint; stock pose and rig unchanged.
+  model.avatarContactFoot=bones.ToeL||bones.FootL;
   const mounts=[];
   for(const name of ['Sabre','Sidearm','Offhand']){
     const key=name==='Sidearm'?'HandR':'HandL';

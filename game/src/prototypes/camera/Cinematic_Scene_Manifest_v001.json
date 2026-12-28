@@ -1,0 +1,3391 @@
+{
+  "schema": "shattered-orbit.cinematic-scene-manifest.v001",
+  "scope": "authored shot design and isolated cue-policy test only; no rendered cinematics, shipped camera, actual gameplay changes, physics simulation or soundtrack",
+  "source_hierarchy": [
+    "v3 complete game bible Part II-A recommended screenplay and latest user directions",
+    "verified current story.js phase ledger for integration anchors, not new chronology",
+    "original manga and artbook / supplied image inspiration, never exact composition copy"
+  ],
+  "sources": {
+    "manga": {
+      "title": "Orbital Frontier: The Hollow Gate — 208-Page Manga & Comic Master Bible",
+      "url": "https://docs.google.com/document/d/1KtzMT1xUYpUiqqIpapeHQ7zTsWqmsl4XbaYPVRoXFyc/edit",
+      "revision": "AIABs5_Bf5v_E0ZOsaQP8qWO3pY9wQ6dnVHmXmDI0PALvaGl3m2DK06O7kpgcfRAlO81bVGyKmOyvVDfSRafY2M0bc38Uq2hhImzOTinB5Qv",
+      "inspected_text_paragraph_count": 1646,
+      "inspiration_only": true
+    },
+    "bible": {
+      "library_id": "libfile_fde3_f-8db5ab7fbd308191840566090204fac9_52b57ca4def88191a58d847d0c5330dc",
+      "pages": 141,
+      "key_pages": [
+        135,
+        136,
+        137,
+        138
+      ],
+      "sha256": "dfca45a9f415628ff9f8b486d8cec6b0b71a41b75f686125bc6f2116ef607053"
+    },
+    "artbook": {
+      "url": "https://drive.google.com/file/d/12VMSZFiV5oea75C1-N2LeGQygIu6NqKA/view",
+      "original_plates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reviewed_via_bible_pages": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    "repo": {
+      "repository": "rahulrex10/Orbital-Frontier-3D",
+      "branch": "main (read only)",
+      "story_blob_sha": "705161e7e4d713a92e3986c2e50475b98cefbfde",
+      "game_blob_sha": "c4bc53b757a871c5f26d7a42ed13eda33dde1d9b",
+      "hook_names_observed": [
+        "startMission",
+        "startPhase",
+        "completePhase",
+        "restartPhase",
+        "missionComplete",
+        "launchCourse",
+        "fly",
+        "exitCourse",
+        "updateCamera",
+        "openPause"
+      ],
+      "phase_alias_note": "Source phases array only has positional index, not stable named IDs. Mxx.Pyy is a new canonical adapter alias mapping zero-based CURRENT phaseIdx. Shot order follows proposed bible; source anchors are not implementation or chronological substitutions. Add stable phase IDs when implementing new phase array, never mutate saved phase indexes silently."
+    }
+  },
+  "global_rules": {
+    "visual": "Original shapes/cel ramps 2–3 bands, restrained dark contours on important silhouettes, no uncanny random face redesigns, no graphic onomatopoeia/damage numerals in story frames; no full-screen manga panels, no source panel recreation. Negative space and foreground/background scale over glow; geometric readable gameplay signals. Human reviewed frame-to-frame continuity.",
+    "interactive_camera": "Keep aim ray, control coordinate basis, speed, simulation time and collision independent of view. Auto yaw bias <=8 degrees, pitch <=5, FOV delta <=6, zero auto roll, smoothly blend <=0.35 s, manual input cancels immediately. Default chase in threats, obstruction, target loss, loading. No camera path that cuts through walls or turns the vehicle. Target/player/HUD safe area central 70% in landscape, do not letterbox or block mobile UI.",
+    "cutscene_camera": "Only after safe checkpoint, assets ready, no threats or timers. Disable critical hazard clocks via gameplay state, not camera; input lock only explicit cinematic; skip, accessible subtitle summary, controller/touch focus restored. Brief 2.4–3.8 second cuts, no combat-critical camera takeover; no reward/state writes from cue completion.",
+    "fallback": "Camera obstruction sphere cast from aim pivot to desired eye, shrink toward safe chase; if obstructed or no safe path, ordinary chase/ground camera; never alter physical state. Manual look, target loss, threat or accessibility preference cancels authored cue. No collision implementation included.",
+    "accessibility": "Reduced motion: no auto-cue motion or input lock; accessible text summary, static optional inspect; no simultaneous full-screen flash/strobe; essential signal via shape, text, captions and optional haptic. Audio not mandatory. Speed/aim HUD remains available.",
+    "sound": "Only cue timing for original/existing authorized effects and deliberate silence; no copyrighted music, no melody or reproduction, no audio generated. Dialogues reference existing approved screenplay; do not write new exposition out of shot timing.",
+    "retry": "Gameplay events authoritative once; cue IDs one-shot per mission attempt; reset in-progress cue on load/retry, preserve completed cues across phase retries; whole mission replay clears cosmetic ledger. Persist actual choices/objectives in separate save; shot never grants rewards or sets mission state.",
+    "render_validation": "Actual Android screenshot/footage required per shot from live camera, with safe path/HUD read, collision sweep, 30/60fps, defeat/pause/retry, reduced motion and asset continuity checks. This package only tests isolated cue policy."
+  },
+  "new_set_piece_notes": {
+    "M05_anomaly": "Proposed localized transient fictional singularity-like relay anomaly, not a real black hole simulation. Exclusion boundary is never traversable. Warning before any bounded fictional pull; two safe lanes physically outside forbidden core, safe fallback before hazard, evidence stays recoverable, optional crew consequence. No exact event-horizon/astrophysics claims. Camera cannot affect force, trajectory or scoring. M17 visual rhyme only.",
+    "M07_rings": "Proposed three interlocking, inscribed and independently phased rings with crystal core, original geometry. Three authored channels and accessible indicators. Actual ring positions determine alignment; no forced camera, no reproduction of reference frames. Reduced motion displays static stepped state markers.",
+    "M11": "Distinct midgame Masswright gravity traversal and ideological restraint. Not S-9 Vayan nor finale.",
+    "M12": "No repeated Hollow Warden; proposed dam restoration.",
+    "M17": "Preserve current Shield Core defense and S-9 Vayan encounter, new rescue/escape additional phase; fictional gravity fracture echoes M05.",
+    "M18": "Proposed Harmonic Sovereign resonance; actual source remains Hollow Warden. Child separate from adult Taro."
+  },
+  "reference_images": [
+    {
+      "code": "R01",
+      "provided_id": "libfile_a4b9ac5ea8b481919ac3c39d8cbd2d24",
+      "canonical_library_id": "libfile_fde3_f-a4b9ac5ea8b481919ac3c39d8cbd2d24_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Broad aircraft-to-city contrast; deep-scale layering",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R02",
+      "provided_id": "libfile_101b5b1bb744819192de23f7341f9e77",
+      "canonical_library_id": "libfile_fde3_f-101b5b1bb744819192de23f7341f9e77_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Portal/ring geometry and diagonal motion direction",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R03",
+      "provided_id": "libfile_7a6b04ff79d481918044fa7e1a56e6fc",
+      "canonical_library_id": "libfile_fde3_f-7a6b04ff79d481918044fa7e1a56e6fc_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Near small fighter versus much larger distressed vessel",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R04",
+      "provided_id": "libfile_d6badad18c748191af825398e0873ff3",
+      "canonical_library_id": "libfile_fde3_f-d6badad18c748191af825398e0873ff3_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Four-panel rhythm of action, quiet conflict, release/departure",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R05",
+      "provided_id": "libfile_d9e8631f3bd08191be95429714fa5fa5",
+      "canonical_library_id": "libfile_fde3_f-d9e8631f3bd08191be95429714fa5fa5_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Fleet silhouettes and clear role recognition",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R06",
+      "provided_id": "libfile_205dbd32fd308191bc4233366c2fb265",
+      "canonical_library_id": "libfile_fde3_f-205dbd32fd308191bc4233366c2fb265_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Kestrel turnaround/refit recognition",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R07",
+      "provided_id": "libfile_706ea302bd8c81919ff10574e60c95e4",
+      "canonical_library_id": "libfile_fde3_f-706ea302bd8c81919ff10574e60c95e4_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Environment modules and clear prop identity",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R08",
+      "provided_id": "libfile_c1bc6898e96c81918afee099f69c76f1",
+      "canonical_library_id": "libfile_fde3_f-c1bc6898e96c81918afee099f69c76f1_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Ringed planet, relay and debris depth",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R09",
+      "provided_id": "libfile_47ff94a0f4988191a3a264f6d8d7bdd8",
+      "canonical_library_id": "libfile_fde3_f-47ff94a0f4988191a3a264f6d8d7bdd8_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Crystal arches and monumental gate scale",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R10",
+      "provided_id": "libfile_de4fa1e88a108191883115fb6403f9c4",
+      "canonical_library_id": "libfile_fde3_f-de4fa1e88a108191883115fb6403f9c4_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Rain-dark floating city against warm canyon",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R11",
+      "provided_id": "libfile_98d6f50845588191a4084509311cdc6f",
+      "canonical_library_id": "libfile_fde3_f-98d6f50845588191a4084509311cdc6f_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Interlocking inscribed rings and radiant crystal core",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    },
+    {
+      "code": "R12",
+      "provided_id": "libfile_f56dc01047a08191b52344f204c01388",
+      "canonical_library_id": "libfile_fde3_f-f56dc01047a08191b52344f204c01388_52b57ca4def88191a58d847d0c5330dc",
+      "composition_inspiration": "Damaged relay, dark transient vortex and curved path",
+      "usage": "reference only; no recreation of image, exact composition or franchise design"
+    }
+  ],
+  "summary": {
+    "missions": 18,
+    "current_source_phases": 49,
+    "shot_count": 61,
+    "mode_counts": {
+      "INTERACTIVE": 51,
+      "CUTSCENE": 10
+    },
+    "reference_count": 12,
+    "total_potential_cutscene_seconds": 30.0
+  },
+  "missions": [
+    {
+      "mission": "M01",
+      "title": "The Last Order",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the observatory terrace patrols"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach extraction at the north gate"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "crossing",
+          "mode": "transit",
+          "text": "Fly the Kestrel out through three rings"
+        }
+      ],
+      "source_phase_aliases": [
+        "M01.P00",
+        "M01.P01",
+        "M01.P02"
+      ],
+      "proposed_shot_ids": [
+        "M01-S01",
+        "M01-S02",
+        "M01-S03",
+        "M01-S04"
+      ]
+    },
+    {
+      "mission": "M02",
+      "title": "The Paper Glider",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Beat the couriers through the canyon gravity wells"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "wave",
+          "mode": null,
+          "text": "Protect the survey crews — clear the terrace"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Deliver the beacon to the east terrace"
+        }
+      ],
+      "source_phase_aliases": [
+        "M02.P00",
+        "M02.P01",
+        "M02.P02"
+      ],
+      "proposed_shot_ids": [
+        "M02-S01",
+        "M02-S02",
+        "M02-S03"
+      ]
+    },
+    {
+      "mission": "M03",
+      "title": "Sunstone Pass",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Shield the Atlas freighter through the raider trench"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the relay while Atlas restores it"
+        }
+      ],
+      "source_phase_aliases": [
+        "M03.P00",
+        "M03.P01"
+      ],
+      "proposed_shot_ids": [
+        "M03-S01",
+        "M03-S02",
+        "M03-S03"
+      ]
+    },
+    {
+      "mission": "M04",
+      "title": "The New Map",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Drive off the platform sentries"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the rogue Relay Warden"
+        }
+      ],
+      "source_phase_aliases": [
+        "M04.P00",
+        "M04.P01"
+      ],
+      "proposed_shot_ids": [
+        "M04-S01",
+        "M04-S02",
+        "M04-S03"
+      ]
+    },
+    {
+      "mission": "M05",
+      "title": "Broken Relay",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Silence the archive sentries"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Dogfight the interceptor wing & destroy their Ace"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Recover the original signal at the archive relay"
+        }
+      ],
+      "source_phase_aliases": [
+        "M05.P00",
+        "M05.P01",
+        "M05.P02"
+      ],
+      "proposed_shot_ids": [
+        "M05-S01",
+        "M05-S02",
+        "M05-S03",
+        "M05-S04"
+      ]
+    },
+    {
+      "mission": "M06",
+      "title": "The Unmarked Dead",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the terrace guards"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "rescue",
+          "mode": null,
+          "text": "Reach each survivor shelter"
+        }
+      ],
+      "source_phase_aliases": [
+        "M06.P00",
+        "M06.P01"
+      ],
+      "proposed_shot_ids": [
+        "M06-S01",
+        "M06-S02",
+        "M06-S03"
+      ]
+    },
+    {
+      "mission": "M07",
+      "title": "The Hollow Gate",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Hold the copper chamber"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Gate Sentinel"
+        }
+      ],
+      "source_phase_aliases": [
+        "M07.P00",
+        "M07.P01"
+      ],
+      "proposed_shot_ids": [
+        "M07-S01",
+        "M07-S02",
+        "M07-S03",
+        "M07-S04"
+      ]
+    },
+    {
+      "mission": "M08",
+      "title": "The Price of Loyalty",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Break through the observatory deck guards"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Defeat Cael\\'s Warden Prime"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Outrun the pursuit squad through the gravity wells"
+        }
+      ],
+      "source_phase_aliases": [
+        "M08.P00",
+        "M08.P01",
+        "M08.P02"
+      ],
+      "proposed_shot_ids": [
+        "M08-S01",
+        "M08-S02",
+        "M08-S03",
+        "M08-S04"
+      ]
+    },
+    {
+      "mission": "M09",
+      "title": "Beyond the Known Sky",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the observatory approach"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "crossing",
+          "mode": "transit",
+          "text": "Chart a passage around the moons"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the crystal observatory"
+        }
+      ],
+      "source_phase_aliases": [
+        "M09.P00",
+        "M09.P01",
+        "M09.P02"
+      ],
+      "proposed_shot_ids": [
+        "M09-S01",
+        "M09-S02",
+        "M09-S03"
+      ]
+    },
+    {
+      "mission": "M10",
+      "title": "A City on Loan",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Guard the evac freighter through the minefield"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Defend Shelter Alpha"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "defend",
+          "mode": null,
+          "text": "Defend Shelter Bravo"
+        }
+      ],
+      "source_phase_aliases": [
+        "M10.P00",
+        "M10.P01",
+        "M10.P02"
+      ],
+      "proposed_shot_ids": [
+        "M10-S01",
+        "M10-S02",
+        "M10-S03"
+      ]
+    },
+    {
+      "mission": "M11",
+      "title": "Three Roads",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Clear the raider wing locking down the crystal road"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Convergence Warden"
+        }
+      ],
+      "source_phase_aliases": [
+        "M11.P00",
+        "M11.P01"
+      ],
+      "proposed_shot_ids": [
+        "M11-S01",
+        "M11-S02",
+        "M11-S03",
+        "M11-S04"
+      ]
+    },
+    {
+      "mission": "M12",
+      "title": "The Open Horizon",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the rebuilt terrace"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Hollow Warden"
+        }
+      ],
+      "source_phase_aliases": [
+        "M12.P00",
+        "M12.P01"
+      ],
+      "proposed_shot_ids": [
+        "M12-S01",
+        "M12-S02",
+        "M12-S03"
+      ]
+    },
+    {
+      "mission": "M13",
+      "title": "Blank Spots on the Chart",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Slingshot around the Lumen wells and place first"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the spur observatory and plant the chart beacon"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "wave",
+          "mode": null,
+          "text": "Hold the spur while the chart uploads"
+        }
+      ],
+      "source_phase_aliases": [
+        "M13.P00",
+        "M13.P01",
+        "M13.P02"
+      ],
+      "proposed_shot_ids": [
+        "M13-S01",
+        "M13-S02",
+        "M13-S03"
+      ]
+    },
+    {
+      "mission": "M14",
+      "title": "The Choir Below",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Silence the vault sentries"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the archive relay while Lira records the Choir"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Choir Warden guarding the vault"
+        }
+      ],
+      "source_phase_aliases": [
+        "M14.P00",
+        "M14.P01",
+        "M14.P02"
+      ],
+      "proposed_shot_ids": [
+        "M14-S01",
+        "M14-S02",
+        "M14-S03"
+      ]
+    },
+    {
+      "mission": "M15",
+      "title": "Three Roads, Rebuilt",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Protect the returning settlement freighter"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "rescue",
+          "mode": null,
+          "text": "Guide each shelter home"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Roadkeeper blocking the middle road"
+        }
+      ],
+      "source_phase_aliases": [
+        "M15.P00",
+        "M15.P01",
+        "M15.P02"
+      ],
+      "proposed_shot_ids": [
+        "M15-S01",
+        "M15-S02",
+        "M15-S03"
+      ]
+    },
+    {
+      "mission": "M16",
+      "title": "The Last Blank Spot",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Break the crimson rift squadron & their Ace"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Step through the last gate"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Face the Hollow Choir — set every voice free"
+        }
+      ],
+      "source_phase_aliases": [
+        "M16.P00",
+        "M16.P01",
+        "M16.P02"
+      ],
+      "proposed_shot_ids": [
+        "M16-S01",
+        "M16-S02",
+        "M16-S03"
+      ]
+    },
+    {
+      "mission": "M17",
+      "title": "When the Sky Falls In",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Fight through the infalling wreckage above Vale Prime"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the Shield Core console and restart it"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the Shield Core while the magnetosphere re-inflates"
+        },
+        {
+          "phaseIdx": 3,
+          "type": "boss",
+          "mode": null,
+          "text": "Break S-9 Vayan — the machine holding Vale Prime\\'s sky hostage"
+        }
+      ],
+      "source_phase_aliases": [
+        "M17.P00",
+        "M17.P01",
+        "M17.P02",
+        "M17.P03"
+      ],
+      "proposed_shot_ids": [
+        "M17-S01",
+        "M17-S02",
+        "M17-S03",
+        "M17-S04"
+      ]
+    },
+    {
+      "mission": "M18",
+      "title": "The Last Road",
+      "phases": [
+        {
+          "phaseIdx": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the gate-wardens from the rebuilt terrace"
+        },
+        {
+          "phaseIdx": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Stand before the Hollow Gate"
+        },
+        {
+          "phaseIdx": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Hollow Warden — the last guard of the choice"
+        }
+      ],
+      "source_phase_aliases": [
+        "M18.P00",
+        "M18.P01",
+        "M18.P02"
+      ],
+      "proposed_shot_ids": [
+        "M18-S01",
+        "M18-S02",
+        "M18-S03",
+        "M18-S04"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "M01-S01",
+      "mission": "M01",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M01.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Clear the observatory terrace patrols",
+      "proposed_hook": "cinematic:cue:M01.meridian_escape_begin",
+      "proposed_event_id": "M01.meridian_escape_begin",
+      "trigger_condition": "first safe skyway vista",
+      "duration_s": 1.8,
+      "composition_camera": "Wide over-shoulder, giant vertical spires rise on left; Verrin remains bottom-center and route occupies right third; slow shoulder offset, no camera rail",
+      "acting_motif": "Verrin keeps unedited log near chest; distant dock lamp is invitation rather than waypoint clutter",
+      "input_recovery": "Move/look unchanged; wall sphere-cast fallback to standard chase",
+      "palette_sound_silence": "Slate rain with single amber dock lamp; rain and restrained radio only",
+      "manga_inspiration_pages": "48–50, 130–136",
+      "reference_codes": [
+        "R01",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M01-S02",
+      "mission": "M01",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M01.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach extraction at the north gate",
+      "proposed_hook": "cinematic:cue:M01.dock_alignment_enter",
+      "proposed_event_id": "M01.dock_alignment_enter",
+      "trigger_condition": "safe extraction approach enters match zone",
+      "duration_s": 0.7,
+      "composition_camera": "Cut-free behind-ship transition; collar center independent of roll, target reticle retains central safe zone; broad stationary ring vs small ship",
+      "acting_motif": "Kestrel wings establish player scale, Lira gives one short instruction",
+      "input_recovery": "Ship controls active; camera roll damped, overshoot abort to hold point; assisted retry",
+      "palette_sound_silence": "Dark blue/copper rim; engine tick and proximity cue",
+      "manga_inspiration_pages": "53, 134–136",
+      "reference_codes": [
+        "R05",
+        "R06",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M01-S03",
+      "mission": "M01",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M01.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "transit",
+      "source_phase_text": "Fly the Kestrel out through three rings",
+      "proposed_hook": "cinematic:cue:M01.dock_capture_stable",
+      "proposed_event_id": "M01.dock_capture_stable",
+      "trigger_condition": "relative alignment and speed stable across validated capture window",
+      "duration_s": 1.1,
+      "composition_camera": "Close mechanical latch visible at right edge while aiming stays centered; never rotate actual ship by camera",
+      "acting_motif": "Latch closes once, callback requires actual capture not shot completion",
+      "input_recovery": "Confirm/assist remains available; retry repeats latch-safe camera only; no reward from view event",
+      "palette_sound_silence": "Muted teal status, amber hazard now off; one mechanical clunk then quiet",
+      "manga_inspiration_pages": "8, 53",
+      "reference_codes": [
+        "R06",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.1,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M01-S04",
+      "mission": "M01",
+      "shot_index": 4,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M01.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "transit",
+      "source_phase_text": "Fly the Kestrel out through three rings",
+      "proposed_hook": "cinematic:cue:M01.prior_welcome_recollection",
+      "proposed_event_id": "M01.prior_welcome_recollection",
+      "trigger_condition": "after actual latch completion and safe checkpoint",
+      "duration_s": 3.8,
+      "composition_camera": "Match visual shape of closed latch to old compass clasp in Jora's hand; fixed 50-mm equivalent two-shot, empty space between mentor and student",
+      "acting_motif": "Jora's first warm gesture establishes trust; label clear earlier time; no contradictory present welcome",
+      "input_recovery": "Skip/hold to skip returns to same checkpoint; no action/risk clock while locked",
+      "palette_sound_silence": "Warm amber earlier time; brief room tone, no music dependency",
+      "manga_inspiration_pages": "12, 130–133",
+      "reference_codes": [
+        "R04",
+        "R06"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 3.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M02-S01",
+      "mission": "M02",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M02.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "race",
+      "source_phase_text": "Beat the couriers through the canyon gravity wells",
+      "proposed_hook": "cinematic:cue:M02.arrive_sunstone_walk",
+      "proposed_event_id": "M02.arrive_sunstone_walk",
+      "trigger_condition": "player reaches clear overlook on terrace",
+      "duration_s": 1.8,
+      "composition_camera": "Broad low shoulder angle, arch casts diagonal shadow; canal leads eye to paper glider ledge; keep floor and feet visible",
+      "acting_motif": "Adult Taro works at railing; separate child watches glider, no interchangeable model",
+      "input_recovery": "Walk/look unrestricted; no required framing; camera collision reduces offset",
+      "palette_sound_silence": "Ochre sandstone; water trickle/market ambient",
+      "manga_inspiration_pages": "10–12, 187–188",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M02-S02",
+      "mission": "M02",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M02.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Protect the survey crews — clear the terrace",
+      "proposed_hook": "cinematic:cue:M02.glider_retrieval",
+      "proposed_event_id": "M02.glider_retrieval",
+      "trigger_condition": "within glider prompt radius",
+      "duration_s": 0.8,
+      "composition_camera": "Short ease toward glider at waist height; no decorative zoom over gap; optional inspect close shot when stationary",
+      "acting_motif": "Child looks to ledge; Verrin retrieves folded paper; use existing glider mesh only",
+      "input_recovery": "Interact once; missed jump respawns on ledge checkpoint; camera no collision interference",
+      "palette_sound_silence": "Cream/red prop, warm soft shade; footfall and paper rustle",
+      "manga_inspiration_pages": "7, 74, 192",
+      "reference_codes": [
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M02-S03",
+      "mission": "M02",
+      "shot_index": 3,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M02.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Deliver the beacon to the east terrace",
+      "proposed_hook": "cinematic:cue:M02.compass_gift",
+      "proposed_event_id": "M02.compass_gift",
+      "trigger_condition": "glider delivery and quiet dialogue complete",
+      "duration_s": 3.4,
+      "composition_camera": "Over-table shallow composition with compass on near corner, mentor and Verrin separated by workshop tool silhouettes; do not replicate source panel",
+      "acting_motif": "Jora gives copper compass with three physical notches; adult Taro stays off-screen or in background, child distinct",
+      "input_recovery": "Skip commits gift event exactly once through mission state; resume walking",
+      "palette_sound_silence": "Amber low contrast; no score fanfare, one metal click",
+      "manga_inspiration_pages": "7, 12, 54",
+      "reference_codes": [
+        "R04",
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 3.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M03-S01",
+      "mission": "M03",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M03.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "escort",
+      "source_phase_text": "Shield the Atlas freighter through the raider trench",
+      "proposed_hook": "cinematic:cue:M03.convoy_scale_reveal",
+      "proposed_event_id": "M03.convoy_scale_reveal",
+      "trigger_condition": "Atlas becomes visible from entry route",
+      "duration_s": 1.5,
+      "composition_camera": "Chase view behind Kestrel with distant freighter high right and foreground canyon pier, independent moving parallax; trajectory clear center",
+      "acting_motif": "Atlas vulnerable, rescue shuttle and civilians separate silhouettes",
+      "input_recovery": "Flight steering/aim unchanged; no scripted bank; normal chase when threat nearby",
+      "palette_sound_silence": "Warm arch shade and cyan instrument; radio distress",
+      "manga_inspiration_pages": "15–24",
+      "reference_codes": [
+        "R01",
+        "R03",
+        "R05",
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M03-S02",
+      "mission": "M03",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M03.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the relay while Atlas restores it",
+      "proposed_hook": "cinematic:cue:M03.ch03_shuttle_choice",
+      "proposed_event_id": "M03.ch03_shuttle_choice",
+      "trigger_condition": "actual choice zone active; no timer before UI ready",
+      "duration_s": 0.6,
+      "composition_camera": "Widen FOV mildly from 54° to 60° safe framing; two physical route landmarks and distinct symbol/color, HUD not split panel",
+      "acting_motif": "Verrin glances toward shuttle; crew and cargo choice remains equally valid",
+      "input_recovery": "Retain input, markers label route; no forced decision; baseline choice reactions preserved",
+      "palette_sound_silence": "Amber rescue lamp and slate Atlas marker; short barks, no alarm overload",
+      "manga_inspiration_pages": "23–25, 44–46",
+      "reference_codes": [
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M03-S03",
+      "mission": "M03",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M03.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the relay while Atlas restores it",
+      "proposed_hook": "cinematic:cue:M03.gravity_arc_or_safe_arch",
+      "proposed_event_id": "M03.gravity_arc_or_safe_arch",
+      "trigger_condition": "entry into selected valid path",
+      "duration_s": 1.4,
+      "composition_camera": "Stable horizon; thin predicted guide optional, ship remains lower middle, route curvature is world geometry not graphic streak",
+      "acting_motif": "Glider-like silhouette echoes choice; cargo roster Taro later",
+      "input_recovery": "Both routes complete; missed assist takes safe arch; no camera-caused timing change",
+      "palette_sound_silence": "Cyan path against warm stone; boost swell only on actual boost",
+      "manga_inspiration_pages": "29–32, 44–46",
+      "reference_codes": [
+        "R04",
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M04-S01",
+      "mission": "M04",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M04.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Drive off the platform sentries",
+      "proposed_hook": "cinematic:cue:M04.lumen_gate_approach",
+      "proposed_event_id": "M04.lumen_gate_approach",
+      "trigger_condition": "portal silhouette first clear",
+      "duration_s": 1.9,
+      "composition_camera": "Portal offset upper-right viewed past small craft and nearby lintel; background planet gives depth; central path stays unobstructed",
+      "acting_motif": "Verrin considers missing branch; Lira points to open lane",
+      "input_recovery": "Steer/look always active; standard chase if obstacles enter corridor",
+      "palette_sound_silence": "Indigo and gold mineral, emerald accents; low hum",
+      "manga_inspiration_pages": "33–36, 169–170",
+      "reference_codes": [
+        "R02",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M04-S02",
+      "mission": "M04",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M04.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Drive off the platform sentries",
+      "proposed_hook": "cinematic:cue:M04.ch04_chart_commit",
+      "proposed_event_id": "M04.ch04_chart_commit",
+      "trigger_condition": "actual branch choice resolves or fallback timer ends",
+      "duration_s": 0.6,
+      "composition_camera": "Map surface held as world-space instrument only while stationary; contrasting missing slot visual, no compulsory zoom",
+      "acting_motif": "Cael's standardized route versus living branch, compass notch echoes open space",
+      "input_recovery": "Choice state unchanged by camera; return via back/look; accessible text label",
+      "palette_sound_silence": "Cold slate and restrained cyan; short acknowledge tone",
+      "manga_inspiration_pages": "13, 54, 173–174",
+      "reference_codes": [
+        "R04",
+        "R07",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M04-S03",
+      "mission": "M04",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M04.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the rogue Relay Warden",
+      "proposed_hook": "cinematic:cue:M04.guardian_barrier_read",
+      "proposed_event_id": "M04.guardian_barrier_read",
+      "trigger_condition": "proposed guardian exposes an opening",
+      "duration_s": 1.0,
+      "composition_camera": "Camera remains behind player; ring opening framed with clear silhouette and guard on screen edge; don't snap to boss",
+      "acting_motif": "Guardian warning transmitted before motion; Verrin reads pattern, not automatic kill",
+      "input_recovery": "Track gap via input; failed timing opens safe retreat; never hide telegraphs",
+      "palette_sound_silence": "Gold rim and no full-screen flash; tonal warning twice max",
+      "manga_inspiration_pages": "34–37, 175–178",
+      "reference_codes": [
+        "R02",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M05-S01",
+      "mission": "M05",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M05.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Silence the archive sentries",
+      "proposed_hook": "cinematic:cue:M05.timestamp_evidence",
+      "proposed_event_id": "M05.timestamp_evidence",
+      "trigger_condition": "safe first relay interaction opens",
+      "duration_s": 1.0,
+      "composition_camera": "Follow witness with ordinary chase camera, then safe over-shoulder console with original/edited records side by side as UI text, timestamp large enough to read; no full-screen panel",
+      "acting_motif": "Verrin examines 02:14, mentor avoids eye contact in radio",
+      "input_recovery": "Input exits inspection; ch05_timestamp remains source choice; no objective clock during safe inspect",
+      "palette_sound_silence": "Cold blue, cream text; static soft relay hum",
+      "manga_inspiration_pages": "56–57, 75–79",
+      "reference_codes": [
+        "R08",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M05-S02",
+      "mission": "M05",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M05.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "dogfight",
+      "source_phase_text": "Dogfight the interceptor wing & destroy their Ace",
+      "proposed_hook": "cinematic:cue:M05.transient_anomaly_warning",
+      "proposed_event_id": "M05.transient_anomaly_warning",
+      "trigger_condition": "proposed relay damage anomaly announced BEFORE pull starts",
+      "duration_s": 1.4,
+      "composition_camera": "Ship low left third in stable chase, dark transient vortex upper right beyond marked exclusion boundary; two distinct safe escape lanes, crew shuttle and evidence beacon stay in HUD",
+      "acting_motif": "Localized fictional gravitational tear forms near damaged ring; convey scale without giant camera shake or recreating reference",
+      "input_recovery": "Pilot retains steering/boost/aim; always-visible safe lane markers, warning visual/audio/haptic optional; no traversal of forbidden core",
+      "palette_sound_silence": "Dark mass with restrained cyan rim, static outline; audio drops then warning tone",
+      "manga_inspiration_pages": "57–64, 68–69",
+      "reference_codes": [
+        "R02",
+        "R08",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M05-S03",
+      "mission": "M05",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M05.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "dogfight",
+      "source_phase_text": "Dogfight the interceptor wing & destroy their Ace",
+      "proposed_hook": "cinematic:cue:M05.anomaly_rescue_exit",
+      "proposed_event_id": "M05.anomaly_rescue_exit",
+      "trigger_condition": "player enters one safe lane or escorts shuttle clear",
+      "duration_s": 0.9,
+      "composition_camera": "Keep chase target ahead; distant ring bends behind safe path, no forced camera roll or lens warp; pull vector displayed separately from heading",
+      "acting_motif": "Crew shuttle and sealed evidence reach safe exit independently; both exits satisfy main route, rescue branch acknowledged",
+      "input_recovery": "Missed rescue does not block evidence; near boundary prompt and assisted reroute; failure checkpoint outside pull",
+      "palette_sound_silence": "Thin cyan edge, local debris; sound fades on actual exit",
+      "manga_inspiration_pages": "44–46, 61–64",
+      "reference_codes": [
+        "R04",
+        "R08",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M05-S04",
+      "mission": "M05",
+      "shot_index": 4,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M05.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Recover the original signal at the archive relay",
+      "proposed_hook": "cinematic:cue:M05.council_evidence_heard",
+      "proposed_event_id": "M05.council_evidence_heard",
+      "trigger_condition": "after witness trace and evidence secured at safe location",
+      "duration_s": 3.0,
+      "composition_camera": "Rigidbody-like locked 50-mm equivalent two-shot, frame Jora and Cael on opposite depth planes while Verrin at door; evidence at far center not face montage",
+      "acting_motif": "Jora backs Cael publicly; Verrin grips archive seal, no villain monologue",
+      "input_recovery": "Optional skip shows same short text summary, retains evidence choice, hands control back at checkpoint",
+      "palette_sound_silence": "Slate clinical, no swelling score; deliberate silence after verdict",
+      "manga_inspiration_pages": "48–50, 75–80",
+      "reference_codes": [
+        "R04",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 3.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M06-S01",
+      "mission": "M06",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M06.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Clear the terrace guards",
+      "proposed_hook": "cinematic:cue:M06.underbelly_gantry_enter",
+      "proposed_event_id": "M06.underbelly_gantry_enter",
+      "trigger_condition": "first safe crossing into undercity",
+      "duration_s": 1.6,
+      "composition_camera": "Ground chase at shoulder height, huge inverted support beam cuts top frame; wet route bright enough to read and human scale foreground props",
+      "acting_motif": "Workers in silhouette, extraction chains visible beyond; no enemy assumption",
+      "input_recovery": "Walk/look stays active; horizontal collision zoom; accessible path markings",
+      "palette_sound_silence": "Wet basalt and copper, warm worker lamps; water/dripping ambience",
+      "manga_inspiration_pages": "86–88, 95",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M06-S02",
+      "mission": "M06",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M06.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "rescue",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach each survivor shelter",
+      "proposed_hook": "cinematic:cue:M06.pilot_rescue",
+      "proposed_event_id": "M06.pilot_rescue",
+      "trigger_condition": "injured pilot stable in reach radius",
+      "duration_s": 0.8,
+      "composition_camera": "Eye-level close interaction with injured pilot and folded glider visible at hip; only look assist, no zoom while climbing",
+      "acting_motif": "Verrin notices enemy kinship; restrained breath, adult rescue subject",
+      "input_recovery": "Hold interact optional toggle; alternate route if rescue delayed; no damage during safe prompt",
+      "palette_sound_silence": "Muted rain and red scarf; sparse breathing and radio",
+      "manga_inspiration_pages": "89–92",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M06-S03",
+      "mission": "M06",
+      "shot_index": 3,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M06.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "rescue",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach each survivor shelter",
+      "proposed_hook": "cinematic:cue:M06.siphon_truth_verified",
+      "proposed_event_id": "M06.siphon_truth_verified",
+      "trigger_condition": "ledger and chain clue confirmed",
+      "duration_s": 2.8,
+      "composition_camera": "Ledger in foreground, rising camera only to reveal drainage behind worker skyline; retain independent composition, no stock macro reenactment",
+      "acting_motif": "Lira holds unedited ledger; compass notches echo three drainage routes",
+      "input_recovery": "Skip records same evidence flag and returns safe viewpoint; repeat inspect via menu",
+      "palette_sound_silence": "Warm earth drained into cold violet shadow; pipe hum drops",
+      "manga_inspiration_pages": "93–96",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M07-S01",
+      "mission": "M07",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M07.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the copper chamber",
+      "proposed_hook": "cinematic:cue:M07.nave_reveal",
+      "proposed_event_id": "M07.nave_reveal",
+      "trigger_condition": "enter chamber at safe walking speed",
+      "duration_s": 1.7,
+      "composition_camera": "Low shoulder shot, stacked circular architecture towers ahead with separate depth rings; playable floor remains visible",
+      "acting_motif": "Verrin and Lira locate three coupling points; broken ring motif in stone",
+      "input_recovery": "Normal walk and inspect; collision fallback to ordinary shoulder cam",
+      "palette_sound_silence": "Violet ambient with restrained amber seams; wind low",
+      "manga_inspiration_pages": "97–102",
+      "reference_codes": [
+        "R01",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M07-S02",
+      "mission": "M07",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M07.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the copper chamber",
+      "proposed_hook": "cinematic:cue:M07.triple_ring_activation",
+      "proposed_event_id": "M07.triple_ring_activation",
+      "trigger_condition": "player successfully tunes first proposed resonance channel",
+      "duration_s": 1.0,
+      "composition_camera": "Wide playable perspective sees three interlocking inscribed rings rotate at different slow rates around crystalline core; show actual visible alignment ports and accessible state labels",
+      "acting_motif": "Compass notch/three routes correspond to three channels; no panel reenactment; exact geometry remains authored original",
+      "input_recovery": "Input continuous; motion reduction locks camera and replaces ring rotation display with stepped phase markers; no timing requirement if assist enabled",
+      "palette_sound_silence": "Controlled amber, cyan and violet; one tone per stable channel, no copyrighted music",
+      "manga_inspiration_pages": "93–100, 173–178",
+      "reference_codes": [
+        "R07",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M07-S03",
+      "mission": "M07",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M07.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Gate Sentinel",
+      "proposed_hook": "cinematic:cue:M07.channel_release_confirm",
+      "proposed_event_id": "M07.channel_release_confirm",
+      "trigger_condition": "all three proposed resonance states confirmed",
+      "duration_s": 1.2,
+      "composition_camera": "Keep actor on lower left and core upper center; soft propagation wave local to core, no forced camera shake",
+      "acting_motif": "Verrin chooses release; Lira steadies herself, no obligatory grinding waves",
+      "input_recovery": "Safe reset for missed alignment; choice outcome independent of camera; no reticle obstruction",
+      "palette_sound_silence": "Warm release, dark edges; environmental sound decays",
+      "manga_inspiration_pages": "121–126",
+      "reference_codes": [
+        "R04",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.2,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M07-S04",
+      "mission": "M07",
+      "shot_index": 4,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M07.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Gate Sentinel",
+      "proposed_hook": "cinematic:cue:M07.quiet_pulse_after_release",
+      "proposed_event_id": "M07.quiet_pulse_after_release",
+      "trigger_condition": "safe checkpoint only after resonance objective complete",
+      "duration_s": 2.4,
+      "composition_camera": "Distant asymmetric chamber silhouette and fading reflections with large negative space; no exact square-panel reproduction",
+      "acting_motif": "Small figures remain standing; pause is earned, no hero pose",
+      "input_recovery": "Skip returns to post-release state; sound/subtitle settings respected",
+      "palette_sound_silence": "Soft gold/indigo, deliberate no-score pause",
+      "manga_inspiration_pages": "124–128",
+      "reference_codes": [
+        "R04",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M08-S01",
+      "mission": "M08",
+      "shot_index": 1,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M08.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Break through the observatory deck guards",
+      "proposed_hook": "cinematic:cue:M08.hangar_demand",
+      "proposed_event_id": "M08.hangar_demand",
+      "trigger_condition": "safe hangar arrival before pursuit",
+      "duration_s": 2.6,
+      "composition_camera": "Fixed waist-level shot across empty workbench, Jora's offered badge on edge; escape corridor open behind Verrin",
+      "acting_motif": "Jora seeks compliance; Verrin refuses quietly, no caricature",
+      "input_recovery": "Skip gives concise subtitle summary, initializes pursuit at safe checkpoint",
+      "palette_sound_silence": "Violet steel against amber lamp; air vent only",
+      "manga_inspiration_pages": "130–135",
+      "reference_codes": [
+        "R04",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M08-S02",
+      "mission": "M08",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M08.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Defeat Cael\\'s Warden Prime",
+      "proposed_hook": "cinematic:cue:M08.bike_chase_start",
+      "proposed_event_id": "M08.bike_chase_start",
+      "trigger_condition": "mount proposed orbital hoverbike and control ready",
+      "duration_s": 0.7,
+      "composition_camera": "Low forward chase above track, rider silhouette left-lower and upcoming bend readable; actual long curve visible, no speed-line overlay through HUD",
+      "acting_motif": "Original orbital bike silhouette, pursuit lights distinct",
+      "input_recovery": "Accelerate/steer/brake active; camera lean capped or off; checkpoint before fork",
+      "palette_sound_silence": "Muted graphite/copper; thin directional trails only at speed, motor audio",
+      "manga_inspiration_pages": "137–140, 146–149",
+      "reference_codes": [
+        "R01",
+        "R05",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M08-S03",
+      "mission": "M08",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M08.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Defeat Cael\\'s Warden Prime",
+      "proposed_hook": "cinematic:cue:M08.bike_track_fork",
+      "proposed_event_id": "M08.bike_track_fork",
+      "trigger_condition": "approach branch signage",
+      "duration_s": 0.5,
+      "composition_camera": "Widen just enough for both lanes and turn sign, no automated track cinematic",
+      "acting_motif": "Verrin chooses track or recovery route under pressure",
+      "input_recovery": "Missed turn connects safe branch; no input reorientation; retry stable landing",
+      "palette_sound_silence": "Cool indigo, amber route labels; brake/engine sound follows actual input",
+      "manga_inspiration_pages": "139–145",
+      "reference_codes": [
+        "R05",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M08-S04",
+      "mission": "M08",
+      "shot_index": 4,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M08.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "race",
+      "source_phase_text": "Outrun the pursuit squad through the gravity wells",
+      "proposed_hook": "cinematic:cue:M08.kestrel_departure",
+      "proposed_event_id": "M08.kestrel_departure",
+      "trigger_condition": "exit vehicle safe transfer completed",
+      "duration_s": 1.5,
+      "composition_camera": "Continuous handoff from bike to grounded ramp to chase view; distant shrinking city high rear edge while heading stays forward",
+      "acting_motif": "Verrin leaves out of choice; Kestrel silhouette distinct from pursuit",
+      "input_recovery": "Input mode updates only after explicit board; fade-to-normal fallback if async loading",
+      "palette_sound_silence": "Dawn gold against midnight city, brief calm",
+      "manga_inspiration_pages": "134–136, 155–162",
+      "reference_codes": [
+        "R01",
+        "R06",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M09-S01",
+      "mission": "M09",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M09.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "transit",
+      "source_phase_text": "Chart a passage around the moons",
+      "proposed_hook": "cinematic:cue:M09.crystal_moon_survey",
+      "proposed_event_id": "M09.crystal_moon_survey",
+      "trigger_condition": "approach uncharted landing site",
+      "duration_s": 1.9,
+      "composition_camera": "Long wide chase, ringed moon above left and crystal observatory ahead; usable flight route center third",
+      "acting_motif": "Lira quiet check-in; no active enemy wave or arbitrary timer",
+      "input_recovery": "Pilot controls; optional low-sensitivity look; camera collision resets standard",
+      "palette_sound_silence": "Obsidian/emerald, sparse crystal reflections; engine and quiet ambience",
+      "manga_inspiration_pages": "164–170",
+      "reference_codes": [
+        "R08",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M09-S02",
+      "mission": "M09",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M09.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach the crystal observatory",
+      "proposed_hook": "cinematic:cue:M09.landing_walk_explore",
+      "proposed_event_id": "M09.landing_walk_explore",
+      "trigger_condition": "gear stable at landing apron",
+      "duration_s": 1.0,
+      "composition_camera": "Ground camera lowered to shoulder with contrasting large arch / small actor; walkable path framed by mineral silhouettes",
+      "acting_motif": "Verrin explores rather than fights; distant astronomer shape emerges as landmark",
+      "input_recovery": "Walking/look, optional inspect; no clipping through arch or forced view",
+      "palette_sound_silence": "Cool green into amber dawn, footsteps",
+      "manga_inspiration_pages": "179–183",
+      "reference_codes": [
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M09-S03",
+      "mission": "M09",
+      "shot_index": 3,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M09.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach the crystal observatory",
+      "proposed_hook": "cinematic:cue:M09.astronomer_star_map",
+      "proposed_event_id": "M09.astronomer_star_map",
+      "trigger_condition": "voluntary dialogue interaction in safe observatory",
+      "duration_s": 3.6,
+      "composition_camera": "Astronomer on far side of armillary, Verrin and Lira opposite; camera slowly uncovers wide map beyond instead of replicating original panel",
+      "acting_motif": "Three-route philosophy; compass and star map reveal new heading, dialogue captions",
+      "input_recovery": "Skip records discovered route and same subtitle summary; visual-only map also accessible",
+      "palette_sound_silence": "Emerald/brass, soft room tone; no score required",
+      "manga_inspiration_pages": "183–186",
+      "reference_codes": [
+        "R04",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 3.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M10-S01",
+      "mission": "M10",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M10.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Defend Shelter Alpha",
+      "proposed_hook": "cinematic:cue:M10.rover_rescue_drive",
+      "proposed_event_id": "M10.rover_rescue_drive",
+      "trigger_condition": "new rover enters fracture zone",
+      "duration_s": 1.2,
+      "composition_camera": "Low vehicle chase with broken bridges staggered at different depths; clear active lane and civilian safe pickup point",
+      "acting_motif": "Worker waving from safe platform; distinct utility rescue rover not racing car",
+      "input_recovery": "Steer/brake/pickup input retained; reroute on blocked bridge and missed optional pickup",
+      "palette_sound_silence": "Slate/ochre, warm safe markers; tire motor and environmental cracks",
+      "manga_inspiration_pages": "23–28, 187–189",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.2,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M10-S02",
+      "mission": "M10",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M10.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Defend Shelter Bravo",
+      "proposed_hook": "cinematic:cue:M10.shelter_route_switch",
+      "proposed_event_id": "M10.shelter_route_switch",
+      "trigger_condition": "proposed blocked route detected after pickup",
+      "duration_s": 0.5,
+      "composition_camera": "Forward view with alternate ramp readable, no large overhead cut; camera avoids entering structure",
+      "acting_motif": "Crew shelters Alpha and Bravo marked separately; passenger count only in HUD",
+      "input_recovery": "Route remains traversable; optional pickups change later acknowledgement; a11y route text",
+      "palette_sound_silence": "Amber caution not full-screen red; clear waypoint chirp",
+      "manga_inspiration_pages": "24–28",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M10-S03",
+      "mission": "M10",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M10.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "escort",
+      "source_phase_text": "Guard the evac freighter through the minefield",
+      "proposed_hook": "cinematic:cue:M10.escort_freighter_handoff",
+      "proposed_event_id": "M10.escort_freighter_handoff",
+      "trigger_condition": "board Kestrel after rescue checkpoint",
+      "duration_s": 1.4,
+      "composition_camera": "Third-person chase reveals convoy layers in broad depth, not crossfade to montage; keep flight aim stable",
+      "acting_motif": "Three civilian freighters depart; Kestrel remains identifiable",
+      "input_recovery": "Mode switch after boarding; escort route and rescue result independent; failure checkpoint",
+      "palette_sound_silence": "Warm launch lamps against slate, calm radio acknowledgements",
+      "manga_inspiration_pages": "16, 27–28",
+      "reference_codes": [
+        "R01",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M11-S01",
+      "mission": "M11",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M11.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "dogfight",
+      "source_phase_text": "Clear the raider wing locking down the crystal road",
+      "proposed_hook": "cinematic:cue:M11.broken_ring_navigate",
+      "proposed_event_id": "M11.broken_ring_navigate",
+      "trigger_condition": "flight enters relay exterior",
+      "duration_s": 1.5,
+      "composition_camera": "Small Kestrel foreground, fragmented orbital structure distant upper third; route gap and debris motion cues remain visible",
+      "acting_motif": "VX rival pressure reads by silhouette, not enemy confusion",
+      "input_recovery": "Pilot controls; safe lower arc if primary gap closes; no roll snap",
+      "palette_sound_silence": "Indigo and bronze edge, restrained cyan orbital markers",
+      "manga_inspiration_pages": "33–37, 105–110",
+      "reference_codes": [
+        "R02",
+        "R03",
+        "R05",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M11-S02",
+      "mission": "M11",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M11.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Convergence Warden",
+      "proposed_hook": "cinematic:cue:M11.masswright_disembark",
+      "proposed_event_id": "M11.masswright_disembark",
+      "trigger_condition": "land on confirmed stable ledge and disembark",
+      "duration_s": 0.9,
+      "composition_camera": "Move from exterior chase to third-person jet-hop with camera behind boots; stars fixed, platform silhouette readable",
+      "acting_motif": "Masswright hovers far beyond floating rocks, original asymmetry distinct from Vayan",
+      "input_recovery": "Movement mode transfer only after confirmed contact; safe landing checkpoint; no involuntary spin",
+      "palette_sound_silence": "Dark blue and muted teal rim, breathing/boot contact",
+      "manga_inspiration_pages": "88, 112–116",
+      "reference_codes": [
+        "R02",
+        "R08",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M11-S03",
+      "mission": "M11",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M11.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Convergence Warden",
+      "proposed_hook": "cinematic:cue:M11.masswright_hop_and_release",
+      "proposed_event_id": "M11.masswright_hop_and_release",
+      "trigger_condition": "each stable anchor activated under proposed control field",
+      "duration_s": 1.0,
+      "composition_camera": "Maintain player-to-landing line with lower third feet and upper third next rock, use slight lateral offset only when clear",
+      "acting_motif": "Masswright ideology expressed in brief voice while environment shifts; relay releases through player action",
+      "input_recovery": "Jet-hop stays responsive; missed jump recover to previous anchor; no camera-induced path change",
+      "palette_sound_silence": "Localized cyan field contours, amber safe landing indicator; cue before shift",
+      "manga_inspiration_pages": "113–117, 120–122",
+      "reference_codes": [
+        "R02",
+        "R08",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M11-S04",
+      "mission": "M11",
+      "shot_index": 4,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M11.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Convergence Warden",
+      "proposed_hook": "cinematic:cue:M11.relay_open_after_restraint",
+      "proposed_event_id": "M11.relay_open_after_restraint",
+      "trigger_condition": "after distinct Masswright encounter ends and safe checkpoint set",
+      "duration_s": 2.4,
+      "composition_camera": "Contrasting wide silhouettes with open relay between characters; avoid face montage",
+      "acting_motif": "Masswright backs away; Verrin chooses release, truth broadcast represented through accessible radio subtitle",
+      "input_recovery": "Skip retains safe relay state; no additional reward or boss kill dependency",
+      "palette_sound_silence": "Amber seam opens, sound thins to radio tone",
+      "manga_inspiration_pages": "117, 123–128",
+      "reference_codes": [
+        "R04",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M12-S01",
+      "mission": "M12",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M12.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Clear the rebuilt terrace",
+      "proposed_hook": "cinematic:cue:M12.dry_ring_dam_approach",
+      "proposed_event_id": "M12.dry_ring_dam_approach",
+      "trigger_condition": "walk into first dam vista",
+      "duration_s": 1.7,
+      "composition_camera": "Low shoulder framing dry channels as parallel lines into broken ring; dwarf actor with stone mass while keep path visible",
+      "acting_motif": "Verrin notices familiar stone motif; civilians await restoration",
+      "input_recovery": "Free walk/inspect; no combat forced by camera; navigability fallbacks",
+      "palette_sound_silence": "Ochre drab earth, dawn violet; dry wind",
+      "manga_inspiration_pages": "124–126, 188",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M12-S02",
+      "mission": "M12",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M12.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Hollow Warden",
+      "proposed_hook": "cinematic:cue:M12.dam_three_channel_sync",
+      "proposed_event_id": "M12.dam_three_channel_sync",
+      "trigger_condition": "each proposed resonance channel confirms",
+      "duration_s": 0.7,
+      "composition_camera": "Camera keeps player and channel indicator in same central safe zone; no automatic orbit",
+      "acting_motif": "Three waterways progressively reopen, not repeat Hollow Warden",
+      "input_recovery": "Input preserved; channel state persists across retries; assist if timing missed",
+      "palette_sound_silence": "Water reflects gold, restrained cyan accents; water rises naturally after confirmed state",
+      "manga_inspiration_pages": "125–128, 188–189",
+      "reference_codes": [
+        "R07",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M12-S03",
+      "mission": "M12",
+      "shot_index": 3,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M12.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Hollow Warden",
+      "proposed_hook": "cinematic:cue:M12.farewell_restored_water",
+      "proposed_event_id": "M12.farewell_restored_water",
+      "trigger_condition": "world state committed, safe area",
+      "duration_s": 2.6,
+      "composition_camera": "Side-on medium-wide from community bridge, water foreground and faint violet fracture distant; hold negative space after goodbye",
+      "acting_motif": "Verrin and Lira quietly leave; glider motif hinted not epilogue duplicate",
+      "input_recovery": "Skip returns to same restored world; retry does not replay completed state",
+      "palette_sound_silence": "Warm dawn, water ambience and quiet breath",
+      "manga_inspiration_pages": "155–162, 187–189",
+      "reference_codes": [
+        "R07",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M13-S01",
+      "mission": "M13",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M13.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "race",
+      "source_phase_text": "Slingshot around the Lumen wells and place first",
+      "proposed_hook": "cinematic:cue:M13.grav_car_race_start",
+      "proposed_event_id": "M13.grav_car_race_start",
+      "trigger_condition": "four-wheel grav-car start ready",
+      "duration_s": 0.8,
+      "composition_camera": "Track chase slightly higher than bike, wide view of banked orbital road, car weight reads in corners; no tilt camera forced",
+      "acting_motif": "Distinct original four-wheel car, driver silhouette visible from rear",
+      "input_recovery": "Steer/brake/boost active; stable horizon and optional assists; checkpoint before corners",
+      "palette_sound_silence": "Cool slate, copper track edge; motor/drift feedback tied to actual handling",
+      "manga_inspiration_pages": "137–145",
+      "reference_codes": [
+        "R05",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M13-S02",
+      "mission": "M13",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M13.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach the spur observatory and plant the chart beacon",
+      "proposed_hook": "cinematic:cue:M13.moving_beacon_branch",
+      "proposed_event_id": "M13.moving_beacon_branch",
+      "trigger_condition": "beacon becomes visible near false signal",
+      "duration_s": 0.6,
+      "composition_camera": "Track ahead and beacon both visible on separate visual planes; route marker stays high and car low",
+      "acting_motif": "False readout contrasts genuine chart seal; driver reacts but controls remain",
+      "input_recovery": "Missed branch can recover chart via alternate checkpoint; ambiguity solved by shape/text cues",
+      "palette_sound_silence": "Amber beacon versus cold false signal, captioned ping",
+      "manga_inspiration_pages": "159–160, 165–166",
+      "reference_codes": [
+        "R08",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M13-S03",
+      "mission": "M13",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M13.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the spur while the chart uploads",
+      "proposed_hook": "cinematic:cue:M13.binary_moon_assist",
+      "proposed_event_id": "M13.binary_moon_assist",
+      "trigger_condition": "car exit and Kestrel departure ready",
+      "duration_s": 1.3,
+      "composition_camera": "Stable ship chase through two distinct moon silhouettes, diagonal gravity paths as optional engineering guide not speed-line panel",
+      "acting_motif": "Verrin charts route rather than merely placing first; compass needle motif tactile",
+      "input_recovery": "Ship controls active; failed chain still safe longer route; no race time from camera",
+      "palette_sound_silence": "Indigo and blue-white moon edges; boost at actual exit",
+      "manga_inspiration_pages": "143–149, 165–166",
+      "reference_codes": [
+        "R04",
+        "R06",
+        "R08"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.3,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M14-S01",
+      "mission": "M14",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M14.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Silence the vault sentries",
+      "proposed_hook": "cinematic:cue:M14.inverted_vault_traverse",
+      "proposed_event_id": "M14.inverted_vault_traverse",
+      "trigger_condition": "first safe catwalk approach",
+      "duration_s": 1.2,
+      "composition_camera": "Use vertical negative space under structures, camera target at chest with landing marker; no hard pitch or gravity-relative roll",
+      "acting_motif": "Verrin reads old stone glyphs; worker silhouette glimpsed below",
+      "input_recovery": "Jump/climb continuous, camera sphere cast fallback; accessible higher catwalk route",
+      "palette_sound_silence": "Muted teal/slate, warm handrails; wind and resonance",
+      "manga_inspiration_pages": "86–95",
+      "reference_codes": [
+        "R07",
+        "R10",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.2,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M14-S02",
+      "mission": "M14",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M14.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the archive relay while Lira records the Choir",
+      "proposed_hook": "cinematic:cue:M14.choir_worker_rescue",
+      "proposed_event_id": "M14.choir_worker_rescue",
+      "trigger_condition": "worker safe interaction radius",
+      "duration_s": 0.8,
+      "composition_camera": "Medium over-shoulder, damaged rail foreground; worker's face legible, ledge route stays clear",
+      "acting_motif": "Lira records voices, adult worker helped before evidence decision",
+      "input_recovery": "Interact active; ch14_choir choice unaffected; backup higher route, restart restores rescue progress",
+      "palette_sound_silence": "Amber lamp, quiet voices; captions convey no audio-only clue",
+      "manga_inspiration_pages": "61–64, 90–92",
+      "reference_codes": [
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M14-S03",
+      "mission": "M14",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M14.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break the Choir Warden guarding the vault",
+      "proposed_hook": "cinematic:cue:M14.sentinel_rhythm_passage",
+      "proposed_event_id": "M14.sentinel_rhythm_passage",
+      "trigger_condition": "proposed opening clears and warning begins",
+      "duration_s": 0.7,
+      "composition_camera": "Hold normal follow; doors and safe gaps visible simultaneously; avoid dynamic panel overlays",
+      "acting_motif": "Guardian passage is rhythm of opening rather than repetitive defeat; distant Vale scar warning after success",
+      "input_recovery": "Pattern telegraphs with geometric state markers, step-assist available; missed timing retreat",
+      "palette_sound_silence": "Violet fault line, amber safe windows; measured cue per rhythm",
+      "manga_inspiration_pages": "171–178",
+      "reference_codes": [
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        5,
+        7
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M15-S01",
+      "mission": "M15",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M15.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "rescue",
+      "source_phase_mode": null,
+      "source_phase_text": "Guide each shelter home",
+      "proposed_hook": "cinematic:cue:M15.homecoming_bridge_arrive",
+      "proposed_event_id": "M15.homecoming_bridge_arrive",
+      "trigger_condition": "cross restored community bridge",
+      "duration_s": 1.8,
+      "composition_camera": "Warm human-scale foreground, lived-in market at mid-depth and freighter high horizon; approach authored as a quiet walk",
+      "acting_motif": "Taro works restored pumps, child remains separate; water and shared paths echo original glider",
+      "input_recovery": "Free walk/look; NPCs don't physically block critical route",
+      "palette_sound_silence": "Warm sunrise and worn craft accents; street ambience",
+      "manga_inspiration_pages": "187–190",
+      "reference_codes": [
+        "R05",
+        "R07",
+        "R10"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M15-S02",
+      "mission": "M15",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M15.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Roadkeeper blocking the middle road",
+      "proposed_hook": "cinematic:cue:M15.workshop_refit_preview",
+      "proposed_event_id": "M15.workshop_refit_preview",
+      "trigger_condition": "player opts into Kestrel module workbench",
+      "duration_s": 0.9,
+      "composition_camera": "Stationary world-space inspection with controlled orbit only by explicit drag; modules and hull silhouettes clearly different",
+      "acting_motif": "Lira explains handling changes through one brief practical line",
+      "input_recovery": "Optional refit; default and respec available; input back closes inspection with no forced spend",
+      "palette_sound_silence": "Bronze and pale teal, wrench/coupling sound only",
+      "manga_inspiration_pages": "52–54, 203–206",
+      "reference_codes": [
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M15-S03",
+      "mission": "M15",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M15.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "escort",
+      "source_phase_text": "Protect the returning settlement freighter",
+      "proposed_hook": "cinematic:cue:M15.community_departure",
+      "proposed_event_id": "M15.community_departure",
+      "trigger_condition": "new route ready and player boards",
+      "duration_s": 1.4,
+      "composition_camera": "Chase from hangar through warm skyline; distant fracture violet upper edge, no camera fight",
+      "acting_motif": "Visible refit on Kestrel pays off choices; glider above workshop faint",
+      "input_recovery": "Normal flight; no arbitrary stat gate; proceed with default hull",
+      "palette_sound_silence": "Warm gold/violet contrast; restrained depart cue",
+      "manga_inspiration_pages": "156–162, 188–189",
+      "reference_codes": [
+        "R06",
+        "R07",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M16-S01",
+      "mission": "M16",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M16.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "crossing",
+      "source_phase_mode": "dogfight",
+      "source_phase_text": "Break the crimson rift squadron & their Ace",
+      "proposed_hook": "cinematic:cue:M16.mirror_crystal_approach",
+      "proposed_event_id": "M16.mirror_crystal_approach",
+      "trigger_condition": "enter crystal maze from flight",
+      "duration_s": 1.3,
+      "composition_camera": "Ship centered low, reflections subdued; actual ship geometry and navigation markers distinguish false paths",
+      "acting_motif": "VXShip mimic visually separate from ally silhouette; Lira observes pattern",
+      "input_recovery": "Steer/fire and look normal; no camera inversion; escape via earlier route if damaged",
+      "palette_sound_silence": "Cold crimson against mineral teal; short proximity cues",
+      "manga_inspiration_pages": "65–69, 171–174",
+      "reference_codes": [
+        "R02",
+        "R05",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.3,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M16-S02",
+      "mission": "M16",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M16.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Step through the last gate",
+      "proposed_hook": "cinematic:cue:M16.crew_protection_gate",
+      "proposed_event_id": "M16.crew_protection_gate",
+      "trigger_condition": "ground gate segment begins at safe landing",
+      "duration_s": 0.8,
+      "composition_camera": "Shoulder chase with Lira/civilians offset and gate aperture clearly ahead; no automatic camera cut mid-threat",
+      "acting_motif": "Verrin signals crew to shelter; objective is protection and passage",
+      "input_recovery": "Follow/escort input; rescue checkpoint valid, allies don't block escape",
+      "palette_sound_silence": "Muted emerald, crimson only at threat; radio subtitles",
+      "manga_inspiration_pages": "90–92, 175–178",
+      "reference_codes": [
+        "R07",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.8,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M16-S03",
+      "mission": "M16",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M16.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Face the Hollow Choir — set every voice free",
+      "proposed_hook": "cinematic:cue:M16.breach_open",
+      "proposed_event_id": "M16.breach_open",
+      "trigger_condition": "true route stabilized",
+      "duration_s": 1.2,
+      "composition_camera": "Wide stable view at gate mouth, negative space toward distant Vale scar; no forced attack montage",
+      "acting_motif": "Choir voices resolve into accessible text; last road remains open",
+      "input_recovery": "Player continues through open gate; retry preserves confirmed route",
+      "palette_sound_silence": "Obsidian and cold red fracture, sound dims into whisper",
+      "manga_inspiration_pages": "124, 178–186",
+      "reference_codes": [
+        "R02",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.2,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M17-S01",
+      "mission": "M17",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M17.P00",
+      "source_phaseIdx_zero_based": 0,
+      "source_phase_type": "wave",
+      "source_phase_mode": null,
+      "source_phase_text": "Fight through the infalling wreckage above Vale Prime",
+      "proposed_hook": "cinematic:cue:M17.vale_incursion_reveal",
+      "proposed_event_id": "M17.vale_incursion_reveal",
+      "trigger_condition": "arrive safely above Vale Prime",
+      "duration_s": 1.6,
+      "composition_camera": "Huge planet curvature and dark lift fracture on far right, small ship low center; upward debris has coherent directional motion, no whole-screen vortex",
+      "acting_motif": "Lira warns falling sky; localized gravity tear visually rhymes with M05 but serves planetary rescue",
+      "input_recovery": "Pilot/ground input as active mode; reduced motion disables screen shake; hazard cues precede effect",
+      "palette_sound_silence": "Blackstone and dim copper, sparse teal guidance; warning before pull",
+      "manga_inspiration_pages": "112–116, 124–126",
+      "reference_codes": [
+        "R03",
+        "R04",
+        "R08",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.6,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M17-S02",
+      "mission": "M17",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M17.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Reach the Shield Core console and restart it",
+      "proposed_hook": "cinematic:cue:M17.vale_core_console",
+      "proposed_event_id": "M17.vale_core_console",
+      "trigger_condition": "safe interaction at shield core",
+      "duration_s": 0.7,
+      "composition_camera": "Shoulder view with escape ledge and core visible; no angle hides paths",
+      "acting_motif": "Verrin activates support; crew rescue is explicit new phase",
+      "input_recovery": "Hold/interact toggle; checkpoint before core activation, no duplicate trigger",
+      "palette_sound_silence": "High contrast slate/amber, pulse cue",
+      "manga_inspiration_pages": "93–96, 120–122",
+      "reference_codes": [
+        "R07",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.7,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M17-S03",
+      "mission": "M17",
+      "shot_index": 3,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M17.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "defend",
+      "source_phase_mode": null,
+      "source_phase_text": "Hold the Shield Core while the magnetosphere re-inflates",
+      "proposed_hook": "cinematic:cue:M17.skyshackle_defense",
+      "proposed_event_id": "M17.skyshackle_defense",
+      "trigger_condition": "actual current defense phase begins and hazard warns",
+      "duration_s": 0.5,
+      "composition_camera": "Standard combat chase, bias only toward actual telegraph with aim preserved; core HP/HUD stays visible",
+      "acting_motif": "S-9 Vayan distinct from Masswright; core protection is primary goal",
+      "input_recovery": "Normal combat, warning accessible; no input camera seizure or strobe",
+      "palette_sound_silence": "Local ember/magenta edge, sound warnings restrained",
+      "manga_inspiration_pages": "112–117",
+      "reference_codes": [
+        "R03",
+        "R11",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 0.5,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M17-S04",
+      "mission": "M17",
+      "shot_index": 4,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M17.P03",
+      "source_phaseIdx_zero_based": 3,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Break S-9 Vayan — the machine holding Vale Prime\\'s sky hostage",
+      "proposed_hook": "cinematic:cue:M17.shaft_escape_after_vayan",
+      "proposed_event_id": "M17.shaft_escape_after_vayan",
+      "trigger_condition": "completed boss state and new escape route loaded",
+      "duration_s": 1.2,
+      "composition_camera": "Run toward near-light opening, third-person stable shoulder then explicit Kestrel embark → flight chase; widening only when safe, no fake physics",
+      "acting_motif": "Escape old shaft while crew confirmed clear; back horizon calms after player reaches orbit",
+      "input_recovery": "Run/boost/steer, checkpoint before collapse, assisted exit or retry; no timers during pause/load",
+      "palette_sound_silence": "Midnight into sunrise; sound falls away in orbit, subtitle recap",
+      "manga_inspiration_pages": "124–126, 155–162",
+      "reference_codes": [
+        "R03",
+        "R04",
+        "R08",
+        "R12"
+      ],
+      "source_artbook_plates": [
+        2,
+        6
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.2,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M18-S01",
+      "mission": "M18",
+      "shot_index": 1,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M18.P01",
+      "source_phaseIdx_zero_based": 1,
+      "source_phase_type": "reach",
+      "source_phase_mode": null,
+      "source_phase_text": "Stand before the Hollow Gate",
+      "proposed_hook": "cinematic:cue:M18.wayfinder_approach",
+      "proposed_event_id": "M18.wayfinder_approach",
+      "trigger_condition": "enter safe gate avenue",
+      "duration_s": 1.9,
+      "composition_camera": "Distant monumental gate arch framed through smaller foreground forms, Verrin lower center; independent panorama, no panel recreation",
+      "acting_motif": "Copper compass opens route indicator; formerly broken ring now complete monument",
+      "input_recovery": "Walk/look active, no compulsory close-up; sphere cast fallback",
+      "palette_sound_silence": "Emerald/obsidian with dawn edge; soft air hum",
+      "manga_inspiration_pages": "169–170, 185–186",
+      "reference_codes": [
+        "R01",
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.9,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M18-S02",
+      "mission": "M18",
+      "shot_index": 2,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M18.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Hollow Warden — the last guard of the choice",
+      "proposed_hook": "cinematic:cue:M18.harmonic_sovereign_alignment",
+      "proposed_event_id": "M18.harmonic_sovereign_alignment",
+      "trigger_condition": "proposed nonlethal resonance phase enabled",
+      "duration_s": 1.0,
+      "composition_camera": "Keep player centered with opposing ring states shown in world space; optional one brief side-by-side overlay of alignment indicators only (not full split-screen)",
+      "acting_motif": "Harmonic Sovereign stands apart from M12/M17 identities; player frees voices, not mandatory kill",
+      "input_recovery": "Input active; missed alignments allow safe repeat; assist replaces timing; no new boss substitution until implementation approved",
+      "palette_sound_silence": "Emerald and warm copper, restrained tone per aligned ring",
+      "manga_inspiration_pages": "173–178, 186",
+      "reference_codes": [
+        "R09",
+        "R11"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 1.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    },
+    {
+      "id": "M18-S03",
+      "mission": "M18",
+      "shot_index": 3,
+      "mode": "CUTSCENE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M18.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Hollow Warden — the last guard of the choice",
+      "proposed_hook": "cinematic:cue:M18.accountability_confirmed",
+      "proposed_event_id": "M18.accountability_confirmed",
+      "trigger_condition": "gate release and safe checkpoint committed",
+      "duration_s": 3.4,
+      "composition_camera": "Fixed medium-wide with two records on shared table, mentor in opposite depth; camera keeps Verrin's choice quiet",
+      "acting_motif": "Jora acknowledges responsibility; Verrin declines return, pocket compass closes; no copied dialogue beyond existing approved script",
+      "input_recovery": "Skip preserves world release and subtitle recap; event fires once; no input lock more than target dwell",
+      "palette_sound_silence": "Soft gold, no triumphant sting, actual voice dialogue only",
+      "manga_inspiration_pages": "128, 190–191",
+      "reference_codes": [
+        "R04",
+        "R07"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": true,
+        "lock_requires_safe_ready_no_threat": true,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 3.4,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": true
+      }
+    },
+    {
+      "id": "M18-S04",
+      "mission": "M18",
+      "shot_index": 4,
+      "mode": "INTERACTIVE",
+      "status": "PROPOSED_NOT_IMPLEMENTED",
+      "source_phase_alias": "M18.P02",
+      "source_phaseIdx_zero_based": 2,
+      "source_phase_type": "boss",
+      "source_phase_mode": null,
+      "source_phase_text": "Destroy the Hollow Warden — the last guard of the choice",
+      "proposed_hook": "cinematic:cue:M18.epilogue_glider_launch",
+      "proposed_event_id": "M18.epilogue_glider_launch",
+      "trigger_condition": "voluntary child glider interaction after ending state",
+      "duration_s": 2.0,
+      "composition_camera": "Player may walk or look toward rising glider over restored water; gently ease toward horizon only if player idle, no reenacted final panel",
+      "acting_motif": "Distinct child launches existing red-and-white glider; Taro adult remains working, Verrin and Lira choose new heading",
+      "input_recovery": "Control never locks; optional inspect orientation, skip to credits then free replay; one-time glider release event",
+      "palette_sound_silence": "Dawn soft contrast; wind and water, no music reproduction or required score",
+      "manga_inspiration_pages": "187–194",
+      "reference_codes": [
+        "R04",
+        "R07",
+        "R09"
+      ],
+      "source_artbook_plates": [
+        2,
+        4
+      ],
+      "camera_policy": {
+        "input_lock_allowed": false,
+        "lock_requires_safe_ready_no_threat": false,
+        "auto_reduced_motion": "accessible_summary",
+        "obstruction_fallback": "normal_camera",
+        "max_look_assist_s": 2.0,
+        "gameplay_authoritative": true,
+        "skip_mandatory_summary": false,
+        "preserve_input": true,
+        "max_fov_delta_degrees": 6,
+        "max_auto_roll_degrees": 0,
+        "max_yaw_bias_degrees": 8,
+        "max_pitch_bias_degrees": 5
+      }
+    }
+  ]
+}

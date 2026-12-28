@@ -27,6 +27,14 @@ button { font-family:inherit; cursor:pointer; }
 .loadBar { width:min(420px,70vw); height:12px; border:2px solid #3c5aa0; margin:22px auto 12px; background:#0a1230; transform:skewX(-12deg); }
 .loadBar i { display:block; height:100%; width:10%; background:linear-gradient(90deg,#ff8c2e,#ffc95e); transition:width .3s; }
 #loadText { text-align:center; letter-spacing:4px; font-size:12px; color:#9db4e8; }
+#startupError { width:min(480px,calc(100vw - 40px)); margin:22px auto 0; padding:20px; border:1px solid #52688f; background:#121d34; border-radius:8px; text-align:left; max-height:calc(100dvh - 90px); overflow:auto; }
+#startupError h2 { font-size:clamp(19px,4vw,26px); color:#eef2ff; margin:0 0 12px; line-height:1.2; }
+#startupError p { font-size:15px; line-height:1.45; color:#c9d6ee; margin:0 0 12px; }
+#btnStartupRetry { background:#d8b176; color:#151a24; border:1px solid #f1d5a2; border-radius:4px; font-size:16px; font-weight:700; padding:12px 22px; min-height:44px; max-width:100%; }
+#btnStartupRetry:focus-visible,#startupErrorTitle:focus-visible { outline:3px solid #b6d6ff; outline-offset:4px; }
+#startupError .startupSaveNote { font-size:13px; color:#a9b9d2; margin:12px 0 0; }
+@media(max-height:500px) { #startupError { margin-top:10px; padding:14px; } #startupError p { font-size:14px; margin-bottom:8px; } }
+
 
 /* ---------- shared menu styling (PS2 launcher) ---------- */
 .screen { position:absolute; inset:0; z-index:40; padding: var(--sa-top) var(--sa-right) var(--sa-bottom) var(--sa-left); }
@@ -393,6 +401,18 @@ body[data-device=touch] #radioPortrait { display:flex; width:48px; height:48px; 
 #csText {min-height:0;font-size:clamp(15px,3.8vh,23px)}
 .csBar {height:6vh}
 #btnSkipCut {top:8vh;bottom:auto}
+/* Portrait motion picture: avoid masking the narrow scene; keep subtitles compact and readable. */
+@media (orientation:portrait) {
+  #cutscene .csBar { display:none; }
+  #csBox { bottom:max(10px,env(safe-area-inset-bottom)); width:calc(100% - max(24px,env(safe-area-inset-left) + env(safe-area-inset-right) + 16px)); max-width:560px; padding:10px 12px; border-left-width:3px; background:rgba(7,13,30,.90); max-height:26vh; overflow:auto; }
+  #csName {font-size:clamp(12px,3.5vw,16px);letter-spacing:1px;}
+  #csText {font-size:clamp(14px,4.1vw,18px);line-height:1.32;margin-top:3px;min-height:0;overflow-wrap:anywhere;}
+  #csPips {gap:4px;margin-top:7px;}
+  #csPips i {width:min(18px,4vw);height:3px;}
+  #btnSkipCut {top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;min-width:72px;padding:8px 12px; font-size:14px;}
+}
+@media (prefers-reduced-motion:reduce) { #csBox.shotIn,#csPortrait.popIn { animation:none; } }
+
 .inFlight #hud > :not(#btnPauseTouch),.inFlight .tbtn:not(.dash):not(.fire):not(.heavy):not(.lock){display:none!important}
 .inFlight #routeHUD {position:absolute;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #0c162f;letter-spacing:.08em;font-weight:bold;z-index:11;
   padding:var(--sa-top) var(--sa-right) var(--sa-bottom) var(--sa-left)}
@@ -479,7 +499,7 @@ body[data-device=touch] #radioPortrait { display:flex; width:48px; height:48px; 
   box-shadow:0 0 20px rgba(255,177,60,.92); animation:meleeBtnPulse .55s ease-in-out infinite alternate; }
 @keyframes meleeBtnPulse { to { box-shadow:0 0 10px #ffca61; } }
 .tbtn.dash {right:-5px;bottom:136px}
-.tbtn.lock {right:186px;bottom:147px;width:52px;height:52px}
+.tbtn.lock {right:186px;bottom:147px;width:58px;height:58px;border-radius:13px;opacity:.88;font-size:9px;font-style:normal;letter-spacing:.25px;background:#16283be6;border-color:#c6d9ea}
 .tbtn.heavy {right:189px;bottom:78px;width:54px;height:54px}
 .tbtn.swap {right:11px;bottom:-5px;border-radius:9px;width:100px;height:42px;flex-direction:row;gap:6px;opacity:.87}
 .swap svg {width:16px;color:#fbb458}
@@ -625,3 +645,26 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
   #hud #radioText {font-size:10px}
   #hud:has(#targetWrap:not(.hidden)) #waveBadge {display:none}
 }
+
+/* Local-only Dock Three overlay, visible solely while the explicitly enabled trial is active. */
+.inDockTrial #hud > :not(#btnPauseTouch){display:none!important}
+#dockTrialHUD{position:absolute;z-index:12;pointer-events:none;left:50%;top:4%;transform:translateX(-50%);width:min(670px,86vw);padding:12px 16px;background:#14232ceb;color:#e9e7d9;border:1px solid #c1aa7d;border-radius:7px;text-align:center;font-size:clamp(11px,2.1vw,16px);line-height:1.35}
+#dockTrialHUD h2{margin:0 0 5px;font-size:clamp(13px,3vw,22px)}#dockTrialHUD p{margin:3px 0}#dockTrialHUD small{display:block;color:#d3c9ab}
+
+#escortRelayWrap{display:flex;flex-direction:column;gap:3px;align-items:flex-start;max-width:min(47vw,240px);font-size:12px;background:rgba(6,12,28,.8);padding:6px;border:1px solid #fff;color:#fff;z-index:2}
+#routeHUD #escortRelayWrap small{position:static;transform:none;text-align:left;max-width:none;padding:0;background:none;font-size:11px}
+#escortRelayAssist{pointer-events:auto;min-height:44px;padding:6px 9px;font-size:11px;color:white;background:#20354e;border:1px solid #fff;border-radius:6px;touch-action:manipulation}
+#escortRelayAssist[aria-pressed=true]{background:#276b60} #escortRelayAssist:disabled{opacity:.5;pointer-events:none}
+
+#escortRelayWrap.hidden{display:none}
+
+/* Lock is stateful only in the native ground mode. Optional trials keep their own labels. */
+body:not(.inDockTrial) .tbtn.lock[data-lock-state="locked"]{background:#594326;color:#fff0c6;border-color:#ffd27a;opacity:1}
+body:not(.inDockTrial) .tbtn.lock[data-lock-state="blocked"]{background:#384250;color:#fff;border-color:#e3d5bd;border-style:dashed;opacity:1}
+body:not(.inDockTrial) .tbtn.lock[data-lock-state="flight"]{background:#16283be6;color:#e2edf6;border-color:#b6deffad}
+body:not(.inDockTrial) .tbtn.lock.active{outline:2px solid #83efff;outline-offset:2px}
+
+body[data-qa-mission-select="1"]::after{content:"QA MODE · TEMPORARY SAVE";position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:101;pointer-events:none;font-size:10px;color:#f3ebd9;background:#253344;padding:3px 9px;white-space:nowrap}
+.qaMissionCard{display:flex;flex-direction:column;gap:6px;cursor:default}
+.qaPhaseBtn{min-height:44px;white-space:normal;text-align:left;padding:7px 9px;border:1px solid #859aae;border-radius:5px;background:#243549;color:#f3ebd9;font-size:13px}
+.qaPhaseBtn:focus-visible{outline:3px solid #ffd27a}

@@ -552,7 +552,7 @@ export function skyway(assets, env, route = 0, opts = {}) {
       g.frame.rotation.y = 0.25 * t + g.data.s * 0.01;
       if (g.data.taken) g.inner.material = gateDoneMat;
       else if (g.data.kind === 'boost') g.inner.material = gateBoostMat;
-      else if (g.data.kind === 'finish') g.inner.material = gateFinishMat;
+      else if (g.data.kind === 'finish' || sim.escortRelay?.gate===g.data) g.inner.material = gateFinishMat;
       else g.inner.material = gateBaseMat;
       if (g.extra) g.extra.rotation.z = -t * 1.6;
     }

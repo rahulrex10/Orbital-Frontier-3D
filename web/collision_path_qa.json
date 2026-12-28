@@ -1,0 +1,6472 @@
+{
+  "method": "BVH raycast actual visible mesh and separate walkable collision surfaces; 3 lateral positions \u00d7 7 longitudinal positions per module, comparison to authored height and 1.9m overhead clearance; adjacent exact deck extent continuity.",
+  "all_pass": true,
+  "scenes": [
+    {
+      "scene": "M07_HollowGate",
+      "sample_count": 126,
+      "pass_count": 126,
+      "collision_path_continuity": [
+        {
+          "seam_y": -12.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": -6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 0.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 12.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        }
+      ],
+      "tests": [
+        {
+          "position": [
+            -1.1,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "scene": "M14_ChoirBelow",
+      "sample_count": 126,
+      "pass_count": 126,
+      "collision_path_continuity": [
+        {
+          "seam_y": -12.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": -6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 0.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 12.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        }
+      ],
+      "tests": [
+        {
+          "position": [
+            -1.1,
+            -17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            3.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            9.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            12.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            12.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            15.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            17.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            17.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "scene": "M17_ValePrime",
+      "sample_count": 168,
+      "pass_count": 168,
+      "collision_path_continuity": [
+        {
+          "seam_y": -15.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": -9.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": -3.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 3.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 9.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 15.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 21.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        }
+      ],
+      "tests": [
+        {
+          "position": [
+            3.15,
+            -20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            -1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            0.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            0.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            0.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            1.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            2.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            2.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            3.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            3.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            4.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            6.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            7.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            8.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            8.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            9.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            9.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            10.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            12.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            13.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            14.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            14.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            15.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            15.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            16.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            18.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            19.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            20.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            20.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            21.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            21.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            21.02,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            21.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            21.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            21.75,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            22.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            22.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            22.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            24.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            24.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            24.0,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            25.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            25.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            25.5,
+            2.0
+          ],
+          "mesh_height": 2.006,
+          "proxy_height": 2.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            26.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            26.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            26.25,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            3.15,
+            26.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            4.25,
+            26.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            5.35,
+            26.98,
+            2.0
+          ],
+          "mesh_height": 2.0,
+          "proxy_height": 2.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "scene": "M18_Wayfinder",
+      "sample_count": 105,
+      "pass_count": 105,
+      "collision_path_continuity": [
+        {
+          "seam_y": -12.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": -6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 0.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        },
+        {
+          "seam_y": 6.0,
+          "gap_m": 0,
+          "height_delta_m": 0.0,
+          "pass": true
+        }
+      ],
+      "tests": [
+        {
+          "position": [
+            -1.1,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -17.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -16.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -15.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -13.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -12.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            -0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            0.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            1.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            3.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            4.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            5.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.02,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            6.75,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            7.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            9.0,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            10.5,
+            1.0
+          ],
+          "mesh_height": 1.006,
+          "proxy_height": 1.0,
+          "height_difference": 0.006,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.25,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            -1.1,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            0.0,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        },
+        {
+          "position": [
+            1.1,
+            11.98,
+            1.0
+          ],
+          "mesh_height": 1.0,
+          "proxy_height": 1.0,
+          "height_difference": 0.0,
+          "clearance_1_9m": true,
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    }
+  ]
+}

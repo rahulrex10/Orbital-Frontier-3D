@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "status": "Proposed additive connected arrival-look platform and short connector, physical walking proof only; no simulated ship touchdown",
+  "source": "lumen_environment.blend / original P_LumenLandingPad and P_LumenCrystalTerrace meshes; base untouched",
+  "coordinate": "Blender +Z up; glTF +Y up, metres, (x,y,z)->(x,z,-y)",
+  "visual_nodes": [
+    "M09_V002_LandingPad",
+    "M09_V002_EntryConnector",
+    "M09_V002_LandingSupport_0",
+    "M09_V002_LandingFoot_0",
+    "M09_V002_LandingCap_0",
+    "M09_V002_LandingSupport_1",
+    "M09_V002_LandingFoot_1",
+    "M09_V002_LandingCap_1",
+    "M09_V002_ConnectorRail_0",
+    "M09_V002_ConnectorRailCap_0",
+    "M09_V002_ConnectorRail_1",
+    "M09_V002_ConnectorRailCap_1"
+  ],
+  "visual_triangles": 720,
+  "collision_proxies": [
+    {
+      "node": "COL_M09_V002_PadMain",
+      "type": "walkable",
+      "gltf_center": [
+        0,
+        2.0,
+        20.1
+      ],
+      "gltf_size_xyz": [
+        4.5,
+        0.4,
+        4.0
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    },
+    {
+      "node": "COL_M09_V002_PadNeck",
+      "type": "walkable",
+      "gltf_center": [
+        0,
+        2.0,
+        17.84
+      ],
+      "gltf_size_xyz": [
+        2.5,
+        0.4,
+        1.8
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    },
+    {
+      "node": "COL_M09_V002_Connector",
+      "type": "walkable",
+      "gltf_center": [
+        0,
+        1.965,
+        16.7
+      ],
+      "gltf_size_xyz": [
+        3.7,
+        0.5,
+        1.43
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    },
+    {
+      "node": "COL_M09_V002_Rail_0",
+      "type": "barrier",
+      "gltf_center": [
+        -1.85,
+        2.58,
+        16.72
+      ],
+      "gltf_size_xyz": [
+        0.21,
+        0.8,
+        1.3
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    },
+    {
+      "node": "COL_M09_V002_Rail_1",
+      "type": "barrier",
+      "gltf_center": [
+        1.85,
+        2.58,
+        16.72
+      ],
+      "gltf_size_xyz": [
+        0.21,
+        0.8,
+        1.3
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    },
+    {
+      "node": "COL_M09_V002_DiskSideApron",
+      "type": "walkable",
+      "gltf_center": [
+        2.35,
+        3.655,
+        -6.925
+      ],
+      "gltf_size_xyz": [
+        1.5,
+        0.45,
+        1.35
+      ],
+      "rotation_about_y": 0,
+      "source": "additive physical platform proxy"
+    }
+  ],
+  "collision_triangles": 72,
+  "arrival_spawn_gltf": [
+    0,
+    2.2,
+    20.1
+  ],
+  "base_spawn_gltf": [
+    0,
+    2.2,
+    14
+  ],
+  "landing_module_source_id": "ENV.LUMEN_CRYSTAL.ARCH.LANDING_PAD@v001",
+  "pad_node": "M09_V002_LandingPad",
+  "connector_node": "M09_V002_EntryConnector",
+  "route_points_gltf": [
+    [
+      0,
+      2.2,
+      20.1
+    ],
+    [
+      0,
+      2.2,
+      17.8
+    ],
+    [
+      0,
+      2.215,
+      16.7
+    ],
+    [
+      0,
+      2.2,
+      14
+    ],
+    [
+      0,
+      2.2,
+      10
+    ],
+    [
+      0,
+      2.2,
+      6
+    ],
+    [
+      0,
+      3.88,
+      -0.0625
+    ],
+    [
+      0,
+      3.88,
+      -2.2
+    ],
+    [
+      0,
+      3.88,
+      -4.45
+    ],
+    [
+      0,
+      3.88,
+      -6.6
+    ]
+  ],
+  "map_interaction_stand_gltf": [
+    -1.2,
+    3.88,
+    -7.14
+  ],
+  "astronomer_position_gltf": [
+    2.55,
+    3.88,
+    -6.85
+  ],
+  "astronomer_stand_gltf": [
+    1.35,
+    3.88,
+    -7.1
+  ],
+  "exit_waypoints_gltf": [
+    [
+      0,
+      3.88,
+      -6.6
+    ],
+    [
+      0,
+      3.88,
+      -7.9
+    ],
+    [
+      2.55,
+      3.88,
+      -7.9
+    ],
+    [
+      2.55,
+      3.88,
+      -10.5
+    ]
+  ],
+  "legacy_reach_mapped_safe_target_gltf": [
+    2.55,
+    3.88,
+    -10.5
+  ],
+  "legacy_reach_source_xz": [
+    0,
+    -42
+  ],
+  "note": "The existing source P0 wave and P1 crossing are never completed by this geometry; owner may mount only after actual source completion. Stock reach remains sole reward authority."
+}

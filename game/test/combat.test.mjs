@@ -231,14 +231,14 @@ console.log('Both muzzles and distance-driven footfalls passed at 30, 60 and 120
   pilot.animate(1/60,{...pose,aiming:false,fireNow:false,meleeT:10/24,combo:0});
   assert.ok(pilot.parts.tip.getWorldPosition(new V()).z>1.7,'melee reach after movement');
 
-  // styleCast applies cel materials and ink outlines on cast actors (including Jora)
+  // Human styleCast preserves smooth PBR while retaining idempotent styling; enemy toon checks still apply.
   const jora=new TGroup();jora.name='Jora';
   const jHead=new TGroup();jHead.name='JoraHead';jora.add(jHead);
   const jBody=new Mesh(new BoxGeometry(.4,1,.3),new MeshStandardMaterial({color:0x443366}));jora.add(jBody);
   styleCast({JORA:jora});
   let joraOutlines=0;
   jora.traverse(o=>{if(o.userData?.isOutline)joraOutlines++;});
-  assert.ok(jora.userData.celStyled&&joraOutlines>=1,'styleCast cel-styles and outlines Jora');
+  assert.ok(jora.userData.celStyled&&joraOutlines===0&&!jBody.material.userData?.celPatched&&jBody.material.isMeshStandardMaterial,'styleCast uses smooth human material without ink; styled marker remains');
 
   // buildBrute(true) + dressEnemy('boss') produces cel materials and outline-tagged children
   const boss=buildBrute(true);

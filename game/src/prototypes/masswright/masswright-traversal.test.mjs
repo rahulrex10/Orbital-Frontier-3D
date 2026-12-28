@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';
+import {makeRoute,MasswrightTraversal,TraversalInput,insideLedge} from './masswright-traversal.mjs';
+const man=JSON.parse(await fs.readFile(new URL('assets/orbital_asset_manifest.json',import.meta.url),'utf8')),route=makeRoute(man);
+const tick=(v,t,fps,input=[0,0])=>{for(let i=0;i<Math.round(t*fps);i++){v.setInput(...input);v.advance(1/fps);}return v.snapshot();};
+const near=(a,b,e=1e-8)=>assert(Math.abs(a-b)<e,`${a} vs ${b}`);
+const paths=[];for(const fps of [30,60]){const v=new MasswrightTraversal(route);const stops=[];
+ for(let i=1;i<4;i++){assert(v.select(i));assert(v.startHop());tick(v,3,fps);assert.equal(v.current,i);assert.equal(v.state,'grounded');assert(insideLedge(route.ledges[i],v.pos));assert.equal(v.checkpoint,i);stops.push(v.snapshot());assert(v.interact());}
+ assert.equal(v.completed,true);assert.equal(v.score,450);assert.equal(v.rewards?.length??v.ledger.size,3);assert.equal(v.interact(),false);assert(v.skipResolution());assert(v.skipResolution());assert.equal(v.score,450);paths.push({fps,stops,final:v.snapshot()});}
+ for(let i=0;i<3;i++){for(const k of ['x','y','z'])near(paths[0].stops[i].position[k],paths[1].stops[i].position[k]);near(paths[0].stops[i].elapsed,paths[1].stops[i].elapsed);}
+ near(paths[0].final.elapsed,paths[1].final.elapsed);
+ // Force missed ledge using sustained lateral input. Ensure safe checkpoint and stable selection.
+ const v=new MasswrightTraversal(route,{assist:false});assert(!v.select(3));v.startHop();tick(v,2.8,60,[1,0]);assert(v.events.some(e=>e.type==='missed-ledge'));assert.equal(v.recoveries,1);tick(v,1,60);assert.equal(v.current,0);assert.equal(v.checkpoint,0);assert.equal(v.state,'grounded');assert(insideLedge(route.ledges[0],v.pos));assert.deepEqual(v.input,{x:0,z:0});
+ const recovery={...v.snapshot(),events:v.takeEvents()};
+ assert(v.startHop());tick(v,.6,60,[1,0]);assert(v.jetHop());assert(!v.jetHop());tick(v,2.4,60);assert.equal(v.current,1);assert(!v.startHop());assert(v.interact());assert(!v.interact());assert.equal(v.score,100);
+ // Anchor state and reward ledger survive backtracking and recoveries.
+ assert(v.select(0));assert(v.startHop());tick(v,3,60);assert(v.select(1));assert(v.startHop());tick(v,3,60);assert.equal(v.current,1);assert(!v.interact());assert.equal(v.score,100);v.requestRecovery();tick(v,1,60);assert.equal(v.current,1);assert.equal(v.score,100);
+ // Pause midair holds position and clock, clears input, and does not create duplicate hops.
+ v.select(2);assert(v.startHop());tick(v,.4,60,[.5,0]);v.setPaused(true);const pre=v.snapshot();tick(v,2,60,[1,0]);const post=v.snapshot();near(pre.elapsed,post.elapsed);near(pre.position.x,post.position.x);near(pre.position.y,post.position.y);assert(!v.jetHop());v.setPaused(false);assert.deepEqual(v.input,{x:0,z:0});tick(v,3,60);assert.equal(v.current,2);assert(v.interact());assert.equal(v.score,200);assert(v.startHop());tick(v,3,60);assert(v.interact());assert.equal(v.score,450);const final=v.snapshot();tick(v,2,60);near(v.elapsed,final.elapsed);
+ // Reduced motion affects decorative intensity only, same movement/contact route. Field changes never invalidate selected ledge.
+ const a=new MasswrightTraversal(route),b=new MasswrightTraversal(route,{reducedMotion:true});a.startHop();b.startHop();tick(a,1,60,[.12,0]);tick(b,1,60,[.12,0]);for(const k of ['x','y','z'])near(a.pos[k],b.pos[k]);assert.equal(b.snapshot().fieldIntensity,.35);const sel=a.selected;tick(a,2.5,60);assert.equal(a.current,sel);
+ const inp=new TraversalInput();inp.key('KeyA',true);inp.pointer(1,'up',true);assert(inp.sample().x<0&&inp.sample().z<0);inp.pointer(1,'up',false);assert.equal(inp.sample().z,0);inp.clear();assert.deepEqual(inp.sample(),{x:0,z:0});inp.setGamepad({connected:true,axes:[.5,-.6]});assert(inp.sample().x>0);inp.setGamepad({connected:false});assert.deepEqual(inp.sample(),{x:0,z:0});
+ const report={status:'pass',source:'M11.P01 Three Roads / verified proxy ledges 00–03',route,paths,recovery,jetCorrection:'once per flight, landing recovered',pause:{pre,post},backtrackAndRewardLedger:'pass',reducedMotion:'same gameplay position, static nonflashing field',input:'clear/release/disconnect pass',final,limitations:'Arcade path with bounded drift and landing footprint checks only; no real gravity physics or production Android integration.'};
+ await fs.writeFile(new URL('masswright-traversal.test.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log('PASS M11 actual route 30/60fps, safe contact, missed hop recovery, jet correction, two anchors, nonviolent resolution and reward idempotency.');

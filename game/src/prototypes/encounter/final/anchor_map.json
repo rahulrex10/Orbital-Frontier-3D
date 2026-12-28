@@ -1,0 +1,1231 @@
+{
+  "schema": 1,
+  "engineRevision": "180",
+  "files": {
+    "vale_prototype/m07_hollow_gate_scene.glb": {
+      "bytes": 314400,
+      "sha256": "34c26c1bccbddf92845943e628663abcac7e9112f24b8649125d4dd30c6622ef"
+    },
+    "vale_prototype/m07_hollow_gate_collisions.glb": {
+      "bytes": 66960,
+      "sha256": "40cbe480d196db25754e4d3aebba416489108eb49cc7f559bfaa17a6f36bc7ff"
+    },
+    "vale_prototype/m17_vale_prime_scene.glb": {
+      "bytes": 347076,
+      "sha256": "0968463c3cd06a566245beba38102543ea2cf8ecfc084e338212bb564fb50ccb"
+    },
+    "vale_prototype/m17_vale_prime_collisions.glb": {
+      "bytes": 108732,
+      "sha256": "6013e235d76d5e9175760322590589e683f5531fb2230fb1790e6c17b21d64be"
+    },
+    "encounter_mechanism_base/Vale_Anomaly_Base.glb": {
+      "bytes": 57368,
+      "sha256": "f4aa0cee3408c2f83678111a2dea730ba45a3bd9dc3d16d2cf0d756ddea36d66"
+    },
+    "encounter_mechanism_base/Hollow_Choir_Obstruction_Base.glb": {
+      "bytes": 132916,
+      "sha256": "858f751465098ccc5a5acd1d70eb07efb4f1fefb3289129d894ffd131c69f3c6"
+    }
+  },
+  "anchors": {
+    "M07": {
+      "ringGroups": {
+        "inner": [
+          {
+            "name": "P_WayfinderGateSector_inner_0",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                2.3351850509643555,
+                4.918992184102535,
+                -9.110000014305115
+              ],
+              [
+                5.608642578125,
+                9.615521907806396,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          },
+          {
+            "name": "P_WayfinderGateSector_inner_1",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                -2.6974448613947857,
+                8.765667240119342,
+                -9.110000014305115
+              ],
+              [
+                2.697445055975397,
+                10.474477887730046,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          },
+          {
+            "name": "P_WayfinderGateSector_inner_2",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                -5.608641881036501,
+                4.918992219846243,
+                -9.110000014305115
+              ],
+              [
+                -2.335184800620062,
+                9.615521731967426,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          },
+          {
+            "name": "P_WayfinderGateSector_inner_3",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                -5.608642567336151,
+                0.024478181011395428,
+                -9.110000014305115
+              ],
+              [
+                -2.335184714677333,
+                4.721007765912936,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          },
+          {
+            "name": "P_WayfinderGateSector_inner_4",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                -2.6974447539797533,
+                -0.8344774038315279,
+                -9.110000014305115
+              ],
+              [
+                2.69744501814732,
+                0.8743332596353737,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          },
+          {
+            "name": "P_WayfinderGateSector_inner_5",
+            "position": [
+              0,
+              4.820000171661377,
+              -8.5
+            ],
+            "bounds": [
+              [
+                2.3351850479724257,
+                0.024478328487020917,
+                -9.110000014305115
+              ],
+              [
+                5.608642285329722,
+                4.721008210059324,
+                -7.460000038146973
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+          }
+        ],
+        "middle": [
+          {
+            "name": "P_ValeCoreRingSector_middle_0",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                3.0592739610645623,
+                4.92681539618766,
+                -9.872049980592728
+              ],
+              [
+                6.796598469446394,
+                10.644851109682918,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          },
+          {
+            "name": "P_ValeCoreRingSector_middle_1",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                -3.292339175391744,
+                10.01200276751371,
+                -9.872049980592728
+              ],
+              [
+                3.292339299559981,
+                11.60844887032385,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          },
+          {
+            "name": "P_ValeCoreRingSector_middle_2",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                -6.79660085556663,
+                4.926813961771829,
+                -9.872049980592728
+              ],
+              [
+                -3.059276370880845,
+                10.644852186271915,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          },
+          {
+            "name": "P_ValeCoreRingSector_middle_3",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                -6.796598458750043,
+                -1.0048510727122366,
+                -9.872049980592728
+              ],
+              [
+                -3.0592735165033647,
+                4.713184428408673,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          },
+          {
+            "name": "P_ValeCoreRingSector_middle_4",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                -3.2923389335992157,
+                -1.9684483277082183,
+                -9.872049980592728
+              ],
+              [
+                3.2923393640775105,
+                -0.3720021503805988,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          },
+          {
+            "name": "P_ValeCoreRingSector_middle_5",
+            "position": [
+              0,
+              4.820000171661377,
+              -9.25
+            ],
+            "bounds": [
+              [
+                3.0592740076685336,
+                -1.0048506583700618,
+                -9.872049980592728
+              ],
+              [
+                6.796598414698208,
+                4.713184927781807,
+                -8.560524979627132
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+          }
+        ],
+        "outer": [
+          {
+            "name": "P_ValeShaftRib_outer",
+            "position": [
+              0,
+              4.820000171661377,
+              -10.199999809265137
+            ],
+            "bounds": [
+              [
+                -8.727887153625488,
+                -3.9078869819641113,
+                -10.949999809265137
+              ],
+              [
+                8.727887153625488,
+                13.547887325286865,
+                -9.109999775886536
+              ]
+            ],
+            "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALESHAFTRIB@v001"
+          }
+        ]
+      },
+      "collisionRings": [
+        {
+          "name": "COL_Hollow_InnerRing",
+          "position": [
+            0,
+            4.820000171661377,
+            -8.5
+          ],
+          "bounds": [
+            [
+              -5.659999847412109,
+              -0.8399996757507324,
+              -9.350000023841858
+            ],
+            [
+              5.659999847412109,
+              10.480000019073486,
+              -7.649999976158142
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_Hollow_MiddleRing",
+          "position": [
+            0,
+            4.820000171661377,
+            -9.25
+          ],
+          "bounds": [
+            [
+              -6.797699928283691,
+              -1.9776997566223145,
+              -9.902499973773956
+            ],
+            [
+              6.797699928283691,
+              11.617700099945068,
+              -8.597500026226044
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_Hollow_OuterRing",
+          "position": [
+            0,
+            4.820000171661377,
+            -10.199999809265137
+          ],
+          "bounds": [
+            [
+              -8.729999542236328,
+              -3.909999370574951,
+              -11.149999797344208
+            ],
+            [
+              8.729999542236328,
+              13.549999713897705,
+              -9.249999821186066
+            ]
+          ],
+          "assetId": null
+        }
+      ],
+      "walkRoute": [
+        {
+          "name": "COL_HollowGate_Walk_00",
+          "position": [
+            0,
+            0.75,
+            15
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              12
+            ],
+            [
+              1.7999999523162842,
+              1,
+              18
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_HollowGate_Walk_01",
+          "position": [
+            0,
+            0.75,
+            9
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              6
+            ],
+            [
+              1.7999999523162842,
+              1,
+              12
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_HollowGate_Walk_02",
+          "position": [
+            0,
+            0.75,
+            3
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              0
+            ],
+            [
+              1.7999999523162842,
+              1,
+              6
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_HollowGate_Walk_03",
+          "position": [
+            0,
+            0.75,
+            -3
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              -6
+            ],
+            [
+              1.7999999523162842,
+              1,
+              0
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_HollowGate_Walk_04",
+          "position": [
+            0,
+            0.75,
+            -9
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              -12
+            ],
+            [
+              1.7999999523162842,
+              1,
+              -6
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_HollowGate_Walk_05",
+          "position": [
+            0,
+            0.75,
+            -15
+          ],
+          "bounds": [
+            [
+              -1.7999999523162842,
+              0.5,
+              -18
+            ],
+            [
+              1.7999999523162842,
+              1,
+              -12
+            ]
+          ],
+          "assetId": null
+        }
+      ],
+      "controlModel": "Use proposed UI focus and 15-degree dial controls; actual ring targets are abstract test values, require authored visible marks. Group-pivot adapter must preserve original world transforms. No player movement or physics."
+    },
+    "M17": {
+      "coreRingSegments": [
+        {
+          "name": "P_ValeCoreRingSector_core_0",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              3.6858723163604736,
+              6.77869313955307,
+              -12.714999973773956
+            ],
+            [
+              8.18867301940918,
+              13.667892932891846,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        },
+        {
+          "name": "P_ValeCoreRingSector_core_1",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              -3.966673785051512,
+              12.905425035428877,
+              -12.714999973773956
+            ],
+            [
+              3.9666739346518005,
+              14.82885411363469,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        },
+        {
+          "name": "P_ValeCoreRingSector_core_2",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              -8.188672363857691,
+              6.778693302500743,
+              -12.714999973773956
+            ],
+            [
+              -3.6858719809396114,
+              13.667892388028418,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        },
+        {
+          "name": "P_ValeCoreRingSector_core_3",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              -8.18867300652201,
+              -0.36789311125587254,
+              -12.714999973773956
+            ],
+            [
+              -3.685871780744562,
+              6.521306426210189,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        },
+        {
+          "name": "P_ValeCoreRingSector_core_4",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              -3.9666734937352075,
+              -1.528853682787922,
+              -12.714999973773956
+            ],
+            [
+              3.9666740123837654,
+              0.3945754851979899,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        },
+        {
+          "name": "P_ValeCoreRingSector_core_5",
+          "position": [
+            0,
+            6.650000095367432,
+            -12
+          ],
+          "bounds": [
+            [
+              3.685872372509838,
+              -0.36789261204842205,
+              -12.714999973773956
+            ],
+            [
+              8.188672953447508,
+              6.52130702786458,
+              -11.207499980926514
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALECORERINGSECTOR@v001"
+        }
+      ],
+      "coreSourceConsolePositionXZ": [
+        -20,
+        10
+      ],
+      "coreConsoleNote": "Source reach coordinate not automatically mapped onto sample environment; no named console found in sample. Core ring is visual anchor only.",
+      "routeVisuals": [
+        {
+          "name": "P_ValeRescueLedge_ValeRescue_00",
+          "position": [
+            4.25,
+            1.5,
+            18
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              -2,
+              14.826324701309204
+            ],
+            [
+              6.160429358482361,
+              2.084999978542328,
+              21.209991216659546
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALERESCUELEDGE@v001"
+        },
+        {
+          "name": "P_ValeMaintenanceBridge_ValeRescue_01",
+          "position": [
+            4.25,
+            1.5,
+            12
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              1.1299999952316284,
+              9
+            ],
+            [
+              6.120000004768372,
+              2.809999942779541,
+              15
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEMAINTENANCEBRIDGE@v001"
+        },
+        {
+          "name": "P_ValeRescueLedge_ValeRescue_02",
+          "position": [
+            4.25,
+            1.5,
+            6
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              -2,
+              2.826324701309204
+            ],
+            [
+              6.160429358482361,
+              2.084999978542328,
+              9.209991216659546
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALERESCUELEDGE@v001"
+        },
+        {
+          "name": "P_ValeMaintenanceBridge_ValeRescue_03",
+          "position": [
+            4.25,
+            1.5,
+            0
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              1.1299999952316284,
+              -3
+            ],
+            [
+              6.120000004768372,
+              2.809999942779541,
+              3
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEMAINTENANCEBRIDGE@v001"
+        },
+        {
+          "name": "P_ValeRescueLedge_ValeRescue_04",
+          "position": [
+            4.25,
+            1.5,
+            -6
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              -2,
+              -9.173675298690796
+            ],
+            [
+              6.160429358482361,
+              2.084999978542328,
+              -2.790008783340454
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALERESCUELEDGE@v001"
+        },
+        {
+          "name": "P_ValeMaintenanceBridge_ValeRescue_05",
+          "position": [
+            4.25,
+            1.5,
+            -12
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              1.1299999952316284,
+              -15
+            ],
+            [
+              6.120000004768372,
+              2.809999942779541,
+              -9
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEMAINTENANCEBRIDGE@v001"
+        },
+        {
+          "name": "P_ValeRescueLedge_ValeRescue_06",
+          "position": [
+            4.25,
+            1.5,
+            -18
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              -2,
+              -21.173675298690796
+            ],
+            [
+              6.160429358482361,
+              2.084999978542328,
+              -14.790008783340454
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALERESCUELEDGE@v001"
+        },
+        {
+          "name": "P_ValeMaintenanceBridge_ValeRescue_07",
+          "position": [
+            4.25,
+            1.5,
+            -24
+          ],
+          "bounds": [
+            [
+              2.3799999952316284,
+              1.1299999952316284,
+              -27
+            ],
+            [
+              6.120000004768372,
+              2.809999942779541,
+              -21
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEMAINTENANCEBRIDGE@v001"
+        }
+      ],
+      "routeCollision": [
+        {
+          "name": "COL_ValeRescue_Walk_00",
+          "position": [
+            4.25,
+            1.75,
+            18
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              15
+            ],
+            [
+              6.049999952316284,
+              2,
+              21
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_01",
+          "position": [
+            4.25,
+            1.75,
+            12
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              9
+            ],
+            [
+              6.049999952316284,
+              2,
+              15
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_02",
+          "position": [
+            4.25,
+            1.75,
+            6
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              3
+            ],
+            [
+              6.049999952316284,
+              2,
+              9
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_03",
+          "position": [
+            4.25,
+            1.75,
+            0
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              -3
+            ],
+            [
+              6.049999952316284,
+              2,
+              3
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_04",
+          "position": [
+            4.25,
+            1.75,
+            -6
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              -9
+            ],
+            [
+              6.049999952316284,
+              2,
+              -3
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_05",
+          "position": [
+            4.25,
+            1.75,
+            -12
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              -15
+            ],
+            [
+              6.049999952316284,
+              2,
+              -9
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_06",
+          "position": [
+            4.25,
+            1.75,
+            -18
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              -21
+            ],
+            [
+              6.049999952316284,
+              2,
+              -15
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "COL_ValeRescue_Walk_07",
+          "position": [
+            4.25,
+            1.75,
+            -24
+          ],
+          "bounds": [
+            [
+              2.450000047683716,
+              1.5,
+              -27
+            ],
+            [
+              6.049999952316284,
+              2,
+              -21
+            ]
+          ],
+          "assetId": null
+        }
+      ],
+      "beacons": [
+        {
+          "name": "P_ValeExitBeacon_path_0",
+          "position": [
+            6.599999904632568,
+            2,
+            18
+          ],
+          "bounds": [
+            [
+              6.049999892711639,
+              2,
+              17.44999998807907
+            ],
+            [
+              7.149999916553497,
+              4.299999952316284,
+              18.55000001192093
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEEXITBEACON@v001"
+        },
+        {
+          "name": "P_ValeExitBeacon_path_1",
+          "position": [
+            6.599999904632568,
+            2,
+            6
+          ],
+          "bounds": [
+            [
+              6.049999892711639,
+              2,
+              5.449999988079071
+            ],
+            [
+              7.149999916553497,
+              4.299999952316284,
+              6.550000011920929
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEEXITBEACON@v001"
+        },
+        {
+          "name": "P_ValeExitBeacon_path_2",
+          "position": [
+            6.599999904632568,
+            2,
+            -6
+          ],
+          "bounds": [
+            [
+              6.049999892711639,
+              2,
+              -6.550000011920929
+            ],
+            [
+              7.149999916553497,
+              4.299999952316284,
+              -5.449999988079071
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEEXITBEACON@v001"
+        },
+        {
+          "name": "P_ValeExitBeacon_path_3",
+          "position": [
+            6.599999904632568,
+            2,
+            -18
+          ],
+          "bounds": [
+            [
+              6.049999892711639,
+              2,
+              -18.55000001192093
+            ],
+            [
+              7.149999916553497,
+              4.299999952316284,
+              -17.44999998807907
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEEXITBEACON@v001"
+        },
+        {
+          "name": "P_ValeExitBeacon_path_4",
+          "position": [
+            6.599999904632568,
+            2,
+            -26
+          ],
+          "bounds": [
+            [
+              6.049999892711639,
+              2,
+              -26.55000001192093
+            ],
+            [
+              7.149999916553497,
+              4.299999952316284,
+              -25.44999998807907
+            ]
+          ],
+          "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEEXITBEACON@v001"
+        }
+      ],
+      "exitArch": {
+        "name": "P_ValeEscapeArch_exit",
+        "position": [
+          0,
+          1.2000000476837158,
+          -32
+        ],
+        "bounds": [
+          [
+            -6.889999866485596,
+            1.2000000476837158,
+            -32.70999997854233
+          ],
+          [
+            6.889999866485596,
+            10.000000238418579,
+            -31.290000021457672
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.VALE.P_VALEESCAPEARCH@v001"
+      },
+      "optionalRescue": [
+        2,
+        4
+      ],
+      "extractionCheckpointIndex": 7,
+      "fallback": "Same verified continuous route; restore last stable ledge or re-enable temporary blocked segment. No second physical route exists in sample. Exit arch z=-32 is visual target; extraction occurs at final safe ledge z=-24, no claim of navigable gap.",
+      "anomalyModelOrigin": {
+        "name": "Anomaly_Faceted_Core",
+        "position": [
+          0,
+          2.0999999046325684,
+          0
+        ],
+        "bounds": [
+          [
+            -0.9936821460723877,
+            0.9299999475479126,
+            -0.6779148578643799
+          ],
+          [
+            0.9936821460723877,
+            3.269999861717224,
+            0.6779148578643799
+          ]
+        ],
+        "assetId": null
+      },
+      "anomalyPlacement": "Optional prototype visual model, not placed or runtime hazard here."
+    },
+    "sharedReference": {
+      "hollowChoirModelAnchors": [
+        {
+          "name": "P_LumenPrismGateRing",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "bounds": [
+            [
+              -2.450399954384565,
+              0.2015999891996385,
+              -0.2807999834239485
+            ],
+            [
+              2.450399954384565,
+              5.126400031900403,
+              0.2807999834239485
+            ]
+          ],
+          "assetId": "ENV.LUMEN_CRYSTAL.MECHANISM.PRISM_GATE_RING@v001"
+        },
+        {
+          "name": "Choir_VoiceFragment_00",
+          "position": [
+            -0.8999999761581421,
+            2.3499999046325684,
+            0.18000000715255737
+          ],
+          "bounds": [
+            [
+              -1.1656377613544464,
+              1.8799999058246613,
+              0.0670141950249672
+            ],
+            [
+              -0.6343621909618378,
+              2.8199999034404755,
+              0.29298581928014755
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "Choir_VoiceFragment_01",
+          "position": [
+            0,
+            2.9000000953674316,
+            0.20999999344348907
+          ],
+          "bounds": [
+            [
+              -0.2656377851963043,
+              2.4300000965595245,
+              0.0970141813158989
+            ],
+            [
+              0.2656377851963043,
+              3.3700000941753387,
+              0.32298580557107925
+            ]
+          ],
+          "assetId": null
+        },
+        {
+          "name": "Choir_VoiceFragment_02",
+          "position": [
+            0.8999999761581421,
+            2.3499999046325684,
+            0.18000000715255737
+          ],
+          "bounds": [
+            [
+              0.6343621909618378,
+              1.8799999058246613,
+              0.0670141950249672
+            ],
+            [
+              1.1656377613544464,
+              2.8199999034404755,
+              0.29298581928014755
+            ]
+          ],
+          "assetId": null
+        }
+      ],
+      "note": "Separate M16 resonance visual geometry is available, not the M07 gate and not source M17 boss. Do not duplicate these as encounter identities."
+    }
+  },
+  "status": "pass",
+  "scope": "GLTFLoader actual named nodes, collision-box continuity/elevation and matching route visuals; no renderer, scene modification, CPU/GPU frame timing, character collision, input, or gameplay integration"
+}

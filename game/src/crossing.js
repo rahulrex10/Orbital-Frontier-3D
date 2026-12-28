@@ -3,6 +3,7 @@
 // drag and softened gravity in a bounded 3D corridor. Pure JS, node-testable.
 import { sphere } from './combat.js';
 import { clamp, mulberry } from './tuning.js';
+import {createEscortRelay} from './escortRelay.js';
 
 export const FLIGHT_MODES = {
   transit: { label: 'KESTREL TRANSIT', length: 550, gates: 9 },
@@ -229,6 +230,7 @@ export class Crossing {
       }));
     }
 
+    this.escortRelay=createEscortRelay(this,opts.escortRelay);
     this.step = 1 / 120;
     this.lag = 0;
     this.done = false;
@@ -409,6 +411,7 @@ export class Crossing {
   }
 
   tick(x, y, fire) {
+    if(this.escortRelay)[x,y]=this.escortRelay.controls(this,x,y);
     const dt = this.step;
     this.t += dt;
     for (const b of this.bursts) b.age += dt;
@@ -727,15 +730,19 @@ export class Crossing {
       return true;
     });
 
+    // The optional native convoy relay must actually be crossed. A miss uses
+    // the existing retry/result path immediately instead of waiting at finish.
+    this.escortRelay?.observe(this);
+    const relayMissed=this.escortRelay?.status==='missed';
     // Mode-specific completion rules
     const escDead = this.mode === 'escort' && this.escortHp <= 0;
-    this.done = this.s > this.courseLen || this.hull <= 0 || escDead;
+    this.done = this.s > this.courseLen || this.hull <= 0 || escDead || !!relayMissed;
     if (this.done) {
       this.finishTime = this.t;
       if (this.mode === 'transit') this.won = this.hull > 0 && this.captured >= 3;
       else if (this.mode === 'race') this.won = this.hull > 0 && (this.place <= 2 || this.captured >= 5);
       else if (this.mode === 'dogfight') this.won = this.hull > 0 && this.kills >= Math.min(this.targetKills, this.raiders.length - 1);
-      else if (this.mode === 'escort') this.won = this.hull > 0 && this.escortHp > 0;
+      else if (this.mode === 'escort') this.won = this.hull > 0 && this.escortHp > 0 && !relayMissed;
     }
   }
 }

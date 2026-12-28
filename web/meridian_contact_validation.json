@@ -1,0 +1,4646 @@
+{
+  "floor_samples": 300,
+  "floor_pass": 300,
+  "route_clear_samples": 204,
+  "route_clear_pass": 204,
+  "checks": [
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -15.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -14.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -14.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -13.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -13.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -12.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -12.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -11.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -11.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -10.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -10.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -9.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -9.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -8.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -8.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -7.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -7.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -6.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -6.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -5.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -5.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -4.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -4.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -3.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -3.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -2.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -2.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -1.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -1.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -0.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        0.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        0.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        1.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        1.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        2.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        2.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        3.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        3.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        4.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        4.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        5.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        5.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        6.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        6.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        7.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        7.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        8.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        8.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        9.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        9.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        10.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        10.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        11.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        11.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        12.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        12.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        13.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        13.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        14.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        14.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        15.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        15.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        16.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        16.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        17.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        17.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        18.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        18.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        19.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        19.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        20.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        20.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        21.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        21.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        22.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        22.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        23.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        23.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        24.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        24.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        25.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        25.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        26.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        26.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        27.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        27.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        28.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        28.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        29.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        29.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        30.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        30.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        31.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        31.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        32.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        32.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        33.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        33.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        34.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        34.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        35.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        35.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        36.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        36.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        37.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        37.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        38.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        38.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        39.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        39.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        40.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.0,
+        40.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.015,
+        40.838
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.058,
+        41.674
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.131,
+        42.509
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.234,
+        43.34
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.365,
+        44.168
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.524,
+        44.99
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.713,
+        45.806
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.93,
+        46.615
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.175,
+        47.416
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.447,
+        48.208
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.748,
+        48.991
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.075,
+        49.762
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.429,
+        50.521
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.809,
+        51.267
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        3.215,
+        52.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        3.647,
+        52.718
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        4.103,
+        53.421
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        4.584,
+        54.107
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        5.088,
+        54.776
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        5.615,
+        55.427
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        6.165,
+        56.059
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        6.736,
+        56.672
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        7.328,
+        57.264
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        7.941,
+        57.835
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        8.573,
+        58.385
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        9.224,
+        58.912
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        9.893,
+        59.416
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        10.579,
+        59.897
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        11.282,
+        60.353
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        12.0,
+        60.785
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        12.733,
+        61.191
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        13.479,
+        61.571
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        14.238,
+        61.925
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        15.009,
+        62.252
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        15.792,
+        62.553
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        16.584,
+        62.825
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        17.385,
+        63.07
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        18.194,
+        63.287
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        19.01,
+        63.476
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        19.832,
+        63.635
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        20.66,
+        63.766
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        21.491,
+        63.869
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        22.326,
+        63.942
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        23.162,
+        63.985
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        24.0,
+        64.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        24.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        24.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        25.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        25.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        26.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        26.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        27.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        27.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        28.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        28.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        29.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        29.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        30.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        30.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        31.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        31.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        32.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        32.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        33.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        33.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        34.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        34.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        35.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        35.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        36.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        36.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        37.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        37.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        38.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        38.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        39.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        39.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        40.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        40.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        41.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        41.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        42.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        42.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        43.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        43.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        44.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        44.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        45.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        45.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        46.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        46.5,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        47.0,
+        64
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        0.0,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -0.3,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -0.6,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -0.9,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -1.2,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -1.5,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -1.8,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -2.1,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -2.4,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -2.7,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -3.0,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -3.3,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -3.6,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -3.9,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -4.2,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -4.5,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -4.8,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -5.1,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -5.4,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -5.7,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -6.0,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -6.3,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -6.6,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -6.9,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -7.2,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -7.5,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -7.8,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -8.1,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -8.4,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -8.7,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -9.0,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -9.3,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "archive_bridge",
+      "xy_m": [
+        -9.6,
+        0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -9.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -8.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -8.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -7.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -7.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -6.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -6.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -5.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -5.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -4.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -4.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -3.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -3.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -2.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -2.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.375,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -1.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -1.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        -0.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        0.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        0.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        1.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        1.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        2.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.375,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        2.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        3.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        3.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        4.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        4.5
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.382,
+      "pass": true
+    },
+    {
+      "route": "catwalk",
+      "xy_m": [
+        -8.7,
+        5.0
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        0.0,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.377,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        0.35,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        0.7,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        1.05,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        1.4,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        1.75,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        2.1,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        2.45,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        2.8,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.384,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        3.15,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.375,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        3.5,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.375,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        3.85,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.395,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        4.2,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        4.55,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        4.9,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        5.25,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        5.6,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        5.95,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        6.3,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        6.65,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        7.0,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        7.35,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        7.7,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        8.05,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        8.4,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        8.75,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        9.1,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        9.45,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        9.8,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        10.15,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        10.5,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        10.85,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        11.2,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    },
+    {
+      "route": "rescue_pad",
+      "xy_m": [
+        11.55,
+        12
+      ],
+      "proxy_z": 0.36,
+      "visible_z": 0.36,
+      "pass": true
+    }
+  ],
+  "clearance": [
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -15.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -14.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -14.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -13.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -13.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -12.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -12.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -11.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -11.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -10.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -10.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -9.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -9.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -8.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -8.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -7.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -7.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -6.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -6.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -5.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -5.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -4.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -4.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -3.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -3.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -2.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -2.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -1.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -1.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        -0.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        0.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        0.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        1.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        1.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        2.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        2.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        3.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        3.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        4.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        4.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        5.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        5.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        6.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        6.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        7.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        7.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        8.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        8.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        9.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        9.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        10.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        10.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        11.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        11.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        12.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        12.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        13.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        13.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        14.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        14.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        15.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        15.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        16.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        16.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        17.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        17.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        18.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        18.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        19.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        19.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        20.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        20.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        21.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        21.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        22.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        22.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        23.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        23.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        24.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        24.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        25.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        25.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        26.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        26.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        27.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        27.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        28.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        28.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        29.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        29.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        30.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        30.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        31.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        31.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        32.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        32.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        33.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        33.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        34.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        34.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        35.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        35.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        36.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        36.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        37.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        37.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        38.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        38.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        39.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        39.5
+      ],
+      "clear": true
+    },
+    {
+      "route": "straight",
+      "xy_m": [
+        0,
+        40.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.0,
+        40.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.01,
+        40.84
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.06,
+        41.67
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.13,
+        42.51
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.23,
+        43.34
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.36,
+        44.17
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.52,
+        44.99
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.71,
+        45.81
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        0.93,
+        46.62
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.17,
+        47.42
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.45,
+        48.21
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        1.75,
+        48.99
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.07,
+        49.76
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.43,
+        50.52
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        2.81,
+        51.27
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        3.22,
+        52.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        3.65,
+        52.72
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        4.1,
+        53.42
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        4.58,
+        54.11
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        5.09,
+        54.78
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        5.61,
+        55.43
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        6.16,
+        56.06
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        6.74,
+        56.67
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        7.33,
+        57.26
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        7.94,
+        57.84
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        8.57,
+        58.39
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        9.22,
+        58.91
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        9.89,
+        59.42
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        10.58,
+        59.9
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        11.28,
+        60.35
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        12.0,
+        60.78
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        12.73,
+        61.19
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        13.48,
+        61.57
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        14.24,
+        61.93
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        15.01,
+        62.25
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        15.79,
+        62.55
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        16.58,
+        62.83
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        17.38,
+        63.07
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        18.19,
+        63.29
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        19.01,
+        63.48
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        19.83,
+        63.64
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        20.66,
+        63.77
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        21.49,
+        63.87
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        22.33,
+        63.94
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        23.16,
+        63.99
+      ],
+      "clear": true
+    },
+    {
+      "route": "curve",
+      "xy_m": [
+        24.0,
+        64.0
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        24.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        24.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        25.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        25.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        26.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        26.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        27.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        27.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        28.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        28.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        29.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        29.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        30.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        30.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        31.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        31.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        32.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        32.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        33.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        33.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        34.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        34.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        35.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        35.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        36.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        36.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        37.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        37.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        38.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        38.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        39.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        39.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        40.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        40.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        41.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        41.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        42.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        42.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        43.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        43.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        44.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        44.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        45.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        45.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        46.0,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        46.5,
+        64
+      ],
+      "clear": true
+    },
+    {
+      "route": "exit",
+      "xy_m": [
+        47.0,
+        64
+      ],
+      "clear": true
+    }
+  ],
+  "limitations": [
+    "Sampled vertical rays are not a capsule sweep or Android playtest",
+    "Barrier geometry approximates railings; dock ring is flight aperture, not driveable"
+  ]
+}
