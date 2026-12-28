@@ -492,18 +492,28 @@ function settleFinalEncounter(){
 }
 function enterFinalEncounter(present){
   const postFinale=run.finished&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts);
-  if(!postFinale&&!canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts))return false;
+  const escapeMode=!postFinale&&canStartM17Escape(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets.M17Escape,finalSourceReceipts);
+  if(!postFinale&&!escapeMode&&!canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts))return false;
   const mission=postFinale?"M18":encounterMission(missionIdx);
   let view,panel,labels=[],abort;
   try{
-    view=postFinale?makePostFinaleView():makeFinalEncounterView(mission);abort=new AbortController();
-    panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Optional '+mission+' post-boss scene');
+    view=postFinale?makePostFinaleView():escapeMode?makeM17EscapeView({assets:finalEncounterAssets.M17Escape,reducedMotion:motionReduced()}):makeFinalEncounterView(mission);abort=new AbortController();
+    panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',escapeMode?'Optional M17 evacuation escape route':'Optional '+mission+' post-boss scene');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
-    const names={fire:'—',aim:'—',heavy:'—',lock:'ASSIST',melee:'CONFIRM',jump:mission==='M07'||postFinale?'NEXT / SKIP':'RESCUE',dash:'SKIP SCENE'};
+    const names=escapeMode
+      ?{fire:'—',aim:'—',heavy:'—',lock:'REROUTE',melee:'INTERACT',jump:'SPRINT',dash:'SKIP SCENE'}
+      :{fire:'—',aim:'—',heavy:'—',lock:'ASSIST',melee:'CONFIRM',jump:mission==='M07'||postFinale?'NEXT / SKIP':'RESCUE',dash:'SKIP SCENE'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
-    const d={mission,view,panel,caption,objective,marks,controls,labels,abort,present,settlement:new FinalSourceSettlement(runToken,missionIdx),mounted:null,interaction:null,failed:false};
+    const d={mission,escapeMode,view,panel,caption,objective,marks,controls,labels,abort,present,settlement:new FinalSourceSettlement(runToken,missionIdx),mounted:null,interaction:null,controller:null,failed:false};
     finalEncounter=d;document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);updateTouchVisibility();input.requestLock();
+    if(escapeMode){
+      const controller=new M17EscapeController(view.world,{runId:'m17-escape-'+runToken,token:runToken,reducedMotion:motionReduced()});
+      d.controller=controller;
+      d.interaction={pause:()=>controller.pause(),resume:()=>controller.resume(),retry:()=>controller.retry(false)};
+      if(state==='paused')controller.pause();
+      return true;
+    }
     const onError=err=>{d.failed=true;console.warn('Optional final encounter fallback',err);};
     const mounting=postFinale?mountPostFinale({search:previewSearch,mi:missionIdx,pi:run.phaseIdx,token:runToken,receipts:m18SourceReceipts,sourceResultCommitted:run.finished,choices:save.choices,view,loader:new GLTFLoader(),fetchAsset:async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Finale HTTP '+r.status);return r.arrayBuffer();},signal:abort.signal,onError}):
       mountFinalEncounter({mission,search:previewSearch,receipts:finalSourceReceipts,runId:'final-local-'+runToken,view,assets:finalEncounterAssets[mission],signal:abort.signal,onError});
@@ -522,6 +532,24 @@ function enterFinalEncounter(present){
 function tickFinalEncounter(dt){
   const d=finalEncounter;if(!d)return;let settle=d.failed;
   try{
+    if(d.escapeMode){
+      if(!settle&&state==='playing'){
+        input.poll(dt);const c=translateM17EscapeInput(input);
+        if(c.pause)openPause();
+        else if(d.controller?.tick(dt,c)?.settle)settle=true;
+      }
+      if(!settle){
+        const s=d.controller.snapshot();
+        d.caption.textContent=s.stage==='transition'?'CHAPTER TRANSITION · M18 READY':'VALE PRIME · EVACUATION ROUTE';
+        d.objective.textContent=s.awaitNeutral?'Release controls to continue':s.objective;
+        d.marks.textContent=s.stage==='transition'?'M17 → M18: THE LAST ROAD · ORIGINAL RESULT SAVED':'RELAYS '+s.clearedCount+'/'+s.totalRelays+' · '+Math.round(s.deckProgress*100)+'% TO EXIT'+(s.notice?' · '+s.notice:'');
+        d.controls.textContent=input.isTouch?'Stick walk · Drag look · INTERACT · REROUTE · SPRINT · SKIP':'WASD walk · Look orbit · E/Enter interact · Q reroute · Ctrl sprint · Shift skip';
+        d.panel.style.display=state==='playing'?'':'none';
+        d.view.pose(s,camera.aspect,dt,s.moving,motionReduced());renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
+      }
+      if(settle)settleFinalEncounter();
+      return;
+    }
     if(!settle&&state==='playing'){
       input.poll(dt);const c=finalEncounterInput(input);
       if(c.pause)openPause();else if(d.interaction){if(d.interaction.tick(dt,c)?.settle)settle=true;}else if(c.skip)settle=true;
@@ -1963,7 +1991,7 @@ function completePhase() {
   if(run.finished||finalEncounter||m04Trial||onfootTrial||shelterTrial?.physical)return;
   if(moonTrial)return;
   const optionalFinal=encounterMission(missionIdx);
-  if(optionalFinal&&enabledRuntimeFlag(optionalFinal==='M07'?'m07Resonance':'m17Incursion',previewSearch))finalSourceReceipts=recordFinalSourcePhase(finalSourceReceipts,missionIdx,run.phaseIdx);
+  if(optionalFinal&&(enabledRuntimeFlag(optionalFinal==='M07'?'m07Resonance':'m17Incursion',previewSearch)||(optionalFinal==='M17'&&enabledRuntimeFlag('m17Escape',previewSearch))))finalSourceReceipts=recordFinalSourcePhase(finalSourceReceipts,missionIdx,run.phaseIdx);
   if(enabledRuntimeFlag('m01Dock',previewSearch))dockSourceReceipts=recordDockSourcePhase(dockSourceReceipts,missionIdx,run.phaseIdx);
   if(enabledRuntimeFlag('m05Anomaly',previewSearch)&&missionIdx===4&&run.phaseIdx===0)anomalySourceReceipt=m05PhaseReceipt(missionIdx,run.phaseIdx,run.choiceOutcome);
   if(enabledRuntimeFlag('m09Observatory',previewSearch)||moonEnabled(previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,missionIdx,run.phaseIdx);
@@ -1978,7 +2006,7 @@ function completePhase() {
   save.credits += 30; run.creditsEarned += 30;
   const m = MISSIONS[missionIdx];
   if (run.phaseIdx + 1 >= m.phases.length) {
-    if(canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts)||(missionIdx===17&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts))){
+    if(canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts)||(missionIdx===17&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts))||(missionIdx===16&&enabledRuntimeFlag('m17Escape',previewSearch)&&!!finalEncounterAssets.M17Escape&&finalSourceReceipts.length===4)){
       // Commit the entire original result now, before any optional asynchronous scene or input.
       const present=missionComplete({deferPresentation:true});
       if(present&&!enterFinalEncounter(present))present();
@@ -2176,7 +2204,7 @@ function startMission(idx, skipCutscene = false, qaPhase = 0) {
       run.choiceOutcome=qaPlan.currentOutcome;
       for(const {index:pi,phase:ph} of qaPlan.prior){
         const optionalFinal=encounterMission(idx);
-        if(optionalFinal&&enabledRuntimeFlag(optionalFinal==='M07'?'m07Resonance':'m17Incursion',previewSearch))finalSourceReceipts=recordFinalSourcePhase(finalSourceReceipts,idx,pi);
+        if(optionalFinal&&(enabledRuntimeFlag(optionalFinal==='M07'?'m07Resonance':'m17Incursion',previewSearch)||(optionalFinal==='M17'&&enabledRuntimeFlag('m17Escape',previewSearch))))finalSourceReceipts=recordFinalSourcePhase(finalSourceReceipts,idx,pi);
         if(enabledRuntimeFlag('m01Dock',previewSearch))dockSourceReceipts=recordDockSourcePhase(dockSourceReceipts,idx,pi);
         if(enabledRuntimeFlag('m05Anomaly',previewSearch)&&idx===4&&pi===0)anomalySourceReceipt=m05PhaseReceipt(idx,pi,run.choiceOutcome);
         if(enabledRuntimeFlag('m09Observatory',previewSearch)||moonEnabled(previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,idx,pi);
@@ -4435,6 +4463,7 @@ async function boot() {
   await Promise.all([['M07','m07Resonance'],['M17','m17Incursion']].filter(([,flag])=>enabledRuntimeFlag(flag,previewSearch)).map(async([mission])=>{
     finalEncounterAssets[mission]=await boundedOptionalLoad(signal=>loadFinalEncounterAssets(mission,{loader:makeLoader(),fetchAsset:async name=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Encounter HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional final encounter asset fallback',err)});
   }));
+  if(enabledRuntimeFlag('m17Escape',previewSearch))finalEncounterAssets.M17Escape=await boundedOptionalLoad(signal=>loadM17EscapeAssets({loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{const s=inner??signal;const r=await fetch(name,{signal:s});if(!r.ok)throw Error('M17 escape HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional M17 escape asset fallback',err)});
   if(enabledRuntimeFlag('m13Chart',previewSearch))m13ChartAssets=await boundedOptionalLoad(signal=>loadM13ChartBundle({signal,loader:makeLoader(),timeoutMs:6500,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M13 chart HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional M13 chart asset fallback',err)});
   if(enabledRuntimeFlag('caelVisualLab',previewSearch)){
     const selected=await boundedOptionalLoad(async signal=>{

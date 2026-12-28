@@ -39,6 +39,7 @@ export const PROTOTYPES=Object.freeze({
  m07ResonanceFx:Object.freeze({mode:'runtime-opt-in',flag:'m07ResonanceFx',requires:'m07Resonance',preset:false,phase:'M07.C02',type:'native-decorative-lock-cue',assets:[],module:'prototypes/encounter/effects/m07ResonanceFx.mjs'}),
  m07Resonance:Object.freeze({mode:'runtime-opt-in',flag:'m07Resonance',phase:'M07.C02',type:'post-source-boss',assets:['m07_hollow_gate_scene.glb','m07_hollow_gate_collisions.glb'],module:'finalEncounterRuntime.js'}),
  m17Incursion:Object.freeze({mode:'runtime-opt-in',flag:'m17Incursion',phase:'M17.C04',type:'post-source-boss-route-markers',assets:['m17_vale_prime_scene.glb','m17_vale_prime_collisions.glb'],module:'finalEncounterRuntime.js'}),
+ m17Escape:Object.freeze({mode:'runtime-opt-in',flag:'m17Escape',preset:false,phase:'M17.C04',type:'post-source-boss-collision-escape',assets:['m17_vale_prime_scene.glb','m17_vale_prime_collisions.glb','Verrin_v002_PosePreview.glb','Kestrel_base_v001.glb','m05_shuttle.glb'],module:'m17EscapeRuntime.js'}),
  resonance:Object.freeze({mode:'staged-test-only',phase:'M07.C02',module:'prototypes/encounter/encounter_state.mjs'}),
  m08Bike:Object.freeze({mode:'runtime-opt-in',flag:'m08Bike',phase:'M08.C03',type:'crossing-prelude',assets:['M08_AethelMagBike_base.glb','M08_meridian_modular_kit.glb','m01_dock_kestrel.glb'],module:'loyaltyRuntime.js'}),
  bike:Object.freeze({mode:'staged-test-only',phase:'M08.C03',module:'prototypes/vehicle/vehicle-controls.mjs'}),
