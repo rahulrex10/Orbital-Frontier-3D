@@ -144,3 +144,17 @@ for (const marker of ['DISTRICT_LEADS', 'GREETER_LINES', 'AMBIENT_LINES', 'funct
 }
 
 console.log('exploration phase 3 tests passed: NPC roles, quarter gates, sky traffic OK');
+
+// ---- phase 4: shard rewards, mini-objectives, exploration pack ----------
+assert.ok(existsSync(join(root, 'web/exploration.glb')), 'exploration pack missing: web/exploration.glb');
+assertNodes('web/exploration.glb', ['ArchiveObelisk'], 'boot exploration lookup');
+assert.ok(read('tools/build-game.mjs').includes('exploration.glb'), 'build must ship exploration.glb');
+assert.ok(gameSrc.includes("loadPack('exploration.glb')"), 'boot must try the optional exploration pack');
+assert.ok(propsSrc.includes('T2.ArchiveObelisk'), 'props must consume the obelisk template when present');
+assert.ok(propsSrc.includes('stash: true'), 'stash crates must be tagged for mini-objectives');
+assert.ok(tuningSrc.includes('SHARD_TIERS') && tuningSrc.includes('cleanShardRewards') && tuningSrc.includes('cleanMini'), 'tuning must define tiers + sanitizers');
+assert.ok(tuningSrc.includes('sigil'), 'top tier must grant the Archivist Sigil stat bonus');
+assert.ok(gameSrc.includes('MINI_OBJECTIVES') && gameSrc.includes('onStashSmashed') && gameSrc.includes('shardRewardGrid'), 'game.js must wire minis + hangar archive');
+assert.ok(indexSrc.includes('id="shardRewardGrid"'), 'hangar must render the lore archive');
+
+console.log('exploration phase 4 tests passed: shard tiers, mini-objectives, exploration pack OK');

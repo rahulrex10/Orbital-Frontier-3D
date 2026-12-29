@@ -46,14 +46,24 @@ export function upgradeCost(track, level) {
   if (!u || level >= u.max) return Infinity;
   return Math.round(u.base * Math.pow(u.growth, level) / 5) * 5;
 }
+// Lore-archive milestones (Hangar): one-time salvage grants per shard-count
+// tier; the top tier's Archivist Sigil permanently boosts hull + energy.
+export const SHARD_TIERS = [
+  { shards: 3, credits: 150, name: 'Echo Listener' },
+  { shards: 6, credits: 300, name: 'Relic Runner' },
+  { shards: 10, credits: 500, name: 'Archive Hand' },
+  { shards: 15, credits: 800, name: 'Shard Shepherd' },
+  { shards: 24, credits: 1500, name: 'Archivist Sigil', sigil: true },
+];
 export function playerStats(save) {
   save = save && typeof save === 'object' ? save : {};
   const u = (k) => clamp(Math.round(finite(save.upgrades && save.upgrades[k])), 0, 5);
+  const sigil = Array.isArray(save.shardRewards) && save.shardRewards.includes(SHARD_TIERS.length - 1);
   return {
-    maxHp: 100 + 20 * u('hp'),
+    maxHp: 100 + 20 * u('hp') + (sigil ? 25 : 0),
     blasterDmg: 9 * (1 + 0.15 * u('dmg')),
     fireRate: 8 + 0.5 * u('dmg'),
-    maxEnergy: 100 + 20 * u('jet'),
+    maxEnergy: 100 + 20 * u('jet') + (sigil ? 15 : 0),
     dashCharges: 1 + (u('jet') >= 3 ? 1 : 0) + (u('jet') >= 5 ? 1 : 0),
     dashRecharge: Math.max(0.55, 1.25 - 0.13 * u('jet') - 0.06 * u('speed')),
     heavyDmg: 70 * (1 + 0.25 * u('heavy')),
@@ -119,7 +129,7 @@ const DEFAULT_SAVE_FALLBACK = {
   unlocked: 1, credits: 0,
   upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
   ranks: {}, best: {}, choices: {},
-  shards: [], explored: {},
+  shards: [], explored: {}, shardRewards: [], mini: { stashes: {}, talks: {}, done: {} },
   settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: false, grade: true },
   started: false,
 };
@@ -156,11 +166,44 @@ export function sanitizeSaveData(raw, dflt = DEFAULT_SAVE_FALLBACK, maxUnlocked 
     if (v && typeof v === 'object') for (const k of ['0', '1', '2']) if (v[k] === true) cleaned[k] = true;
     return cleaned;
   };
+  // Hangar shard-tier claims (tier indices) + Explore mini-objective state.
+  const cleanShardRewards = (v) => {
+    const cleaned = [], seen = new Set();
+    if (Array.isArray(v)) for (const n of v) {
+      const i = Math.round(finite(n, -1));
+      if (i >= 0 && i < SHARD_TIERS.length && !seen.has(i) && cleaned.length < SHARD_TIERS.length) { seen.add(i); cleaned.push(i); }
+    }
+    return cleaned;
+  };
+  const cleanCountMap = (v) => {
+    const cleaned = {};
+    if (v && typeof v === 'object') for (const k of ['0', '1', '2']) {
+      const n = Math.round(finite(v[k], 0));
+      if (n > 0) cleaned[k] = clamp(n, 1, 99);
+    }
+    return cleaned;
+  };
+  const cleanMini = (v) => {
+    const src = v && typeof v === 'object' ? v : {};
+    const done = {};
+    if (src.done && typeof src.done === 'object') for (const k of ['0', '1', '2']) {
+      const ids = [], seen = new Set();
+      if (Array.isArray(src.done[k])) for (const id of src.done[k]) {
+        if (typeof id === 'string' && /^[a-z]{1,12}$/.test(id) && !seen.has(id) && ids.length < 8) { seen.add(id); ids.push(id); }
+      }
+      if (ids.length) done[k] = ids;
+    }
+    return { stashes: cleanCountMap(src.stashes), talks: cleanCountMap(src.talks), done };
+  };
   out.shards = cleanShards(out.shards);
   out.explored = cleanExplored(out.explored);
+  out.shardRewards = cleanShardRewards(out.shardRewards);
+  out.mini = cleanMini(out.mini);
   if (!raw || typeof raw !== 'object') return out;
   out.shards = cleanShards(raw.shards);
   out.explored = cleanExplored(raw.explored);
+  out.shardRewards = cleanShardRewards(raw.shardRewards);
+  out.mini = cleanMini(raw.mini);
   out.unlocked = clamp(Math.round(finite(raw.unlocked, 1)), 1, Math.max(1, Math.floor(finite(maxUnlocked, 16))));
   out.credits = clamp(Math.floor(finite(raw.credits)), 0, 999999);
   out.started = raw.started === true;

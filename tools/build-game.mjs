@@ -63,7 +63,7 @@ else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
 else console.warn('build-game: no frontier pack (frontier-opt.glb / frontier.glb) — procedural scenery only');
 copyIfExists(join(root, 'web', 'frontier-v2.glb'));
 console.log('game/dist ready:', out);
-for (const name of ['vanguard.glb', 'wayfinder.glb', 'foundry.glb', 'THREE-LICENSE.txt', 'favicon.png']) {
+for (const name of ['vanguard.glb', 'wayfinder.glb', 'foundry.glb', 'exploration.glb', 'THREE-LICENSE.txt', 'favicon.png']) {
   copyIfExists(join(root, 'web', name));
 }
 copyIfExists(join(root, 'assets', 'OFL.txt'));
