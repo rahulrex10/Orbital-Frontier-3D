@@ -119,6 +119,7 @@ const DEFAULT_SAVE_FALLBACK = {
   unlocked: 1, credits: 0,
   upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
   ranks: {}, best: {}, choices: {},
+  shards: [], explored: {},
   settings: { volume: 0.64, music: 0.36, fx: 0.73, helmet: false, gyro: 0, claw: false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: false, grade: true },
   started: false,
 };
@@ -141,7 +142,25 @@ export function sanitizeSaveData(raw, dflt = DEFAULT_SAVE_FALLBACK, maxUnlocked 
   };
   mergeChoices(out.choices);
   out.choices = cleanChoices;
+  // Exploration progress: lore-shard ids ("d{district}-{n}", max 18) and the
+  // set of districts ever visited in Explore mode — both untrusted input.
+  const cleanShards = (v) => {
+    const cleaned = [], seen = new Set();
+    if (Array.isArray(v)) for (const s of v) {
+      if (typeof s === 'string' && /^d[012]-\d{1,2}$/.test(s) && !seen.has(s) && cleaned.length < 27) { seen.add(s); cleaned.push(s); }
+    }
+    return cleaned;
+  };
+  const cleanExplored = (v) => {
+    const cleaned = {};
+    if (v && typeof v === 'object') for (const k of ['0', '1', '2']) if (v[k] === true) cleaned[k] = true;
+    return cleaned;
+  };
+  out.shards = cleanShards(out.shards);
+  out.explored = cleanExplored(out.explored);
   if (!raw || typeof raw !== 'object') return out;
+  out.shards = cleanShards(raw.shards);
+  out.explored = cleanExplored(raw.explored);
   out.unlocked = clamp(Math.round(finite(raw.unlocked, 1)), 1, Math.max(1, Math.floor(finite(maxUnlocked, 16))));
   out.credits = clamp(Math.floor(finite(raw.credits)), 0, 999999);
   out.started = raw.started === true;

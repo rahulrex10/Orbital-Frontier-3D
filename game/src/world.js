@@ -1838,7 +1838,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   // Exploration dressing (houses/stalls/lamps/benches/signs, Kestrel pad,
   // terrace stashes, Lumen islet route) — seeded like the rest of the arena
   // and placed before the blob flush so its contact shadows join the batch.
-  buildExplorationDressing({
+  const dressing = buildExplorationDressing({
     group, rng, pal, districtIdx, templates: T2, track, cel, celTree,
     circles, boxes, platforms, breakables, addBlob,
     fallbackShip: () => buildFighter(0xff9a3c, true),
@@ -2087,6 +2087,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     group, pal, circles, boxes, platforms, breakables, barrels, boostPads, gravPads, setGravPads, animRings, spawnPoints, nav, setReflections, rumbleStrips,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
+    exploreAnchors: dressing.anchors, npcSpots: dressing.npcSpots,
     update, dispose, skyInfo: pal,
   };
 }
