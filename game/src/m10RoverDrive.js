@@ -7,6 +7,13 @@ import {M11_HASHES} from './prototypes/masswright/mobile/m11AssetHashes.mjs';
 import {HUMAN_ASSETS} from './verrinHumanFamily.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 export const FLAG='m10RoverDrive';
+const transferResults=new WeakMap(),transferReceipts=new WeakSet();
+export function claimRoverTransfer(runtime,handoff,phase,token){
+ if(!handoff||transferResults.get(handoff)!==runtime||runtime.phase!==phase||runtime.token!==token||handoff.phase!==phase||handoff.currencyDelta!==0||handoff.completeSourcePhase!==false||runtime.stage!=='ready'||runtime.onboard.length!==0||runtime.loading||runtime.transferred!==runtime.people.filter(p=>p.status==='transferred').length||![4,5].includes(runtime.transferred))return null;
+ transferResults.delete(handoff);const receipt=Object.freeze({phase,token,count:runtime.transferred});transferReceipts.add(receipt);return receipt;
+}
+export const issuedRoverTransfer=(receipt,phase,token)=>transferReceipts.has(receipt)&&receipt.phase===phase&&receipt.token===token;
+
 const STEP=1/60,LEFT=-Math.PI/2,v=(x,y,z)=>new T.Vector3(x,y,z),safe=f=>{try{f();}catch{}},ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const ROUTE=[[0,10,0],[0,4,0],[0,-12,0],[0,-12,LEFT],[4.7,-12,LEFT],[7.9,-12,LEFT]];
 const DRIVER_START=[-2.2,11.2],BASE=.36,OPEN=2.2;
@@ -90,7 +97,7 @@ export class RoverDrive{
  for(const a of this.people){a.actor.scene.visible=a.status!=='onboard';a.actor.scene.position.copy(a.pos);a.actor.play(['boarding','disembarking'].includes(a.status)?'Walk':'Idle');a.actor.update(dt);}
  const goal=this.goal;this.parts.marker.position.copy(goal);this.parts.marker.position.y+=.05;this.parts.marker.visible=!this.loading;this.parts.marker.material.color.set(this.near?0x8fc7a7:0xe1c17d);
  const target=(this.stage==='board'?this.driverPos:this.p).clone().add(v(0,1.25,0)),heading=this.stage==='board'?this.cameraYaw:this.yaw+Math.PI+this.cameraYaw,r=this.stage==='board'?4:6.5;const wanted=target.clone().add(v(-Math.sin(heading)*r,2.65,-Math.cos(heading)*r));this.view.camera.position.copy(this.surface.camera(target,wanted));this.view.camera.lookAt(target);}
- tick(dt,c,token){if(this.handed||token!==this.token)return null;const finish=reason=>{this.handed=true;return{phase:this.phase,opts:this.opts,currencyDelta:0,completeSourcePhase:false,reason};};if(this.paused)return null;if(c.skip)return finish('optional rover bypass');if(this.awaitNeutral){if(neutral(c))this.awaitNeutral=false;return null;}if(this.done)return neutral(c)?finish('optional physical rescue complete'):null;
+ tick(dt,c,token){if(this.handed||token!==this.token)return null;const finish=reason=>{this.handed=true;return{phase:this.phase,opts:this.opts,currencyDelta:0,completeSourcePhase:false,reason};};if(this.paused)return null;if(c.skip)return finish('optional rover bypass');if(this.awaitNeutral){if(neutral(c))this.awaitNeutral=false;return null;}if(this.done){if(!neutral(c))return null;const h=finish('optional physical rescue complete');if(this.stage==='ready'&&!this.onboard.length&&!this.loading&&[4,5].includes(this.transferred)&&this.transferred===this.people.filter(p=>p.status==='transferred').length)transferResults.set(h,this);return h;}
  if(c.assist){this.guide=!this.guide;}else if(Math.hypot(c.x||0,c.z||0)>.2)this.guide=false;if(c.look)this.cameraYaw=ang(this.cameraYaw-c.look);if(c.action||c.extra&&this.stage==='pickup'&&this.onboard.length>=4&&this.extraChoice==='pending')this.action(c);this.acc+=Math.min(.1,Math.max(0,dt||0));let n=0,speed=0;while(this.acc+1e-8>=STEP){this.acc-=STEP;n++;if(this.loading)this.loadingStep();else if(!this.awaitNeutral){if(this.stage==='board')speed=this.walk(c);else speed=this.drive(c);}}this.pose(n*STEP,speed);return null;}
 }
 async function pinned(pin,{fetchAsset,loader,signal,subtle}){const raw=await fetchAsset(pin.name,signal),b=raw instanceof ArrayBuffer?new Uint8Array(raw):new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);const hash=Array.from(new Uint8Array(await subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==pin.sha256||pin.bytes&&b.length!==pin.bytes||signal.aborted)throw Error('M10 actor pin');const g=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');if(signal.aborted){disposeRoots([g.scene]);throw Error('M10 late decode');}return g;}

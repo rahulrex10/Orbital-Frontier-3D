@@ -15,7 +15,22 @@ class MainActivity : Activity() {
     private var picker: ValueCallback<Array<Uri>>? = null
     private val host = "appassets.androidplatform.net"
 
-    private val entry = "https://$host/index.html" + if (BuildConfig.QA_SESSION) "?qaMissionSelect=1" else ""
+    // Debug plays the reviewed production campaign with its real save. QA has
+    // its independent app ID and disposable native selector save; its explicit
+    // v059 review query intentionally takes precedence over DEBUG. Release stays
+    // on the original bare entry. No lab build, network URL, or external intent.
+    private val entry = "https://$host/index.html" + when {
+        BuildConfig.QA_SESSION -> "?shatteredOrbitPreview=1&artV003=1&caelVisualLab=1&kestrelVisual=1&m13MaterialV002=1&m05ArchiveWalk=1&m13Chart=1" +
+            "&choirHop=1&verrinRecoil=1&choirMovement=1&m07ResonanceFx=1&verrinHuman=1&liraVisualLab=1&taroVisualLab=1" +
+            "&joraHumanV004=1&escortRelay=1&m09SurveyFlyby=1&m06ShelterWalk=1&m12Dam=1&m12Physical=1&joraVisualLab=1" +
+            "&joraQuietExpression=1&qaMissionSelect=1&m17Escape=1&m06CivilianNative=1&m15Community=1&m18Finale=1" +
+            "&m18FinaleWalk=1&m16LastGate=1&m02Terrace=1&m10RoverDrive=1&m08Bike=1&m08Hoverbike=1&m12PeacefulFarewell=1" +
+            "&m09QuietDiscovery=1&chapterWorlds=1&m02QuietSurvey=1&m07Distribution=1&m18Nonlethal=1&m04GateCalibration=1" +
+            "&m05Pursuit=1&m06ResidentRescue=1&m08StationAccess=1&m12TerraceSurvey=1&m15CommunityRecovery=1" +
+            "&m03GroundOperations=1&m10EvacFlight=1&m11PrismRelay=1&m11MasswrightResolve=1&m13BinarySurvey=1"
+        BuildConfig.DEBUG -> "?campaignProfile=production"
+        else -> ""
+    }
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)

@@ -32,7 +32,7 @@ export function respondToEvents(player,guardian,events){
   if(e.type==='hop-start')player.play('Idle');
   if(e.type==='landed')player.play('LandContact',false);
   if(e.type==='recovered')player.play('Idle');
-  if(e.type==='anchor-activated')guardian.play('FieldGesture',false);
+  if(['anchor-activated','anchor-scanned','field-window-closed','guardian-dialogue'].includes(e.type))guardian.play('FieldGesture',false);
   if(e.type==='resonance-resolved'){guardian.play('Idle');player.play('Idle');}
  }
 }

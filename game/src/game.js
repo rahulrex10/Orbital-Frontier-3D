@@ -26,6 +26,8 @@ import {loadM03ChapterAssets,createM03RoadWorld,restoredM03Choice} from './m03Ch
 import {loadM09NativeAssets,createM09NativeWorld} from './m09ChapterWorld.js';
 import {loadM06NativeAssets,createM06NativeGantry} from './m06ChapterWorld.js';
 import {loadM05ChapterAssets,createM05ChapterWorld,restoredM05Choice} from './m05ChapterWorld.js';
+import {loadM03GroundAssets,createM03GroundOperation,m03GroundGate,takeM03GroundAction,recordM03GroundCrossing,carryM03GroundCrossingOnRetry} from './m03GroundOperations.js';
+let m03GroundAssets=null,m03GroundTrial=null,m03GroundCommittedToken=null,m03GroundCrossingReceipt=null;
 import {loadM14ChapterAssets,createM14VaultWorld,restoredM14Choice} from './m14ChapterWorld.js';
 import {loadM10ChapterAssets,createM10DepotWorld} from './m10ChapterWorld.js';
 import {loadM04ChapterAssets,createM04GateWorld,restoredM04Choice} from './m04ChapterWorld.js';
@@ -41,6 +43,7 @@ import { FlightInputQuarantine } from './flightInputQuarantine.js';
 import { createM09ObservatoryWorld, useM09Observatory, loadM09ObservatoryBundle } from './m09Observatory.js';
 import { recordM09SourcePhase, stepM09BeforeHero, stepM09AfterHero } from './m09Runtime.js';
 import { m09QuietGate, makeM09QuietView, mountM09QuietDiscovery, m09QuietInput, m09QuietRetryToken, M09QuietHandoff } from './m09QuietDiscovery.js';
+import { recordChartReach,binarySurveyEligible,makeBinarySurveyCourse } from './chapterFlight.js';
 import { createM13ChartWorld,loadM13ChartBundle } from './m13Chart.js';
 import { recordM13SourceRace,canMountM13Chart,claimM13StockWorld,stepM13BeforeHero,stepM13AfterHero } from './m13ChartRuntime.js';
 import { createM16LastGateWorld,loadM16LastGateBundle } from './m16LastGate.js';
@@ -68,19 +71,20 @@ import { m04PreludeGate,makeM04View,mountM04Prelude } from './m04Prelude.js';
 import { onfootGate,makeOnfootView,mountOnfoot,onfootInput,OnfootInteraction } from './onfootRuntime.js';
 import { homecomingReceipt,workshopGate,mountWorkshop,WorkshopInteraction } from './roverWorkshopRuntime.js';
 import {m15CommunityGate,mountM15Community,m15Input,claimM15Recovery} from './m15CommunityRuntime.js';
-import {m10RoverGate,mountM10Rover,m10RoverInput} from './m10RoverDrive.js';
+import {m10RoverGate,mountM10Rover,m10RoverInput,claimRoverTransfer} from './m10RoverDrive.js';
+import {evacGate,evacInput,mountEvacFlight,CHECKPOINTS as M10_AIRLIFT_POINTS} from './m10EvacFlight.js';
 import { shelterReceipt,shelterGate,makeShelterView,mountShelter,ShelterInteraction } from './shelterDamRuntime.js';
 import { m06WalkGate,makeM06WalkView,mountM06Walk,m06WalkInput } from './m06ShelterWalk.js';
 import { mountM12Physical,m12PhysicalInput } from './prototypes/shelter/runtime/m12PhysicalHost.mjs';
 import {mountM12PeacefulFarewell,M12_ARRIVAL} from './m12PeacefulFarewell.js';
 import { BINDINGS as SHELTER_BINDINGS } from './prototypes/shelter/runtime/asset_bindings.mjs';
 import { bindActor as bindShelterActor } from './prototypes/masswright/mobile/masswright-visual.mjs';
-import { m11Receipt,m11Gate,makeMasswrightView,createMasswrightAdapter,masswrightInput,MasswrightRuntime,quarantineGroundInput } from './masswrightRuntime.js';
+import { m11Receipt,m11Gate,makeMasswrightView,createMasswrightAdapter,masswrightInput,MasswrightRuntime,claimMasswrightResolution,quarantineGroundInput } from './masswrightRuntime.js';
 import { carGate,makeCarView,createCarAdapter,carFetch,carInput,CarRuntime } from './gravCarRuntime.js';
 import { variantGate,makeVariantView,createVariantAdapter,variantInput,VariantRuntime } from './missionVariantRuntime.js';
-import { createOptionalBootLoader } from './optionalAssetLoad.js';
+import { createOptionalBootLoader, boundedOptionalLoad as boundedM03GroundLoad } from './optionalAssetLoad.js';
 import { stepGliderBeforeHero, stepGliderAfterHero } from './gliderRuntime.js';
-import { enabledRuntimeFlag, resolvePreviewSearch } from './prototypeRegistry.js';
+import { enabledRuntimeFlag, resolvePreviewSearch, productionCampaignEnabled } from './prototypeRegistry.js';
 import { MissionLabBridge } from './missionLabBridge.js';
 import { ContactWindow, HitStopClock, impactProfile } from './impactfeel.js';
 import {createReaction as createVisualRecoil,createRenderPose as createRecoilRenderPose} from './verrinRecoil.mjs';
@@ -102,6 +106,7 @@ import { AfterimagePass } from 'three/examples/jsm/postprocessing/AfterimagePass
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { skyway } from './skyway.js';
 import {moonEnabled,moonGate,loadMoonAssets,moonInput,MoonRuntime} from './moonSurveyRuntime.js';
+import {prismGate,prismInput,mountPrismRelay,RELAYS as M11_PRISM_RELAYS} from './m11PrismRelay.js';
 import {eligibleEscortRelay} from './escortRelay.js';
 import {bindAvatar} from './avatar.js';
 import { equipPilot, styleCast } from './wayfinder.js';
@@ -410,7 +415,7 @@ let training = false;
 let courseOpts = {};
 let dockTrial=null,dockSourceReceipts=[];
 let anomalyTrial=null,anomalySourceReceipt=null,m05PursuitSourceReceipt=null,flightInputGuard=null;
-let m09SourceReceipts=[],m13SourceReceipt=null,m16SourceReceipt=null;
+let m09SourceReceipts=[],m13SourceReceipt=null,m13ChartReceipt=null,m16SourceReceipt=null;
 let finalEncounter=null,finalSourceReceipts=[],m18SourceReceipts=[];
 let bikeTrial=null,bikeSourceRecord=null;
 let carTrial=null;
@@ -785,20 +790,20 @@ function enterMasswrightTrial(ph){
   masswrightUsedToken=runToken;
   let view,panel,adapter,labels=[];
   try{
-    view=makeMasswrightView();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Optional Masswright rock traversal');
+    view=makeMasswrightView();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',gate.resolution?'Optional M11 physical anchor resolution':'Optional Masswright rock traversal');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
     const names={fire:'SKIP TRIAL',aim:'—',heavy:'—',lock:'SELECT LEDGE',melee:'INTERACT',jump:'HOP',dash:'JET CORRECT'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
-    const d={view,panel,caption,objective,marks,controls,labels,adapter:null,runtime:null,phase:ph,failed:false,leased:false,sourceToken:runToken};
+    const d={view,panel,caption,objective,marks,controls,labels,adapter:null,runtime:null,phase:ph,failed:false,leased:false,sourceToken:runToken,resolution:!!gate.resolution};
     adapter=createMasswrightAdapter({view,reducedMotion:motionReduced(),claimExclusive:request=>{
       if(masswrightTrial!==d||d.leased||runToken!==d.sourceToken||missionIdx!==10||run.phaseIdx!==1||!request.noLegacyRewards||!request.ownsPlayerVisual||request.sourcePhase!=='M11.P01')throw Error('M11 optional scene ownership declined');
       d.leased=true;return{release(){d.leased=false;}};
     }});
-    d.adapter=adapter;d.runtime=new MasswrightRuntime({adapter,token:runToken,phase:ph});masswrightTrial=d;
+    d.adapter=adapter;d.runtime=new MasswrightRuntime({adapter,token:runToken,phase:ph,resolution:d.resolution});masswrightTrial=d;
     document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
     adapter.start(gate,{search:previewSearch,human:humanVisualFamily,timeoutMs:8000,loader:new GLTFLoader(),fetchAsset:async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('M11 HTTP '+r.status);return r.arrayBuffer();}}).then(result=>{
-      if(masswrightTrial!==d){adapter.stop('stale mount');return;}if(!result.active){d.failed=true;return;}if(state==='paused')d.runtime.pause();
+      if(masswrightTrial!==d||(d.resolution&&(runToken!==d.sourceToken||missionIdx!==10||run.phaseIdx!==1||run.finished||MISSIONS[missionIdx].phases[run.phaseIdx]!==d.phase))){adapter.stop('stale mount');return;}if(!result.active){d.failed=true;return;}if(state==='paused')d.runtime.pause();
     }).catch(err=>{d.failed=true;console.warn('Optional rock trial setup fallback',err);});
     return true;
   }catch(err){
@@ -808,25 +813,33 @@ function enterMasswrightTrial(ph){
   }
 }
 function tickMasswrightTrial(dt){
-  const d=masswrightTrial;if(!d)return;let handoff=d.failed?{phase:d.phase}:null;
+  const d=masswrightTrial;if(!d)return;
+  const valid=()=>masswrightTrial===d&&missionIdx===10&&run.phaseIdx===1&&runToken===d.sourceToken&&!run.finished&&MISSIONS[missionIdx].phases[run.phaseIdx]===d.phase;
+  if(d.resolution&&!valid()){clearMasswrightTrial();return;}
+  let handoff=d.failed&&(!d.resolution||state==='playing')?{phase:d.phase}:null;
   try{
     if(!handoff&&state==='playing'){
       input.poll(dt);const c=masswrightInput(input);
       if(c.pause)openPause();else {
         if(d.adapter.reducedMotion!==motionReduced())d.runtime.setReducedMotion(motionReduced());
         handoff=d.runtime.tick(dt,c,runToken);
+        if(d.resolution){const lines=d.runtime.drainDialogue();if(lines.length){d.lastLine=lines.map(x=>x.join(': ')).join(' · ');for(const [speaker,line] of lines)radio(speaker,line,3.4,{priority:2});}updateRadio(dt);}
       }
     }
     if(!handoff){
       const s=d.runtime.snapshot??(d.adapter.active?d.adapter.snapshot():null),core=s?.core;
       d.caption.textContent='MASSWRIGHT · GRAVITY STONES';
-      d.objective.textContent=!core?'Preparing optional rock route…':core.completed?'Original Warden encounter follows':core.state==='airborne'?'Follow the authored hop; jet correct if needed':'Select adjacent ledge · hop · activate relay';
-      d.marks.textContent=core?'LEDGE '+(core.current+1)+' / 4   RETRIES '+core.recoveries:'OPTIONAL · no additional source reward';
+      d.objective.textContent=!core?'Preparing optional rock route…':d.resolution?(core.completed?'Release controls to finish the original phase':core.state==='recovering'?'Returning to the last active anchor':core.state==='airborne'?'Guide the suit drift · jet correct once':core.current===3?(core.guardianDialogue<2?'Approach Masswright · hear his warning':!core.thirdRelay?'Reconnect the third relay':'Confirm the broadcast and depart'):core.current>0&&!core.activated.includes(core.current)?(core.scanned.includes(core.current)?'Confirm the relay alignment':'Approach and inspect the relay'):core.current>0&&core.selected>core.current&&!core.fieldOpen?'Gravity field shifting · wait for the open window':'Field route open · select or hop') :core.completed?'Original Warden encounter follows':core.state==='airborne'?'Follow the authored hop; jet correct if needed':'Select adjacent ledge · hop · activate relay';
+      d.marks.textContent=core?'LEDGE '+(core.current+1)+' / 4   RETRIES '+core.recoveries+(d.resolution?' · RELAYS '+(core.activated.length+Number(core.thirdRelay))+'/3 · '+(d.lastLine||''):''):'OPTIONAL · no additional source reward';
       d.controls.textContent=input.isTouch?'Stick · SELECT LEDGE · HOP · JET CORRECT · INTERACT · SKIP':'WASD move · Q select · Space hop · Shift jet · E interact · fire skip';
       d.panel.style.display=state==='playing'?'':'none';d.view.camera.aspect=camera.aspect;d.view.camera.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
     }
-  }catch(err){console.warn('Optional rock trial runtime fallback',err);handoff={phase:d.phase};}
-  if(handoff){clearMasswrightTrial();groundHandoffGuard=true;startStockBoss(handoff.phase);}
+  }catch(err){console.warn('Optional rock trial runtime fallback',err);if(d.resolution){d.failed=true;if(state==='playing')handoff={phase:d.phase};}else handoff={phase:d.phase};}
+  if(handoff&&(!d.resolution||valid())){
+    let resolved=false;try{resolved=d.resolution&&claimMasswrightResolution(d.runtime,handoff,d.phase,d.sourceToken);}catch(err){console.warn('M11 receipt rejected',err);}
+    clearMasswrightTrial();groundHandoffGuard=true;
+    if(resolved)completePhase();else startStockBoss(d.phase);
+  }
 }
 function clearShelterTrial(){
   if(!shelterTrial)return;const d=shelterTrial;shelterTrial=null;
@@ -938,19 +951,53 @@ function enterWorkshopTrial(opts,ph){
     return true;
   }catch(err){console.warn('Optional miniature unavailable; source objective unchanged',err);if(workshopTrial)clearWorkshopTrial();else{abort?.abort();panel?.remove();for(const [button,text,aria] of labels){button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);}}return false;}
 }
+function enterM10EvacFlight(opts,ph,receipt){
+  if(heroModel.skinUpdate||heroModel.removeSkin||workshopTrial)return false;
+  const gate=evacGate(previewSearch,missionIdx,run.phaseIdx,ph,runToken,receipt,qaMissionSelect,run.finished);if(!gate)return false;
+  let panel,labels=[],abort=new AbortController();
+  try{
+    panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','M10 airborne evacuation corridor');
+    const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');panel.append(caption,objective,marks,controls);document.body.append(panel);
+    const names={fire:'BOOST',aim:'—',heavy:'BRAKE',lock:'UPPER ROUTE',melee:'LOWER ROUTE',jump:'CONFIRM / RETRY',dash:'SKIP AIRLIFT'};
+    for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
+    const d={panel,caption,objective,marks,controls,labels,abort,phase:ph,opts,sourceToken:runToken,mission:'M10',physical:true,roverFlight:true,runtime:null,mounted:null,failed:false,qa:qaMissionSelect};workshopTrial=d;
+    document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
+    mountEvacFlight({gate,signal:abort.signal,loader:new GLTFLoader(),fetchAsset:async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Airlift HTTP '+r.status);return r.arrayBuffer();}}).then(mounted=>{
+      if(workshopTrial!==d||abort.signal.aborted||runToken!==d.sourceToken||missionIdx!==9||run.phaseIdx!==0||run.finished||MISSIONS[9].phases[0]!==d.phase){mounted.detach?.();return;}
+      if(!mounted.active){d.failed=true;return;}d.mounted=mounted;d.runtime=mounted.runtime;if(state==='paused')d.runtime.pause();
+    }).catch(err=>{d.failed=true;console.warn('Optional airlift load fallback',err);});return true;
+  }catch(err){console.warn('Optional airlift setup fallback',err);if(workshopTrial)clearWorkshopTrial();else{try{abort.abort();}catch{}try{panel?.remove();}catch{}for(const [b,text,aria] of labels)try{b.querySelector('span').textContent=text;b.setAttribute('aria-label',aria);}catch{}}return false;}
+}
 function tickWorkshopTrial(dt){
   const d=workshopTrial;if(!d)return;
+  if(d.roverFlight){
+    const valid=()=>workshopTrial===d&&runToken===d.sourceToken&&!run.finished&&missionIdx===9&&run.phaseIdx===0&&MISSIONS[9].phases[0]===d.phase;
+    if(!valid()){clearWorkshopTrial();return;}
+    if(state!=='playing'){d.panel.style.display='none';return;}
+    let result=null,fallback=d.failed;
+    try{
+      if(!fallback){input.poll(dt);const c=evacInput(input);if(c.pause){openPause();return;}if(d.runtime)result=d.runtime.step(dt,c,runToken);else if(c.skip)fallback=true;}
+      if(!result&&!fallback){const st=d.runtime?.snapshot();d.caption.textContent='A CITY ON LOAN · AIRLIFT';
+        d.objective.textContent=!st?'Preparing departing freighters…':st.awaitNeutral?'Release controls':st.status==='choose'?'Choose upper or lower evacuation corridor':st.status==='retry'?st.reason+' · CONFIRM to retry':st.status==='arrival'?'All three freighters cleared. CONFIRM to continue to Shelter Alpha.':'Steer through the next ring. Keep the evacuation convoy close; avoid drifting debris.';
+        d.marks.textContent=st?'CHECKPOINTS '+st.cleared+'/4 · '+st.captured+' PILOT GATES · '+Math.round(st.speed)+' m/s · ROVER TRANSFER '+st.passengers:'PREPARING AIRLIFT';
+        d.controls.textContent=input.isTouch?'Stick steer · BOOST · BRAKE · UPPER / LOWER · CONFIRM · SKIP':'WASD steer · fire boost · heavy brake · Q upper/E lower · Space/Enter confirm · Shift skip';d.panel.style.display='';
+        if(d.mounted&&st){const v=d.mounted.view;v.pose(st,camera.aspect);renderer.setRenderTarget(null);renderer.render(v.scene,v.camera);}
+      }
+    }catch(err){console.warn('Optional airlift runtime fallback',err);fallback=true;}
+    if((fallback||result)&&valid()){let complete=false;try{complete=!fallback&&d.runtime.claim(result,d.phase,runToken,d.qa);}catch(err){console.warn('Optional airlift source claim rejected',err);}clearWorkshopTrial();groundHandoffGuard=true;if(complete){run.score+=M10_AIRLIFT_POINTS.length*120;completePhase();}else launchCourse(false,d.opts,false,true);}
+    return;
+  }
   if(d.roverPhysical){
     const valid=()=>workshopTrial===d&&runToken===d.sourceToken&&!run.finished&&missionIdx===9&&run.phaseIdx===0&&MISSIONS[missionIdx].phases[run.phaseIdx]===d.phase;
     if(!valid()){clearWorkshopTrial();return;}
-    let reason=null;
+    let reason=null,transfer=null;
     try{
-      if(state==='playing'){if(d.failed)reason='optional rover load fallback';else{input.poll(dt);const c=m10RoverInput(input);if(c.pause)openPause();else if(d.runtime){const h=d.runtime.tick(dt,c,runToken);if(h)reason=h.phase===d.phase&&h.currencyDelta===0&&h.completeSourcePhase===false?h.reason:'invalid optional rover result';}else if(c.skip)reason='optional rover pending bypass';}}
+      if(state==='playing'){if(d.failed)reason='optional rover load fallback';else{input.poll(dt);const c=m10RoverInput(input);if(c.pause)openPause();else if(d.runtime){const h=d.runtime.tick(dt,c,runToken);if(h){reason=h.phase===d.phase&&h.currencyDelta===0&&h.completeSourcePhase===false?h.reason:'invalid optional rover result';if(typeof claimRoverTransfer==='function'&&enabledRuntimeFlag('m10EvacFlight',previewSearch))transfer=claimRoverTransfer(d.runtime,h,d.phase,runToken);}}else if(c.skip)reason='optional rover pending bypass';}}
       if(!reason){const s=d.runtime?.status;d.caption.textContent='A CITY ON LOAN · ROVER EVACUATION';d.objective.textContent=s?.label||'Preparing evacuation rover…';d.marks.textContent=s?'ONBOARD '+s.onboard+'/5 · TRANSFERRED '+s.transferred+' · '+(s.guide?'GUIDE ACTIVE':s.near?'STOP / INTERACT':s.speed.toFixed(1)+' m/s'):'OPTIONAL · original flight escort follows';
         d.controls.textContent=input.isTouch?'STICK drive/steer · DRAG LOOK · INTERACT · GUIDE · EXTRA · SKIP':'W/S drive/reverse · A/D steer · drag look · E interact · Q guide · Space extra · Shift skip';d.panel.style.display=state==='playing'?'':'none';
         if(d.mounted){const v=d.mounted.view;v.camera.aspect=camera.aspect;v.camera.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(v.scene,v.camera);}else{renderer.setRenderTarget(null);renderer.render(scene,camera);}}
     }catch(e){console.warn('Optional rover runtime fallback',e);d.failed=true;if(state==='playing')reason='optional rover runtime fallback';}
-    if(reason&&valid()){clearWorkshopTrial();launchCourse(false,d.opts,false,true);}return;
+    if(reason&&valid()){clearWorkshopTrial();if(!transfer||!enterM10EvacFlight(d.opts,d.phase,transfer))launchCourse(false,d.opts,false,true);}return;
   }
   if(d.physical){
     const valid=()=>workshopTrial===d&&runToken===d.sourceToken&&!run.finished&&missionIdx===14&&run.phaseIdx===1&&MISSIONS[missionIdx].phases[run.phaseIdx]===d.phase;
@@ -1208,6 +1255,44 @@ function clearMoonTrial(){
   for(const [button,text,aria] of d.labels)safe(()=>{button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);});
   safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
 }
+function enterPrismTrial(opts,ph){
+  const gate=prismGate(previewSearch,missionIdx,run.phaseIdx,ph,runToken,qaMissionSelect,run.finished);
+  if(!gate||moonTrial)return false;let panel,labels=[],abort=new AbortController();
+  try{
+    panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','M11 Prism relay intercept');
+    const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');panel.append(caption,objective,marks,controls);document.body.append(panel);
+    const names={fire:'FIRE',aim:'BRAKE',heavy:'MSL',lock:'TUNE RELAY',melee:'—',jump:'TUNE / RETRY',dash:'SKIP RELAYS'};
+    for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const text=names[button.dataset.btn],span=button.querySelector('span');if(text&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=text;button.setAttribute('aria-label',text);}}
+    const d={gate,opts,phase:ph,token:runToken,qa:qaMissionSelect,panel,caption,objective,marks,controls,labels,abort,prism:true,runtime:null,mounted:null,failed:false};moonTrial=d;
+    document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
+    const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+    mountPrismRelay({gate,signal:abort.signal,loader,fetchAsset:async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Prism HTTP '+r.status);return r.arrayBuffer();}}).then(m=>{
+      if(moonTrial!==d||abort.signal.aborted||runToken!==d.token||run.finished||missionIdx!==10||run.phaseIdx!==0||MISSIONS[10].phases[0]!==d.phase){m.detach?.();return;}
+      if(!m.active){d.failed=true;return;}
+      d.mounted=m;d.runtime=m.runtime;d.runtime.close=m.detach;if(state==='paused')d.runtime.pause();
+    }).catch(err=>{d.failed=true;console.warn('Optional prism load fallback',err);});return true;
+  }catch(err){console.warn('Optional prism setup fallback',err);if(moonTrial)clearMoonTrial();else{try{abort.abort();}catch{}try{panel?.remove();}catch{}for(const [b,text,aria] of labels)try{b.querySelector('span').textContent=text;b.setAttribute('aria-label',aria);}catch{}}return false;}
+}
+function tickPrismTrial(d,dt){
+  const current=()=>moonTrial===d&&runToken===d.token&&!run.finished&&missionIdx===10&&run.phaseIdx===0&&MISSIONS[10].phases[0]===d.phase;
+  if(!current()){if(moonTrial===d)clearMoonTrial();return;}if(state!=='playing'){d.panel.style.display='none';return;}
+  let result=null,fallback=d.failed;
+  try{
+    if(!fallback){input.poll(dt);const c=prismInput(input);if(c.pause){openPause();return;}if(d.runtime)result=d.runtime.step(dt,c,runToken);else if(c.skip)fallback=true;}
+    if(!result&&!fallback){
+      const s=d.runtime?.snapshot(),relay=M11_PRISM_RELAYS[s?.index??0];d.caption.textContent='THREE ROADS · PRISM RELAY INTERCEPT';
+      d.objective.textContent=!s?'Preparing shattered ring…':s.awaitNeutral?'Release controls':s.status==='retry'?s.reason+' · TUNE / RETRY':s.status==='arrival'?'Third route blocked by drifting stones. CONFIRM to approach on foot.':s.index===3?'Relays oriented. Keep clear of the gravity stones.':s.tuned?'Fly through the tuned '+relay.name+' relay':s.near?'TUNE the '+relay.name+' relay now, then cross.':'Steer to '+relay.name+' drifting relay. Avoid visible gravity stones.';
+      d.marks.textContent=s?'RELAYS '+s.index+'/3 · VX '+s.rival.life+'/'+s.rival.max+' · HULL '+s.hull+(s.well?' · GRAVITY FIELD':''):'PREPARING INTERCEPT';
+      d.controls.textContent=input.isTouch?'Stick steer · FIRE/MSL · BRAKE · TUNE · SKIP':'WASD steer · fire/F MSL · aim brake · Q/Space tune · Shift skip';d.panel.style.display='';
+      if(d.mounted&&s){const v=d.mounted.view;v.pose(s,camera.aspect);renderer.setRenderTarget(null);renderer.render(v.scene,v.camera);}
+    }
+  }catch(err){console.warn('Optional prism runtime fallback',err);fallback=true;}
+  if((result||fallback)&&current()){
+    let complete=false;try{complete=!fallback&&d.runtime.claim(result,d.phase,runToken,d.qa);}catch(err){console.warn('Optional prism receipt rejected',err);}
+    clearMoonTrial();groundHandoffGuard=true;
+    if(complete){run.score+=3*120+95;run.kills+=1;completePhase();}else launchCourse(false,d.opts,false,true);
+  }
+}
 function enterMoonTrial(opts,ph){
   const gate=moonGate(previewSearch,missionIdx,run.phaseIdx,ph,m09SourceReceipts,runToken,run.finished);
   if(!gate||moonTrial)return false;
@@ -1240,7 +1325,7 @@ function enterMoonTrial(opts,ph){
   }
 }
 function tickMoonTrial(dt){
-  const d=moonTrial;if(!d)return;
+  const d=moonTrial;if(!d)return;if(d.prism){tickPrismTrial(d,dt);return;}
   if(runToken!==d.gate.token||missionIdx!==8||run.phaseIdx!==1||run.finished){clearMoonTrial();return;}
   let handoff=d.failed&&state==='playing'?{opts:d.opts}:null;
   try{
@@ -1352,10 +1437,13 @@ function tickM09QuietTrial(dt){
 function exitCourse(){
   if(typeof clearM08StationAccess==='function')clearM08StationAccess();
   if(typeof world!=='undefined')world?.m12TerraceSurvey?.close();
+  if(typeof clearM03GroundOperation==='function')clearM03GroundOperation();
   clearMoonTrial();clearM09QuietTrial();clearDockTrial();
   if(typeof clearM04Calibration==='function')clearM04Calibration();clearAnomalyTrial();clearBikeTrial();clearCarTrial();clearVariantTrial();clearMasswrightTrial();clearShelterTrial();clearWorkshopTrial();clearM02TerraceTrial();clearM07DistributionTrial();clearOnfootTrial();clearM04Trial();groundHandoffGuard=false;flightInputGuard=null;
+  if(course?.sim?.mode==='binarySurvey')for(const [el,label,aria] of course.surveyLabels||[]){try{const span=el.querySelector('span');if(span)span.textContent=label;el.setAttribute('aria-label',aria);}catch(err){console.warn('M13 survey label cleanup',err);}}
   course?.dispose();
   course=null;
+  document.body.classList.remove('inBinarySurvey');
   document.body.classList.remove('inFlight');
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'ground',false,false);
   document.querySelector('.tbtn.heavy span').textContent='PULSE';
@@ -1367,7 +1455,7 @@ function exitCourse(){
 }
 function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = false){
   exitCourse();
-  if(quarantine)flightInputGuard=new FlightInputQuarantine();
+  if(quarantine||opts.mode==='binarySurvey')flightInputGuard=new FlightInputQuarantine();
   training=free;
   courseOpts = opts;
   missionLab?.courseLaunched(missionIdx,run.phaseIdx,runToken,free,sourceRelaunch);
@@ -1376,13 +1464,20 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   const route = free ? (opts.route ?? 0) : missionIdx;
   const relay=eligibleEscortRelay(previewSearch,missionIdx,run.phaseIdx,MISSIONS[missionIdx]?.phases[run.phaseIdx],free,run.finished);
   if(relay)opts={...opts,escortRelay:true};
-  course=skyway(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,route,opts);
+  if(opts.mode==='binarySurvey'){
+    course=makeBinarySurveyCourse(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,m13ChartAssets.moons);
+  }else course=skyway(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,route,opts);
   const sim = course.sim;
   $('routeBadge').textContent = (sim.label || sim.mode.toUpperCase()) + ' · ' + course.biome.name;
   audio.setMood(4);
   state='playing';
   document.body.classList.add('inFlight');
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'flight');
+  if(sim.mode==='binarySurvey'){
+    document.body.classList.add('inBinarySurvey');
+    course.surveyLabels=[];for(const el of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label={fire:'THRUST',heavy:'SCAN',aim:'SCAN',lock:'SCAN',dash:'TAP BRAKE',jump:'—',melee:'—',swap:'—'}[el.dataset.btn],span=el.querySelector('span');if(label&&span){course.surveyLabels.push([el,span.textContent,el.getAttribute('aria-label')||span.textContent]);span.textContent=label;el.setAttribute('aria-label',label);}}
+  }
+  $('routeHint').textContent=sim.mode==='binarySurvey'?'STICK / WASD STEER · HOLD THRUST · RELEASE TO STOP · TAP BRAKE · HOLD SCAN (F / RMB)':'AUTO-LOCK ACTIVE · FIRE BLASTER · PULSE (F / RMB) MISSILES · DASH BOOST';
   showScreen(null);
   show($('routeHUD'));
   show($('hud'));
@@ -1392,6 +1487,7 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   updateTouchVisibility();
   input.requestLock();
   banner(sim.label || sim.mode.toUpperCase(),
+    sim.mode === 'binarySurvey' ? 'THRUST · STEER · STOP AT RECEIVER · HOLD SCAN' :
     sim.mode === 'race' ? 'SLINGSHOT MOONS · PLACE TOP 2!' :
     sim.mode === 'dogfight' ? 'AUTO-LOCK ACTIVE · FIRE MISSILES (F / MSL)' :
     sim.mode === 'escort' ? 'PROTECT THE CONVOY FREIGHTER' : 'CROSS THREE RINGS TO ESCAPE', 2400);
@@ -1403,7 +1499,7 @@ function fly(dt){
     input.poll(dt);
     if(input.pressed.has('pause'))openPause();
     else {
-      const fireMissile = input.heavyHeld || input.padHeavy || input.pressed.has('lock') || input.aimHeld;
+      const fireMissile = input.heavyHeld || input.padHeavy || input.pressed.has('lock') || input.aimHeld || (sim.mode==='binarySurvey'&&input.aim);
       const raw={x:input.moveX,y:input.moveY,fire:input.firing,dash:input.pressed.has('dash'),heavy:fireMissile,guardHeld:!!(input.padAim||input.padFire||input.padHeavy)};
       const safe=flightInputGuard?flightInputGuard.filter(dt,raw):{controls:raw,advance:true};
       if(flightInputGuard&&!flightInputGuard.active)flightInputGuard=null;
@@ -1426,7 +1522,10 @@ function fly(dt){
   const next=sim.gates.find(g=>g.s>sim.s);
   const progress = Math.min(100, Math.round((sim.s / sim.courseLen) * 100));
   const mslReady = sim.missileCd <= 0 && sim.cells >= 22 ? 'READY' : 'CHRG';
-  if (sim.mode === 'race') {
+  if(sim.mode==='binarySurvey'){
+    $('routeCount').textContent='CHART '+sim.scans.length+'/3 · '+(sim.path==='close'?'TWIN ARCS':sim.path==='safe'?'OUTER RECEIVERS':'CHOOSE ROUTE');
+    $('routeMeter').textContent='SPEED '+Math.round(sim.speed)+' M/S · ASSISTS '+sim.slingshotChain+' / 2 · RETRIES '+sim.recoveries;
+  }else if (sim.mode === 'race') {
     $('routePlace').innerHTML = sim.place + _ord(sim.place) + '<span>/' + sim.totalRacers + '</span>';
     $('routeCount').textContent = Math.round(sim.speed) + ' M/S   ·   ' + progress + '%   ·   RINGS ' + sim.captured;
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + (sim.slingshotChain > 0 ? '   /   SLING ×' + sim.slingshotChain : '');
@@ -1443,7 +1542,7 @@ function fly(dt){
   }
   show($('routeSling'), sim.slingshotTimer > 0);
   if (sim.slingshotTimer > 0) $('routeSling').textContent = '⚡ GRAVITY SLINGSHOT ×' + sim.slingshotChain + '  +' + Math.round(sim.slingshotSpeed) + ' M/S';
-  $('routeGuide').textContent = next ? Math.round(next.s - sim.s) + ' M  ' + (Math.abs(next.x - sim.x) > 4 ? (next.x > sim.x ? '▶' : '◀') : '') + (Math.abs(next.y - sim.y) > 3 ? (next.y > sim.y ? '▲' : '▼') : '') + (next.kind === 'boost' ? '  BOOST' : next.kind === 'finish' ? '  FINISH' : '') : 'FINAL APPROACH';
+  $('routeGuide').textContent = sim.mode==='binarySurvey'?sim.hint:next ? Math.round(next.s - sim.s) + ' M  ' + (Math.abs(next.x - sim.x) > 4 ? (next.x > sim.x ? '▶' : '◀') : '') + (Math.abs(next.y - sim.y) > 3 ? (next.y > sim.y ? '▲' : '▼') : '') + (next.kind === 'boost' ? '  BOOST' : next.kind === 'finish' ? '  FINISH' : '') : 'FINAL APPROACH';
   show($('routeGuide'),!sim.escortRelay||sim.escortRelay.status==='secured');
   if(sim.escortRelay){
     const r=sim.escortRelay;
@@ -1968,8 +2067,71 @@ function updatePendingBooms(dt) {
   }
 }
 
+// M03 explicit review/production ground consequence owns only native C02, not C01
+// flight or the original source choice/reward/progression. A failed optional
+// mount falls back to the original relay and native waves, same paid choice.
+function clearM03GroundOperation(){
+  const d=m03GroundTrial;if(!d)return;m03GroundTrial=null;try{d.runtime.dispose();}catch(err){console.warn('M03 ground cleanup',err);}
+}
+function enterM03GroundOperation(ph){
+  const gate=m03GroundGate(previewSearch,missionIdx,run.phaseIdx,ph,world,m03GroundAssets,runToken,run.finished,run.groupIdx,qaMissionSelect,typeof m03GroundCrossingReceipt!=='undefined'?m03GroundCrossingReceipt:null);
+  if(!gate)return false;
+  try{
+    const runtime=createM03GroundOperation(world,m03GroundAssets,gate);
+    m03GroundTrial={gate,runtime,action:false,stage:null,sourceDisruption:run.disruption,readT:null};
+    run.disruption=null;marker.visible=false;
+    setObjective('CONVOY — CHOOSE','One convoy, two routes','Choose the shuttle or Atlas; then meet the selected transport.');
+    $('targetName').textContent='LOCAL LINK';$('targetWrap').classList.remove('hidden');
+    return true;
+  }catch(err){if(m03GroundTrial)run.disruption=m03GroundTrial.sourceDisruption;clearM03GroundOperation();console.warn('M03 ground mount fallback',err);return false;}
+}
+function stepM03GroundBeforeHero(){
+  if(m03GroundTrial)m03GroundTrial.action=takeM03GroundAction(input);
+}
+function tickM03GroundOperation(dt,ph){
+  const d=m03GroundTrial;if(!d)return false;
+  if(d.gate.token!==runToken||missionIdx!==2||run.phaseIdx!==1||d.gate.phase!==ph||run.finished){clearM03GroundOperation();return true;}
+  let handoff=false;
+  try{
+    const rt=d.runtime;
+    if(run.choice?.resolved&&rt.snapshot(hero).selected===null){
+      if(!rt.select(run.choiceOutcome,save.choices))throw Error('M03 original choice receipt mismatch');
+    }
+    const action=d.action;d.action=false;if(action&&hero.deadT<0)rt.action(hero);
+    if(hero.deadT<0)rt.step(dt,hero,runToken);
+    const snap=rt.snapshot(hero),label=snap.selected==='A'?'SHUTTLE RESCUE':snap.selected==='B'?'ATLAS RELAY ASSIST':'CONVOY — CHOOSE';
+    if(snap.stage!==d.stage){d.stage=snap.stage;setObjective(label,snap.prompt,(({touch:'CUT',ps:'R1',xbox:'RB'})[input.device]||'E')+' · act near the transport or manifest');}
+    setText('objSub',snap.prompt+' · LINK '+Math.ceil(snap.integrity)+'%');
+    $('targetName').textContent='LOCAL LINK '+Math.ceil(snap.integrity)+'%';$('targetBarFill').style.width=snap.integrity+'%';
+    run.relayHp=run.relayMax*snap.integrity/100;
+    if(snap.target){marker.position.set(snap.target[0],snap.target[1]+3.2,snap.target[2]);marker.visible=snap.stage!=='done'&&snap.stage!=='failed';}
+    for(const ev of rt.drainEvents())radio(ev.speaker,ev.line,3.4,{priority:3});
+    if(snap.stage==='failed'){clearM03GroundOperation();marker.visible=false;run.relayRetry=.9;return true;}
+    if(snap.stage==='done'){
+      // The native result clears radio and HUD, so let the final manifest line
+      // remain visible for active play once; pause/retry cannot silently settle.
+      setText('objSub','TARO: I’ll keep the name.');
+      if(d.readT===null){d.readT=1.8;return true;}
+      if(hero.deadT<0)d.readT=Math.max(0,d.readT-Math.min(.1,Math.max(0,Number.isFinite(dt)?dt:0)));
+      if(d.readT>0)return true;
+      const receipt=rt.claim(runToken,ph,run.choiceOutcome,save.choices);
+      if(!receipt||receipt.currencyDelta!==0||!receipt.completeSourcePhase)throw Error('M03 incomplete source handoff');
+      m03GroundCommittedToken=runToken;clearM03GroundOperation();marker.visible=false;handoff=true;
+    }
+  }catch(err){
+    clearM03GroundOperation();console.warn('M03 ground runtime fallback',err);
+    run.disruption=d.sourceDisruption;run.relayHp=run.relayMax;run.groups=ph.groups;run.groupIdx=0;run.qaGroup=0;
+    marker.position.set(world.relay.x,world.groundHeight(world.relay.x,world.relay.z)+6,world.relay.z);marker.visible=true;
+    setObjective('DEFEND — RELAY',ph.text,'Destroy attackers · protect the relay core');spawnGroup(0);return true;
+  }
+  // Native commit errors are not optional runtime failures. Never reopen the
+  // stock wave guard after a validated one-shot transport/manifest receipt.
+  if(handoff)completePhase();
+  return true;
+}
 // ---------------- world / mission loading ----------------
 function loadMissionWorld(idx) {
+  if(typeof clearM03GroundOperation==='function')clearM03GroundOperation();
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null; run.bossRef = null;
@@ -2091,7 +2253,7 @@ function enterM09ObservatoryTrial(idx,ph){
 function enterM13ChartTrial(idx,ph){
   if(world?.isM13Chart||!canMountM13Chart(previewSearch,missionIdx,idx,ph,runToken,m13ChartAssets,m13SourceReceipt,run.finished)||enemies.length)return;
   const previous=world;let candidate,lease;
-  try{candidate=createM13ChartWorld(scene,m13ChartAssets,previous.pal,{sourceEvidence:m13SourceReceipt.evidence,runId:'m13-campaign-'+runToken});
+  try{candidate=createM13ChartWorld(scene,m13ChartAssets,previous.pal,{sourceEvidence:m13SourceReceipt.evidence,runId:'m13-campaign-'+runToken,requireSurveyChart:typeof URLSearchParams==='function'&&new URLSearchParams(previewSearch).get('m13BinarySurvey')==='1'});
     candidate.sourceHeroOrigin=hero.pos.clone();lease=claimM13StockWorld(previous,candidate,pickups);candidate.sourceLease=lease;
   }catch(err){try{candidate?.dispose();}catch{}console.warn('Optional M13 chart unavailable; original reach remains',err);return;}
   world=candidate;effects.clearBolts();effects.clearTrail();pendingBooms=[];lockedTarget=null;run.bossRef=null;
@@ -2225,7 +2387,7 @@ function resolveChoice(branch, timedOut = false) {
   audio.sfx('gate');
   effects.starburst(V(hero.pos.x, hero.pos.y + 1.2, hero.pos.z), 1.6, isA ? 0x34d399 : 0xffb13c);
   toast((timedOut ? 'AUTO-BRANCH: ' : 'CHOICE: ') + title.toUpperCase() + ' (+◈' + reward + ')', 2200, 3);
-  radio('LIRA / RADIO', bark, 3.2, { priority: 3 });
+  radio('LIRA / RADIO',typeof m03GroundTrial!=='undefined'&&m03GroundTrial?(isA?'Shuttle crew awaiting help. Keep the west lane open.':'Local recovery dispatched. Link the Atlas capacitor.'):bark, 3.2, { priority: 3 });
 }
 function spawnGroup(groupIdx) {
   const m = MISSIONS[missionIdx];
@@ -2255,6 +2417,7 @@ function startPhase(idx, group = 0) {
   if(typeof clearM04Calibration==='function')clearM04Calibration();
   if(typeof clearM08StationAccess==='function')clearM08StationAccess();
   if(typeof world!=='undefined')world?.m12TerraceSurvey?.close();
+  if(typeof clearM03GroundOperation==='function')clearM03GroundOperation();
   run.relayRetry = 0;
   if(world?.isM13Chart&&idx!==1)leaveM13ChartTrial(idx);
   if(world?.isM16LastGate&&idx!==1)leaveM16LastGateTrial(idx);
@@ -2316,9 +2479,11 @@ function startPhase(idx, group = 0) {
     hideChoiceUI();
     const opts={ mode: ph.mode || 'transit', biome: ph.biome ?? m.biome ?? m.district, label: ph.label };
     if(missionIdx===4&&idx===1&&enabledRuntimeFlag('m05Pursuit',previewSearch)&&enterM05PursuitTrial(opts,ph)){}
-    else if(!enterDockTrial(opts,ph)&&!enterAnomalyTrial(opts,ph)&&!enterBikeTrial(opts,ph)&&!enterCarTrial(opts,ph)&&!enterVariantTrial(opts,ph)&&!enterWorkshopTrial(opts,ph)&&!enterMoonTrial(opts,ph))launchCourse(false,opts);
+    else if(!enterDockTrial(opts,ph)&&!enterAnomalyTrial(opts,ph)&&!enterBikeTrial(opts,ph)&&!enterCarTrial(opts,ph)&&!enterVariantTrial(opts,ph)&&!enterWorkshopTrial(opts,ph)&&!(missionIdx===10&&typeof enterPrismTrial==='function'&&enterPrismTrial(opts,ph))&&!enterMoonTrial(opts,ph))launchCourse(false,opts);
   } else if (ph.type === 'wave') {
-    if(run.groupIdx) startStockWave(ph);
+    if(!run.groupIdx&&missionIdx===12&&idx===2&&enabledRuntimeFlag('m13BinarySurvey',previewSearch)&&binarySurveyEligible(previewSearch,missionIdx,idx,ph,runToken,m13ChartReceipt,m13ChartAssets?.moons,run.finished)){
+      try{launchCourse(false,{mode:'binarySurvey',label:'BINARY MOON SURVEY',biome:2},false,true);}catch(err){console.warn('M13 survey unavailable; stock wave preserved',err);exitCourse();startStockWave(ph);}
+    }else if(run.groupIdx) startStockWave(ph);
     else if(typeof enterM04Calibration==='function'&&enterM04Calibration(ph))return;
     else if(typeof enterM08StationAccess==='function'&&enterM08StationAccess(ph))return;
     else if(missionIdx===11&&typeof m12SurveyGate==='function'&&typeof enterM12TerraceSurvey==='function'&&enterM12TerraceSurvey(ph))return;
@@ -2331,6 +2496,7 @@ function startPhase(idx, group = 0) {
     const s = spots[(missionIdx + idx) % spots.length];
     world.createRelay(s[0], s[1], ph.targetName);
     run.relayMax = ph.hp; run.relayHp = ph.hp;
+    if(typeof enterM03GroundOperation==='function'&&enterM03GroundOperation(ph))return;
     marker.position.set(s[0], world.groundHeight(s[0], s[1]) + 6, s[1]); marker.visible = true;
     setObjective('DEFEND — ' + ph.targetName.toUpperCase(), ph.text, 'Destroy attackers · protect the relay core');
     $('targetName').textContent = ph.targetName.toUpperCase();
@@ -2474,19 +2640,23 @@ function enemiesLeftText() {
 function completePhase() {
   if(typeof world!=='undefined'&&world?.m12TerraceSurvey)return;
   if(run.m04Gate||run.m08Access)return;
+  if(typeof m03GroundTrial!=='undefined'&&m03GroundTrial)return;
   if(run.finished||finalEncounter||m04Trial||onfootTrial||shelterTrial?.physical||workshopTrial?.physical||m02TerraceTrial||m07DistributionTrial||bikeTrial?.hoverbike)return;
   if(moonTrial)return;
+  if(typeof course!=='undefined'&&course?.sim?.mode==='binarySurvey')return;
+  if(typeof masswrightTrial!=='undefined'&&masswrightTrial?.resolution)return;
   if(typeof m09QuietTrial!=='undefined'&&m09QuietTrial)return;
   const m07Alternate=missionIdx===6&&run.phaseIdx===1&&m07ResolvedToken===runToken;
   if(m07DistributionEnabled(previewSearch)){const r=recordM07Source(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);if(r)m07SourceReceipt=r;}
   const optionalFinal=m07Alternate?null:encounterMission(missionIdx);
   if(optionalFinal&&(enabledRuntimeFlag(optionalFinal==='M07'?'m07Resonance':'m17Incursion',previewSearch)||(optionalFinal==='M17'&&enabledRuntimeFlag('m17Escape',previewSearch))))finalSourceReceipts=recordFinalSourcePhase(finalSourceReceipts,missionIdx,run.phaseIdx);
+  if(typeof recordM03GroundCrossing==='function'&&enabledRuntimeFlag('m03GroundOperations',previewSearch)){const receipt=recordM03GroundCrossing(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);if(receipt)m03GroundCrossingReceipt=receipt;}
   if(enabledRuntimeFlag('m01Dock',previewSearch))dockSourceReceipts=recordDockSourcePhase(dockSourceReceipts,missionIdx,run.phaseIdx);
   if(enabledRuntimeFlag('m05Anomaly',previewSearch)&&missionIdx===4&&run.phaseIdx===0)anomalySourceReceipt=m05PhaseReceipt(missionIdx,run.phaseIdx,run.choiceOutcome);
   if(missionIdx===4&&run.phaseIdx===0&&enabledRuntimeFlag('m05Pursuit',previewSearch))m05PursuitSourceReceipt=m05PursuitReceipt(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken,run.choiceOutcome,qaMissionSelect);
   if(enabledRuntimeFlag('m09Observatory',previewSearch)||moonEnabled(previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,missionIdx,run.phaseIdx);
   else if(enabledRuntimeFlag('m09QuietDiscovery',previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,missionIdx,run.phaseIdx);
-  if(enabledRuntimeFlag('m13Chart',previewSearch)){const receipt=recordM13SourceRace(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);if(receipt)m13SourceReceipt=receipt;}
+  if(enabledRuntimeFlag('m13Chart',previewSearch)){const receipt=recordM13SourceRace(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);if(receipt)m13SourceReceipt=receipt;if(missionIdx===12&&run.phaseIdx===1&&enabledRuntimeFlag('m13BinarySurvey',previewSearch)){const chart=recordChartReach(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken,m13SourceReceipt,!!(world?.isM13Chart&&world.m13OptionalActive&&world.m13Objective()?.chart));if(chart)m13ChartReceipt=chart;}}
   if(enabledRuntimeFlag('m16LastGate',previewSearch)){const receipt=recordM16SourceCrossing(missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);if(receipt)m16SourceReceipt=receipt;}
   if(enabledRuntimeFlag('m08Bike',previewSearch))bikeSourceRecord=recordM08Phase(bikeSourceRecord,missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);
   if(enabledRuntimeFlag('m18Finale',previewSearch)&&!run.m18NonlethalResolved)m18SourceReceipts=recordM18Receipt(m18SourceReceipts,missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken);
@@ -2514,6 +2684,7 @@ function updatePhase(dt) {
   const ph = m.phases[run.phaseIdx];
   if (!ph) return;
   if(typeof world!=='undefined'&&world?.m12TerraceSurvey&&typeof tickM12TerraceSurvey==='function'){tickM12TerraceSurvey(ph);return;}
+  if(typeof m03GroundCommittedToken!=='undefined'&&m03GroundCommittedToken===runToken&&missionIdx===2&&run.phaseIdx===1)return;
   if (run.relayRetry > 0) {
     run.relayRetry -= dt;
     if (run.relayRetry <= 0) restartPhase(true);
@@ -2537,6 +2708,7 @@ function updatePhase(dt) {
     else if (c.leftT <= 0) resolveChoice(c.defaultBranch || 'A', true);
   }
   if(run.m04Gate)return;
+  if(typeof m03GroundTrial!=='undefined'&&m03GroundTrial&&tickM03GroundOperation(dt,ph))return;
   if (run.disruption && run.spawnGraceT <= 0) {
     const d = run.disruption;
     if (d.warnT > 0) {
@@ -2657,6 +2829,7 @@ function restartPhase(silent = false) {
   hideChoiceUI();
   if(typeof m09QuietRetryToken==='function'&&typeof m09QuietCompletedToken!=='undefined')m09QuietCompletedToken=m09QuietRetryToken(missionIdx,run.phaseIdx,runToken,m09QuietCompletedToken,m09SourceReceipts);
   runToken++; // invalidate any pending restart/death/outro timers from the old phase
+  if(typeof carryM03GroundCrossingOnRetry==='function'&&missionIdx===2&&run.phaseIdx===1&&!run.finished)m03GroundCrossingReceipt=carryM03GroundCrossingOnRetry(m03GroundCrossingReceipt,missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken-1,runToken);
   if(missionIdx===17&&(run.phaseIdx===1||run.phaseIdx===2)&&!run.finished&&enabledRuntimeFlag('m18Finale',previewSearch))m18SourceReceipts=carryM18ReceiptsOnRetry(m18SourceReceipts,missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken-1,runToken);
   if(missionIdx===7&&run.phaseIdx===1&&!run.finished&&enabledRuntimeFlag('m08Bike',previewSearch))bikeSourceRecord=carryM08WaveOnRetry(bikeSourceRecord,missionIdx,run.phaseIdx,MISSIONS[missionIdx].phases[run.phaseIdx],runToken-1,runToken);
   missionLab?.retry(missionIdx,run.phaseIdx,runToken);
@@ -2687,7 +2860,8 @@ function startMission(idx, skipCutscene = false, qaPhase = 0, fixture = null) {
   if(joraOverlay||caelOverlay||liraOverlay||taroOverlay)clearGuest();
   if(finalEncounter)closeFinalEncounter(); // Discard stale proposal; post-result paths have already persisted.
   exitCourse();
-  dockSourceReceipts=[];anomalySourceReceipt=null;m05PursuitSourceReceipt=null;m09SourceReceipts=[];m13SourceReceipt=null;m16SourceReceipt=null;finalSourceReceipts=[];m18SourceReceipts=[];bikeSourceRecord=null;masswrightSourceReceipt=null;masswrightUsedToken=null;shelterSourceReceipt=null;shelterUsedToken=null;workshopSourceReceipt=null;workshopUsedToken=null;m02TerraceUsedToken=null;m07SourceReceipt=null;m07UsedToken=null;m07ResolvedToken=null;onfootUsedToken=null;m04UsedToken=null;m09QuietUsedToken=null;m09QuietCompletedToken=null;groundHandoffGuard=false;
+  if(typeof m03GroundCrossingReceipt!=='undefined')m03GroundCrossingReceipt=null;
+  dockSourceReceipts=[];anomalySourceReceipt=null;m05PursuitSourceReceipt=null;m09SourceReceipts=[];m13SourceReceipt=null;m13ChartReceipt=null;m16SourceReceipt=null;finalSourceReceipts=[];m18SourceReceipts=[];bikeSourceRecord=null;masswrightSourceReceipt=null;masswrightUsedToken=null;shelterSourceReceipt=null;shelterUsedToken=null;workshopSourceReceipt=null;workshopUsedToken=null;m02TerraceUsedToken=null;m07SourceReceipt=null;m07UsedToken=null;m07ResolvedToken=null;onfootUsedToken=null;m04UsedToken=null;m09QuietUsedToken=null;m09QuietCompletedToken=null;groundHandoffGuard=false;
   runToken++;
   missionIdx = idx;
   loadMissionWorld(idx);
@@ -2726,7 +2900,7 @@ function startMission(idx, skipCutscene = false, qaPhase = 0, fixture = null) {
         if(idx===4&&pi===0&&enabledRuntimeFlag('m05Pursuit',previewSearch))m05PursuitSourceReceipt=m05PursuitReceipt(idx,pi,ph,runToken,run.choiceOutcome,true);
         if(enabledRuntimeFlag('m09Observatory',previewSearch)||moonEnabled(previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,idx,pi);
         else if(enabledRuntimeFlag('m09QuietDiscovery',previewSearch))m09SourceReceipts=recordM09SourcePhase(m09SourceReceipts,idx,pi);
-        if(enabledRuntimeFlag('m13Chart',previewSearch)){const r=recordM13SourceRace(idx,pi,ph,runToken);if(r)m13SourceReceipt=r;}
+        if(enabledRuntimeFlag('m13Chart',previewSearch)){const r=recordM13SourceRace(idx,pi,ph,runToken);if(r)m13SourceReceipt=r;if(idx===12&&pi===1&&enabledRuntimeFlag('m13BinarySurvey',previewSearch)){const chart=recordChartReach(idx,pi,ph,runToken,m13SourceReceipt,true);if(chart)m13ChartReceipt=chart;}}
         if(enabledRuntimeFlag('m16LastGate',previewSearch)){const r=recordM16SourceCrossing(idx,pi,ph,runToken);if(r)m16SourceReceipt=r;}
         if(enabledRuntimeFlag('m08Bike',previewSearch))bikeSourceRecord=recordM08Phase(bikeSourceRecord,idx,pi,ph,runToken);
         if(enabledRuntimeFlag('m18Finale',previewSearch))m18SourceReceipts=recordM18Receipt(m18SourceReceipts,idx,pi,ph,runToken);
@@ -4593,6 +4767,7 @@ function closePause() {
   if(typeof run!=='undefined'&&run.m08Access){run.m08Access.resume();clearDockInput();groundHandoffGuard=true;}
   if(typeof world!=='undefined'&&world?.m12TerraceSurvey){world.m12TerraceSurvey.resume();clearDockInput();groundHandoffGuard=true;}
   moonTrial?.runtime?.resume();m09QuietTrial?.runtime?.resume();dockTrial?.controller.resume();anomalyTrial?.controller.resume();finalEncounter?.interaction?.resume();bikeTrial?.runtime.resume();carTrial?.runtime.resume();variantTrial?.runtime.resume();masswrightTrial?.runtime.resume();shelterTrial?.runtime?.resume();workshopTrial?.runtime?.resume();m02TerraceTrial?.runtime?.resume();m07DistributionTrial?.runtime?.resume();onfootTrial?.runtime?.resume();m04Trial?.runtime?.resume();if(world?.isM09Observatory&&world.m09OptionalActive)world.storyFlow.setPaused(false);if(world?.isM13Chart&&world.m13OptionalActive)world.chartFlow.setPaused(false);if(world?.isM16LastGate&&world.m16OptionalActive){world.lastGateFlow.setPaused(false);clearDockInput();groundHandoffGuard=true;}
+  if(typeof course!=='undefined'&&course?.sim?.mode==='binarySurvey')flightInputGuard=new FlightInputQuarantine();
   missionLab?.resume(missionIdx,runToken);
   showScreen(null);
   state = 'playing';
@@ -4603,9 +4778,9 @@ function closePause() {
 
 function qaCurrentOwner(){
   // Read-only owner inventory. Order matches exclusive frame ownership; mapped reach worlds follow active trials.
-  const owner=Object.entries({moonTrial,m18Nonlethal:finalEncounter?.nonlethal,m18FinaleWalk:finalEncounter?.physicalFinale,m17Escape:finalEncounter?.escapeMode,finalEncounter,
-    m08Hoverbike:bikeTrial?.hoverbike,bikeTrial,carTrial,variantTrial,masswrightTrial,m10RoverDrive:workshopTrial?.roverPhysical,m15CommunityRecovery:workshopTrial?.recovery,m15Community:workshopTrial?.physical,workshopTrial,
-    m12TerraceSurvey:world?.m12TerraceSurvey,m06ResidentRescue:shelterTrial?.residentRescue,m06ShelterWalk:shelterTrial?.physicalM06,m12PeacefulFarewell:shelterTrial?.peaceful,m12Physical:shelterTrial?.physicalM12,shelterTrial,m02QuietSurvey:m02TerraceTrial?.quietSurvey,m02Terrace:m02TerraceTrial,m07Distribution:m07DistributionTrial,m05Pursuit:onfootTrial?.pursuit,onfootTrial,m04Trial,m09QuietDiscovery:m09QuietTrial,dockTrial,anomalyTrial,
+  const owner=Object.entries({m11PrismRelay:moonTrial?.prism,moonTrial,m18Nonlethal:finalEncounter?.nonlethal,m18FinaleWalk:finalEncounter?.physicalFinale,m17Escape:finalEncounter?.escapeMode,finalEncounter,
+    m08Hoverbike:bikeTrial?.hoverbike,bikeTrial,carTrial,variantTrial,m11MasswrightResolve:masswrightTrial?.resolution,masswrightTrial,m10EvacFlight:workshopTrial?.roverFlight,m10RoverDrive:workshopTrial?.roverPhysical,m15CommunityRecovery:workshopTrial?.recovery,m15Community:workshopTrial?.physical,workshopTrial,
+    m12TerraceSurvey:world?.m12TerraceSurvey,m06ResidentRescue:shelterTrial?.residentRescue,m06ShelterWalk:shelterTrial?.physicalM06,m12PeacefulFarewell:shelterTrial?.peaceful,m12Physical:shelterTrial?.physicalM12,shelterTrial,m02QuietSurvey:m02TerraceTrial?.quietSurvey,m02Terrace:m02TerraceTrial,m07Distribution:m07DistributionTrial,m03GroundOperations:typeof m03GroundTrial!=='undefined'&&m03GroundTrial,m05Pursuit:onfootTrial?.pursuit,onfootTrial,m04Trial,m09QuietDiscovery:m09QuietTrial,dockTrial,anomalyTrial,
     m16LastGate:world?.isM16LastGate,m13Chart:world?.isM13Chart,m09Observatory:world?.isM09Observatory,m02Glider:world?.isM02Glider,m02Canyon:world?.isM02Canyon}).find(([,trial])=>trial);
   return owner?.[0]??null;
 }
@@ -4794,7 +4969,7 @@ function frame(timestamp) {
 
   if(state!=='playing')input.menu(state==='cutscene');
   if(moonTrial){input.groundOrbit=false;tickMoonTrial(dt);input.postUpdate();return;}
-  input.groundOrbit=state==='playing'&&!course&&!dockTrial&&!anomalyTrial&&(!finalEncounter||!!finalEncounter.escapeMode||!!finalEncounter.physicalFinale)&&!bikeTrial&&!carTrial&&!variantTrial&&!masswrightTrial&&(!shelterTrial||shelterTrial.physical)&&(!workshopTrial||workshopTrial.physical)&&(!!finalEncounter?.escapeMode||!!finalEncounter?.physicalFinale||!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!m07DistributionTrial||!!onfootTrial||!!m04Trial||!!m09QuietTrial||!!hero.grounded&&!hero.flight);
+  input.groundOrbit=state==='playing'&&!course&&!dockTrial&&!anomalyTrial&&(!finalEncounter||!!finalEncounter.escapeMode||!!finalEncounter.physicalFinale)&&!bikeTrial&&!carTrial&&!variantTrial&&!masswrightTrial&&(!shelterTrial||shelterTrial.physical)&&(!workshopTrial||workshopTrial.physical&&!workshopTrial.roverFlight)&&(!!finalEncounter?.escapeMode||!!finalEncounter?.physicalFinale||!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!m07DistributionTrial||!!onfootTrial||!!m04Trial||!!m09QuietTrial||!!hero.grounded&&!hero.flight);
   if(finalEncounter){tickFinalEncounter(dt);input.postUpdate();return;}
   if(bikeTrial){tickBikeTrial(dt);input.postUpdate();return;}
   if(carTrial){tickCarTrial(dt);input.postUpdate();return;}
@@ -4809,7 +4984,7 @@ function frame(timestamp) {
   if(m09QuietTrial){tickM09QuietTrial(dt);input.postUpdate();return;}
   if(dockTrial){tickDockTrial(dt);input.postUpdate();return;}
   if(anomalyTrial){tickAnomalyTrial(dt);input.postUpdate();return;}
-  if(course){ fly(gdt);input.postUpdate();return; }
+  if(course){try{if(course.sim?.mode==='binarySurvey'&&course.surveyFault){if(state==='playing'){exitCourse();clearDockInput();groundHandoffGuard=true;startStockWave(MISSIONS[missionIdx].phases[run.phaseIdx]);}}else fly(gdt);}catch(err){if(course?.sim?.mode!=='binarySurvey')throw err;console.warn('M13 survey runtime fallback',err);if(state==='paused')course.surveyFault=true;else{exitCourse();clearDockInput();groundHandoffGuard=true;startStockWave(MISSIONS[missionIdx].phases[run.phaseIdx]);}}input.postUpdate();return; }
   if(state==='shop'){
     exhibit.rotation.y+=dt*.6;
     benchCam.aspect=camera.aspect;benchCam.updateProjectionMatrix();
@@ -4826,6 +5001,7 @@ function frame(timestamp) {
       updateLook(dt);
       if(run.m04Gate){run.m04Gate.pendingAction=input.pressed.has('melee');input.pressed.delete('melee');input.pressed.delete('jump');}
       if(run.m08Access){run.m08Access.pendingAction=input.pressed.has('melee');input.pressed.delete('melee');input.pressed.delete('jump');}
+      if(typeof stepM03GroundBeforeHero==='function')stepM03GroundBeforeHero();
       if(world?.isM02Glider)stepGliderBeforeHero(world,input,hero,heroModel.bones?.HandL?.getWorldPosition(V()),err=>{console.warn('Optional glider input fallback',err);marker.position.set(world.target[0],world.target[1]+2.4,world.target[2]);setText('objSub','Follow the right shelf stairs to the gold beacon');});
       if(world?.isM09Observatory)stepM09BeforeHero(world,input,hero,{marker,setSub:text=>setText('objSub',text),onFailure:err=>console.warn('Optional M09 input fallback',err)});
       if(world?.isM13Chart)stepM13BeforeHero(world,input,hero,{marker,setSub:text=>setText('objSub',text),onFailure:err=>console.warn('Optional M13 input fallback',err)});
@@ -4966,6 +5142,10 @@ async function boot() {
   const [actors, foundry, pilot] = await loadRequiredAssets(() => Promise.all(['wayfinder.glb','foundry.glb','vanguard.glb'].map(url=>makeLoader().loadAsync(url))));
   // First visible QA geography, each with its own bounded deadline;
   // the combined visual-option budget begins only after these bounded geography loads settle.
+  const m03GroundPending=(qaMissionSelect||productionCampaignEnabled(previewSearch))&&chapterWorldReview(previewSearch,2)&&enabledRuntimeFlag('m03GroundOperations',previewSearch)
+    ? boundedM03GroundLoad(signal=>loadM03GroundAssets({loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{
+      const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M03 ground convoy HTTP '+r.status);return r.arrayBuffer();
+    }})):Promise.resolve(null);
   chapterGeographyPreload=await preloadChapterGeography(previewSearch,{
     14:signal=>loadM15NativeAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M15 native geography HTTP '+r.status);return r.arrayBuffer();}}),
     0:signal=>loadM01ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
@@ -5013,6 +5193,9 @@ async function boot() {
   chapterWorldAssets=chapterGeographyPreload[11]?.asset??null;
   if(chapterWorldAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M12.rebuiltTerrace')world.dispose();}finally{chapterWorldAssets?.dispose();chapterWorldAssets=null;}});
   m03RoadAssets=chapterGeographyPreload[2]?.asset??null;
+  m03GroundAssets=await m03GroundPending;
+  if(!m03RoadAssets&&m03GroundAssets){m03GroundAssets.dispose();m03GroundAssets=null;}
+  if(m03GroundAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{clearM03GroundOperation();}finally{m03GroundAssets?.dispose();m03GroundAssets=null;}});
   m04GateAssets=chapterGeographyPreload[3]?.asset??null;
   m09CraterAssets=chapterGeographyPreload[8]?.asset??null;
   if(m09CraterAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M09.lunarCrater')world.dispose();}finally{m09CraterAssets?.dispose();m09CraterAssets=null;}});
@@ -5162,16 +5345,18 @@ async function boot() {
   }
   // Only release session-owned templates when the actual document retires; stock
   // course disposal never disposes borrowed template resources, and bfcache may resume.
+  if(enabledRuntimeFlag('m13BinarySurvey',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&course?.sim?.mode==='binarySurvey')exitCourse();});
   if(m16LastGateAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.isM16LastGate)world.dispose();}finally{m16LastGateAssets?.dispose();m16LastGateAssets=null;}});
   if(enabledRuntimeFlag('m09QuietDiscovery',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearM09QuietTrial();});
   if(enabledRuntimeFlag('m05Pursuit',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&onfootTrial?.pursuit)clearOnfootTrial();});
   if(enabledRuntimeFlag('m18Nonlethal',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&finalEncounter?.nonlethal)closeFinalEncounter();});
   if(m07DistributionEnabled(previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearM07DistributionTrial();});
+  if(enabledRuntimeFlag('m11MasswrightResolve',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&masswrightTrial?.resolution)clearMasswrightTrial();});
   if(enabledRuntimeFlag('m02Terrace',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearM02TerraceTrial();});
-  if(enabledRuntimeFlag('m10RoverDrive',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&workshopTrial?.roverPhysical)clearWorkshopTrial();});
+  if(enabledRuntimeFlag('m10RoverDrive',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&(workshopTrial?.roverPhysical||workshopTrial?.roverFlight))clearWorkshopTrial();});
   if(m08HoverbikeEnabled(previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&bikeTrial?.hoverbike)clearBikeTrial();});
   if(enabledRuntimeFlag('m12PeacefulFarewell',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted&&shelterTrial?.peaceful)clearShelterTrial();});
-  if(moonEnabled(previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearMoonTrial();});
+  if(moonEnabled(previewSearch)||enabledRuntimeFlag('m11PrismRelay',previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearMoonTrial();});
   if(finalEncounterAssets.M17Escape)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(finalEncounter?.escapeMode)closeFinalEncounter();}finally{finalEncounterAssets.M17Escape?.dispose();finalEncounterAssets.M17Escape=null;}});
   if(taroBundle)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{taroOverlay?.close();}catch{}try{taroBundle?.dispose();}catch{}taroOverlay=taroBundle=null;});
   if(liraBundle)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{liraOverlay?.close();}catch{}try{liraBundle?.dispose();}catch{}liraOverlay=liraBundle=null;});
