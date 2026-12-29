@@ -171,7 +171,7 @@ input.sensitivity = save.settings.sens; input.invertY = save.settings.invert;
 window.addEventListener('pointerdown', () => { audio.init(); }, { once: false });
 
 renderer.toneMapping = T.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.10;
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.shadowMap.enabled = save.settings.shadows;
 renderer.shadowMap.type = T.PCFSoftShadowMap; // soft shadow edges (r180)
@@ -200,11 +200,11 @@ const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.inn
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
   new T.Vector2(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Math.floor(window.innerHeight / 2))),
-  0.38, 0.48, 1.14
+  0.26, 0.42, 1.32
 );
 composer.addPass(bloomPass);
 bloomPass.setSize(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Math.floor(window.innerHeight / 2)));
-// Filmic color grade: split-tone (per-district), contrast, lifted blacks,
+// Filmic color grade: split-tone (per-district), contrast, restrained blacks,
 // vignette, animated grain, and speed-scaled chromatic aberration.
 const gradePass = new ShaderPass({
   uniforms: {
@@ -227,11 +227,11 @@ const gradePass = new ShaderPass({
       c.b = texture2D(tDiffuse, vUv - off).b;
       float lum = dot(c, vec3(0.299, 0.587, 0.114));
       c *= mix(uShadowTint, uHiTint, smoothstep(0.18, 0.82, lum));
-      c = mix(vec3(lum), c, 1.035);
-      c = clamp((c - 0.18) * 1.035 + 0.18, 0.0, 4.0);
-      c += vec3(0.006, 0.008, 0.012) * (1.0 - clamp(lum, 0.0, 1.0));
-      float vig = 1.0 - smoothstep(0.38, 0.92, length(d) * 1.42);
-      c *= mix(0.82, 1.0, vig);
+      c = mix(vec3(lum), c, 0.92);
+      c = clamp((c - 0.18) * 1.045 + 0.18, 0.0, 4.0);
+      c += vec3(0.003, 0.0035, 0.0045) * (1.0 - clamp(lum, 0.0, 1.0));
+      float vig = 1.0 - smoothstep(0.42, 0.96, length(d) * 1.42);
+      c *= mix(0.84, 1.0, vig);
       c += (hashg(vUv * uResolution + fract(uTime) * 7.13) - 0.5) * 0.003;
       gl_FragColor = vec4(c, 1.0);
     }`,
@@ -278,11 +278,11 @@ function applyEnvironment(pal) {
   scene.environment = rt.texture;
   if(previousEnv)try{previousEnv.dispose();}catch(err){console.warn('Previous environment disposal',err);}
   rim.color.setHex(pal.rimHex ?? (pal.fog===0x14182e?0xffb06a:pal.horizon));
-  rim.intensity = 0.55 + pal.sunI * 0.22;
+  rim.intensity = 0.45 + pal.sunI * 0.16;
   gradePass.uniforms.uShadowTint.value.set(pal.gradeSh[0], pal.gradeSh[1], pal.gradeSh[2]);
   gradePass.uniforms.uHiTint.value.set(pal.gradeHi[0], pal.gradeHi[1], pal.gradeHi[2]);
   rim.position.set(-pal.sunDir[0] * 1.6, pal.sunDir[1] * 0.9 + 18, -pal.sunDir[2] * 1.6);
-  scene.environmentIntensity = 0.42;
+  scene.environmentIntensity = 0.38;
 }
 
 let perfScale = 1, perfAccT = 0, perfAccN = 0, perfWarmT = 0, perfEvalT = 3;
@@ -1690,8 +1690,8 @@ function loadMissionWorld(idx) {
         shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
           #if defined(USE_FOG) && defined(FOG_EXP2)
             float altitude=cameraPosition.y-dot(vViewPosition,viewMatrix[1].xyz);
-            float depth=max(0.,vFogDepth-37.)*fogDensity;
-            float haze=1.-exp(-depth*depth*exp(-.031*max(0.,altitude)));
+            float depth=max(0.,vFogDepth-28.)*fogDensity;
+            float haze=1.-exp(-depth*depth*exp(-.018*max(0.,altitude)));
             gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,haze);
           #endif`);
       };
