@@ -129,3 +129,18 @@ assert.ok(gameSrc.includes('world.exploreAnchors'), 'Explore must spawn shards a
 assert.ok(worldSrc.includes('exploreAnchors: dressing.anchors'), 'world must expose the dressing anchors');
 
 console.log('exploration mode tests passed: free roam, lore shards, NPC merchants/wanderers OK');
+
+// ---- exploration phase 3: NPC expansion, quarter gates, sky traffic -------
+assert.ok(worldSrc.includes('quarterGates'), 'world.js must build the quarter-gate dividers');
+assert.ok(worldSrc.includes('GATE_THRESHOLDS'), 'quarter gates must open on campaign thresholds');
+assert.ok(worldSrc.includes('gateProgress'), 'buildWorld must take the campaign unlock count for the dividers');
+assert.ok(gameSrc.includes('gateProgress: save.unlocked'), 'both loaders must pass save.unlocked into buildWorld');
+assert.ok(worldSrc.includes('const traffic = []'), 'world.js must run ambient sky-traffic lanes');
+assert.ok(worldSrc.includes('laneCounts'), 'traffic density must scale per district');
+assert.ok(worldSrc.includes('rotateY(-Math.PI / 2)'), 'traffic craft must orient nose-forward like the flybys');
+assert.ok(propsSrc.includes("kind: 'plaza'") && propsSrc.includes("kind: 'gate'") && propsSrc.includes("kind: 'pad'"), 'props.js must record pad/plaza/gate NPC spots');
+for (const marker of ['DISTRICT_LEADS', 'GREETER_LINES', 'AMBIENT_LINES', 'function talkToNpc', "role === 'roam'", "role === 'gate'"]) {
+  assert.ok(gameSrc.includes(marker), `game.js must wire expanded NPCs: ${marker}`);
+}
+
+console.log('exploration phase 3 tests passed: NPC roles, quarter gates, sky traffic OK');

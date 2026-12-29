@@ -928,7 +928,7 @@ function loadMissionWorld(idx) {
   const mission = MISSIONS[idx];
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [] });
+  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [], gateProgress: save.unlocked });
   world.setGravPads?.(mission.gravPads || []);
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
@@ -973,7 +973,7 @@ function loadExploreWorld(d) {
   lockedTarget = null; run.bossRef = null;
   if (world) world.dispose();
   marker.visible = false;
-  world = buildWorld(scene, d, templates, 101 + d * 7, { mobile: input.isTouch, gravPads: EXPLORE_GRAV_PADS });
+  world = buildWorld(scene, d, templates, 101 + d * 7, { mobile: input.isTouch, gravPads: EXPLORE_GRAV_PADS, gateProgress: save.unlocked });
   world.setGravPads?.(EXPLORE_GRAV_PADS);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[d % 3];
@@ -1046,6 +1046,17 @@ const MERCHANT_LINES = [
   ['Mind the vault steps, scout. The archive shards drift where the lamps lean.', 'Merchants talk, wanderers gossip — loudest signal wins.', 'Nocturne keeps its secrets high. Hover higher.'],
   ['Crystals sing when a shard is near. Listen with your radar, pilot.', 'The floating islets carry the oldest songs in Lumen.', 'Street level is for tourists. The skyline is ours.'],
 ];
+const DISTRICT_LEADS = ['JORA', 'CAEL', 'ASTRONOMER']; // merchant at stall 0, per district
+const GREETER_LINES = [
+  ['Kestrel sits hot on the pad — foundry tuned, supposedly. Mind the intake glow.', 'Pad crew say the terrace stashes are picked clean. Reckon again, scout.', 'Watch the doorstep glow on your way down. Shards like company.'],
+  ['Archives keep the pad logs, but the vault steps keep the shards.', 'Nocturne crews polish the landing ring nightly. Still drops violet sparks.', 'Follow the pad lights down, then look where the lamps lean.'],
+  ['The pad hums in tune with the islets today. Listen for the harmony.', 'Crystal crews swear shards drift near the apartment doors at dusk.', 'Hover the pad ring slowly — one shard rides the beacon shadow.'],
+];
+const AMBIENT_LINES = [
+  ['Spare a volt? The plaza lamps hum louder since the surge.', 'Grandad swears the old gauntlet rings still echo under the aqueduct.', 'Stall fruit is half price after the convoy lands. Word of honour.'],
+  ['The archive steps glow violet some nights. Tourists never notice.', 'Mind your step near the vault — the lamps lean like tired sentries.', 'Heard a shard hum under the market awnings. Probably nothing.'],
+  ['The islets sing when the wind harmonises. Best at dawn.', 'Crystal dust gets everywhere. Even in the bread. Especially the bread.', 'Skyline shards, street gossip — same rule, different altitude.'],
+];
 const npcs = [];
 let merchantNpc = null;
 let npcDialogueIdx = 0;
@@ -1058,28 +1069,51 @@ function clearNpcs() {
 function spawnNpcs() {
   clearNpcs();
   const spots = world.npcSpots || [];
-  spots.forEach((s, i) => {
-    const key = NPC_ACTORS[i % NPC_ACTORS.length];
+  let lead = DISTRICT_LEADS[exploreDistrict % 3];
+  if (!cast[lead]) lead = NPC_ACTORS.find((k) => cast[k]) || lead;
+  const pool = NPC_ACTORS.filter((k) => k !== lead);
+  const plazaPts = spots.filter((s) => s.kind === 'plaza').map((s) => ({ x: s.x, z: s.z }));
+  let pi = 0, stallIdx = 0;
+  for (const s of spots) {
+    let role = 'wander', key = null;
+    if (s.kind === 'pad') { role = 'greeter'; key = pool[pi++ % pool.length]; }
+    else if (s.kind === 'gate') { role = 'gate'; key = pool[pi++ % pool.length]; }
+    else if (s.kind === 'plaza') { role = 'roam'; key = pool[pi++ % pool.length]; }
+    else if (stallIdx++ === 0) { role = 'merchant'; key = lead; }
+    else key = pool[pi++ % pool.length];
     const src = cast[key];
-    if (!src) return;
+    if (!src) continue;
     const mesh = src.clone(true);
     if (key === 'TARO') mesh.scale.setScalar(0.79);
     else if (key === 'ASTRONOMER') mesh.scale.setScalar(1.14);
     mesh.position.set(s.x, world.groundHeight(s.x, s.z, 999), s.z);
-    mesh.rotation.y = Math.atan2(s.x, s.z); // face the plaza (cast rigorously face -Z)
+    mesh.rotation.y = Math.atan2(s.x, s.z); // face the plaza (cast forward is -Z)
     scene.add(mesh);
     const npc = {
-      mesh, key, merchant: i === 0,
+      mesh, key, role,
       home: { x: s.x, z: s.z }, target: null, wait: Math.random() * 2,
-      speed: 0.7 + Math.random() * 0.5, phase: Math.random() * TAU, talkCd: 0,
+      speed: role === 'roam' ? 1.5 + Math.random() * 0.4 : 0.7 + Math.random() * 0.5,
+      phase: Math.random() * TAU, talkCd: 0, lineIdx: (Math.random() * 3) | 0,
+      wp: (Math.random() * Math.max(1, plazaPts.length)) | 0,
+      waypoints: role === 'roam' ? plazaPts : null,
     };
     npcs.push(npc);
-    if (npc.merchant) merchantNpc = npc;
-  });
+    if (role === 'merchant') merchantNpc = npc;
+  }
 }
 function faceTowardObj(mesh, tx, tz, dt, rate = 7) {
   const want = Math.atan2(-(tx - mesh.position.x), -(tz - mesh.position.z)); // cast forward is -Z
   mesh.rotation.y = angleLerp(mesh.rotation.y, want, Math.min(1, dt * rate));
+}
+function npcStepToward(npc, tx, tz, dt) {
+  const mp = npc.mesh.position;
+  const dx = tx - mp.x, dz = tz - mp.z;
+  const dist = Math.hypot(dx, dz);
+  if (dist < 0.05) return true;
+  faceTowardObj(npc.mesh, tx, tz, dt);
+  mp.x += (dx / dist) * npc.speed * dt;
+  mp.z += (dz / dist) * npc.speed * dt;
+  return dist < 0.6;
 }
 function talkToMerchant(npc) {
   const lines = MERCHANT_LINES[exploreDistrict % 3];
@@ -1089,39 +1123,56 @@ function talkToMerchant(npc) {
   const dir = nearestShardDir();
   if (dir) setTimeout(() => { if (exploring) toast(`◆ Nearest shard signal: ${dir.toUpperCase()} — watch the radar diamond`, 3200, 1); }, 2800);
 }
+function talkToNpc(npc) {
+  if (npc.role === 'merchant') { talkToMerchant(npc); return; }
+  let line;
+  if (npc.role === 'gate') {
+    const opened = [4, 8, 12, 16].filter((t) => save.unlocked >= t + 2).length;
+    line = opened >= 4
+      ? 'All four quarter gates stand open. The Hollow Gate itself is next, scout.'
+      : `${opened} of 4 quarter gates open — the dividers part as your record grows.`;
+  } else {
+    const lines = (npc.role === 'greeter' ? GREETER_LINES : AMBIENT_LINES)[exploreDistrict % 3];
+    line = lines[npc.lineIdx++ % lines.length];
+  }
+  radio(npc.key === 'LIRA' ? 'LIRA / RADIO' : npc.key, line, 4.2);
+  audio.sfx('ui');
+}
 function updateNpcs(dt) {
   if (!exploring) return;
   let promptText = '';
+  let nearest = null, nearestD = 3.4;
   for (const npc of npcs) {
     npc.talkCd = Math.max(0, npc.talkCd - dt);
     const mp = npc.mesh.position;
     const dh = Math.hypot(hero.pos.x - mp.x, hero.pos.z - mp.z);
-    if (npc.merchant) {
-      if (dh < 6) faceTowardObj(npc.mesh, hero.pos.x, hero.pos.z, dt);
-      if (dh < 3.4) {
-        promptText = 'E — TALK TO ' + npc.key;
-        if (input.pressed.has('melee') && npc.talkCd <= 0) { talkToMerchant(npc); npc.talkCd = 3; }
-      }
-      continue;
-    }
-    if (dh < 4.5) faceTowardObj(npc.mesh, hero.pos.x, hero.pos.z, dt);
-    else if (npc.target) {
-      const dx = npc.target.x - mp.x, dz = npc.target.z - mp.z;
-      const dist = Math.hypot(dx, dz);
-      if (dist < 0.4) { npc.target = null; npc.wait = 1 + Math.random() * 3; }
-      else {
-        faceTowardObj(npc.mesh, npc.target.x, npc.target.z, dt);
-        mp.x += (dx / dist) * npc.speed * dt;
-        mp.z += (dz / dist) * npc.speed * dt;
-      }
-    } else {
-      npc.wait -= dt;
-      if (npc.wait <= 0) {
-        const a = Math.random() * TAU, r = 1 + Math.random() * 3;
-        npc.target = { x: npc.home.x + Math.cos(a) * r, z: npc.home.z + Math.sin(a) * r };
+    if (dh < nearestD) { nearestD = dh; nearest = npc; }
+    const stationary = npc.role === 'merchant' || npc.role === 'greeter' || npc.role === 'gate';
+    const moving = !stationary && dh >= 4.5;
+    if (dh < (npc.role === 'merchant' ? 6 : 4.5)) faceTowardObj(npc.mesh, hero.pos.x, hero.pos.z, dt);
+    else if (moving) {
+      if (npc.role === 'roam' && npc.waypoints?.length) {
+        if (npc.wait > 0) npc.wait -= dt;
+        else {
+          const wp = npc.waypoints[npc.wp % npc.waypoints.length];
+          if (npcStepToward(npc, wp.x, wp.z, dt)) { npc.wp++; npc.wait = 0.8 + Math.random() * 1.8; }
+        }
+      } else if (npc.target) {
+        if (npcStepToward(npc, npc.target.x, npc.target.z, dt)) { npc.target = null; npc.wait = 1 + Math.random() * 3; }
+      } else {
+        npc.wait -= dt;
+        if (npc.wait <= 0) {
+          const a = Math.random() * TAU, r = 1 + Math.random() * 3;
+          npc.target = { x: npc.home.x + Math.cos(a) * r, z: npc.home.z + Math.sin(a) * r };
+        }
       }
     }
-    mp.y = world.groundHeight(mp.x, mp.z, 999) + (npc.target ? Math.abs(Math.sin(elapsed * 6 + npc.phase)) * 0.045 : 0);
+    const bobbing = moving && (npc.wait <= 0 || npc.target);
+    mp.y = world.groundHeight(mp.x, mp.z, 999) + (bobbing ? Math.abs(Math.sin(elapsed * 6 + npc.phase)) * 0.045 : 0);
+  }
+  if (nearest) {
+    promptText = 'E — TALK TO ' + nearest.key;
+    if (input.pressed.has('melee') && nearest.talkCd <= 0) { talkToNpc(nearest); nearest.talkCd = 3; }
   }
   const pr = $('prompt');
   if (pr && pr.textContent !== promptText) pr.textContent = promptText;
