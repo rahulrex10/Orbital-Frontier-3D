@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Install Pillow for headless PNG texture tests
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-pil
       - run: npm run test:candidate
       - run: npm run build:game
       - uses: actions/upload-artifact@v7

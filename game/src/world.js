@@ -37,6 +37,12 @@ const PALETTES = [
   },
 ];
 
+import { SECTOR_OVERRIDES, sectorForMission, resolveSectorPalette } from './sectorPalettes.js';
+export { SECTOR_OVERRIDES, sectorForMission };
+export function paletteForMission(districtIdx, sector = null) {
+  return resolveSectorPalette(PALETTES[((districtIdx % 3) + 3) % 3], sector);
+}
+
 // ---------- shared blob shadow ----------
 let _blobTex = null, _blobGeo = null, _blobMat = null;
 export function blobTexture() {
@@ -410,7 +416,7 @@ export function buildFighter(accent = 0xff9a3c, legs = false) {
 }
 
 export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) {
-  const pal = PALETTES[districtIdx % 3];
+  const pal = paletteForMission(districtIdx, opts.sector);
   const nocturne = districtIdx % 3 === 1;
   const incursion = !!opts.incursion; // mission-17 chapter set dressing (Vale Prime collapse)
   const gateProgress = opts.gateProgress ?? 1; // campaign unlock count driving the quarter dividers
@@ -459,9 +465,10 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       uTime: { value: 0 },
       moonDir: { value: new T.Vector3(180, 120, -240).normalize() },
       cloudCov: { value: pal.moon ? 0.44 : 0.52 },
+      uFracture: { value: pal.fracture || 0 },
     },
     vertexShader: `varying vec3 vDir; void main(){ vDir=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir; uniform vec3 moonDir; uniform float uTime; uniform float cloudCov;
+    fragmentShader: `varying vec3 vDir; uniform vec3 top,mid,hor,sunCol; uniform vec3 sunDir; uniform vec3 moonDir; uniform float uTime; uniform float cloudCov; uniform float uFracture;
       float hash21(vec2 p){ p = fract(p * vec2(234.34, 435.345)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
       float vnoise(vec2 p){ vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
         float a = hash21(i); float b = hash21(i + vec2(1.0, 0.0)); float c = hash21(i + vec2(0.0, 1.0)); float d = hash21(i + vec2(1.0, 1.0));
@@ -503,6 +510,20 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
           float horizonFade = smoothstep(0.02, 0.22, d.y);
           c = c * mix(1.0, trans, horizonFade) + scol * horizonFade;
           c += vec3(0.72, 0.8, 1.0) * moonGlint * maxMask * 0.4 * horizonFade;
+        }
+        // Act II distant violet sky fracture (plate M15-04 motif), gated off for Act I.
+        if (uFracture > 0.01 && d.y > 0.14 && d.z < -0.15) {
+          vec2 fp = vec2(d.x / max(0.25, -d.z), d.y / max(0.25, -d.z));
+          float span = smoothstep(-0.78, -0.36, fp.x) * (1.0 - smoothstep(0.38, 0.82, fp.x));
+          float spine = 0.44 + fp.x * 0.14 + (fbm2(vec2(fp.x * 5.2, 1.7)) - 0.5) * 0.13;
+          float dist = abs(fp.y - spine);
+          float branch = abs(fp.y - (spine + 0.075 - (fp.x - 0.05) * 0.22 + (fbm2(vec2(fp.x * 9.0, 4.1)) - 0.5) * 0.07));
+          float bSpan = smoothstep(-0.08, 0.04, fp.x) * (1.0 - smoothstep(0.18, 0.34, fp.x));
+          float halo = exp(-dist * 16.0) * span * 0.42;
+          float core = smoothstep(0.014, 0.002, dist) * span + smoothstep(0.009, 0.001, branch) * bSpan * 0.75;
+          vec3 tearCol = vec3(0.36, 0.23, 0.43);
+          vec3 coreCol = vec3(0.76, 0.62, 0.96);
+          c += (tearCol * halo + coreCol * core * 0.92) * uFracture;
         }
         gl_FragColor = vec4(c, 1.0);
         #include <tonemapping_fragment>
@@ -1017,7 +1038,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   // ---------- buildings (instanced for <=100 draw calls) ----------
   const bases = ['#5c4335', '#444b50', '#2b3e42'];
   const lits = ['#e5aa6c', '#d0a272', '#7bc4be'];
-  const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng, nocturne);
+  const bt = buildingTextures(pal.towerBase || bases[districtIdx % 3], pal.towerLit || lits[districtIdx % 3], rng, nocturne);
   track(bt.map); track(bt.emis); track(bt.normal); track(bt.rough);
   const wallMat = cel(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(nocturne ? .32 : .55, nocturne ? .32 : .55), emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: nocturne ? .72 : 1.15, roughness: 1.0, metalness: 0.08 }), { rimStrength: nocturne ? .10 : .20, ...(nocturne ? {halftone:false} : {}) });
   const trimMat = cel(new T.MeshStandardMaterial({ color: nocturne ? 0x716b60 : new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: nocturne ? 0x5b5750 : new T.Color(pal.horizon), emissiveIntensity: nocturne ? .09 : .35 }), { rimStrength: 0.3 });

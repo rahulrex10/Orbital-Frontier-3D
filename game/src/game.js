@@ -9,7 +9,7 @@ import {Shoulder,bend,findAssist,sightPoint} from './shoulder.js';
 import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { buildWorld, buildFighter, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
+import { buildWorld, buildFighter, ARENA_R, PALETTES, paletteForMission, sectorForMission, makeBlobShadow } from './world.js';
 import { celSharedUniforms } from './toon.js';
 import { prepareM02Canyon, createM02World, useM02Canyon } from './m02Canyon.js';
 import { createM02GliderWorld, useM02Glider, loadM02GliderBundle } from './m02GliderMode.js';
@@ -1715,13 +1715,14 @@ function loadMissionWorld(idx) {
   const mission = MISSIONS[idx];
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [], gateProgress: save.unlocked });
+  const sector = sectorForMission(idx);
+  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sector, sunLift, gravPads: mission.gravPads || [], gateProgress: save.unlocked });
   world.setGravPads?.(mission.gravPads || []);
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
-  const pal = PALETTES[mission.district % 3];
+  const pal = paletteForMission(mission.district, sector);
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity * fogMul); // atmospheric scattering: exponential haze
-  if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
+  if (mission.incursion) { scene.fog.color.setHex(sector === 'vale' ? pal.fog : 0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * (sector === 'vale' ? 1.18 : 1.55); } // Vale Prime storm haze
   applyHeightHaze();
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
