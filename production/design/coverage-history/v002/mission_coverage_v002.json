@@ -1,0 +1,880 @@
+{
+  "version": "v002",
+  "baseline": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "prior_master": "[private archive reference omitted]",
+  "source_phase_count": 49,
+  "proposed_shot_count": 61,
+  "latest_verified_candidate": "v006",
+  "known_v006_fault": "Independent forced-error QA found optional M09 exit handling flaw; v006.1 repair pending verification. Do not treat v006 as release-ready. Independent report [private archive reference omitted]",
+  "candidate_archives": [
+    {
+      "version": "v005",
+      "commit": "56e56fbe44d525b413c3f0269ccea128d72f5d95",
+      "unit_tests_passed": 146,
+      "source_zip": "[private archive reference omitted]",
+      "web_lab_zip": "[private archive reference omitted]",
+      "source_sha256": "7e8db1860919a782f932dc4f405a2bddbe0cd15932354b5ad6db64aaa15305d5",
+      "web_lab_sha256": "592b82e46f5ff411631eeddd5a7ee3781f54242e5b5fd6927a9c341b653bb791",
+      "source_web_owner_only_sha_verified": true,
+      "browser_android_verified": false
+    },
+    {
+      "version": "v006",
+      "commit": "1100fd2ce521d30f082b2f121b62651ded237bcc",
+      "unit_tests_passed": 160,
+      "source_zip": "[private archive reference omitted]",
+      "web_lab_zip": "[private archive reference omitted]",
+      "source_sha256": "5082b60f616d1f9271983c2b9f932544f81de1eb648c6e01069d0aa80a8a3a91",
+      "web_lab_sha256": "154746e2297439617a868968d54149dcdfe5caf74d8d60fd77bea5e7db8fdab7",
+      "source_web_owner_only_sha_verified": true,
+      "browser_android_verified": false
+    }
+  ],
+  "summary": {
+    "INTEGRATED_OPT_IN": 4,
+    "ADAPTER_ONLY": 11,
+    "PROTOTYPE_ONLY": 3
+  },
+  "complete_redesigned_missions": 0,
+  "android_verified": false,
+  "global_runtime": [
+    "combatFeel optional ground feedback",
+    "missionLab in-memory shadow observer; no authority"
+  ],
+  "boundary": "All new mechanics default off. Stock source phases, saves, reward/choice authority retained. Independent Node fixtures not real source victories. No push/release/device check. v007 pending, excluded.",
+  "missions": [
+    {
+      "id": "M01",
+      "title": "The Last Order",
+      "source_reward": 120,
+      "source_phases": [
+        {
+          "phase_alias": "M01.P00",
+          "legacy_adapter_alias": "M01.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M01.P01",
+          "legacy_adapter_alias": "M01.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null
+        },
+        {
+          "phase_alias": "M01.P02",
+          "legacy_adapter_alias": "M01.C03",
+          "phase_index": 2,
+          "type": "crossing",
+          "mode": "transit"
+        }
+      ],
+      "status": "INTEGRATED_OPT_IN",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "INTEGRATED_OPT_IN",
+          "path": "shutter_bible/unified_integration_candidate/checkout_v006/game/src/dockingRuntime.js",
+          "gate": "m01Dock=1 / M01.C03 crossing prelude; actual preceding source receipt",
+          "qa": "v005 146/146, v006 160/160 candidate overall",
+          "archive": "[private archive reference omitted]",
+          "notes": "Optional local prelude before original transit; no actual source mission replacement",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Validate real WebGL camera and touch docking; preserve original transit.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M02",
+      "title": "The Paper Glider",
+      "source_reward": 150,
+      "source_phases": [
+        {
+          "phase_alias": "M02.P00",
+          "legacy_adapter_alias": "M02.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "race"
+        },
+        {
+          "phase_alias": "M02.P01",
+          "legacy_adapter_alias": "M02.C02",
+          "phase_index": 1,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M02.P02",
+          "legacy_adapter_alias": "M02.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null
+        }
+      ],
+      "status": "INTEGRATED_OPT_IN",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "INTEGRATED_OPT_IN",
+          "path": "shutter_bible/unified_integration_candidate/checkout_v006/game/src/m02Canyon.js",
+          "gate": "m02Canyon=1 / M02.C03 reach, assets ready",
+          "qa": "7 isolated; v006 160/160 overall",
+          "archive": "[private archive reference omitted]",
+          "notes": "Source reach remains authority",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        },
+        {
+          "status": "INTEGRATED_OPT_IN",
+          "path": "shutter_bible/unified_integration_candidate/checkout_v006/game/src/m02GliderMode.js",
+          "gate": "m02Canyon=1&m02Glider=1 / M02.C03 reach",
+          "qa": "9 isolated",
+          "archive": "[private archive reference omitted]",
+          "notes": "Optional glider",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Validate actual Android route/inputs and optimized draw calls.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M03",
+      "title": "Sunstone Pass",
+      "source_reward": 180,
+      "source_phases": [
+        {
+          "phase_alias": "M03.P00",
+          "legacy_adapter_alias": "M03.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort"
+        },
+        {
+          "phase_alias": "M03.P01",
+          "legacy_adapter_alias": "M03.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/convoy_mirror_integration_adapter/mission-adapter.mjs",
+          "gate": "explicit enabled + hostAccepted, index2 phase0 crossing/escort",
+          "qa": "10 shared test groups M03/M16",
+          "archive": "[private archive reference omitted]",
+          "notes": "Both choice/timeout routes; flight visual and local map cursor; no authoritative choice/defend completion",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Engine hook optional crossing/choice preview; maintain source flag/choice at C02.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M04",
+      "title": "The New Map",
+      "source_reward": 220,
+      "source_phases": [
+        {
+          "phase_alias": "M04.P00",
+          "legacy_adapter_alias": "M04.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M04.P01",
+          "legacy_adapter_alias": "M04.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "PROTOTYPE_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Physical causeway too narrow for stock wave; keep pure route, design physically viable branch and source-compatible encounter before mount.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M05",
+      "title": "Broken Relay",
+      "source_reward": 240,
+      "source_phases": [
+        {
+          "phase_alias": "M05.P00",
+          "legacy_adapter_alias": "M05.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M05.P01",
+          "legacy_adapter_alias": "M05.C02",
+          "phase_index": 1,
+          "type": "crossing",
+          "mode": "dogfight"
+        },
+        {
+          "phase_alias": "M05.P02",
+          "legacy_adapter_alias": "M05.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null
+        }
+      ],
+      "status": "INTEGRATED_OPT_IN",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "INTEGRATED_OPT_IN",
+          "path": "shutter_bible/unified_integration_candidate/checkout_v006/game/src/anomalyRuntime.js",
+          "gate": "m05Anomaly=1 / M05.C02 crossing prelude",
+          "qa": "v005/v006 overall",
+          "archive": "[private archive reference omitted]",
+          "notes": "Source C02 dogfight unchanged",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        },
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/relay_anomaly_integration_adapter/relay-adapter.mjs",
+          "gate": "explicit enabled + hostAccepted, index4 phase1 crossing/dogfight",
+          "qa": "9 actual GLTF scene tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Independent audited adapter, not the v005 runtime module",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        },
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/onfoot_integration_adapter/onfoot-engine-adapter.mjs",
+          "gate": "onfootRoute=1 / index4 phase0 wave",
+          "qa": "actual loader and lower stair route",
+          "archive": "[private archive reference omitted]",
+          "notes": "Mock host only; source wave untouched",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "v006 integrated prelude; independently staged on-foot adapter still pending; validate actual WebGL/input/device.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M06",
+      "title": "The Unmarked Dead",
+      "source_reward": 260,
+      "source_phases": [
+        {
+          "phase_alias": "M06.P00",
+          "legacy_adapter_alias": "M06.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M06.P01",
+          "legacy_adapter_alias": "M06.C02",
+          "phase_index": 1,
+          "type": "rescue",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/shelter_dam_integration_adapter/scene_adapter.mjs",
+          "gate": "m06Shelter=1 / actual source C01 complete same-run receipt, C02 unchanged",
+          "qa": "7/7 shared M06/M12 tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Actual shelter graph and markers",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Integrate verified adapter with lease hook; retain stock rescue.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M07",
+      "title": "The Hollow Gate",
+      "source_reward": 290,
+      "source_phases": [
+        {
+          "phase_alias": "M07.P00",
+          "legacy_adapter_alias": "M07.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M07.P01",
+          "legacy_adapter_alias": "M07.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/gate_incursion_integration_adapter/scene_adapter.mjs",
+          "gate": "m07Resonance=1 / actual ordered M07.C02 boss/source complete evidence",
+          "qa": "9/9 shared M07/M17 tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Real ring transforms; abstract interaction, not actual traversal physics",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Wire after completed source encounter only; no fake boss.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M08",
+      "title": "The Price of Loyalty",
+      "source_reward": 340,
+      "source_phases": [
+        {
+          "phase_alias": "M08.P00",
+          "legacy_adapter_alias": "M08.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M08.P01",
+          "legacy_adapter_alias": "M08.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null
+        },
+        {
+          "phase_alias": "M08.P02",
+          "legacy_adapter_alias": "M08.C03",
+          "phase_index": 2,
+          "type": "crossing",
+          "mode": "race"
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/m08_loyalty_integration_adapter/loyalty-adapter.mjs",
+          "gate": "explicit enabled + hostAccepted, index7 phase2 crossing/race + authoritative wave and Warden receipt",
+          "qa": "8/8; 801/801 deck rays, 18 modules",
+          "archive": "[private archive reference omitted]",
+          "notes": "Source C03 race remains; actual bike/track, local boarding cursor, fixed refusal; source receipt fixture only in tests",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Integrate optional bike using real source C01+C02 receipt, no reward changes.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M09",
+      "title": "Beyond the Known Sky",
+      "source_reward": 380,
+      "source_phases": [
+        {
+          "phase_alias": "M09.P00",
+          "legacy_adapter_alias": "M09.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M09.P01",
+          "legacy_adapter_alias": "M09.C02",
+          "phase_index": 1,
+          "type": "crossing",
+          "mode": "transit"
+        },
+        {
+          "phase_alias": "M09.P02",
+          "legacy_adapter_alias": "M09.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null
+        }
+      ],
+      "status": "INTEGRATED_OPT_IN",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "INTEGRATED_OPT_IN",
+          "path": "shutter_bible/unified_integration_candidate/checkout_v006/game/src/m09Observatory.js",
+          "gate": "m09Observatory=1 / M09.C03 reach, actual prior wave/transit receipt",
+          "qa": "9 isolated; 688/688 geometry; v006 160/160 overall",
+          "archive": "[private archive reference omitted]",
+          "notes": "Mapped grounded reach; normal path verified, independent forced optional exit fault reported; v006.1 pending verification. No actual landing/touchdown",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "v006 optional exit fault found independently; v006.1 defensive fallback pending verification, then browser/device. No actual touchdown claim.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M10",
+      "title": "A City on Loan",
+      "source_reward": 420,
+      "source_phases": [
+        {
+          "phase_alias": "M10.P00",
+          "legacy_adapter_alias": "M10.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort"
+        },
+        {
+          "phase_alias": "M10.P01",
+          "legacy_adapter_alias": "M10.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null
+        },
+        {
+          "phase_alias": "M10.P02",
+          "legacy_adapter_alias": "M10.C03",
+          "phase_index": 2,
+          "type": "defend",
+          "mode": null
+        }
+      ],
+      "status": "PROTOTYPE_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Rover/rescue engine adapter next: actual authored rover, cargo/support anchors, route, clear source defend handoff.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M11",
+      "title": "Three Roads",
+      "source_reward": 480,
+      "source_phases": [
+        {
+          "phase_alias": "M11.P00",
+          "legacy_adapter_alias": "M11.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "dogfight"
+        },
+        {
+          "phase_alias": "M11.P01",
+          "legacy_adapter_alias": "M11.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/masswright_integration_adapter/masswright-engine-adapter.mjs",
+          "gate": "masswrightRoute=1 / index10 phase1 boss",
+          "qa": "20 ledge rays, 395 clearance checks, 4 landing contacts; 30/60 parity",
+          "archive": "[private archive reference omitted]",
+          "notes": "Actual route/rig/gesture and nonviolent local option; cannot fabricate source boss defeat",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Static batching then integrate with authoritative source boss preserved.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M12",
+      "title": "The Open Horizon",
+      "source_reward": 600,
+      "source_phases": [
+        {
+          "phase_alias": "M12.P00",
+          "legacy_adapter_alias": "M12.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M12.P01",
+          "legacy_adapter_alias": "M12.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/shelter_dam_integration_adapter/scene_adapter.mjs",
+          "gate": "m12Dam=1 / actual source C01 complete same-run receipt, C02 unchanged",
+          "qa": "7/7 shared M06/M12 tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Panel dry/wet colliders",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Integrate verified physical dry/wet switch; retain source boss.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M13",
+      "title": "Blank Spots on the Chart",
+      "source_reward": 660,
+      "source_phases": [
+        {
+          "phase_alias": "M13.P00",
+          "legacy_adapter_alias": "M13.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "race"
+        },
+        {
+          "phase_alias": "M13.P01",
+          "legacy_adapter_alias": "M13.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null
+        },
+        {
+          "phase_alias": "M13.P02",
+          "legacy_adapter_alias": "M13.C03",
+          "phase_index": 2,
+          "type": "wave",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/m13_chart_integration_prototype/m13Chart.js",
+          "gate": "m13Chart=1 / index12 phase1 reach; actual stock race evidence",
+          "qa": "7 tests, 744 geometry probes",
+          "archive": "[private archive reference omitted]",
+          "notes": "Local chart spur; stock reach and subsequent wave authoritative",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Integrate verified chart adapter after actual stock race, preserve source reach/wave.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M14",
+      "title": "The Choir Below",
+      "source_reward": 720,
+      "source_phases": [
+        {
+          "phase_alias": "M14.P00",
+          "legacy_adapter_alias": "M14.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M14.P01",
+          "legacy_adapter_alias": "M14.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null
+        },
+        {
+          "phase_alias": "M14.P02",
+          "legacy_adapter_alias": "M14.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/onfoot_integration_adapter/onfoot-engine-adapter.mjs",
+          "gate": "onfootRoute=1 / index13 phase0 wave",
+          "qa": "actual loader and stair route",
+          "archive": "[private archive reference omitted]",
+          "notes": "Mock host only; source wave untouched",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Wire on-foot safely to source wave, preserve later source choice.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M15",
+      "title": "Three Roads, Rebuilt",
+      "source_reward": 820,
+      "source_phases": [
+        {
+          "phase_alias": "M15.P00",
+          "legacy_adapter_alias": "M15.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort"
+        },
+        {
+          "phase_alias": "M15.P01",
+          "legacy_adapter_alias": "M15.C02",
+          "phase_index": 1,
+          "type": "rescue",
+          "mode": null
+        },
+        {
+          "phase_alias": "M15.P02",
+          "legacy_adapter_alias": "M15.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "PROTOTYPE_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]",
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Community market/repair + chase actual scene adapter; no source progression until real receipt.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M16",
+      "title": "The Last Blank Spot",
+      "source_reward": 1000,
+      "source_phases": [
+        {
+          "phase_alias": "M16.P00",
+          "legacy_adapter_alias": "M16.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "dogfight"
+        },
+        {
+          "phase_alias": "M16.P01",
+          "legacy_adapter_alias": "M16.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null
+        },
+        {
+          "phase_alias": "M16.P02",
+          "legacy_adapter_alias": "M16.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/convoy_mirror_integration_adapter/mission-adapter.mjs",
+          "gate": "explicit enabled + hostAccepted, index15 phase0 crossing/dogfight",
+          "qa": "10 shared M03/M16 test groups",
+          "archive": "[private archive reference omitted]",
+          "notes": "Three mirror gates and echo visual, local overhead cursor for reach, no boss win",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 3,
+      "next_priority": "Use optional mirror route before source dogfight; no phase complete or reward.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M17",
+      "title": "When the Sky Falls In",
+      "source_reward": 1200,
+      "source_phases": [
+        {
+          "phase_alias": "M17.P00",
+          "legacy_adapter_alias": "M17.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M17.P01",
+          "legacy_adapter_alias": "M17.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null
+        },
+        {
+          "phase_alias": "M17.P02",
+          "legacy_adapter_alias": "M17.C03",
+          "phase_index": 2,
+          "type": "defend",
+          "mode": null
+        },
+        {
+          "phase_alias": "M17.P03",
+          "legacy_adapter_alias": "M17.C04",
+          "phase_index": 3,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/gate_incursion_integration_adapter/scene_adapter.mjs",
+          "gate": "m17Incursion=1 / actual ordered M17.C04 completed",
+          "qa": "9/9 shared M07/M17 tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Real core/panel transforms, abstract route; unchanged source Vayan",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Wire post Vayan with actual source receipt, preserve original finale; no gravity villain conflation.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    },
+    {
+      "id": "M18",
+      "title": "The Last Road",
+      "source_reward": 1500,
+      "source_phases": [
+        {
+          "phase_alias": "M18.P00",
+          "legacy_adapter_alias": "M18.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null
+        },
+        {
+          "phase_alias": "M18.P01",
+          "legacy_adapter_alias": "M18.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null
+        },
+        {
+          "phase_alias": "M18.P02",
+          "legacy_adapter_alias": "M18.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null
+        }
+      ],
+      "status": "ADAPTER_ONLY",
+      "runtime_source_authority": "STOCK",
+      "engine_adapters": [
+        {
+          "status": "ADAPTER_ONLY",
+          "path": "shutter_bible/wayfinder_finale_integration_adapter/finale_adapter.mjs",
+          "gate": "m18Finale=1 / M18.C02 complete; ordered source C01+C02 evidence",
+          "qa": "8/8 tests",
+          "archive": "[private archive reference omitted]",
+          "notes": "Proposed nonviolent final scene; source C03 Hollow Warden independent fallback",
+          "archive_state": "LINK_VERIFIED_BY_OWNER_OR_DIRECT_METADATA"
+        }
+      ],
+      "prototype_archive_refs": [
+        "[private archive reference omitted]"
+      ],
+      "proposed_shot_count": 4,
+      "next_priority": "Wire finale as optional after C02; stock Hollow Warden remains.",
+      "complete_redesigned_mission": false,
+      "android_verified": false
+    }
+  ]
+}

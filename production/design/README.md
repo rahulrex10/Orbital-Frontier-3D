@@ -1,0 +1,24 @@
+# Shattered Orbit — versioned design library
+
+Start with the **[canonical Complete Game Bible v3 (PDF)](Shattered_Orbit_Complete_Game_Bible_v3.pdf)** or its **[editable DOCX](Shattered_Orbit_Complete_Game_Bible_v3.docx)**. Both exact canonical files were already present in the repository and match original Drive SHA-256. The repository retains them unchanged.
+
+The **[v061 implementation addendum](Implementation_Addendum_v061.md)** and [49-phase status CSV](v061_phase_status.csv) describe the owner-private live web preview and explicit remaining acceptance; the repo runtime under this documentation commit is v060, and v061 runtime is a separate transport. Design intent, asset coverage, independently tested source and manually device-accepted gameplay are different levels of evidence.
+
+## Historical project editions and storyboards
+
+- [Development Bible v2 (70 pages)](history/Development_Bible_v2_public_reference.pdf): earlier source baseline cb443892, project art and story pages preserved; two private project reference URLs removed from the public copy.
+- [Updated Development Bible v4.0 (earlier native draft PDF)](history/Updated_Development_Bible_v4_earlier_proposal.pdf) and [editable DOCX export](history/Updated_Development_Bible_v4_earlier_proposal.docx): genuine earlier short proposal dated 28 December 2026 IST, stored before the canonical Complete Game Bible v3. Its numerical title does not supersede the later complete v3.
+- [Complete 18-mission visual storyboard (13 pages, 54 frames)](history/Complete_18_Mission_Visual_Storyboard.pdf): original project development plates and narrative visual target, not actual rendered gameplay.
+- [Visual-first early outline](history/Visual_First_Campaign_Storyboard_18_Missions_early_outline.md): historical native outline, distinct from the full visual storyboard.
+- [Earlier production Bible draft (latest of prior duplicate-title docs)](history/Production_Bible_v3_draft_20261227_212225Z.md) and [previous draft](history/Production_Bible_v3_draft_20261227_212154Z.md): exact native Markdown exports; use canon/current implementation above where conflicts occur.
+- [Original production design Bible](history/Orbital_Frontier_Production_Design_Bible_20261226.md), [cinematic narrative and systems bible](history/Hollow_Gate_Cinematic_Narrative_Systems_Bible_v3.md), [visual and character evolution bible](history/Hollow_Gate_Visual_Character_Evolution_Bible_v3.md), [earlier Manga & Comic Master Bible text](history/Hollow_Gate_208_Page_Manga_and_Comic_Master_Bible_text.md): original project historical text exports. The former title and earlier 12-mission ideas are historical exploration, not current chapter numbering. Text-only export does not republish any standalone reference artwork.
+
+## Reusable catalog and evidence history
+
+- [Environment master catalog](../assets/Shattered_Orbit_Environment_Master_Catalog_v001/Shattered_Orbit_Environment_Master_Catalog_v001.md), [environment mission coverage](../assets/Shattered_Orbit_Environment_Master_Catalog_v001/Mission_Coverage.csv), [story props addendum](../assets/Shattered_Orbit_Environment_Catalog_Story_Props_Addendum_v001/Shattered_Orbit_Environment_Catalog_Story_Props_Addendum_v001.md)
+- [Character master catalog](../assets/Shattered_Orbit_Character_Master_Catalog_v001/Shattered_Orbit_Character_Master_Catalog_v001.md), [combined character/vehicle catalog](../assets/Shattered_Orbit_Character_Vehicle_Master_Catalog_v002/Shattered_Orbit_Character_Vehicle_Master_Catalog_v002.md), [tracked asset manifest](../asset_manifest.csv)
+- [Prototype master catalog](prototype-catalog-v001/README.md), [prototype coverage CSV](prototype-catalog-v001/Mission_Prototype_Coverage_v001.csv), [cinematic anchor crosswalk](prototype-catalog-v001/Cinematic_Prototype_Anchor_Crosswalk_v001.csv): earlier design mapping, not current campaign acceptance.
+- Historical coverage maps: [v002](coverage-history/v002/README.md), [v003 summary (PDF)](coverage-history/v003/Mission_Coverage_Summary_v003.pdf), [v004 summary (PDF)](coverage-history/v004/Mission_Coverage_Summary_v004.pdf), [v004 CSV](coverage-history/v004/mission_coverage_v004.csv).
+- [Source phase map](../../docs/chapter-geography-phase-map.csv), [geography rollout and qualifications](../../docs/chapter-geography-rollout.md), [mission storyboard manifest](../../docs/mission-storyboard-manifest.md).
+
+[Document provenance and SHA-256](document-provenance.json) distinguishes exact stored originals/native exports from public-safe derivatives with private archive URLs removed. The unmodified originals remain privately archived. Private references were not converted into public access links; do not treat historical asset pointers, tests or visual designs as evidence of current shipping or player acceptance. Canonical original art/story assets only; no standalone third-party reference artbook is copied here.

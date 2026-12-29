@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "mission_count": 18,
+  "source_phases": 49,
+  "shot_hooks": 61,
+  "integrated": 4,
+  "adapter_only": 11,
+  "prototype_only": 3,
+  "all_adapter_paths_exist": true,
+  "all_adapter_refs_present": true,
+  "v006_candidate_tests": 160,
+  "v006_known_fault_tracked": true
+}

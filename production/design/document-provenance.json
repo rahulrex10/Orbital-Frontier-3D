@@ -1,0 +1,392 @@
+{
+  "policy": "Original canonical v3 is unchanged. Source hashes identify exact original stored files or native export bytes; public derivatives remove private project archive access URLs only, originals remain private. No new permissions granted. Historical plans are not runtime authority.",
+  "documents": [
+    {
+      "path": "production/design/history/Development_Bible_v2_public_reference.pdf",
+      "source_title": "Orbital_Frontier_3D_Shattered_Orbit_Master_Bible.pdf",
+      "source_sha256": "5e48810449f0c2802be0b88064b5aad3990bfda1961091fe8d3cbcc3d2ba657a",
+      "published_sha256": "e866ca872d9d0c5a659d72bf12af1b89b728f2a0fcc6af8e2cc555033bb58ec3",
+      "bytes": 5579591,
+      "classification": "public-derivative: private reference URL text redacted",
+      "origin": "original authorized project document",
+      "notes": "70 original pages; no canon or illustrations changed; unredacted original retained privately."
+    },
+    {
+      "path": "production/design/history/Complete_18_Mission_Visual_Storyboard.pdf",
+      "source_title": "Orbital Frontier 3D \u2014 Complete Visual Storyboard.pdf",
+      "source_sha256": "9e386ff45a129e7eb5ef46523bed77ab6ed42e65cd86eaab7f5a08ec095b8833",
+      "published_sha256": "9e386ff45a129e7eb5ef46523bed77ab6ed42e65cd86eaab7f5a08ec095b8833",
+      "bytes": 14456483,
+      "classification": "exact-original",
+      "origin": "stored Drive project document",
+      "notes": "13 pages, six original nine-panel development plates; visual target, not runtime proof."
+    },
+    {
+      "path": "production/design/history/Updated_Development_Bible_v4_earlier_proposal.pdf",
+      "source_title": "Orbital Frontier 3D \u2014 Shattered Orbit_ Updated Development Bible (v4.0).pdf",
+      "source_sha256": "6fb81cccc759db09da29b8a47ca6f83676c2d19fa3825b2a1acc8688e0130701",
+      "published_sha256": "6fb81cccc759db09da29b8a47ca6f83676c2d19fa3825b2a1acc8688e0130701",
+      "bytes": 84226,
+      "classification": "exact-native-export",
+      "origin": "Google Docs native export, earlier 2026-12-27T20:43:20Z draft",
+      "notes": "Despite v4 label, this is earlier than the canonical Complete Game Bible v3; proposals only. PDF has three pages."
+    },
+    {
+      "path": "production/design/history/Updated_Development_Bible_v4_earlier_proposal.docx",
+      "source_title": "Orbital Frontier 3D \u2014 Shattered Orbit_ Updated Development Bible (v4.0).docx",
+      "source_sha256": "e4ea1b4a0de265226db99ba7728e606b339c5e5d0954511f4ccfe0d1922873c8",
+      "published_sha256": "e4ea1b4a0de265226db99ba7728e606b339c5e5d0954511f4ccfe0d1922873c8",
+      "bytes": 862046,
+      "classification": "exact-native-export",
+      "origin": "Google Docs native export, earlier 2026-12-27T20:43:20Z draft",
+      "notes": "Despite v4 label, this is earlier than the canonical Complete Game Bible v3; proposals only. PDF has three pages."
+    },
+    {
+      "path": "production/design/history/Visual_First_Campaign_Storyboard_18_Missions_early_outline.md",
+      "source_title": "Orbital Frontier 3D \u2014 Shattered Orbit_ Visual-First Campaign Storyboard (18 Missions).md",
+      "source_sha256": "051fa9e2d6159ebb71e706550575ba5e78046683fbb32b924b97f5e5f2a09d5c",
+      "published_sha256": "051fa9e2d6159ebb71e706550575ba5e78046683fbb32b924b97f5e5f2a09d5c",
+      "bytes": 717,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "short proposed native outline dated 2026-12-27T20:43:14Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Production_Bible_v3_draft_20261227_212225Z.md",
+      "source_title": "Orbital Frontier 3D Production Bible.md",
+      "source_sha256": "d8ee50b214d692ef95cd8049e9a410d0b20ac80c863af0d753c65998a532d96e",
+      "published_sha256": "d8ee50b214d692ef95cd8049e9a410d0b20ac80c863af0d753c65998a532d96e",
+      "bytes": 105365,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "latest of two earlier production Bible drafts, 2026-12-27T21:22:25Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Production_Bible_v3_draft_20261227_212154Z.md",
+      "source_title": "Orbital Frontier 3D Production Bible.md",
+      "source_sha256": "49eebee08920a7addbc589e9038dc77c974add47893007591d157d8ae726de13",
+      "published_sha256": "49eebee08920a7addbc589e9038dc77c974add47893007591d157d8ae726de13",
+      "bytes": 114377,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "earlier duplicate-title production Bible draft, 2026-12-27T21:21:54Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Orbital_Frontier_Production_Design_Bible_20261226.md",
+      "source_title": "Orbital Frontier Production Design Bible.md",
+      "source_sha256": "4ad51985063723f8a153b26e32cc5e8ecb3a32f6ecc5e90a581b9efbf31a71ed",
+      "published_sha256": "4ad51985063723f8a153b26e32cc5e8ecb3a32f6ecc5e90a581b9efbf31a71ed",
+      "bytes": 105041,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "legacy design research, 2026-12-26T18:24:54Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Hollow_Gate_Cinematic_Narrative_Systems_Bible_v3.md",
+      "source_title": "Orbital Frontier_ The Hollow Gate \u2014 Cinematic Storyboard, Narrative Arc & Systems Bible (v3.0).md",
+      "source_sha256": "109cfefdc631216c17f0d92c3389b05b7d8f5c5d9d5888bf79cc08d8b37d4ddf",
+      "published_sha256": "109cfefdc631216c17f0d92c3389b05b7d8f5c5d9d5888bf79cc08d8b37d4ddf",
+      "bytes": 74580,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "earlier native draft 2026-12-27T20:30:17Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Hollow_Gate_Visual_Character_Evolution_Bible_v3.md",
+      "source_title": "Character Evolution Master Bible (v3.0).md",
+      "source_sha256": "9d77a63791ac011f89dceb157a2367ba5b7f2d6ff6e5cbf99c30a6caad29f2e5",
+      "published_sha256": "9d77a63791ac011f89dceb157a2367ba5b7f2d6ff6e5cbf99c30a6caad29f2e5",
+      "bytes": 62826,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "earlier native draft 2026-12-27T20:30:52Z; no embedded reference images."
+    },
+    {
+      "path": "production/design/history/Hollow_Gate_208_Page_Manga_and_Comic_Master_Bible_text.md",
+      "source_title": "Orbital Frontier_ The Hollow Gate \u2014 208-Page Manga & Comic Master Bible.md",
+      "source_sha256": "b95dad350bed48ba9be1d6bac53099b227f41a5ef48dcc0716a1068383166286",
+      "published_sha256": "b95dad350bed48ba9be1d6bac53099b227f41a5ef48dcc0716a1068383166286",
+      "bytes": 87302,
+      "classification": "exact-native-markdown-export",
+      "origin": "Google Docs native Markdown export",
+      "notes": "earlier native creative text reference 2026-12-27T19:48:58Z; text export only, not 208 printed pages; no embedded reference images."
+    },
+    {
+      "path": "production/design/coverage-history/v002/mission_coverage_v002.json",
+      "source_title": "mission_coverage_v002.json",
+      "source_sha256": "3caa7aee2f862f883a87f1a469fe9c50304d255e4d4c0daa0b09553da23ab53f",
+      "published_sha256": "2528828c0553c1ae6a33d45b8a8c90bc783693c181dd9385da6947adcc29510c",
+      "bytes": 30118,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v002.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v002/mission_coverage_v002.csv",
+      "source_title": "mission_coverage_v002.csv",
+      "source_sha256": "cc7743f028798bf7bd371fdf5c4859f9a6587fbd1df9923f1997ac458ffcb8a9",
+      "published_sha256": "03d516ae6b56e4048481f1474e70a2f0c12a91fdac0419d64fdbb1254fab4e83",
+      "bytes": 5675,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v002.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v002/README.md",
+      "source_title": "README.md",
+      "source_sha256": "d5c0f6b73afbcaa0e3bf1f926f41cb577f41c433b541043f5242ce8befbc01e1",
+      "published_sha256": "d5c0f6b73afbcaa0e3bf1f926f41cb577f41c433b541043f5242ce8befbc01e1",
+      "bytes": 1441,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v002.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v002/validation.json",
+      "source_title": "validation.json",
+      "source_sha256": "99afa7b7099522b84d297e0cd0d43bba8eae3a65a60f0fbec3e20fc0f1a53228",
+      "published_sha256": "99afa7b7099522b84d297e0cd0d43bba8eae3a65a60f0fbec3e20fc0f1a53228",
+      "bytes": 290,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v002.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v003/mission_coverage_v003.json",
+      "source_title": "mission_coverage_v003.json",
+      "source_sha256": "4a1c52be4933b6262ac1744a91f747f7e1622fbfc1209491839bdbe5d46e66ba",
+      "published_sha256": "a374679925189285e17a62b2c298e2dd078c235b9bafa0767c737d85d30ae08a",
+      "bytes": 46113,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v003.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v003/mission_coverage_v003.csv",
+      "source_title": "mission_coverage_v003.csv",
+      "source_sha256": "af7310c6311e3ec1c576a9a73c4ccbfa1d6e1d34d8164a15570d91184788952b",
+      "published_sha256": "94b3f2e781a357b8e2b804ddddc70bed12cd322599d4d048608d0fb2a890a8df",
+      "bytes": 8415,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v003.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v003/Mission_Coverage_Summary_v003.md",
+      "source_title": "Mission_Coverage_Summary_v003.md",
+      "source_sha256": "b8a8c29de7e0e38b62064413aee0b755529be8e8cfc113a1d4302965d93b27d3",
+      "published_sha256": "d4f841f8c6e2cc8832c9158df927fb8e086ce1e85a59633212d68c2721f37e8c",
+      "bytes": 2255,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v003.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v003/validation.json",
+      "source_title": "validation.json",
+      "source_sha256": "545542c7b8836fa978b0a32653a7b6144cbfc203b935f53427a83b2d46b3ab2d",
+      "published_sha256": "545542c7b8836fa978b0a32653a7b6144cbfc203b935f53427a83b2d46b3ab2d",
+      "bytes": 324,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v003.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v003/Mission_Coverage_Summary_v003.pdf",
+      "source_title": "Mission_Coverage_Summary_v003.pdf",
+      "source_sha256": "e53ceddc7f2334e65b905a485fad82be15a23f642e119d8e3c0b559b45dff7d1",
+      "published_sha256": "517c51ec73d1cdc29d1451a5aafc39e2ecaac3370a435cbebd3ee63e12f90ba7",
+      "bytes": 3632,
+      "classification": "public-derivative: private archive hyperlinks removed",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v003.zip member",
+      "notes": "One-page historical coverage summary; original text and layout intact."
+    },
+    {
+      "path": "production/design/coverage-history/v004/mission_coverage_v004.json",
+      "source_title": "mission_coverage_v004.json",
+      "source_sha256": "71e7af5f6a042e9a6d8cad40cbcb780932017b77a997b91ad4b38018aba60e27",
+      "published_sha256": "db2ac5d58d27dae4d45a00457f48ec4bb9b0a655e3c86fea05e2ffc74f62c64d",
+      "bytes": 50037,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v004.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v004/mission_coverage_v004.csv",
+      "source_title": "mission_coverage_v004.csv",
+      "source_sha256": "9acc795a98854052477599eb817187979fc1056e8f199782e5fd755409c7371f",
+      "published_sha256": "d85522645639f7192a78ca9975dcac4fe25ccc56b2563001e57d93f55567fb13",
+      "bytes": 9022,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v004.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v004/Mission_Coverage_Summary_v004.md",
+      "source_title": "Mission_Coverage_Summary_v004.md",
+      "source_sha256": "d5a2cfec45752bfed94db26669ac2d6647230199fec8d35b75d6d0ea148430c9",
+      "published_sha256": "6241257b9c0871244708f66283d3437fe49a65a1fba485107115e8803d4d28de",
+      "bytes": 2685,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v004.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v004/validation.json",
+      "source_title": "validation.json",
+      "source_sha256": "9e4dcb96fd296df0db65378dcc2acc3946e9b621897f00417e41865dd747d884",
+      "published_sha256": "9e4dcb96fd296df0db65378dcc2acc3946e9b621897f00417e41865dd747d884",
+      "bytes": 431,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v004.zip member",
+      "notes": "Historical asset/prototype coverage, not current playable completion."
+    },
+    {
+      "path": "production/design/coverage-history/v004/Mission_Coverage_Summary_v004.pdf",
+      "source_title": "Mission_Coverage_Summary_v004.pdf",
+      "source_sha256": "d7066937806ba4bbd8eb2c44d66801b3763d9f92d7994073741fa3482c0d5545",
+      "published_sha256": "99d3f583d1b3e7e7830438a9d0628383ec5d7bec409d098c7838bf2ab9dc54d7",
+      "bytes": 3709,
+      "classification": "public-derivative: private archive hyperlinks removed",
+      "origin": "Shattered_Orbit_Mission_Coverage_Map_v004.zip member",
+      "notes": "One-page historical coverage summary; original text and layout intact."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/README.md",
+      "source_title": "README.md",
+      "source_sha256": "22abd29e86943cb98a108528d3d0e21a9fc3169fdd31a56343a8c537842a6821",
+      "published_sha256": "c49d23a825ebcc3b1b29a12ea238ececae32a812c6d5ce31dbf952f457f2df72",
+      "bytes": 21973,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/Mission_Prototype_Master_Catalog_v001.json",
+      "source_title": "Mission_Prototype_Master_Catalog_v001.json",
+      "source_sha256": "4bbbe4b7dcbe29025264d83b1ec0fc5fc2f3de8ac821f512ce7bee18c9da3c84",
+      "published_sha256": "9e1b400a524ed821b5784df0e721b317d4703e6b57d8a5d54efe09c6044c6509",
+      "bytes": 79544,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/Mission_Prototype_Coverage_v001.csv",
+      "source_title": "Mission_Prototype_Coverage_v001.csv",
+      "source_sha256": "e94d52100b8fdfca1659ffd073b8bf00def15d3accb92ec57e80bf5423973f12",
+      "published_sha256": "be5a6d74e8977b8c3688306ab64212364980eda78f4e0a63b32db6d7f06797b9",
+      "bytes": 14692,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/Cinematic_Prototype_Anchor_Crosswalk_v001.csv",
+      "source_title": "Cinematic_Prototype_Anchor_Crosswalk_v001.csv",
+      "source_sha256": "d574c35b72acc8db5adbe39adfcb75c2e4ad0a287bdb315530e716fba2cd81b9",
+      "published_sha256": "b39eccd71b9018a32e9ef022040884ed3a08ca71701a92939bc621c2bcb4239b",
+      "bytes": 14048,
+      "classification": "public-derivative: private archive links omitted",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/coverage_notes.pipe",
+      "source_title": "coverage_notes.pipe",
+      "source_sha256": "4a4c88cc8a980410fc718aa1bf63ac5efed93fa8f7095200e7e607720e374538",
+      "published_sha256": "4a4c88cc8a980410fc718aa1bf63ac5efed93fa8f7095200e7e607720e374538",
+      "bytes": 13783,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/prototype-catalog-v001/catalog_validation.json",
+      "source_title": "catalog_validation.json",
+      "source_sha256": "428a3169ffbffeb6024f0110abadc09f28b82277fc0415745b069d41244719f5",
+      "published_sha256": "428a3169ffbffeb6024f0110abadc09f28b82277fc0415745b069d41244719f5",
+      "bytes": 477,
+      "classification": "exact-archive-member",
+      "origin": "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip member",
+      "notes": "Historical static/prototype mapping; not proof of shipped play."
+    },
+    {
+      "path": "production/design/README.md",
+      "published_sha256": "688770b799f10fe17fcd922b68c8a998bda54e703154d0458f981354b59a1c82",
+      "bytes": 4895,
+      "classification": "new implementation appendix or project index"
+    },
+    {
+      "path": "production/design/Implementation_Addendum_v061.md",
+      "published_sha256": "1a7633e300b1955a220f97708175b1050d081969d443ae655da334240c483199",
+      "bytes": 11386,
+      "classification": "new implementation appendix or project index"
+    },
+    {
+      "path": "production/design/v061_phase_status.csv",
+      "published_sha256": "8c9bc4c4640623e0389a5bcec7386340ba07970eda8461a3a1f2a90f8362f7b3",
+      "bytes": 21250,
+      "classification": "new implementation appendix or project index"
+    }
+  ],
+  "verified_original_stored_archive_sha256": {
+    "Orbital_Frontier_3D_Shattered_Orbit_Master_Bible.pdf": "5e48810449f0c2802be0b88064b5aad3990bfda1961091fe8d3cbcc3d2ba657a",
+    "Orbital Frontier 3D \u2014 Complete Visual Storyboard.pdf": "9e386ff45a129e7eb5ef46523bed77ab6ed42e65cd86eaab7f5a08ec095b8833",
+    "Shattered_Orbit_Mission_Coverage_Map_v004.zip": "6e21bfa5c64abf2efad866ed99f61578943412b43f3b7f6417b62fb4c5b42684",
+    "Shattered_Orbit_Mission_Coverage_Map_v003.zip": "76934253f1f2defa7edbf46903d6d4f20bacf56b263002c0937d163782ebc332",
+    "Shattered_Orbit_Mission_Coverage_Map_v002.zip": "48ef9843fe801314c0acf56a7be566017ec6b198ed9fb187472a36a82211ad05",
+    "Shattered_Orbit_Mission_Prototype_Master_Catalog_v001.zip": "980bba3537f2990711c09d0f5f99b4f3202830077fb886ea4d227f666f951eb9"
+  },
+  "verified_existing_original_paths": [
+    {
+      "path": "production/design/Shattered_Orbit_Complete_Game_Bible_v3.pdf",
+      "sha256": "dfca45a9f415628ff9f8b486d8cec6b0b71a41b75f686125bc6f2116ef607053",
+      "git_blob": "9e5f84226307ecb862a6ff4a2d47fd24e5032866",
+      "status": "exact Drive original already tracked; preserved"
+    },
+    {
+      "path": "production/design/Shattered_Orbit_Complete_Game_Bible_v3.docx",
+      "sha256": "178d069c675f4e000525302f8bce44f1138e419af94841276afa9b1a297f8d4c",
+      "git_blob": "63870a8e06fdc1a286dab3cc3136cb193bf14776",
+      "status": "exact Drive original already tracked; preserved"
+    },
+    {
+      "path": "production/assets/Shattered_Orbit_Environment_Master_Catalog_v001/Mission_Coverage.csv",
+      "sha256": "4cd70903ed30a321061f3dc07e4573fdb276429a6de946dbc3dc8abca7c7b22e",
+      "git_blob": "065c68fafcd1bfdcb1899a80833d16ba7230d684",
+      "status": "exact Drive original already tracked; preserved"
+    },
+    {
+      "path": "production/assets/Shattered_Orbit_Environment_Master_Catalog_v001/Shattered_Orbit_Environment_Master_Catalog_v001.md",
+      "sha256": "b3e882145c9bca17a7f4bec9b08c77165a4a18c7839fded1cc5f429fce528e47",
+      "git_blob": "4a73417c4530e70da3a2856321a8f8315deba04c",
+      "status": "exact Drive original already tracked; preserved"
+    },
+    {
+      "path": "production/assets/Shattered_Orbit_Character_Vehicle_Master_Catalog_v002/Shattered_Orbit_Character_Vehicle_Master_Catalog_v002.md",
+      "sha256": "3fa751c1b67e748d9803ca12f4f56475609d91862d95f715d9742e95ae55b323",
+      "git_blob": "50542dec02ca31867367574467e34c0e3bd18393",
+      "status": "exact Drive original already tracked; preserved"
+    },
+    {
+      "path": "production/assets/Shattered_Orbit_Character_Master_Catalog_v001/Shattered_Orbit_Character_Master_Catalog_v001.md",
+      "sha256": "350e0dbda89b514b68150a4d4629a8919855cf4468a8d936b20022d9d41f55e5",
+      "git_blob": "3fbd602dd38b8ecd7927015f6dfb64af65301379",
+      "status": "exact Drive original already tracked; preserved"
+    }
+  ],
+  "implementation_addendum": {
+    "source_v060_commit": "9fbc3b66b76fa6330d553ad1d458557721e792dc",
+    "source_v061_commit": "2a746c5a053be5e44a71468d3584b556cb5acdb4",
+    "source_v061_tree": "baf855a5f36148be5b23a34943fea25d6837f251",
+    "live_private_revision": 29,
+    "source_v061_archive_sha256": "37de40bfae320b205f9dece9b02e2db4b8f92458af1ad60b6216f22aa9b259f9",
+    "v060_sha256_original_source_archive": "3c50a2584f653dc9dfd94aa025cdc796f0acc5a43ed71b2fc93ae3d9b5f385a2",
+    "phase_count": 49,
+    "mission_count": 18,
+    "v060_profile_flags": 52,
+    "v061_profile_flags": 57,
+    "notes": "Implementation addendum and phase CSV newly authored from exact source. No source/runtime changes in this documentation transport."
+  }
+}
