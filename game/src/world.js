@@ -387,6 +387,14 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
+  // GLB template clones share geometry with the boot-time templates. Record
+  // those geometries so dispose() never frees GPU buffers the next mission's
+  // clones still need (previously every mission switch forced re-uploads).
+  const templateGeos = new Set();
+  for (const tpl of Object.values(T2)) {
+    if (!tpl?.traverse) continue;
+    tpl.traverse((o) => { if (o.isMesh && o.geometry) templateGeos.add(o.geometry); });
+  }
   const celCache = new Map();
   const cel = (mat, celOpts = {}) => {
     const next = toCelMaterial(mat, { rimColor: pal.horizon, rimStrength: 0.28, halftoneStrength: 0.14, ...celOpts });
@@ -499,6 +507,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     heart.position.set(-13,12,-46);
     heart.scale.setScalar(1.38);
     for (const [i,key] of ['Heart','MeridianRing','PolarRing','EquatorRing'].entries()){
+      if(!T2[key])continue; // foundry pack missing — citadel still renders without its heart mechanism
       const part=T2[key].clone();
       part.position.set(0,0,0);
       part.rotation.set(i*.71,i*.43,Math.PI/2);
@@ -1691,7 +1700,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
 
   // ---------- parked stylish ships ----------
   {
-    const shipKeys = ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip'].filter((k) => T2[k]);
+    // Full parked pool (incl. frontier Skiff + Atlas freighter). Pick three
+    // per mission from the seeded rng so every template renders across the
+    // campaign instead of the same trio every time.
+    const shipKeys = ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip', 'Skiff', 'Atlas'].filter((k) => T2[k]);
+    for (let i = shipKeys.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0;[shipKeys[i], shipKeys[j]] = [shipKeys[j], shipKeys[i]]; }
     shipKeys.slice(0, 3).forEach((k, i) => {
       const sh = T2[k].clone(true);
       const a = [2.4,3.55,.59][i];
@@ -2033,7 +2046,9 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     if (plazaMirror) { plazaMirror.getRenderTarget().dispose(); plazaMirror.material.dispose(); }
     scene.remove(group);
     for (const d of disposables) { if (d.dispose) d.dispose(); }
-    group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
+    // Cel conversions of shared template materials are per-world GPU programs.
+    for (const m of celCache.values()) m.dispose();
+    group.traverse((o) => { if (o.isMesh && o.geometry && !templateGeos.has(o.geometry) && !disposables.includes(o.geometry)) o.geometry.dispose(); });
   }
   return {
     group, pal, circles, boxes, platforms, breakables, barrels, boostPads, gravPads, setGravPads, animRings, spawnPoints, nav, setReflections, rumbleStrips,

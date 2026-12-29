@@ -25,7 +25,7 @@ Open the printed address in a WebGL2 browser. The following commands build and t
 
 ```sh
 npm run build:game   # -> game/dist
-npm run test:game    # campaign, flight, combat, rig, camera and input tests
+npm run test:game    # campaign, flight, combat, rig, camera, input and asset-inventory tests
 # Optional integration tests require Python Playwright and /usr/bin/chromium
 python tools/smoke_action.py --relay  # Sunstone touch hover, landing and HUD bounds
 python tools/smoke_action.py
@@ -67,7 +67,7 @@ Tap **JET** once to rise about four metres above the deck. Drag to aim while hov
 In Sunstone, the top bar shows relay health. A pulsing red chevron marks each visible attacker for 1.6 seconds after it hits the relay.
 
 - **Walker finisher** · Stay on the same level as a staggered Walker or one with at most 38% health. Cut from within 3.65 m to trigger the paired jet kick and slash.
-- **Pilot model** · Use Settings to toggle the helmet or try a local GLB or VRM for this session. Reset returns to Verrin.
+- **Pilot model** · Use Settings to toggle the helmet, load the bundled animated Verrin (the Draco action library ships with the game — Settings → Pilot model → **Animated**, no file picker needed), or try a local GLB or VRM for this session. Reset returns to Verrin.
 
 - **Weapon swap** · The single pistol gives you more time before overheating. Dual mode alternates muzzle sockets at 1.64 times the base firing rate and heats up faster. Hold attack in sword mode to chain cuts. A swap requested during a swing happens at recovery.
 - **Camera** · The right-shoulder camera has five views with vertical fields of view of 70° on foot, 52° while aiming, 76° in the air, 81° during ground boosts and 73° for melee or lock. Air framing takes priority over aim. Portrait screens use wider lenses. A 25 cm clearance sweep checks the shoulder and boom against arena colliders.
@@ -110,6 +110,7 @@ All real-time 3D, no AI-generated images anywhere. Techniques implemented in-eng
 - **Clearcoat paint** — hero jacket/hair/ship paint uses physical clearcoat materials
 - **Motion/speed blur** — afterimage pass kicks in on dashes and boost pads, with FOV stretch
 - **Optimization set** — frustum culling (engine), instanced lantern strings, pooled bolts/particles/damage numbers, trim-sheet texture atlas, tree-shaken esbuild bundle, synthesized audio, seeded procedural districts (whole arenas from a number)
+- **Resilient asset packs** — each GLB pack (frontier, frontier-v2, wayfinder, foundry, vanguard) loads independently at boot; a missing pack degrades to procedural scenery or the built-in fallback pilot (`hero.js`) instead of blocking the title screen, world disposal never frees shared template geometry, a Node asset-inventory test (`game/test/assets.test.mjs`, part of `npm run test:game`) guards every template name the code looks up, and `?debug=1` exposes `window.assetStatus()` (pack status, pilot mode, live template registry, draw calls) for playtests
 - **Physics & movement** — camera-relative acceleration curves, toggle hover, terrain-relative altitude control, i-frame dashes, knockback, landing squash, step-up platforms, circle/AABB colliders
 
 ### Blender assets (`tools/models_v2.py`)
@@ -128,6 +129,8 @@ npm run build:game   # bundle picks up frontier-v2.glb automatically
 The game prefers these Blender models for parked ships, gates, trees, pylons and skyline
 towers (plus RiftShip/VXShip ambient flybys), and falls back to built-in procedural
 equivalents when the GLB hasn't been generated yet — regenerate the GLB to see the authored designs.
+The parked pool (VXShip, Finch, Meridian, Pathfinder, RiftShip, Skiff, Atlas) rotates by
+mission seed, so every ship template renders somewhere in the campaign.
 
 ## Studio-stack upgrade — the 10-repo playbook, web edition
 
@@ -309,7 +312,7 @@ film's `f.impact(at+.078, ...)` — all synthesized live, no audio files.
 ## How it's built
 
 - `game/src/game.js` — renderer, third-person camera, combat, enemy AI, missions, HUD, menus, saves.
-- `game/src/wayfinder.js`, `game/src/enemies.js` — articulated models with procedural animation (run cycles, jetpack, melee swings, boss telegraphs…).
+- `game/src/wayfinder.js`, `game/src/enemies.js` — articulated models with procedural animation (run cycles, jetpack, melee swings, boss telegraphs…). `game/src/hero.js` is the procedural fallback pilot used only if `vanguard.glb` fails to load.
 - `game/src/world.js` — three districts, sky/fog/planet, PBR+normal+roughness canvas textures, trim-sheet atlas, volumetric cones, GPU ambient particles, orbital gates, blossom trees, boost pads, colliders, terraces, breakable crates, explosive barrels; reuses Blender GLBs (`web/frontier.glb`, optional `web/frontier-v2.glb` from `tools/models_v2.py`) for skylines, ships, gates, trees and the moon.
 - `game/src/effects.js` — pooled particles, energy bolts, shockwaves, slash arcs.
 - `game/src/audio.js` — 100% synthesized WebAudio SFX and a mood-aware synth soundtrack; no audio files.

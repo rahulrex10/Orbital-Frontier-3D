@@ -16,6 +16,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { skyway } from './skyway.js';
 import {bindAvatar} from './avatar.js';
 import { equipPilot, styleCast } from './wayfinder.js';
+import { buildHero } from './hero.js'; // procedural fallback pilot when vanguard.glb is unavailable
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import {dressEnemy,react} from './sentinels.js';
@@ -195,6 +196,8 @@ function applyEnvironment(pal) {
   groundDisc.rotation.x = -Math.PI / 2; groundDisc.position.y = -6;
   envScene.add(groundDisc);
   const rt = pmrem.fromScene(envScene, 0.04);
+  // Free the probe scene's GPU buffers — it is rebuilt on every district load.
+  envScene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.map?.dispose(); o.material.dispose(); } });
   if (_envRT) _envRT.dispose();
   _envRT = rt;
   scene.environment = rt.texture;
@@ -2953,8 +2956,10 @@ bench.add(new T.HemisphereLight(0xeefaff,0x9d8bba,1.8),workLight);
 let exhibit;
 function inspectUpgrade(key){
   const part={dmg:'Railguns',hp:'Plating',jet:'TwinBoost',heavy:'MissileRack',speed:'FinKit',magnet:'FluxCell'}[key];
-  if(exhibit)bench.remove(exhibit);
-  exhibit=templates[part].clone();
+  if(exhibit){bench.remove(exhibit);exhibit=null;}
+  const tpl=templates?.[part];
+  if(!tpl){$('benchTitle').textContent=UPGRADES[key].name+' — preview unavailable';return;}
+  exhibit=tpl.clone();
   exhibit.position.set(0,0,0);
   exhibit.scale.setScalar(1.84/new T.Box3().setFromObject(exhibit).getSize(_v1).length());
   bench.add(exhibit);bench.environment=scene.environment;
@@ -3121,10 +3126,13 @@ function bindUI() {
 const flybys = [];
 function initFlybys() {
   if (!templates) return;
-  const makers = [['Kestrel',1.75],['Nightjar',1.42],['Firewing',1.28],['Dreadnought',2.14],['Freighter',1.33],['Bulwark',1.21],['Shuttle',1.4],['Wisp',1.7]];
+  // Filter to packs that actually loaded — a missing foundry pack must not
+  // throw here (the procedural-fighter branch below covers that case).
+  const makers = [['Kestrel',1.75],['Nightjar',1.42],['Firewing',1.28],['Dreadnought',2.14],['Freighter',1.33],['Bulwark',1.21],['Shuttle',1.4],['Wisp',1.7]]
+    .filter(([key]) => templates[key]);
   if (templates.RiftShip) makers.push(['RiftShip', 2.1], ['RiftShip', 1.7]);
   if (templates.VXShip) makers.push(['VXShip', 1.9]);
-  if (!makers.length && templates.Patrol) makers.push(['Patrol', 1.8]);
+  if (templates.Patrol) makers.push(['Patrol', 1.8]);
   if (!makers.length) { // no GLB ships: fly the procedural fighter
     for (let i = 0; i < 2; i++) {
       const mesh = buildFighter(i ? 0xff4050 : 0xff9a3c);
@@ -3206,7 +3214,7 @@ function frame(timestamp) {
   if(state!=='playing')input.menu(state==='cutscene');
   if(course){ fly(gdt);input.postUpdate();return; }
   if(state==='shop'){
-    exhibit.rotation.y+=dt*.6;
+    if(exhibit)exhibit.rotation.y+=dt*.6;
     benchCam.aspect=camera.aspect;benchCam.updateProjectionMatrix();
     benchCam.setViewOffset(innerWidth,innerHeight,innerWidth*.30,0,innerWidth,innerHeight);
     renderer.render(bench,benchCam);input.postUpdate();return;
@@ -3289,8 +3297,45 @@ function frame(timestamp) {
   gradePass.enabled = !!save.settings.grade && !save.settings.ps2;
   gradePass.uniforms.uTime.value = elapsed;
   gradePass.uniforms.uCA.value = speedBlur * 0.0035;
-  if (bloomOn) composer.render(); else renderer.render(scene, camera);
+  // Route through the composer whenever any of its passes is actually live —
+  // previously the filmic grade and speed afterimage were silently bypassed
+  // whenever bloom was off (the touch default). Bloom stays heeded via its
+  // own enabled flag; on touch the composer only engages while the
+  // afterimage is active, keeping the cheap direct-render path otherwise.
+  bloomPass.enabled = bloomOn;
+  const useComposer = bloomOn || (gradePass.enabled && !input.isTouch) || afterimagePass.uniforms['damp'].value > 0.015;
+  if (useComposer) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();
+}
+
+// Procedural fallback pilot (hero.js): used only when vanguard.glb cannot be
+// loaded, so a missing pack degrades to a chunky stylized pilot instead of a
+// black screen. Adapts buildHero()'s rig to the heroModel contract that
+// combat, contact shadows and the avatar loader already rely on
+// (parts.muzzle/leftMuzzle/tip/guard/flash, bones.FootL/FootR, animate,
+// fadeNearCamera).
+function equipFallbackPilot(model) {
+  const rig = buildHero();
+  model.group.clear();
+  model.group.add(rig.group);
+  const P = rig.parts;
+  model.bones = {
+    Hips: P.hips, Spine: P.torso, Chest: P.torso, Head: P.head,
+    HandL: P.armL.el, HandR: P.armR.el,
+    FootL: P.legL.knee, FootR: P.legR.knee,
+  };
+  model.parts.muzzle = P.muzzle;
+  model.parts.leftMuzzle = P.muzzle;
+  model.parts.tip = P.muzzle;
+  model.parts.guard = P.armL.el;
+  model.parts.flash = new T.PointLight(0x62ebff, 0, 2.8, 2);
+  (model.group.parent || model.group).add(model.parts.flash);
+  model.animate = (dt, s) => rig.animate(dt, { speed: 0, grounded: true, meleeT: -1, deadT: -1, aiming: false, firing: false, jetting: false, landT: 0, aimPitch: 0, ...s });
+  model.fadeNearCamera = () => {};
+  model.skinUpdate = null;
+  model.removeSkin = null;
+  model.helmet = false;
+  model.pilotMode = 'fallback-hero';
 }
 
 // ---------------- boot ----------------
@@ -3309,6 +3354,8 @@ async function boot() {
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};
+  const packStatus = {};
+  if (new URLSearchParams(location.search).has('debug')) window.templates = templates; // live registry for playtest probes
   const loadMan = new T.LoadingManager();
   loadMan.onProgress = (u, loaded, total) => {
     const pc = total ? Math.round((loaded / total) * 100) : 0;
@@ -3316,32 +3363,52 @@ async function boot() {
     $('loadText').textContent = `LOADING DISTRICTS… ${pc}%`;
   };
   const makeLoader = () => { const l = new GLTFLoader(loadMan); l.setMeshoptDecoder(MeshoptDecoder); return l; };
-  let gltf = null;
-  try { gltf = await makeLoader().loadAsync('frontier-opt.glb'); } catch (_) { /* no optimized pack — use raw */ }
-  try {
-    if (!gltf) gltf = await makeLoader().loadAsync('frontier.glb');
+  // Per-pack isolation: one missing/corrupt GLB must never black-screen the
+  // game. Every consumer of templates[] already falls back to procedural
+  // scenery (world.js / skyway.js cloneSafe / buildFighter), so a failed pack
+  // simply leaves its slots empty.
+  const loadPack = async (url) => {
+    try { const g = await makeLoader().loadAsync(url); packStatus[url] = true; return g; }
+    catch (err) { packStatus[url] = false; console.warn(`asset pack unavailable: ${url} (procedural fallback)`, err); return null; }
+  };
+  let gltf = await loadPack('frontier-opt.glb');
+  if (!gltf) gltf = await loadPack('frontier.glb');
+  if (gltf) {
     for (const name of ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen']) {
       const o = gltf.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
-  } catch (err) { console.warn('frontier.glb unavailable, procedural scenery only', err); }
-  try { // Blender v2 pack (tools/models_v2.py) — optional, merged when generated
-    const gltf2 = await makeLoader().loadAsync('frontier-v2.glb');
+  }
+  const gltf2 = await loadPack('frontier-v2.glb'); // Blender v2 pack (tools/models_v2.py) — optional
+  if (gltf2) {
     for (const name of ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower']) {
       const o = gltf2.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
     if (templates.VXShip || templates.RiftShip) console.log('Blender v2 assets loaded');
-  } catch (_) { /* v2 pack not generated yet — procedural equivalents are built in */ }
-  const [actors, foundry, pilot] = await Promise.all(['wayfinder.glb','foundry.glb','vanguard.glb'].map(url=>makeLoader().loadAsync(url)));
-  equipPilot(heroModel,pilot.scene);heroModel.helmet=save.settings.helmet;
+  }
+  const [actors, foundry, pilot] = await Promise.all(['wayfinder.glb', 'foundry.glb', 'vanguard.glb'].map(loadPack));
+  if (pilot) {
+    try { equipPilot(heroModel, pilot.scene); heroModel.helmet = save.settings.helmet; heroModel.pilotMode = 'vanguard'; }
+    catch (err) { console.warn('vanguard.glb rig unusable, falling back to procedural pilot', err); equipFallbackPilot(heroModel); }
+  } else equipFallbackPilot(heroModel);
   await bindAvatar(heroModel);
-  for(const name of ['Jora','Cael','Lira','Astronomer','Taro'])cast[name.toUpperCase()]=actors.scene.getObjectByName(name);
-  styleCast(cast);
-  templates.Citadel = actors.scene.getObjectByName('Citadel');
-  for(const name of ['Thorn','Lockbox'])templates[name]=actors.scene.getObjectByName(name);
-  for(const obj of foundry.scene.children) templates[obj.name]=obj;
+  if (actors) {
+    for (const name of ['Jora', 'Cael', 'Lira', 'Astronomer', 'Taro'])cast[name.toUpperCase()] = actors.scene.getObjectByName(name);
+    styleCast(cast);
+    templates.Citadel = actors.scene.getObjectByName('Citadel');
+    for (const name of ['Thorn', 'Lockbox'])templates[name] = actors.scene.getObjectByName(name);
+  }
+  if (foundry) for (const obj of foundry.scene.children) templates[obj.name] = obj;
   initFlybys();
+  if (new URLSearchParams(location.search).has('debug')) {
+    window.assetStatus = () => ({
+      packs: { ...packStatus },
+      pilot: heroModel.pilotMode || 'unknown',
+      templates: Object.keys(templates).filter((k) => templates[k]).sort(),
+      drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+    });
+  }
   $('loadFill').style.width = '80%';
   $('loadText').textContent = 'ARMING BLASTER…';
   loadMenuScene();
