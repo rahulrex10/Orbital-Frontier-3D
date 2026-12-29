@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v062",
-  "checkpointPath": "production/checkpoints/v062.md",
+  "checkpointId": "v063",
+  "checkpointPath": "production/checkpoints/v063.md",
   "recordedDate": "2026-12-29",
   "transportParent": {
-    "commit": "44f121b88b2afadcda26f06296e8b479e05d09a1",
-    "tree": "fcf90423ff9dfcb764bdca21d5fb885b9d512f9d"
+    "commit": "2b4abc27c2dee0783d26bc0a6455ffbac216faac",
+    "tree": "878b7a03b760621a33903b99adc1fec3f4ed560b"
   },
   "repositoryRuntime": {
-    "version": "v062",
-    "sourceCommit": "6230cf9311329767209661b5421444ea56e40fb7",
-    "sourceTree": "a1e67750221680303c18035d34d3b1aa36661105",
-    "sourceArchiveSha256": "da271cd5e9210a9f37ff4bdaad69a86ea1f3ff6117bde27e7453e6081ea0062d",
-    "webArchiveSha256": "cda797dc1ee8a741de0626a3b082b69639490d80aad535865ebbf6233a34e2cf"
+    "version": "v063",
+    "sourceCommit": "2dcd4b059b9fd4bbaf992db46625b3917d417a7c",
+    "sourceTree": "44fdb5541197a24d16fa5932871d5344dc996a95",
+    "sourceArchiveSha256": "7fcb29ae3ecdb2e0c23915025c5b1c5de64da47a1b0b56034f9fd8d22578038e",
+    "webArchiveSha256": "fa608a0c73eabd0b2e749ee155f93857aa7218451d97582729bd260242551d49"
   },
   "privatePreview": {
-    "version": "v062",
-    "revision": 30,
-    "confirmedAt": "2026-12-29T07:41:34Z",
+    "version": "v063",
+    "revision": 31,
+    "confirmedAt": "2026-12-29T08:05:52Z",
     "profile": "campaignProfile=production"
   },
   "evidence": {
     "localTests": {
-      "passed": 1036,
-      "total": 1036
+      "passed": 1046,
+      "total": 1046
     },
     "independentTests": {
-      "passed": 1036,
-      "total": 1036
+      "passed": 1046,
+      "total": 1046
     },
-    "testFiles": 188,
+    "testFiles": 189,
     "nativeWorldShipping": {
       "passed": 18,
       "total": 18
@@ -43,16 +43,16 @@
       "total": 7
     },
     "qaPhaseEntries": 49,
-    "productionFlags": 62,
-    "qaExplicitFlags": 56,
+    "productionFlags": 63,
+    "qaExplicitFlags": 57,
     "phaseInventory": "production/design/v061_phase_status.csv",
-    "phaseInventoryNote": "Historical v061 phase map; v062 changes are recorded only in immutable v062 checkpoint, not a claim of 49 accepted objectives.",
+    "phaseInventoryNote": "Historical v061 phase map; v062/v063 changes recorded separately in immutable checkpoints, not 49 accepted objectives.",
     "historicalBrowserVisuals": {
       "version": "v060",
       "captured": 18,
       "total": 18
     },
-    "currentBrowserVisuals": "untested; Codex quota and local browser binary unavailable",
+    "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
     "currentApkCompilation": "blocked by Codex quota; signed APK compilation still pending",
     "physicalAndroid": "untested",
@@ -61,35 +61,28 @@
     "finalPackageReadback": "verified"
   },
   "candidate": {
-    "version": "v062",
+    "version": "v063",
     "scope": [
-      "Group E M16 mirror/Choir and M17 core",
-      "Group F M14 worker/pulse and M15 cabin QA only",
-      "HUD pause/input clearance"
+      "M13 native four-wheel grav-car C01 scout race physical completion",
+      "M13 chart and C03 binary survey authority preserved"
     ],
     "status": "verified and privately live",
-    "jointFreeze": "a1e67750221680303c18035d34d3b1aa36661105",
-    "fullRegressions": "local and independent 1036/1036, 188 unique files",
+    "jointFreeze": "44fdb5541197a24d16fa5932871d5344dc996a95",
+    "fullRegressions": "local and independent 1046/1046, 189 unique files",
     "live": true
   },
   "remaining": [
     {
       "owner": "Codex",
-      "scope": "actual v062 browser retest and signed APK build",
+      "scope": "actual v063 browser retest and signed APK build",
       "status": "blocked",
-      "blocker": "Codex quota; no local browser binary/Android SDK"
-    },
-    {
-      "owner": "integration",
-      "scope": "M13 native four-wheel car C01",
-      "status": "queued",
-      "evidence": "74/74 independent composed route, not part of v062"
+      "blocker": "Codex quota; CUA WebGL and local Android SDK unavailable"
     },
     {
       "owner": "native gameplay implementation",
       "scope": "M01 physical boarding/docking",
-      "status": "in progress",
-      "evidence": "30/60 candidate proof; corrected seam retest pending, not live; Antigravity signed-out branch remains historical, no duplication"
+      "status": "queued",
+      "evidence": "exact independent corrected v062 composition 78/78 + 48/48; v064 owner integration ready, not live; Antigravity signed-out branch historical, no duplication"
     },
     {
       "owner": "campaign QA",

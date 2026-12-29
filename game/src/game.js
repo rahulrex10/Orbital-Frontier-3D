@@ -89,6 +89,7 @@ import { BINDINGS as SHELTER_BINDINGS } from './prototypes/shelter/runtime/asset
 import { bindActor as bindShelterActor } from './prototypes/masswright/mobile/masswright-visual.mjs';
 import { m11Receipt,m11Gate,makeMasswrightView,createMasswrightAdapter,masswrightInput,MasswrightRuntime,claimMasswrightResolution,quarantineGroundInput } from './masswrightRuntime.js';
 import { carGate,makeCarView,createCarAdapter,carFetch,carInput,CarRuntime } from './gravCarRuntime.js';
+import { nativeCarRaceEnabled,consumeNativeCarReceipt } from './m13CarRace.js';
 import { variantGate,makeVariantView,createVariantAdapter,variantInput,VariantRuntime } from './missionVariantRuntime.js';
 import { createOptionalBootLoader, boundedOptionalLoad as boundedM03GroundLoad, boundedOptionalLoad as boundedM15CabinLoad, boundedOptionalLoad as workerBoundedLoad } from './optionalAssetLoad.js';
 import { stepGliderBeforeHero, stepGliderAfterHero } from './gliderRuntime.js';
@@ -742,17 +743,17 @@ function enterCarTrial(opts,ph){
   if(!gate)return false;
   let view,panel,adapter,labels=[];
   try{
-    view=makeCarView();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Optional Crystal Grand Prix grav-car approach');
+    const native=nativeCarRaceEnabled(previewSearch);view=makeCarView();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',native?'Crystal Grand Prix four-wheel scout race':'Optional Crystal Grand Prix grav-car approach');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
     const names={fire:'THROTTLE',aim:'BRAKE',heavy:'DRIFT',lock:'LEFT LANE',melee:'—',jump:'RIGHT LANE',dash:'SKIP CAR'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
-    const d={view,panel,caption,objective,marks,controls,labels,adapter:null,runtime:null,opts,failed:false,leased:false,sourceToken:runToken};
+    const d={view,panel,caption,objective,marks,controls,labels,adapter:null,runtime:null,opts,phase:ph,native,failed:false,leased:false,sourceToken:runToken};
     adapter=createCarAdapter({view,reducedMotion:motionReduced(),claimExclusive:request=>{
       if(carTrial!==d||d.leased||runToken!==d.sourceToken||missionIdx!==12||run.phaseIdx!==0||!request.noLegacyRewards||request.source.label!=='CRYSTAL GRAND PRIX')throw Error('M13 optional scene ownership declined');
       d.leased=true;return{release(){d.leased=false;}};
     }});
-    d.adapter=adapter;d.runtime=new CarRuntime({adapter,token:runToken,opts});carTrial=d;
+    d.adapter=adapter;d.runtime=new CarRuntime({adapter,token:runToken,opts,search:previewSearch,phase:ph});carTrial=d;
     document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
     adapter.start(gate,{timeoutMs:8000,loader:new GLTFLoader(),fetchAsset:carFetch(async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('M13 HTTP '+r.status);return r.arrayBuffer();})}).then(result=>{
       if(carTrial!==d){adapter.stop('stale mount');return;}if(!result.active){d.failed=true;return;}if(state==='paused')d.runtime.pause();
@@ -765,10 +766,10 @@ function enterCarTrial(opts,ph){
   }
 }
 function tickCarTrial(dt){
-  const d=carTrial;if(!d)return;let handoff=d.failed?{opts:d.opts}:null;
+  const d=carTrial;if(!d)return;const valid=()=>carTrial===d&&missionIdx===12&&run.phaseIdx===0&&!run.finished&&runToken===d.sourceToken&&MISSIONS[missionIdx].phases[run.phaseIdx]===d.phase;if(!valid()){clearCarTrial();return;}let handoff=d.failed&&state==='playing'?{opts:d.opts}:null;
   try{
     if(!handoff&&state==='playing'){
-      input.poll(dt);const c=carInput(input);
+      input.poll(dt);const c=carInput(input,d.native);
       if(c.pause)openPause();else {
         if(d.adapter.reducedMotion!==motionReduced())d.runtime.setReducedMotion(motionReduced());
         handoff=d.runtime.tick(dt,c,runToken);
@@ -776,14 +777,20 @@ function tickCarTrial(dt){
     }
     if(!handoff){
       const s=d.runtime.snapshot??(d.adapter.active?d.adapter.snapshot():null),car=s?.car;
-      d.caption.textContent='CRYSTAL GRAND PRIX · GRAV-CAR APPROACH';
-      d.objective.textContent=!car?'Preparing optional grav-car route…':d.adapter.neutralRequired?'Release controls to continue':car.state==='recovering'?'Recovering at verified road checkpoint':car.state==='complete'?'Original flight race follows':'Follow the marked orbital S-bend and lane';
-      d.marks.textContent=car?'SPEED '+Math.round(car.speed)+'   CHECKPOINT '+car.checkpoint+'   '+Math.round(car.progress)+' / '+Math.round(car.trackLength)+'m   RETRIES '+car.recoveries:'OPTIONAL · no additional source reward';
-      d.controls.textContent=input.isTouch?'Stick steer · THROTTLE · BRAKE · DRIFT · LANES · SKIP':'A/D steer · fire throttle · aim brake · F drift · Q left / Space right · Shift skip';
+      d.caption.textContent=d.native?'CRYSTAL GRAND PRIX · FOUR-WHEEL SURVEY RACE':'CRYSTAL GRAND PRIX · GRAV-CAR APPROACH';
+      d.objective.textContent=!car?'Preparing optional grav-car route…':d.adapter.neutralRequired?'Release controls to continue':car.state==='recovering'?'Recovering at verified road checkpoint':car.state==='complete'?(d.native?'Scout race complete · release to reach the chart':'Original flight race follows'):(d.native?'Pass scouts or use the slower safe lane · cross all four gates':'Follow the marked orbital S-bend and lane');
+      d.marks.textContent=car?'SPEED '+Math.round(car.speed)+'   CHECKPOINT '+car.checkpoint+'   '+Math.round(car.progress)+' / '+Math.round(car.trackLength)+'m   RETRIES '+car.recoveries+(d.native&&s.race?' · P'+s.race.place+'/4 · '+Math.round(car.elapsed)+'s':''):'OPTIONAL · no additional source reward';
+      d.controls.textContent=d.native?(input.isTouch?'Stick steer/drive · THROTTLE · BRAKE · DRIFT · drag camera · LANES · SKIP':'W/S throttle/brake · A/D steer · fire/aim · F drift · Q left / Space right · look camera · Shift skip'):(input.isTouch?'Stick steer · THROTTLE · BRAKE · DRIFT · LANES · SKIP':'A/D steer · fire throttle · aim brake · F drift · Q left / Space right · Shift skip');
       d.panel.style.display=state==='playing'?'':'none';d.view.camera.aspect=camera.aspect;d.view.camera.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
     }
-  }catch(err){console.warn('Optional car runtime fallback',err);handoff={opts:d.opts};}
-  if(handoff){clearCarTrial();launchCourse(false,handoff.opts,false,true);}
+  }catch(err){console.warn('Optional car runtime fallback',err);d.failed=true;if(state==='playing')handoff={opts:d.opts};}
+  if(handoff&&valid()){
+    let completed=false;const receipt=handoff.receipt;
+    try{completed=!!(d.native&&consumeNativeCarReceipt(receipt,d.adapter,d.phase,d.sourceToken));}catch{}
+    clearCarTrial();
+    if(completed){run.score+=receipt.score;elapsed+=receipt.elapsed;audio.setMood(MISSIONS[missionIdx].district);groundHandoffGuard=true;completePhase();}
+    else launchCourse(false,handoff.opts??d.opts,false,true);
+  }
 }
 function clearMasswrightTrial(){
   if(!masswrightTrial)return;
@@ -2841,6 +2848,7 @@ function enemiesLeftText() {
 function completePhase() {
   if(typeof m15CabinTrial!=='undefined'&&m15CabinTrial)return;
   if(typeof world!=='undefined'&&(world?.m14WorkerRescue||world?.m14RelayPulse))return;
+  if(typeof carTrial!=='undefined'&&carTrial?.native)return; // Native C01 must settle through its physical receipt.
   if(typeof world!=='undefined'&&world?.m12TerraceSurvey)return;
   if(run.m04Gate||run.m08Access)return;
   if(typeof m03GroundTrial!=='undefined'&&m03GroundTrial)return;
@@ -5022,7 +5030,7 @@ function closePause() {
 function qaCurrentOwner(){
   // Read-only owner inventory. Order matches exclusive frame ownership; mapped reach worlds follow active trials.
   const owner=Object.entries({m17Core:typeof m17CoreTrial!=='undefined'?m17CoreTrial:null,m16ChoirEcho:typeof run!=='undefined'&&!!run.bossRef?.choirEcho&&run.bossRef.choirEcho.token===runToken&&missionIdx===15&&run.phaseIdx===2,m16MirrorPursuit:moonTrial?.mirror,m11PrismRelay:moonTrial?.prism,moonTrial,m18Nonlethal:finalEncounter?.nonlethal,m18FinaleWalk:finalEncounter?.physicalFinale,m17Escape:finalEncounter?.escapeMode,finalEncounter,
-    m08Hoverbike:bikeTrial?.hoverbike,bikeTrial,carTrial,variantTrial,m11MasswrightResolve:masswrightTrial?.resolution,masswrightTrial,m10EvacFlight:workshopTrial?.roverFlight,m10RoverDrive:workshopTrial?.roverPhysical,m15CommunityRecovery:workshopTrial?.recovery,m15Community:workshopTrial?.physical,workshopTrial,m15CabinClosure:typeof m15CabinTrial==='undefined'?null:m15CabinTrial,
+    m08Hoverbike:bikeTrial?.hoverbike,bikeTrial,m13NativeCarRace:carTrial?.native,carTrial,variantTrial,m11MasswrightResolve:masswrightTrial?.resolution,masswrightTrial,m10EvacFlight:workshopTrial?.roverFlight,m10RoverDrive:workshopTrial?.roverPhysical,m15CommunityRecovery:workshopTrial?.recovery,m15Community:workshopTrial?.physical,workshopTrial,m15CabinClosure:typeof m15CabinTrial==='undefined'?null:m15CabinTrial,
     m14WorkerRescue:world?.m14WorkerRescue,m14RelayPulse:world?.m14RelayPulse,m12TerraceSurvey:world?.m12TerraceSurvey,m06ResidentRescue:shelterTrial?.residentRescue,m06ShelterWalk:shelterTrial?.physicalM06,m12PeacefulFarewell:shelterTrial?.peaceful,m12Physical:shelterTrial?.physicalM12,shelterTrial,m02QuietSurvey:m02TerraceTrial?.quietSurvey,m02Terrace:m02TerraceTrial,m07Distribution:m07DistributionTrial,m03GroundOperations:typeof m03GroundTrial!=='undefined'&&m03GroundTrial,m05Pursuit:onfootTrial?.pursuit,onfootTrial,m04Trial,m09QuietDiscovery:m09QuietTrial,dockTrial,anomalyTrial,
     m16LastGate:world?.isM16LastGate,m13Chart:world?.isM13Chart,m09Observatory:world?.isM09Observatory,m02Glider:world?.isM02Glider,m02Canyon:world?.isM02Canyon}).find(([,trial])=>trial);
   return owner?.[0]??null;

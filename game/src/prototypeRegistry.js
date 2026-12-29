@@ -79,6 +79,7 @@ export const PROTOTYPES=Object.freeze({
  masswrightRoute:Object.freeze({mode:'runtime-opt-in',flag:'masswrightRoute',phase:'M11.C02',type:'boss-prelude',assets:['Verrin_v002_PosePreview.glb','masswright_character_base.glb','masswright_character_manifest.json','masswright_orbit_stones.glb','orbital_asset_manifest.json','orbital_collision_proxies.glb','orbital_m11_mobile.glb'],module:'masswrightRuntime.js'}),
  m11MasswrightResolve:Object.freeze({mode:'runtime-opt-in',flag:'m11MasswrightResolve',requires:'masswrightRoute',preset:false,phase:'M11.C02',type:'physical-anchor-nonlethal-resolution',assets:['Verrin_v002_PosePreview.glb','masswright_character_base.glb','masswright_character_manifest.json','masswright_orbit_stones.glb','orbital_asset_manifest.json','orbital_collision_proxies.glb','orbital_m11_mobile.glb'],module:'masswrightRuntime.js'}),
  masswright:Object.freeze({mode:'staged-test-only',phase:'M11.C02',module:'prototypes/masswright/masswright-traversal.mjs'}),
+ m13NativeCarRace:Object.freeze({mode:'runtime-opt-in',flag:'m13NativeCarRace',requires:'gravCarRoute',preset:false,phase:'M13.C01',type:'physical-native-race',assets:['M13_AethelGravCar_base.glb','M13_AethelGravCar_collision.glb','M13_orbital_vehicle_manifest.json','M08_meridian_modular_kit.glb'],module:'m13CarRace.js'}),
  gravCarRoute:Object.freeze({mode:'runtime-opt-in',flag:'gravCarRoute',phase:'M13.C01',type:'crossing-prelude',assets:['M13_AethelGravCar_base.glb','M13_AethelGravCar_collision.glb','M13_orbital_vehicle_manifest.json','M08_meridian_modular_kit.glb'],module:'gravCarRuntime.js'}),
  car:Object.freeze({mode:'staged-test-only',phase:'M13.C01',module:'prototypes/vehicle/vehicle-controls.mjs'}),
  m18Nonlethal:Object.freeze({mode:'runtime-opt-in',flag:'m18Nonlethal',requiresAll:['m18Finale','m18FinaleWalk'],preset:false,phase:'M18.C03',type:'physical-alternate-resolution',assets:['GliderChild_base_v001.glb','Harmonic_Sovereign_Base.glb','m02_sunstone_modular_kit.glb','m18_wayfinder_collisions.glb','m18_wayfinder_scene.glb','Verrin_v002_PosePreview.glb'],module:'m18FinaleWalk.js'}),
@@ -97,7 +98,7 @@ export const PRODUCTION_FLAGS=Object.freeze([
  'm01Dock','m02Canyon','m02Terrace','m02QuietSurvey','m03GroundOperations','m04GateCalibration','m05ArchiveWalk','m05Anomaly','m05Pursuit',
  'm06ShelterWalk','m06CivilianNative','m06ResidentRescue','m07Resonance','m07Distribution','m08StationAccess','m08Bike','m08Hoverbike',
  'm09QuietDiscovery','m09SurveyFlyby','m09Observatory','m10RoverDrive','m10EvacFlight','m11PrismRelay','masswrightRoute','m11MasswrightResolve',
- 'm12TerraceSurvey','m12Dam','m12Physical','m12PeacefulFarewell','gravCarRoute','m13Chart','m13BinarySurvey','m14WorkerRescue','m14RelayPulse','onfootRoute','choirHop','choirMovement',
+ 'm12TerraceSurvey','m12Dam','m12Physical','m12PeacefulFarewell','gravCarRoute','m13NativeCarRace','m13Chart','m13BinarySurvey','m14WorkerRescue','m14RelayPulse','onfootRoute','choirHop','choirMovement',
  'm15Community','m15CommunityRecovery','m16Mirror','m16MirrorPursuit','m16LastGate','m16ChoirEcho','m17CoreStabilization','m17Escape','m18Finale','m18FinaleWalk','m18Nonlethal',
  'verrinHuman','joraVisualLab','joraHumanV004','joraQuietExpression','liraVisualLab','taroVisualLab','caelVisualLab',
  'kestrelVisual','verrinRecoil','combatFeel','artV003','m13MaterialV002','escortRelay','chapterWorlds'

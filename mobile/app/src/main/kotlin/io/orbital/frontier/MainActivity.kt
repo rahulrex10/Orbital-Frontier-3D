@@ -28,7 +28,7 @@ class MainActivity : Activity() {
             "&m09QuietDiscovery=1&chapterWorlds=1&m02QuietSurvey=1&m07Distribution=1&m18Nonlethal=1&m04GateCalibration=1" +
             "&m05Pursuit=1&m06ResidentRescue=1&m08StationAccess=1&m12TerraceSurvey=1&m15CommunityRecovery=1" +
             "&m03GroundOperations=1&m10EvacFlight=1&m11PrismRelay=1&m11MasswrightResolve=1&m13BinarySurvey=1" +
-            "&m16MirrorPursuit=1&m16ChoirEcho=1&m17CoreStabilization=1&m14WorkerRescue=1&m14RelayPulse=1&m15CabinClosure=1"
+            "&m16MirrorPursuit=1&m16ChoirEcho=1&m17CoreStabilization=1&m14WorkerRescue=1&m14RelayPulse=1&m15CabinClosure=1&m13NativeCarRace=1"
         BuildConfig.DEBUG -> "?campaignProfile=production"
         else -> ""
     }
