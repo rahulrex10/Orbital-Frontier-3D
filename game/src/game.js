@@ -24,7 +24,7 @@ import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Input } from './input.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp, hostilesLabel, formatRankBonus } from './tuning.js';
+import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp, hostilesLabel, formatRankBonus, SHARD_TIERS } from './tuning.js';
 
 const $ = (id) => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -38,7 +38,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {}, choices: {},
-    shards: [], explored: {},
+    shards: [], explored: {}, shardRewards: [], mini: { stashes: {}, talks: {}, done: {} },
     settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
@@ -836,7 +836,7 @@ function collectPickup(p) {
       dmgNumber(_v1.set(hero.pos.x, hero.pos.y + 1.85, hero.pos.z), '◆ LORE SHARD', 'heal');
       if (exploring) {
         toast(`◆ LORE SHARD FOUND — ${shardProgressText()}`, 2800, 1);
-        setObjective('EXPLORE', DISTRICTS[exploreDistrict].name, shardProgressText());
+        checkMiniObjectives();
       }
     }
   }
@@ -864,6 +864,7 @@ function damageProp(prop, dmg, hitPos, dir) {
   if (prop.kind==='barrel'){prime(pendingBooms,prop,.03);return;}
   prop.alive = false; prop.mesh.visible = false;
   if (world.nav) world.nav.invalidate();
+  if (prop.stash) onStashSmashed();
   if (prop.kind === 'crate') {
     effects.voxelBurst(V(prop.x, prop.y, prop.z), { count: 27, colors: [0xc8a06a, 0x8a6a3e, 0xa8845a], box: 1.15, speed: 6.5 });
     effects.smokePuff(V(prop.x, prop.y, prop.z), { count: 3, color: 0xa8916f, size: 1.6, life: 0.8, peak: 0.26 });
@@ -967,6 +968,51 @@ function shardProgressText() {
   const found = save.shards.filter((id) => id.startsWith(`d${exploreDistrict}-`)).length;
   return `◆ ${found}/${exploreShardTotal} LORE SHARDS`;
 }
+// ---- per-district mini-objectives (Explore): stashes / talks / shards ----
+// Each completion pays salvage once; finishing all three clears the district.
+const MINI_OBJECTIVES = [
+  [{ id: 'stashes', label: 'Smash terrace stashes', goal: 2 }, { id: 'talks', label: 'Talk with the locals', goal: 3 }, { id: 'shards', label: 'Recover lore shards', goal: 4 }],
+  [{ id: 'stashes', label: 'Smash terrace stashes', goal: 2 }, { id: 'talks', label: 'Talk with the locals', goal: 4 }, { id: 'shards', label: 'Recover lore shards', goal: 5 }],
+  [{ id: 'stashes', label: 'Smash terrace + islet stashes', goal: 3 }, { id: 'talks', label: 'Talk with the locals', goal: 3 }, { id: 'shards', label: 'Recover lore shards', goal: 7 }],
+];
+const MINI_REWARD = 150, MINI_CLEAR_BONUS = 400;
+function miniProgress(id) {
+  if (id === 'shards') return save.shards.filter((s) => s.startsWith(`d${exploreDistrict}-`)).length;
+  return save.mini?.[id]?.[String(exploreDistrict)] || 0;
+}
+function refreshExploreObjective() {
+  if (!exploring) return;
+  const done = save.mini.done[String(exploreDistrict)] || [];
+  const parts = MINI_OBJECTIVES[exploreDistrict % 3].map((o) =>
+    `${done.includes(o.id) ? '✓' : '○'} ${o.label.split(' ')[0]} ${Math.min(miniProgress(o.id), o.goal)}/${o.goal}`);
+  setObjective('EXPLORE', DISTRICTS[exploreDistrict].name + ' — ' + DISTRICTS[exploreDistrict].sub, parts.join(' · '));
+}
+function checkMiniObjectives() {
+  if (!exploring) return;
+  const d = exploreDistrict, k = String(d);
+  save.mini.done[k] = save.mini.done[k] || [];
+  const done = save.mini.done[k];
+  for (const obj of MINI_OBJECTIVES[d % 3]) {
+    if (done.includes(obj.id) || miniProgress(obj.id) < obj.goal) continue;
+    done.push(obj.id);
+    save.credits += MINI_REWARD; persist();
+    audio.sfx('pickup');
+    toast(`◆ MINI-OBJECTIVE — ${obj.label} (+${MINI_REWARD}◈)`, 3000, 1);
+  }
+  if (done.length >= 3 && !done.includes('cleared')) {
+    done.push('cleared');
+    save.credits += MINI_CLEAR_BONUS; persist();
+    banner('DISTRICT CLEARED', DISTRICTS[d].name.toUpperCase() + ` — +${MINI_CLEAR_BONUS}◈`, 2600, 1);
+  }
+  refreshExploreObjective();
+}
+function onStashSmashed() {
+  if (!exploring) return;
+  const k = String(exploreDistrict);
+  save.mini.stashes[k] = Math.min(99, (save.mini.stashes[k] || 0) + 1);
+  persist();
+  checkMiniObjectives();
+}
 function loadExploreWorld(d) {
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
@@ -1027,7 +1073,7 @@ function startExplore(d) {
   spawnNpcs();
   if (!save.explored[String(d)]) { save.explored[String(d)] = true; persist(); }
   $('missionTag').textContent = 'EXPLORE · ' + DISTRICTS[d].name.toUpperCase();
-  setObjective('EXPLORE', DISTRICTS[d].name + ' — ' + DISTRICTS[d].sub, shardProgressText());
+  checkMiniObjectives(); // refreshes the objective checklist (grants anything already earned)
   audio.setMood(d);
   showScreen(null);
   show($('hud'), true); show($('shardText'), true);
@@ -1124,6 +1170,12 @@ function talkToMerchant(npc) {
   if (dir) setTimeout(() => { if (exploring) toast(`◆ Nearest shard signal: ${dir.toUpperCase()} — watch the radar diamond`, 3200, 1); }, 2800);
 }
 function talkToNpc(npc) {
+  if (exploring) { // every conversation counts toward the district mini-objectives
+    const k = String(exploreDistrict);
+    save.mini.talks[k] = Math.min(99, (save.mini.talks[k] || 0) + 1);
+    persist();
+    checkMiniObjectives();
+  }
   if (npc.role === 'merchant') { talkToMerchant(npc); return; }
   let line;
   if (npc.role === 'gate') {
@@ -3250,6 +3302,34 @@ function renderShop() {
     card.appendChild(btn);
     g.appendChild(card);
   }
+  // ---- lore archive: one-time salvage tiers per shard-count milestone ----
+  const head = $('shardArchiveHead');
+  if (head) head.textContent = `◆ LORE ARCHIVE — ${save.shards.length}/${SHARD_TIERS[SHARD_TIERS.length - 1].shards} SHARDS`;
+  const sg = $('shardRewardGrid');
+  if (sg) {
+    sg.innerHTML = '';
+    SHARD_TIERS.forEach((tier, i) => {
+      const claimed = save.shardRewards.includes(i);
+      const unlocked = save.shards.length >= tier.shards;
+      const card = document.createElement('div');
+      card.className = 'uCard shardCard' + (unlocked && !claimed ? ' affordable' : '');
+      card.innerHTML = '<h4>◆ ' + tier.name + '</h4><p>Recover ' + tier.shards + ' lore shards' +
+        (tier.sigil ? ' — grants the Archivist Sigil: +25 hull, +15 energy' : '') + '</p>';
+      const btn = document.createElement('button');
+      btn.className = 'uBuy';
+      btn.textContent = claimed ? 'CLAIMED ★' : unlocked ? 'CLAIM — ◈ ' + tier.credits : '◆ ' + save.shards.length + '/' + tier.shards;
+      btn.disabled = claimed || !unlocked;
+      btn.onclick = () => {
+        if (claimed || save.shards.length < tier.shards) return;
+        save.credits += tier.credits;
+        save.shardRewards.push(i);
+        hero.stats = playerStats(save);
+        persist(); audio.sfx('pickup'); renderShop(); refreshTitle();
+      };
+      card.appendChild(btn);
+      sg.appendChild(card);
+    });
+  }
 }
 
 // settings wiring
@@ -3697,6 +3777,11 @@ async function boot() {
       if (o) templates[name] = o;
     }
     if (templates.VXShip || templates.RiftShip) console.log('Blender v2 assets loaded');
+  }
+  const explorationPack = await loadPack('exploration.glb'); // authored exploration pack — optional, props fall back procedurally
+  if (explorationPack) {
+    const o = explorationPack.scene.getObjectByName('ArchiveObelisk');
+    if (o) templates.ArchiveObelisk = o;
   }
   const [actors, foundry, pilot] = await Promise.all(['wayfinder.glb', 'foundry.glb', 'vanguard.glb'].map(loadPack));
   if (pilot) {

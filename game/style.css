@@ -86,6 +86,10 @@ button { font-family:inherit; cursor:pointer; }
 #briefMeta span { background:#0b1533; border:1px solid #3c5aa0; padding:5px 12px; font-size:12px; font-weight:800; letter-spacing:1px; color:#ffd9a0; }
 .menuBtn.wide { justify-content:center; }
 #shopGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; padding:8px 26px 30px; max-width:1200px; margin:0 auto; width:100%; }
+#shardArchiveHead { max-width:1200px; margin:10px auto 0; padding:0 26px; font-weight:900; font-style:italic; letter-spacing:1.5px; color:#c08bff; font-size:15px; }
+#shardRewardGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; padding:8px 26px 30px; max-width:1200px; margin:0 auto; width:100%; }
+.shardCard { border-color:rgba(180,107,255,.4); }
+.shardCard h4 { color:#d9b8ff; }
 .uCard { background:linear-gradient(160deg, rgba(20,34,78,.92), rgba(10,16,40,.92)); border:1px solid rgba(120,160,255,.3); padding:14px 16px; transition: border-color .15s, box-shadow .15s; }
 .uCard.affordable { border-color:#ffb13c; border-left:4px solid #ffb13c; box-shadow:0 0 18px rgba(255,177,60,.28), inset 0 0 14px rgba(255,177,60,.09); }
 .uCard.affordable h4 { color:#ffe3b8; }

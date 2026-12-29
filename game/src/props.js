@@ -86,15 +86,22 @@ export function buildExplorationDressing(ctx) {
   // Stash crate on a standable top: single Lockbox (support-less, so the
   // breakable fall logic never drops it through its platform in world.js).
   const stashCrate = (x, topY, z) => {
-    if (!T2.Lockbox) return;
-    const m = T2.Lockbox.clone();
+    let m;
+    if (T2.Lockbox) {
+      m = T2.Lockbox.clone();
+      m.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+      celTree(m, { rimStrength: 0.25 });
+    } else { // procedural crate fallback (wayfinder pack absent): stashes must never vanish
+      m = new T.Group();
+      box(woodMat, 1.16, 1.16, 1.16, 0, 0, 0, m);
+      box(trimMat, 1.24, 0.18, 1.24, 0, 0.34, 0, m);
+      box(darkMat, 0.5, 0.3, 0.12, 0, 0.1, 0.6, m);
+    }
     const y = topY + 0.58;
     m.position.set(x, y, z);
     m.rotation.y = rng() * 0.5;
-    m.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
-    celTree(m, { rimStrength: 0.25 });
     group.add(m);
-    const prop = { mesh: m, x, y, z, hp: 22, alive: true, kind: 'crate', support: null, vy: 0 };
+    const prop = { mesh: m, x, y, z, hp: 22, alive: true, kind: 'crate', stash: true, support: null, vy: 0 };
     const collider = { x, z, r: 0.69, topY: y + 0.575, bottom: y - 0.58, breakRef: prop };
     prop.collider = collider;
     breakables.push(prop); circles.push(collider);
@@ -127,6 +134,42 @@ export function buildExplorationDressing(ctx) {
     addBlob(px, pz, 11, 0.32);
     anchors.push({ x: px - Math.cos(padSpot.a) * 5, y: 1.3, z: pz - Math.sin(padSpot.a) * 5, kind: 'pad' });
     npcSpots.push({ x: px - Math.cos(padSpot.a) * 9.5, z: pz - Math.sin(padSpot.a) * 9.5, a: padSpot.a, kind: 'pad' }); // pad greeter
+  }
+
+  // ---------- archive obelisk (optional exploration pack; procedural twin) ----------
+  // One per arena on the plaza ring. The GLB and the fallback put their
+  // crystal at the same height, so the shard anchor here is id-stable
+  // whether or not exploration.glb loaded.
+  {
+    const spot = findSpot(20, 25, 3.2, 18);
+    if (spot) {
+      const { x, z, a } = spot;
+      placed.push({ x, z, r: 3.0 });
+      let ob;
+      if (T2.ArchiveObelisk) {
+        ob = T2.ArchiveObelisk.clone(true);
+        ob.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+        celTree(ob, { rimStrength: 0.25 });
+      } else {
+        ob = new T.Group();
+        const crystalMat = cel(new T.MeshStandardMaterial({ color: 0x1a0830, emissive: 0xb46bff, emissiveIntensity: 2.2, flatShading: true }));
+        box(stoneMat, 3.0, 0.5, 3.0, 0, 0.25, 0, ob);
+        box(stoneMat, 2.0, 0.7, 2.0, 0, 0.85, 0, ob);
+        const shaft = new T.Mesh(roofGeo, stoneMat);
+        shaft.scale.set(0.95, 5.2, 0.95); shaft.position.y = 3.8; shaft.rotation.y = Math.PI / 4;
+        shaft.castShadow = true; ob.add(shaft);
+        const collar = new T.Mesh(track(new T.TorusGeometry(0.72, 0.1, 8, 20)), trimMat);
+        collar.rotation.x = Math.PI / 2; collar.position.y = 5.5; ob.add(collar);
+        const crystal = new T.Mesh(track(new T.OctahedronGeometry(0.8)), crystalMat);
+        crystal.position.y = 6.9; ob.add(crystal);
+      }
+      ob.position.set(x, 0, z);
+      faceCenter(ob, a);
+      group.add(ob);
+      circles.push({ x, z, r: 1.7, topY: 8.5 });
+      addBlob(x, z, 7, 0.32);
+      anchors.push({ x, y: 6.9, z, kind: 'obelisk' });
+    }
   }
 
   // ---------- district houses (outer ring, facing the plaza) ----------
