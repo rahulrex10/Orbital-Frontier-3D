@@ -1,3 +1,5 @@
+import {loadM11ChapterAssets,createM11FractureWorld} from './m11ChapterWorld.js';
+let m11FractureAssets=null;
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
@@ -11,16 +13,23 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildWorld, buildFighter, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
 import {loadM08ChapterAssets,createM08ObservatoryStation} from './m08ChapterWorld.js';
+import {loadM17ChapterAssets,createM17ValeWorld} from './m17ChapterWorld.js';
+import {loadM13ChapterAssets,createM13SurveyStationWorld} from './m13ChapterWorld.js';
 import {loadM07ChapterAssets,createM07ChannelWorld} from './m07ChapterWorld.js';
 import {loadM01ChapterAssets,createM01NocturneDistrict} from './m01ChapterWorld.js';
 import {chapterWorldReview,loadChapterWorldAssets,createM12TerraceWorld,preloadChapterGeography,chapterGeographyReport} from './chapterWorld.js';
 import {loadM15NativeAssets,createM15NativeCommunity} from './m15ChapterWorld.js';
 import {loadM18ChapterAssets,createM18ChapterWorld} from './m18ChapterWorld.js';
 import {loadM03ChapterAssets,createM03RoadWorld,restoredM03Choice} from './m03ChapterWorld.js';
+import {loadM09NativeAssets,createM09NativeWorld} from './m09ChapterWorld.js';
+import {loadM06NativeAssets,createM06NativeGantry} from './m06ChapterWorld.js';
+import {loadM05ChapterAssets,createM05ChapterWorld,restoredM05Choice} from './m05ChapterWorld.js';
 import {loadM14ChapterAssets,createM14VaultWorld,restoredM14Choice} from './m14ChapterWorld.js';
 import {loadM10ChapterAssets,createM10DepotWorld} from './m10ChapterWorld.js';
 import {loadM04ChapterAssets,createM04GateWorld,restoredM04Choice} from './m04ChapterWorld.js';
-let chapterWorldAssets=null,m03RoadAssets=null,m04GateAssets=null,m07ChannelAssets=null,m08StationAssets=null,m10DepotAssets=null,m14VaultAssets=null,m18ChapterAssets=null,m15NativeAssets=null,m01DistrictAssets=null,chapterGeographyPreload={},chapterGeographyFailure=null;
+import {loadM02NativeAssets,createM02NativeTerraces} from './m02ChapterWorld.js';
+import {loadM16NativeAssets,createM16NativeLabyrinth} from './m16ChapterWorld.js';
+let chapterWorldAssets=null,m03RoadAssets=null,m04GateAssets=null,m05MarketAssets=null,m06NativeAssets=null,m07ChannelAssets=null,m08StationAssets=null,m09CraterAssets=null,m10DepotAssets=null,m13SurveyAssets=null,m14VaultAssets=null,m18ChapterAssets=null,m15NativeAssets=null,m16NativeAssets=null,m17ValeAssets=null,m01DistrictAssets=null,m02NativeAssets=null,chapterGeographyPreload={},chapterGeographyFailure=null;
 import { prepareM02Canyon, createM02World, useM02Canyon } from './m02Canyon.js';
 import { createM02GliderWorld, useM02Glider, loadM02GliderBundle } from './m02GliderMode.js';
 import { m02TerraceGate, mountM02Terrace, m02TerraceInput, claimM02QuietSurvey } from './m02TerraceRuntime.js';
@@ -1942,20 +1951,28 @@ function loadMissionWorld(idx) {
     try{if(idx===11&&chapterWorldAssets)world=createM12TerraceWorld(scene,chapterWorldAssets,PALETTES[mission.district%3]);
       else if(idx===2&&m03RoadAssets)world=createM03RoadWorld(scene,m03RoadAssets,PALETTES[mission.district%3]);
       else if(idx===3&&m04GateAssets)world=createM04GateWorld(scene,m04GateAssets,PALETTES[mission.district%3]);
+      else if(idx===8&&m09CraterAssets)world=createM09NativeWorld(scene,m09CraterAssets,PALETTES[mission.district%3]);
       else if(idx===9&&m10DepotAssets)world=createM10DepotWorld(scene,m10DepotAssets,PALETTES[mission.district%3]);
+      else if(idx===12&&m13SurveyAssets)world=createM13SurveyStationWorld(scene,m13SurveyAssets,PALETTES[mission.district%3]);
+      else if(idx===10&&m11FractureAssets)world=createM11FractureWorld(scene,m11FractureAssets,PALETTES[mission.district%3]);
       else if(idx===6&&m07ChannelAssets)world=createM07ChannelWorld(scene,m07ChannelAssets,PALETTES[mission.district%3]);
       else if(idx===7&&m08StationAssets)world=createM08ObservatoryStation(scene,m08StationAssets,PALETTES[mission.district%3]);
       else if(idx===13&&m14VaultAssets)world=createM14VaultWorld(scene,m14VaultAssets,PALETTES[mission.district%3]);
       else if(idx===17&&typeof m18ChapterAssets!=='undefined'&&m18ChapterAssets)world=createM18ChapterWorld(scene,m18ChapterAssets,PALETTES[mission.district%3]);
       else if(idx===14&&typeof m15NativeAssets!=='undefined'&&m15NativeAssets)world=createM15NativeCommunity(scene,m15NativeAssets,PALETTES[mission.district%3]);
-      else if(idx===0&&m01DistrictAssets)world=createM01NocturneDistrict(scene,m01DistrictAssets,PALETTES[mission.district%3]);}
+      else if(idx===0&&m01DistrictAssets)world=createM01NocturneDistrict(scene,m01DistrictAssets,PALETTES[mission.district%3]);
+      else if(idx===4&&m05MarketAssets)world=createM05ChapterWorld(scene,m05MarketAssets,PALETTES[mission.district%3]);
+      else if(idx===5&&typeof m06NativeAssets!=='undefined'&&m06NativeAssets)world=createM06NativeGantry(scene,m06NativeAssets,PALETTES[mission.district%3]);
+      else if(idx===15&&typeof m16NativeAssets!=='undefined'&&m16NativeAssets)world=createM16NativeLabyrinth(scene,m16NativeAssets,PALETTES[mission.district%3]);
+      else if(idx===16&&m17ValeAssets)world=createM17ValeWorld(scene,m17ValeAssets,PALETTES[mission.district%3]);
+      else if(idx===1&&typeof m02NativeAssets!=='undefined'&&m02NativeAssets)world=createM02NativeTerraces(scene,m02NativeAssets,PALETTES[mission.district%3]);}
     catch(err){chapterGeographyFailure='native world construction failed';console.warn('Chapter terrain unavailable; stock world retained',err);}
   }
   if(!world)world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [] });
   world.setGravPads?.(mission.gravPads || []);
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
-  const pal = world?.chapterId==='M18.wayfinderTerrace'?world.pal:PALETTES[mission.district % 3];
+  const pal = (world?.chapterId==='M09.lunarCrater'||world?.chapterId==='M18.wayfinderTerrace'||world?.chapterId==='M05.meridianMarket'||world?.chapterId==='M16.mirrorLabyrinth')?world.pal:PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity * fogMul); // atmospheric scattering: exponential haze
   if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
   const seen=new Set();
@@ -2230,7 +2247,7 @@ function startPhase(idx, group = 0) {
   run.disruption = (m.disruption && m.disruption.phaseIdx === idx)
     ? { ...m.disruption, cd: m.disruption.intervalSec || 15, warnT: 0 }
     : null;
-  if((world?.chapterId==='M03.canyonDepot'&&restoredM03Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))||(world?.chapterId==='M04.prismGateCauseway'&&restoredM04Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))||(world?.chapterId==='M14.choirVaultGallery'&&restoredM14Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))){
+  if((world?.chapterId==='M03.canyonDepot'&&restoredM03Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))||(world?.chapterId==='M04.prismGateCauseway'&&restoredM04Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))||(world?.chapterId==='M14.choirVaultGallery'&&restoredM14Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))||(world?.chapterId==='M05.meridianMarket'&&restoredM05Choice(world,missionIdx,idx,m.choice,run.choiceOutcome,save.choices))){
     run.choice={...m.choice,leftT:0,resolved:true};hideChoiceUI();
   } else if (m.choice && m.choice.phaseIdx === idx) {
     const c = m.choice;
@@ -2448,6 +2465,8 @@ function updatePhase(dt) {
     if (aliveCount === 0) {
       // The QA M04 causeway retains the native chart choice even if the last wave clears early.
       if(world?.chapterId==='M04.prismGateCauseway'&&missionIdx===3&&run.phaseIdx===0&&run.groupIdx>=ph.groups.length-1&&run.choice&&!run.choice.resolved)return;
+      // Native M05 geography retains the original timestamp choice on fast clear.
+      if(typeof world!=='undefined'&&world?.chapterId==='M05.meridianMarket'&&missionIdx===4&&run.phaseIdx===0&&run.groupIdx>=ph.groups.length-1&&run.choice&&!run.choice.resolved)return;
       run.groupIdx++;
       if (run.groupIdx < ph.groups.length) spawnGroup(run.groupIdx);
       else completePhase();
@@ -4835,6 +4854,9 @@ async function boot() {
     3:signal=>loadM04ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
       const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Prism gate HTTP '+r.status);return r.arrayBuffer();
     }}),
+    8:signal=>loadM09NativeAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
+      const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Lunar crater geography HTTP '+r.status);return r.arrayBuffer();
+    }}),
     9:signal=>loadM10ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
       const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Meridian evacuation depot HTTP '+r.status);return r.arrayBuffer();
     }}),
@@ -4844,6 +4866,17 @@ async function boot() {
     7:signal=>loadM08ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
       const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Nocturne station HTTP '+r.status);return r.arrayBuffer();
     }}),
+    4:signal=>loadM05ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
+      const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Meridian market HTTP '+r.status);return r.arrayBuffer();
+    }}),
+    5:signal=>loadM06NativeAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Underbelly HTTP '+r.status);return r.arrayBuffer();}}),
+    15:signal=>loadM16NativeAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Hollow Rift HTTP '+r.status);return r.arrayBuffer();}}),
+    16:signal=>loadM17ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Vale geography HTTP '+r.status);return r.arrayBuffer();}}),
+    1:signal=>loadM02NativeAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Sunstone native terrace HTTP '+r.status);return r.arrayBuffer();}}),
+    10:signal=>loadM11ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
+      const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M11 fracture field HTTP '+r.status);return r.arrayBuffer();
+    }}),
+    12:signal=>loadM13ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M13 survey geography HTTP '+r.status);return r.arrayBuffer();}}),
     11:signal=>loadChapterWorldAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
       const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Chapter geometry HTTP '+r.status);return r.arrayBuffer();
     }}),
@@ -4857,8 +4890,20 @@ async function boot() {
   chapterWorldAssets=chapterGeographyPreload[11]?.asset??null;
   m03RoadAssets=chapterGeographyPreload[2]?.asset??null;
   m04GateAssets=chapterGeographyPreload[3]?.asset??null;
+  m09CraterAssets=chapterGeographyPreload[8]?.asset??null;
+  if(m09CraterAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M09.lunarCrater')world.dispose();}finally{m09CraterAssets?.dispose();m09CraterAssets=null;}});
   m10DepotAssets=chapterGeographyPreload[9]?.asset??null;
   m07ChannelAssets=chapterGeographyPreload[6]?.asset??null;
+  m16NativeAssets=chapterGeographyPreload[15]?.asset??null;
+  if(m16NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M16.mirrorLabyrinth'||world?.isM16LastGate)world.dispose();}finally{m16NativeAssets?.dispose();m16NativeAssets=null;}});
+  m17ValeAssets=chapterGeographyPreload[16]?.asset??null;
+  if(m17ValeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M17.valeEmergencySector')world.dispose();}finally{m17ValeAssets?.dispose();m17ValeAssets=null;}});
+  m02NativeAssets=chapterGeographyPreload[1]?.asset??null;
+  if(m02NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M02.sunstoneTerraceApproach')world.dispose();}finally{m02NativeAssets?.dispose();m02NativeAssets=null;}});
+  m11FractureAssets=chapterGeographyPreload[10]?.asset??null;
+  if(m11FractureAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M11.anchoredFractureField')world.dispose();}finally{m11FractureAssets?.dispose();m11FractureAssets=null;}});
+  m13SurveyAssets=chapterGeographyPreload[12]?.asset??null;
+  if(m13SurveyAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M13.orbitalSurveyStation'||(missionIdx===12&&world?.isM13Chart))world.dispose();}finally{m13SurveyAssets?.dispose();m13SurveyAssets=null;}});
   if(m07ChannelAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M07.copperChannels')world.dispose();}finally{m07ChannelAssets?.dispose();m07ChannelAssets=null;}});
   m08StationAssets=chapterGeographyPreload[7]?.asset??null;
   if(m08StationAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M08.nocturneObservatoryDock')world.dispose();}finally{m08StationAssets?.dispose();m08StationAssets=null;}});
@@ -4869,6 +4914,10 @@ async function boot() {
   if(m15NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M15.restoredCommunity')world.dispose();}finally{m15NativeAssets?.dispose();m15NativeAssets=null;}});
   m01DistrictAssets=chapterGeographyPreload[0]?.asset??null;
   if(m01DistrictAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M01.nocturneArchiveEscape')world.dispose();}finally{m01DistrictAssets?.dispose();m01DistrictAssets=null;}});
+  m05MarketAssets=chapterGeographyPreload[4]?.asset??null;
+  if(m05MarketAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M05.meridianMarket')world.dispose();}finally{m05MarketAssets?.dispose();m05MarketAssets=null;}});
+  m06NativeAssets=chapterGeographyPreload[5]?.asset??null;
+  if(m06NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M06.damagedGantry')world.dispose();}finally{m06NativeAssets?.dispose();m06NativeAssets=null;}});
   for(const [id,result] of Object.entries(chapterGeographyPreload))if(chapterWorldReview(previewSearch,+id)&&!result.asset)console.warn('Native geography fallback',id,result.reason);
   let selectedPilot=pilot;
   if(enabledRuntimeFlag('verrinHuman',previewSearch)){const selection=await boundedOptionalLoad(signal=>selectHumanFamily({search:previewSearch,stock:pilot,loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner??signal});if(!r.ok)throw Error('Human family HTTP '+r.status);return r.arrayBuffer();}}));if(selection){selectedPilot=selection.gltf;humanVisualFamily=true;}}

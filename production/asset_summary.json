@@ -22,6 +22,6 @@
     "bin": 1,
     "html": 1
   },
-  "source_snapshot": "v056 verified game commit 0dbb06aefe077a786d78958017ecafbe542b200d; CI release guard changed only for production-assets branch",
-  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders; not all isolated maps are delivered in v056 runtime. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches."
+  "source_snapshot": "v058 verified game commit 995fe1b1593882166deeeaaa2aa2e5b17ed594b6; tree 9f23730d535f3d200abaad27b0201f0344e932d8; production-assets CI release guard retained.",
+  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders. v058 exposes eighteen distinct native chapter worlds under the explicit production and QA profiles; authoring pack inclusion does not establish every gameplay objective or performance/device acceptance. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches."
 }

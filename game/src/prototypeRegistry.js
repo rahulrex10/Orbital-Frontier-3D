@@ -73,13 +73,43 @@ export const PROTOTYPES=Object.freeze({
  * No diagnostic observer or storage authority is enabled by this preset. */
 export const PREVIEW_FLAG='shatteredOrbitPreview';
 export const PREVIEW_FLAGS=Object.freeze(['m01Dock','m02Canyon','m02Glider','m03Convoy','m04Prelude','m05Anomaly','m06Shelter','m07Resonance','m08Bike','m09Observatory','roverWorkshopLab','masswrightRoute','m12Dam','gravCarRoute','onfootRoute','m16Mirror','m17Incursion','m18Finale','verrinV002','joraVisualLab','combatFeel']);
+// Explicit accepted-profile candidate for ordinary campaign testing. Never grants QA
+// access, changes localStorage, or derives the default set from the review preset.
+export const CAMPAIGN_PROFILE='campaignProfile';
+export const PRODUCTION_FLAGS=Object.freeze([
+ 'm01Dock','m02Canyon','m02Terrace','m02QuietSurvey','m05ArchiveWalk','m05Anomaly',
+ 'm06ShelterWalk','m06CivilianNative','m07Resonance','m07Distribution','m08Bike','m08Hoverbike',
+ 'm09QuietDiscovery','m09SurveyFlyby','m09Observatory','m10RoverDrive','masswrightRoute',
+ 'm12Dam','m12Physical','m12PeacefulFarewell','gravCarRoute','m13Chart','onfootRoute','choirHop','choirMovement',
+ 'm15Community','m16Mirror','m16LastGate','m17Escape','m18Finale','m18FinaleWalk','m18Nonlethal',
+ 'verrinHuman','joraVisualLab','joraHumanV004','joraQuietExpression','liraVisualLab','taroVisualLab','caelVisualLab',
+ 'kestrelVisual','verrinRecoil','combatFeel','artV003','m13MaterialV002','escortRelay','chapterWorlds'
+]);
+export function productionCampaignEnabled(search=''){const q=flags(search);return q.get(CAMPAIGN_PROFILE)==='production'&&q.get('qaMissionSelect')!=='1';}
 export function resolvePreviewSearch(search=''){
- const q=flags(search);if(q.get(PREVIEW_FLAG)!=='1')return search;
+ const q=flags(search);
+ if(productionCampaignEnabled(search)){
+  for(const name of PRODUCTION_FLAGS)if(!q.has(name))q.set(name,'1');
+  // Some individual owners read their direct query flags, so normalize disabled
+  // dependency chains here as well as the registry gate. Explicit parent opt-out wins.
+  let changed=true;while(changed){changed=false;for(const p of Object.values(PROTOTYPES)){
+   if(p.mode!=='runtime-opt-in'||q.get(p.flag)!=='1')continue;
+   const parents=[p.requires,...p.requiresAll||[]].filter(Boolean);
+   if(parents.some(k=>q.get(k)!=='1')){q.set(p.flag,'0');changed=true;}
+  }}
+  return '?'+q.toString();
+ }
+ if(q.get(PREVIEW_FLAG)!=='1')return search;
  for(const name of PREVIEW_FLAGS)if(!q.has(name))q.set(name,'1');
  return '?'+q.toString();
 }
 export function sourcePhaseId(missionIndex,phaseIndex){return id(missionIndex,phaseIndex);}
-export function enabledRuntimeFlag(key,search){const p=PROTOTYPES[key];return p?.mode==='runtime-opt-in'&&flags(resolvePreviewSearch(search)).get(p.flag)==='1'&&(!p.requires||flags(resolvePreviewSearch(search)).get(p.requires)==='1')&&(!p.requiresAll||p.requiresAll.every(k=>flags(resolvePreviewSearch(search)).get(k)==='1'));}
+// One bounded memo for the immutable boot query; never persist or expose params.
+let lastRuntimeSearch,lastRuntimeParams;
+export function enabledRuntimeFlag(key,search){const p=PROTOTYPES[key];if(p?.mode!=='runtime-opt-in')return false;
+ const input=String(search??'');if(input!==lastRuntimeSearch){lastRuntimeSearch=input;lastRuntimeParams=flags(resolvePreviewSearch(input));}
+ const q=lastRuntimeParams;return q.get(p.flag)==='1'&&(!p.requires||q.get(p.requires)==='1')&&(!p.requiresAll||p.requiresAll.every(k=>q.get(k)==='1'));
+}
 export function selectRuntimePhase(search,missionIndex,phaseIndex,type,assetReady){
  const current=id(missionIndex,phaseIndex);
  // Missing assets, incorrect phase, or wrong type always fall back to source game.

@@ -348,7 +348,11 @@ test('native pause Restart selects quiet route recovery (not whole mission resta
 });
 
 
-test('real GLB route through exact extracted native host ticks awards C01 once and enters C02 with genuine quiet evidence',async()=>{
+test('real GLB route through exact extracted native host ticks awards C01 once and enters C02 with genuine quiet evidence',async(t)=>{
+  const {loadM09NativeAssets,createM09NativeWorld}=await import('../src/m09ChapterWorld.js');
+  const nativeAssets=await loadM09NativeAssets({loader:new GLTFLoader(),fetchAsset:n=>fs.readFile(new URL('../../web/'+n,import.meta.url))});
+  const nativeScene=new T.Scene(),nativeWorld=createM09NativeWorld(nativeScene,nativeAssets,{});
+  t.after(()=>{nativeWorld.dispose();nativeAssets.dispose();});let nativeDisposals=0;const disposeNative=nativeWorld.dispose;nativeWorld.dispose=()=>{nativeDisposals++;disposeNative();};
   const loader=new GLTFLoader();
   loader.register(()=>({name:'NODE_TEXTURE_DECODE_STUB',loadTexture(){return Promise.resolve(new T.DataTexture(new Uint8Array([128,128,128,255]),1,1));}}));
   let detach=0;
@@ -356,7 +360,7 @@ test('real GLB route through exact extracted native host ticks awards C01 once a
     const result=await mountM09QuietDiscovery({...opts,loader,fetchAsset:n=>fs.readFile(new URL('../../web/'+n,import.meta.url))});
     if(result.active){const end=result.detach;result.detach=()=>{detach++;end()}}return result;
   }});
-  const c=h.ctx;c.makeM09QuietView=makeM09QuietView;c.startPhase(0);
+  const c=h.ctx;c.world=nativeWorld;c.makeM09QuietView=makeM09QuietView;c.startPhase(0);
   for(let i=0;i<200&&!c.m09QuietTrial?.runtime;i++){await new Promise(r=>setTimeout(r,10));if(c.m09QuietTrial?.failed)break;}
   assert.ok(c.m09QuietTrial?.runtime);
   const rt=c.m09QuietTrial.runtime;
@@ -376,5 +380,6 @@ test('real GLB route through exact extracted native host ticks awards C01 once a
   assert.equal(c.m09QuietTrial,null);assert.equal(h.save.credits,130);assert.equal(h.run.phaseIdx,1);
   assert.deepEqual(c.m09SourceReceipts,[M09_SOURCE_EVIDENCE[0]]);assert.equal(h.counts.moons,1);
   assert.equal(h.counts.writes,0);assert.equal(detach,1);assert.equal(h.counts.waves,0);
+  assert.equal(c.world,nativeWorld);assert.equal(nativeDisposals,0);assert.equal(nativeScene.children.length,1);
   tick();assert.equal(h.save.credits,130);
 });

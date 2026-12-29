@@ -17,7 +17,7 @@ test('QA review only, explicit opt-out, exact M12 chapter index',()=>{
  assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',11),true);
  assert.equal(chapterWorldReview('?qaMissionSelect=1&chapterWorlds=1',11),true);
  for(const s of ['','?chapterWorlds=1','?shatteredOrbitPreview=1','?qaMissionSelect=1','?qaMissionSelect=1&chapterWorlds=0&shatteredOrbitPreview=1'])assert.equal(chapterWorldReview(s,11),false,s);
- for(let i=0;i<18;i++)if(i!==11&&i!==2&&i!==3&&i!==9&&i!==6&&i!==7&&i!==13&&i!==17&&i!==14&&i!==0)assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',i),false);
+ for(let i=0;i<18;i++)assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',i),true);
 });
 test('pinned actual two GLBs; corrupted or aborted input refused',async()=>{
  await assert.rejects(loadChapterWorldAssets({loader:new GLTFLoader(),fetchAsset:async n=>{const b=await get(n);b[80]^=1;return b;},signal:new AbortController().signal,subtle:webcrypto.subtle}),/SHA/);
