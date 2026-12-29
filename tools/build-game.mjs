@@ -36,12 +36,15 @@ copyFileSync(join(root,'web/DRACO-LICENSE.txt'),join(out,'DRACO-LICENSE.txt'));
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 for (const name of ['startup.mjs','startup-panel.mjs']) copyFileSync(join(root,'game',name),join(out,name));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));
-// Meshoptimizer pack (web/frontier-opt.glb) preferred when generated —
-// the game loader also decodes EXT_meshopt_compression transparently.
+// Runtime still prefers the meshoptimized pack for base templates, but the
+// native M01 chapter explicitly pins the original frontier.glb bytes. Both
+// must ship when optimized exists; optimized alone silently falls back M01.
 const glbOpt = join(root, 'web', 'frontier-opt.glb');
 const glb = join(root, 'web', 'frontier.glb');
+if (!existsSync(glb)) throw Error('Required pinned native M01 geography missing: web/frontier.glb');
+copyFileSync(glb, join(out, 'frontier.glb'));
 if (existsSync(glbOpt)) copyFileSync(glbOpt, join(out, 'frontier-opt.glb'));
-else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
+else if (existsSync(join(out,'frontier-opt.glb'))) unlinkSync(join(out,'frontier-opt.glb'));
 const glb2 = join(root, 'web', 'frontier-v2.glb');
 if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
 // Optional local M02 trial assets; stale copies are removed to preserve clean fallback.

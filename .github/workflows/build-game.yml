@@ -21,6 +21,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:game
       - run: npm run build:game
+      - run: npm run test:shipping-geography
       - uses: actions/upload-artifact@v7
         with:
           name: orbital-frontier-3d-web
@@ -40,6 +41,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts && npm run build:game
+      - run: npm run test:shipping-geography
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

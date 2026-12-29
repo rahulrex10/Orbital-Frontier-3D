@@ -22,6 +22,6 @@
     "bin": 1,
     "html": 1
   },
-  "source_snapshot": "v058 verified game commit 995fe1b1593882166deeeaaa2aa2e5b17ed594b6; tree 9f23730d535f3d200abaad27b0201f0344e932d8; production-assets CI release guard retained.",
-  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders. v058 exposes eighteen distinct native chapter worlds under the explicit production and QA profiles; authoring pack inclusion does not establish every gameplay objective or performance/device acceptance. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches."
+  "source_snapshot": "v060 verified game commit 9fbc3b66b76fa6330d553ad1d458557721e792dc; tree e61a056ee402e73bdc0537ecd13b4559f6dcafce; production-assets semantic CI publication guard retained; v060 shipping geography regression gates retained.",
+  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders. v060 exposes eighteen distinct native chapter worlds under the explicit production and QA profiles; authoring pack inclusion does not establish every gameplay objective or performance/device acceptance. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches. The v060 packaging-only hotfix restores the raw pinned frontier model alongside the optimized variant; it does not change runtime gameplay."
 }

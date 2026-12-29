@@ -8,7 +8,7 @@ const PIN={
  'm04_prism_gate_scene.glb':'c1bf6f72c8431f4a299bad3b943f1164993bff18521a6313f23cd3d2ee78145c',
  'm04_prism_gate_collisions.glb':'c2506eab2e696a98e6f8e3e133d20070bbcfbbbfe5d6c4725bac9dc32bb5b589'
 };
-const required=['P_LumenCliffSpire','P_LumenCrystalCluster','P_LumenCrystalSpire','P_LumenPrismPylon','P_LumenGuardrail','P_LumenObservatoryWall','P_LumenPrismCauseway','P_LumenLandingPad'];
+const required=['P_LumenCliffSpire','P_LumenCrystalCluster','P_LumenCrystalSpire','P_LumenPrismPylon','P_LumenGuardrail','P_LumenObservatoryWall','P_LumenPrismCauseway','P_LumenLandingPad','P_LumenOrbitRelay'];
 const rootsRequired=['P_LumenPrismGateRing_016','P_LumenGateButtress_017','P_LumenGateButtress_019','P_LumenPrismPylon_018','P_LumenPrismPylon_020001'];
 const collisionRequired=['COL_M04_Buttress_','COL_M04_Gate_Left','COL_M04_Gate_Right','COL_M04_Gate_Upper'];
 const FLOOR=.17;
@@ -130,25 +130,34 @@ export function createM04GateWorld(scene,bundle,pal){
  boxes.push({minX:-42,maxX:42,minZ:35,maxZ:42,top:FLOOR+.92,void:true},{minX:-42,maxX:42,minZ:-42,maxZ:-35,top:FLOOR+.92,void:true});
  const inside=(x,z)=>rects.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d);
  const nav=new GridNav({boxes,circles,bounds:40,cell:1});
+ const dbox=(x,z,b)=>x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ?-Math.min(x-b.minX,b.maxX-x,z-b.minZ,b.maxZ-z):Math.hypot(Math.max(b.minX-x,0,x-b.maxX),Math.max(b.minZ-z,0,z-b.maxZ));
+ const voids=boxes.filter(b=>b.void),supports=(x,z,r=.45)=>Number.isFinite(x)&&Number.isFinite(z)&&inside(x,z)&&voids.every(b=>dbox(x,z,b)>=r-1e-7);
  const project=(p,r)=>{
-  // Union of rectangles with conservative clamping only outside footprint;
-  // do not force artificial stops at internal seams between decks.
-  if(inside(p.x,p.z))return;
-  let best=null,dist=Infinity;
-  for(const [a,b,c,d]of rects){const x=clamp(p.x,a+r,b-r),z=clamp(p.z,c+r,d-r),q=Math.hypot(x-p.x,z-p.z);if(q<dist){best=[x,z];dist=q;}}
-  [p.x,p.z]=best;
+  if(supports(p.x,p.z,r))return;
+  const candidates=rects.map(([a,b,c,d])=>[clamp(p.x,a+r,b-r),clamp(p.z,c+r,d-r)]).filter(([x,z])=>supports(x,z,r));candidates.sort((a,b)=>Math.hypot(a[0]-p.x,a[1]-p.z)-Math.hypot(b[0]-p.x,b[1]-p.z));
+  if(candidates.length)[p.x,p.z]=candidates[0];else{p.x=0;p.z=11;}
  };
  function resolveXZ(p,r=.45,feetY=p.y){
-  project(p,r);
-  for(let pass=0;pass<4;pass++)for(const b of [...boxes,...overhead]){
-   if(b.void||feetY>=b.top-.4||(b.bottom!==undefined&&feetY+1.7<b.bottom))continue;
-   const nx=clamp(p.x,b.minX,b.maxX),nz=clamp(p.z,b.minZ,b.maxZ),dx=p.x-nx,dz=p.z-nz,d=Math.hypot(dx,dz);
-   if(d>=r)continue;if(d>1e-7){p.x=nx+dx*r/d;p.z=nz+dz*r/d;}else{
-    const a=[p.x-b.minX,b.maxX-p.x,p.z-b.minZ,b.maxZ-p.z],i=a.indexOf(Math.min(...a));
-    if(i===0)p.x=b.minX-r;else if(i===1)p.x=b.maxX+r;else if(i===2)p.z=b.minZ-r;else p.z=b.maxZ+r;
-   }
+  if(!Number.isFinite(p.x)||!Number.isFinite(p.z)){p.x=0;p.z=11;}project(p,r);
+  const solids=[...boxes,...overhead].filter(b=>!b.void&&feetY<b.top-(b.m04RaisedShutter?.005:.4)&&(b.bottom===undefined||feetY+1.7>b.bottom+.005));
+  const legal=(x,z)=>supports(x,z,r)&&solids.every(b=>dbox(x,z,b)>=r-1e-7);
+  for(let pass=0;pass<6&&!legal(p.x,p.z);pass++){
+   for(const b of solids){const nx=clamp(p.x,b.minX,b.maxX),nz=clamp(p.z,b.minZ,b.maxZ),dx=p.x-nx,dz=p.z-nz,d=Math.hypot(dx,dz);if(d>=r)continue;
+    if(d>1e-7){p.x=nx+dx*r/d;p.z=nz+dz*r/d;}else{const a=[p.x-b.minX,b.maxX-p.x,p.z-b.minZ,b.maxZ-p.z],i=a.indexOf(Math.min(...a));if(i===0)p.x=b.minX-r;else if(i===1)p.x=b.maxX+r;else if(i===2)p.z=b.minZ-r;else p.z=b.maxZ+r;}
+   }project(p,r);
   }
-  project(p,r);
+  if(legal(p.x,p.z))return;
+  const x0=p.x,z0=p.z;for(let d=.05;d<=3.01;d+=.05)for(let i=0;i<32;i++){const a=i*Math.PI/16,x=x0+Math.cos(a)*d,z=z0+Math.sin(a)*d;if(legal(x,z)){p.x=x;p.z=z;return;}}
+  const cell=nav.nearestWalkable(...nav.worldToCell(x0,z0),r,15);if(cell){const[x,z]=nav.cellCenter(...cell);if(legal(x,z)){p.x=x;p.z=z;return;}}p.x=0;p.z=11;
+ }
+ // The raised shutter is a physical overhead plate. Swept ascent cannot
+ // tunnel through its lower face, and planar collision ejects partial
+ // overhead contact on descent without inventing a standable roof.
+ function resolveHeroVertical(p,vel,previousY,r=.45,height=1.7){
+  if(!Number.isFinite(previousY)||!Number.isFinite(p.y)||!Number.isFinite(vel.y)||p.y<=previousY)return;
+  for(const b of overhead){if(!b.m04RaisedShutter)continue;const dx=p.x-clamp(p.x,b.minX,b.maxX),dz=p.z-clamp(p.z,b.minZ,b.maxZ);
+   if(dx*dx+dz*dz<=r*r&&previousY+height<=b.bottom+.005&&p.y+height>=b.bottom-.005){p.y=Math.min(p.y,b.bottom-height-.012);vel.y=Math.min(0,vel.y);}
+  }
  }
  const spots=[];for(let z=-32;z<=32;z+=4)for(let x=-28;x<=28;x+=4)if(inside(x,z)&&nav.clearance(x,z)>=1.8)spots.push([x,z]);
  function spawnPoints(count,minR=18,maxR=46,avoid=[]){
@@ -182,7 +191,7 @@ export function createM04GateWorld(scene,bundle,pal){
   if(nav.clearance(x,z)<r){dispose();throw Error('M04 source anchor unsafe '+x+','+z+' clearance '+nav.clearance(x,z));}
  }
  scene.add(group);
- return {chapterId:'M04.prismGateCauseway',group,pal,skyInfo:pal,boxes,circles,platforms,breakables,barrels,boostPads,gravPads,beacons,animRings,nav,spawnPoints,groundHeight:()=>FLOOR,resolveXZ,setGravPads,update,dispose,setReflections(){},setBeacon(){},removeRelay(){},get relay(){return null;},stats:{spots:spots.length,boxes:boxes.length,gateParts:bundle.gate.length,merged}};
+ return {chapterId:'M04.prismGateCauseway',group,m04RelayTemplate:bundle.nodes.P_LumenOrbitRelay,pal,skyInfo:pal,boxes,overhead,circles,platforms,breakables,barrels,boostPads,gravPads,beacons,animRings,nav,spawnPoints,groundHeight:()=>FLOOR,resolveHeroVertical,resolveXZ,supports,setGravPads,update,dispose,setReflections(){},setBeacon(){},removeRelay(){},get relay(){return null;},stats:{spots:spots.length,boxes:boxes.length,gateParts:bundle.gate.length,merged}};
 }
 export function restoredM04Choice(world,mission,phase,choice,outcome,savedChoices){
  if(world?.chapterId!=='M04.prismGateCauseway'||mission!==3||phase!==0||choice?.id!=='ch04_chart'||outcome?.id!==choice.id)return false;

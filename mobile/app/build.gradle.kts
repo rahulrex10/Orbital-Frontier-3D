@@ -32,9 +32,9 @@ android {
 }
 tasks.named("preBuild") {
     doFirst {
-        // The web build ships the meshoptimized pack when present (the game
-        // loader prefers it and falls back to the raw GLB) — accept either.
-        check(file("../../game/dist/vanguard.glb").isFile && file("../../game/dist/wayfinder.glb").isFile && file("../../game/dist/foundry.glb").isFile && (file("../../game/dist/frontier-opt.glb").isFile || file("../../game/dist/frontier.glb").isFile) && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
+        // Native M01 pins raw frontier.glb; optimized templates are optional,
+        // never a replacement for the pinned geography asset.
+        check(file("../../game/dist/vanguard.glb").isFile && file("../../game/dist/wayfinder.glb").isFile && file("../../game/dist/foundry.glb").isFile && file("../../game/dist/frontier.glb").isFile && file("../../game/dist/bundle.js").isFile && file("../../game/dist/index.html").isFile) {
             "Build the game bundle with npm run build:game first"
         }
     }

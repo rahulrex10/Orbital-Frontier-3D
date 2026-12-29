@@ -1,6 +1,7 @@
 // Native chapter geography. This world is not a prelude or overlay: it supplies
 // the source controller's actual scene, collision, AI navigation and spawn points.
 import * as T from 'three';
+import {m12SurveyEnabled} from './m12TerraceSurvey.js';
 import {GridNav} from './nav.js';
 import {productionCampaignEnabled} from './prototypeRegistry.js';
 import {boundedOptionalLoad} from './optionalAssetLoad.js';
@@ -15,7 +16,7 @@ const FLOOR=.17, X=24,ZMIN=-35,ZMAX=35;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const resources=root=>{const set=new Set();root?.traverse(o=>{if(o.geometry)set.add(o.geometry);for(const m of [o.material].flat())if(m){set.add(m);for(const t of Object.values(m))if(t?.isTexture)set.add(t);}});return set;};
 function disposeSet(set){for(const r of set)try{r.dispose?.();}catch{}}
-export function chapterWorldReview(search,mi){const q=new URLSearchParams(search);return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(mi)&&(productionCampaignEnabled(search)?(q.get('chapterWorlds')===null||q.get('chapterWorlds')==='1'):q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1')));}
+export function chapterWorldReview(search,mi){const q=new URLSearchParams(search);if(mi===11&&m12SurveyEnabled(search))return true;return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(mi)&&(productionCampaignEnabled(search)?(q.get('chapterWorlds')===null||q.get('chapterWorlds')==='1'):q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1')));}
 // Chapter geography is the visible purpose of the QA review. Its independently bounded
 // loads must not inherit the unrelated optional-character/model boot budget.
 // Start all together so any can succeed independently, even if its sibling

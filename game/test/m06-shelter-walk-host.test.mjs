@@ -60,3 +60,23 @@ test('actual M06 source gate optional native civilian quality consumes real rece
  c.input.pressed.add('dash');c.tickShelterTrial(.016);assert.equal(h.beacons.length,3);assert.equal(h.run.rescueIdx,0);assert.equal(h.save.credits,120);assert.equal(h.writes.length,0);assert.equal(h.counts.detached,1);c.tickShelterTrial(.016);assert.equal(h.beacons.length,3);assert(c.groundHandoffGuard);
  for(const [x,z] of phase.points){c.hero.pos.set(x,0,z);c.updatePhase(1/60);}assert.equal(h.run.finished,true);assert.equal(h.save.credits,90+30+30+260+180);assert.equal(h.writes.length,1);c.completePhase();assert.equal(h.writes.length,1);
 });
+const RESIDENT='?m06ShelterWalk=1&m06CivilianNative=1&m06ResidentRescue=1';
+for(const hz of [30,60])test('actual native M06 resident alternate '+hz+'Hz records three grounded arrivals, glider, and exit ledger before original result',async()=>{
+ const h=fixture(RESIDENT),c=h.ctx;const qa=hz===60;if(qa){c.qaMissionSelect=true;c.localStorage={setItem(){h.writes.push('FORBIDDEN QA STORAGE WRITE');}};c.SAVE_KEY='stock';vm.runInContext(src.match(/function persist\(\) \{[^\n]+\}/)[0],c);h.save.credits=0;h.run.phaseIdx=1;c.shelterSourceReceipt=shelterReceipt(5,0,MISSIONS[5].phases[0],token);assert(c.enterShelterTrial(phase));}else c.completePhase();await wait(()=>c.shelterTrial?.runtime);const r=c.shelterTrial.runtime;assert(r.rescue);assert(c.shelterTrial.mounted.stats.native.every(n=>n.native));assert.equal(h.beacons.length,0);assert.equal(h.save.credits,qa?0:120);
+ const tick=()=>c.tickShelterTrial(1/hz);tick();c.input.pressed.add('lock');tick();c.input.pressed.clear();
+ let actionCount=0,checkedInjured=false,paused=false;
+ for(let i=0;i<180*hz&&c.shelterTrial;i++){
+   if(i%(15*hz)===0)console.log('M06 actual progress',i/hz,r.status);
+   const a=r.activeIndex===null?null:r.people[r.activeIndex];
+   const ready=!r.status.complete&&(a?['paper','handover'].includes(a.state):r.status.count===3?r.p.distanceTo(new T.Vector3(0,5,-16))<.25:r.people.some(o=>o.state==='waiting'&&r.p.distanceTo(o.p)<.28));
+   if(a?.state==='guiding'&&r.activeIndex===1&&!paused){paused=true;r.pause();c.state='paused';const p=r.p.clone();tick();assert(r.p.equals(p));r.retry();c.state='playing';r.resume();}
+   if(ready){c.input.pressed.add('melee');actionCount++;if(a?.state==='paper')checkedInjured=true;}
+   tick();c.input.pressed.clear();
+   if(c.shelterTrial){assert.equal(h.save.credits,qa?0:120);assert.equal(h.run.rescueIdx,0);assert.equal(h.writes.length,0);}
+ }
+ assert.equal(c.shelterTrial,null,JSON.stringify(r.status));assert.equal(r.status.count,3);assert(r.status.paper&&r.status.recorded&&checkedInjured&&paused);assert(actionCount>=8);assert.equal(h.beacons.length,0);assert.equal(h.run.rescueIdx,3);assert(h.run.finished);assert.equal(h.save.credits,qa?30+260+180:90+30+30+260+180);assert.equal(h.writes.length,qa?0:1);assert.equal(h.counts.detached,1);assert.equal(r.consumeCompletion({},token,phase),false);c.completePhase();assert.equal(h.writes.length,qa?0:1);
+});
+test('native resident failure or missing parent remains stock/old prelude with no premature award',async()=>{
+ const missing=fixture(RESIDENT,{mount:async()=>({active:false})});missing.ctx.completePhase();await wait(()=>missing.ctx.shelterTrial?.failed);missing.ctx.tickShelterTrial(.016);assert.equal(missing.beacons.length,3);assert.equal(missing.save.credits,120);assert.equal(missing.run.rescueIdx,0);
+ const old=fixture('?m06ShelterWalk=1&m06ResidentRescue=1',{mount:async()=>({active:false})});old.ctx.completePhase();assert.equal(old.ctx.shelterTrial.residentRescue,false);
+});
