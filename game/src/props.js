@@ -126,6 +126,7 @@ export function buildExplorationDressing(ctx) {
     platforms.push({ minX: px - 6.2, maxX: px + 6.2, minZ: pz - 6.2, maxZ: pz + 6.2, top: 0.3 });
     addBlob(px, pz, 11, 0.32);
     anchors.push({ x: px - Math.cos(padSpot.a) * 5, y: 1.3, z: pz - Math.sin(padSpot.a) * 5, kind: 'pad' });
+    npcSpots.push({ x: px - Math.cos(padSpot.a) * 9.5, z: pz - Math.sin(padSpot.a) * 9.5, a: padSpot.a, kind: 'pad' }); // pad greeter
   }
 
   // ---------- district houses (outer ring, facing the plaza) ----------
@@ -174,7 +175,7 @@ export function buildExplorationDressing(ctx) {
     group.add(g);
     circles.push({ x, z, r: 2.0, topY: 2.9 });
     addBlob(x, z, 5, 0.3);
-    npcSpots.push({ x, z, a });
+    npcSpots.push({ x, z, a, kind: 'stall' });
   }
 
   // ---------- plaza lamps (instanced poles/globes/bases) ----------
@@ -273,5 +274,12 @@ export function buildExplorationDressing(ctx) {
       if (i === chain.length - 1) stashCrate(x - 0.8, top, z - 0.6);
     });
   }
+  // plaza roam points (ring locals loop these in Explore) + a gate watcher
+  // stationed inside the NE quarter divider
+  for (const a of [0.65, 2.25, 3.85, 5.45]) {
+    npcSpots.push({ x: Math.cos(a) * 17.5, z: Math.sin(a) * 17.5, a, kind: 'plaza' });
+  }
+  const gateA = Math.PI / 4 + 0.38;
+  npcSpots.push({ x: Math.cos(gateA) * 43, z: Math.sin(gateA) * 43, a: gateA, kind: 'gate' });
   return { anchors, npcSpots };
 }
