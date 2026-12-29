@@ -694,3 +694,12 @@ body.inM08Hoverbike #hud #btnPauseTouch {
   top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
   z-index:15;
 }
+/* M09 only: keep native pause button out of the quiet HUD and readable on touch. */
+body.inM09Quiet #dockTrialHUD {
+  top:var(--sa-top);left:var(--sa-left);right:calc(var(--sa-right) + 56px);width:auto;
+  max-width:670px;margin-inline:auto;transform:none;padding:7px 9px;line-height:1.2;font-size:clamp(11px,1.8vw,15px);
+}
+body.inM09Quiet #dockTrialHUD h2 {font-size:clamp(13px,2.2vw,18px);margin:0 0 3px}
+body.inM09Quiet #dockTrialHUD p {margin:2px 0}
+body.inM09Quiet #dockTrialHUD .m09QuietDialogue {color:#ffdfaa;font-size:clamp(11px,1.6vw,13px);text-align:left;padding-top:3px}
+body.inM09Quiet #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;z-index:15}

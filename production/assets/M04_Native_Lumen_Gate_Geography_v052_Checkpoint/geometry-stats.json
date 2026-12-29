@@ -1,0 +1,36 @@
+{
+  "spots": 137,
+  "boxes": 50,
+  "gateParts": 5,
+  "merged": 27,
+  "triangles": 9208,
+  "renderPrimitives": 34,
+  "uniqueGeometries": 34,
+  "uniqueMaterials": 34,
+  "marks": [
+    [
+      -28,
+      4
+    ],
+    [
+      28,
+      4
+    ],
+    [
+      0,
+      -32
+    ],
+    [
+      0,
+      32
+    ],
+    [
+      20,
+      -24
+    ],
+    [
+      -20,
+      -24
+    ]
+  ]
+}

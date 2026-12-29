@@ -70,7 +70,11 @@ export function attachQa(missions, search, launch, read) {
     pane.hidden=!s||!entry||s.mi!==entry.mi||s.training;
     if(pane.hidden)return;
     pane.querySelector('strong').textContent=s.phase+' / '+s.alias+' · '+s.mode;
-    pane.querySelector('div').textContent=s.sourceGoal+' · '+s.progress.hint+' · Failure: '+s.failure;
+    const geography=s.chapterGeography;
+    const terrain=geography?(' · Geography: '+(geography.status==='active'
+      ?geography.active+(geography.displayed?' (on screen)':' (ground world; phase adapter/flight displayed)')
+      :geography.status==='fallback'?'STOCK FALLBACK — '+geography.reason:'stock (QA geography disabled)')):'';
+    pane.querySelector('div').textContent=s.sourceGoal+' · '+s.progress.hint+' · Failure: '+s.failure+terrain;
     pane.querySelector('pre').textContent=JSON.stringify(s,null,2);
   }
   function restart(){
