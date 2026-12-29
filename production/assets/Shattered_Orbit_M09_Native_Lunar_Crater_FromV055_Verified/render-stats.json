@@ -1,0 +1,35 @@
+{
+  "slabs": 6,
+  "crater": 1,
+  "apertures": 5,
+  "spots": 256,
+  "boxes": 100,
+  "overhead": 132,
+  "batches": 30,
+  "triangles": 12932,
+  "renderPrimitives": 44,
+  "uniqueGeometries": 44,
+  "uniqueMaterials": 44,
+  "marks": [
+    [
+      -25,
+      29
+    ],
+    [
+      14,
+      -43
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      -22,
+      -16
+    ],
+    [
+      14,
+      -13
+    ]
+  ]
+}

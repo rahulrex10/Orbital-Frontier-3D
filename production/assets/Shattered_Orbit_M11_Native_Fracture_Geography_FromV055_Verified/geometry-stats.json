@@ -1,0 +1,40 @@
+{
+  "terraces": 4,
+  "links": 3,
+  "sourceLedges": 4,
+  "sourceAnchorProps": 6,
+  "sourceFloatingStones": 29,
+  "voidCells": 52,
+  "spots": 241,
+  "merged": 20,
+  "triangles": 6616,
+  "renderPrimitives": 23,
+  "uniqueGeometries": 23,
+  "uniqueMaterials": 23,
+  "marks": [
+    [
+      -15,
+      -30
+    ],
+    [
+      18,
+      24
+    ],
+    [
+      -18,
+      9
+    ],
+    [
+      21,
+      -15
+    ],
+    [
+      -3,
+      24
+    ],
+    [
+      6,
+      -30
+    ]
+  ]
+}

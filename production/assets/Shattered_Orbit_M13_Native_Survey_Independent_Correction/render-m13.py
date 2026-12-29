@@ -1,0 +1,24 @@
+import bpy,math,sys,os
+from mathutils import Vector
+folder=os.getcwd()
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=os.path.join(folder,'M13_Survey_Corrected_Geometry.glb'))
+scene=bpy.context.scene
+scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=12;scene.cycles.use_denoising=False
+scene.render.resolution_x=960;scene.render.resolution_y=540;scene.render.resolution_percentage=100
+scene.world=bpy.data.worlds.new('Cold wayfinder sky');scene.world.use_nodes=True
+scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.09,.17,.29,1)
+scene.world.node_tree.nodes['Background'].inputs[1].default_value=.65
+scene.view_settings.view_transform='AgX'
+def light(name,location,power,color):
+    data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='DISK';data.size=30;data.color=color
+    obj=bpy.data.objects.new(name,data);scene.collection.objects.link(obj);obj.location=location;obj.rotation_euler=(Vector((0,4,0))-obj.location).to_track_quat('-Z','Y').to_euler()
+light('Blue sky fill',(12,-20,30),5500,(.71,.84,1))
+sun=bpy.data.lights.new('Pale orbital sunlight','SUN');sun.energy=2.4;sun.color=(.88,.93,1);obj=bpy.data.objects.new('Pale orbital sunlight',sun);scene.collection.objects.link(obj);obj.rotation_euler=(math.radians(28),math.radians(-24),math.radians(-20))
+def conv(a):return (a[0],-a[2],a[1])
+def render(name,loc,target):
+    cd=bpy.data.cameras.new(name);c=bpy.data.objects.new(name,cd);scene.collection.objects.link(c);c.location=conv(loc);c.rotation_euler=(Vector(conv(target))-c.location).to_track_quat('-Z','Y').to_euler();cd.lens=30;scene.camera=c
+    scene.render.filepath=os.path.join(folder,name+'.png');bpy.ops.render.render(write_still=True)
+render('M13_Survey_Entry_Offline',(0,4.5,27),(0,3,-35))
+render('M13_Survey_Overview_Offline',(48,60,54),(0,0,-10))
+render('M13_Survey_Roof_Offline',(0,3,-4),(0,4.6,-20))

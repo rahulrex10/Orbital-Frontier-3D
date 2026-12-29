@@ -8,7 +8,7 @@ function fixture(search='?m06ShelterWalk=1',options={}){
  const run={finished:false,phaseIdx:0,creditsEarned:0,groupIdx:0,rescueIdx:0,choice:null,disruption:null,startT:0,score:20,shots:0,hits:0,damageTaken:0,deaths:0,kills:2,maxCombo:1,slingshots:0,choiceOutcome:null};
  const save={credits:90,choices:{ch03_shuttle:'saved_shuttle'},ranks:{},unlocked:6,started:true},panelSet=new Set(),classes=new Set(),beacons=[],writes=[],timers=[],els=new Map(),rendered=[],counts={physical:0,survey:0,clear:0,detached:0};
  const el=()=>({style:{},textContent:'',children:[],setAttribute(){},append(...x){this.children.push(...x);},remove(){panelSet.delete(this);}});
- const ctx={run,save,MISSIONS,missionIdx:5,runToken:token,previewSearch:resolvePreviewSearch(search),enabledRuntimeFlag,shelterReceipt,shelterGate,m06WalkGate,shelterTrial:null,workshopTrial:null,m02TerraceTrial:null,bikeTrial:null,shelterSourceReceipt:null,shelterUsedToken:null,groundHandoffGuard:false,heroModel:options.custom?{skinUpdate(){}}:{},humanVisualFamily:false,
+ const ctx={run,save,MISSIONS,missionIdx:5,runToken:token,previewSearch:resolvePreviewSearch(search),enabledRuntimeFlag,shelterReceipt,shelterGate,m06WalkGate,shelterTrial:null,workshopTrial:null,m02TerraceTrial:null,m07DistributionTrial:null,m07ResolvedToken:null,m07DistributionEnabled:()=>false,bikeTrial:null,shelterSourceReceipt:null,shelterUsedToken:null,groundHandoffGuard:false,heroModel:options.custom?{skinUpdate(){}}:{},humanVisualFamily:false,
   makeM06WalkView,makeShelterView,GLTFLoader:NodeLoader,AbortController,fetch:async name=>{const b=await fs.readFile(new URL('../../web/'+name,import.meta.url));return{ok:true,arrayBuffer:()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};},
   mountM06Walk:async args=>{counts.physical++;const m=await (options.mount||mountM06Walk)(args);if(m.detach){const detach=m.detach;m.detach=()=>{counts.detached++;detach();};}return m;},mountShelter:async()=>{counts.survey++;return{active:false};},ShelterInteraction:class{},
   m06WalkInput,finalEncounterInput:()=>({skip:true}),state:'playing',camera:{aspect:1.2},renderer:{setRenderTarget(){},render(s){rendered.push(s);if(options.renderThrow)throw Error('render fault');}},
@@ -51,7 +51,7 @@ test('actual mounted pause/retry/skip and render fault preserve source state and
 });
 test('actual frame branch is exclusive and source clock excluded; physical only enables orbit; restart pause delegates',()=>{
  assert(src.includes('if(shelterTrial){tickShelterTrial(dt);input.postUpdate();return;}'));
- assert(src.includes('(!shelterTrial||shelterTrial.physical)'));assert(src.includes('!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!onfootTrial'));
+ assert(src.includes('(!shelterTrial||shelterTrial.physical)'));assert(src.includes('!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!m07DistributionTrial||!!onfootTrial'));
  assert(src.includes('!!shelterTrial||!!workshopTrial'));assert(src.includes('shelterTrial?.runtime?.pause()'));assert(src.includes('shelterTrial?.runtime?.resume()'));assert(src.includes('shelterTrial.runtime?.retry()'));assert(src.includes('clearShelterTrial();clearWorkshopTrial()'));
 });
 test('actual M06 source gate optional native civilian quality consumes real receipt and asset mount; skip returns original rescue once',async()=>{

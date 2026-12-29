@@ -1,0 +1,40 @@
+{
+  "channels": 3,
+  "shafts": 4,
+  "sourceRingPieces": 13,
+  "sourceDeckSections": 33,
+  "sourcePillars": 6,
+  "spots": 144,
+  "boxes": 40,
+  "merged": 24,
+  "triangles": 34492,
+  "renderPrimitives": 29,
+  "uniqueGeometries": 29,
+  "uniqueMaterials": 29,
+  "marks": [
+    [
+      -24,
+      -32
+    ],
+    [
+      20,
+      32
+    ],
+    [
+      24,
+      -20
+    ],
+    [
+      -24,
+      16
+    ],
+    [
+      20,
+      4
+    ],
+    [
+      0,
+      -24
+    ]
+  ]
+}

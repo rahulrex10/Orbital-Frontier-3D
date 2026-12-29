@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import './nodeImageShim.mjs';
 import { MISSIONS } from '../src/story.js';
 import { enabledRuntimeFlag, resolvePreviewSearch } from '../src/prototypeRegistry.js';
-import { m02TerraceGate, mountM02Terrace, m02TerraceInput } from '../src/m02TerraceRuntime.js';
+import { m02TerraceGate, mountM02Terrace, m02TerraceInput, claimM02QuietSurvey } from '../src/m02TerraceRuntime.js';
 
 const src = await fs.readFile(new URL('../src/game.js', import.meta.url), 'utf8');
 const phase = MISSIONS[1].phases[2];
@@ -34,18 +34,18 @@ function fixture(search = '?m02Terrace=1', options = {}) {
     querySelector() { return this.span; },
   }));
   const run = {
-    finished: false, phaseIdx: 2, creditsEarned: 0, groupIdx: 0, rescueIdx: 0,
+    finished: false, phaseIdx: options.phaseIdx??2, creditsEarned: 0, groupIdx: 0, rescueIdx: 0,
     choice: null, disruption: null, startT: 0, score: 0, shots: 0, hits: 0,
     damageTaken: 0, deaths: 0, kills: 0, maxCombo: 0, slingshots: 0, choiceOutcome: null,
   };
   const save = { credits: 100, choices: {}, ranks: {}, unlocked: 2, started: true };
-  const panelSet = new Set(), classes = new Set(), els = new Map(), counts = { mounted: 0, detached: 0, reachStarted: 0, radios: [] };
+  const panelSet = new Set(), classes = new Set(), els = new Map(), counts = { mounted: 0, detached: 0, reachStarted: 0, waves:0, advances:0, radios: [] };
   const el = () => ({ style: {}, textContent: '', children: [], setAttribute() {}, append(...x) { this.children.push(...x); }, remove() { panelSet.delete(this); } });
   const ctx = {
     run, save, MISSIONS, missionIdx: 1, runToken: token,
     previewSearch: resolvePreviewSearch(search), enabledRuntimeFlag,
-    m02TerraceGate, m02TerraceInput,
-    m02TerraceTrial: null, m02TerraceUsedToken: null, groundHandoffGuard: false,
+    m02TerraceGate, m02TerraceInput, claimM02QuietSurvey,
+    m02TerraceTrial:null,m07DistributionTrial:null,m07ResolvedToken:null,m07DistributionEnabled:()=>false, m02TerraceUsedToken: null, groundHandoffGuard: false,
     heroModel: options.custom ? { skinUpdate() {} } : {}, humanVisualFamily: false,
     GLTFLoader: NodeLoader, AbortController,
     fetch: async name => {
@@ -76,15 +76,18 @@ function fixture(search = '?m02Terrace=1', options = {}) {
     world: { isM02Canyon: false, groundHeight: () => 0 },
     marker: { position: { set() {} }, visible: false },
     audio: { sfx() {}, setMood() {} },
-    setObjective() { counts.reachStarted++; },
+    setObjective(title) { if(title.startsWith('OBJECTIVE'))counts.reachStarted++; },
     radio: (s, l) => counts.radios.push([s, l]),
     toast() {},
     $: id => { if (!els.has(id)) els.set(id, el()); return els.get(id); },
     console: { warn() {}, log() {} },
+    encounterMission:()=>null, moonEnabled:()=>false, finalEncounter:null,m04Trial:null,onfootTrial:null,moonTrial:null,bikeTrial:null,shelterTrial:null,workshopTrial:null,missionLab:null,
+    banner(){},startStockWave(ph){assert.equal(ph,MISSIONS[1].phases[1]);counts.waves++;},startPhase(i){run.phaseIdx=i;counts.advances++;},
   };
   vm.createContext(ctx);
   vm.runInContext(slice('function clearM02TerraceTrial()', 'function clearOnfootTrial()'), ctx);
   vm.runInContext(slice('function startStockReach(ph)', 'function startStockWave(ph)'), ctx);
+  vm.runInContext(slice('function completePhase()', 'function updatePhase(dt)'), ctx);
   return { ctx, run, save, labels, panelSet, classes, counts };
 }
 
@@ -161,7 +164,7 @@ test('host pending skip, pause load-failure, stale token, and render throw all c
   assert.equal(z.save.credits, 100);
 });
 
-test('host plays full real-GLB route, emits Bible dialogue via radio, hands off cleanly with zero reward mutation', async () => {
+test('host plays full real-GLB route, shows Bible dialogue locally without native radio spill, hands off cleanly with zero reward mutation', async () => {
   const h = fixture('?m02Terrace=1');
   assert.equal(h.ctx.enterM02TerraceTrial(phase), true);
   // Cannot re-enter on same runToken.
@@ -173,7 +176,7 @@ test('host plays full real-GLB route, emits Bible dialogue via radio, hands off 
   c.input.pressed.clear(); c.input.pressed.add('confirm');
   c.tickM02TerraceTrial(1 / 60);
   assert.equal(r.stage, 'outbound');
-  assert.ok(h.counts.radios.some(([s, l]) => s === 'TARO' && l === 'It goes straight down.'));
+  assert.match(c.m02TerraceTrial.dialogue.textContent,/TARO: It goes straight down\./);assert.equal(h.counts.radios.length,0);
 
   // Skip to handoff via dash (verifies authoritative zero-reward handoff).
   c.input.pressed.clear(); c.input.pressed.add('dash');
@@ -223,4 +226,37 @@ test('shared stock reach retains M16 mapped gate objective after new M02 prelude
   Function('ctx','ph',`with(ctx){${slice('function startStockReach(ph)','function startStockWave(ph)')};startStockReach(ph);}`)(ctx,actual);
   assert.deepEqual(marker.position.toArray(),[0,3.4,-15]);assert(marker.visible);assert.equal(calls[0][2],'Align three seals');ctx.world.m16OptionalActive=false;
   Function('ctx','ph',`with(ctx){${slice('function startStockReach(ph)','function startStockWave(ph)')};startStockReach(ph);}`)(ctx,actual);assert.equal(calls[1][2],'Step through the open Last Gate');
+});
+
+test('actual M02 C02 peaceful survey host owns wave, genuine physical report credits +30 once, same token C03 stays reachable',async()=>{
+ const q='?m02Terrace=1&m02QuietSurvey=1&qaMissionSelect=1';
+ const h=fixture(q,{phaseIdx:1});const c=h.ctx, survey=MISSIONS[1].phases[1];
+ assert(c.enterM02TerraceTrial(survey));assert(!c.enterM02TerraceTrial(survey));
+ await wait(()=>c.m02TerraceTrial?.runtime||c.m02TerraceTrial?.failed);
+ assert(c.m02TerraceTrial.runtime,c.m02TerraceTrial.failed?'actual survey mount failed':'');
+ const r=c.m02TerraceTrial.runtime;
+ const frame=key=>{c.input.pressed.clear();if(key)c.input.pressed.add(key);c.tickM02TerraceTrial(1/60);};
+ const until=pred=>{for(let n=0;n<3000&&!pred();n++)frame();assert(pred(),r.stage+' stalled '+r.p.toArray());};
+ frame();c.completePhase();assert.equal(h.save.credits,100);assert.equal(h.run.phaseIdx,1);
+ frame('confirm');assert.equal(r.surveyEvidence,0);
+ frame('lock');until(()=>r.inProximity);frame('confirm');assert.equal(r.surveyEvidence,1);
+ c.state='paused';r.pause();frame('confirm');assert.equal(r.surveyEvidence,1);c.state='playing';r.resume();frame('confirm');frame();r.retry();frame();
+ frame('lock');until(()=>r.inProximity);frame('confirm');assert.equal(r.surveyEvidence,2);assert.equal(r.beaconLight.material.emissive.getHex(),0x2d7162);
+ frame('lock');until(()=>r.inProximity);frame('confirm');assert.equal(r.surveyEvidence,3);assert.equal(h.save.credits,100);assert.match(c.m02TerraceTrial.dialogue.textContent,/Survey sent/);assert.equal(h.counts.radios.length,0);until(()=>c.m02TerraceTrial?.surveyReadT>0);assert(c.m02TerraceTrial.surveyReadT>0);const t=c.m02TerraceTrial.surveyReadT;c.state='paused';frame();assert.equal(c.m02TerraceTrial.surveyReadT,t);assert.equal(h.save.credits,100);c.state='playing';
+ until(()=>!c.m02TerraceTrial);assert.equal(h.save.credits,130);assert.equal(h.run.creditsEarned,30);assert.equal(h.run.phaseIdx,2);assert.equal(h.counts.advances,1);assert.equal(h.counts.waves,0);assert.equal(h.counts.detached,1);
+ frame();assert.equal(h.save.credits,130);assert(c.enterM02TerraceTrial(MISSIONS[1].phases[2]));
+ await wait(()=>c.m02TerraceTrial?.runtime);assert.equal(c.m02TerraceTrial.runtime.stage,'arrive');frame('dash');assert.equal(h.counts.reachStarted,1);assert.equal(h.save.credits,130);
+});
+test('quiet survey fallback, pending skip and stock nonzero wave group remain safe',async()=>{
+ const q='?m02Terrace=1&m02QuietSurvey=1';const survey=MISSIONS[1].phases[1];
+ for(const mode of ['failure','skip','stale','custom']){
+  const h=fixture(q,{phaseIdx:1,custom:mode==='custom',mount:async()=>({active:false})});const c=h.ctx;
+  assert.equal(c.enterM02TerraceTrial(survey),mode!=='custom');
+  if(mode==='custom')continue;
+  if(mode==='skip')c.input.pressed.add('dash');
+  if(mode==='stale')c.runToken++;
+  if(mode==='failure')await wait(()=>c.m02TerraceTrial?.failed);
+  c.tickM02TerraceTrial(1/60);assert.equal(c.m02TerraceTrial,null);assert.equal(h.counts.waves,mode==='stale'?0:1);assert.equal(h.save.credits,100);assert.equal(h.counts.advances,0);
+ }
+ assert.match(src,/if\(run.groupIdx\) startStockWave\(ph\);\s*else if\(!enterM09QuietTrial\(ph\)\)\{if\(!enterM02TerraceTrial\(ph\)/);
 });

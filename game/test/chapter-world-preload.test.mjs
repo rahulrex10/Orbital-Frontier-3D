@@ -6,6 +6,14 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {boundedOptionalLoad} from '../src/optionalAssetLoad.js';
 import {chapterWorldReview,loadChapterWorldAssets,createM12TerraceWorld,preloadChapterGeography,chapterGeographyReport} from '../src/chapterWorld.js';
 import {loadM03ChapterAssets,createM03RoadWorld} from '../src/m03ChapterWorld.js';
+import {loadM04ChapterAssets,createM04GateWorld} from '../src/m04ChapterWorld.js';
+import {loadM07ChapterAssets,createM07ChannelWorld} from '../src/m07ChapterWorld.js';
+import {loadM10ChapterAssets,createM10DepotWorld} from '../src/m10ChapterWorld.js';
+import {loadM01ChapterAssets,createM01NocturneDistrict} from '../src/m01ChapterWorld.js';
+import {loadM08ChapterAssets,createM08ObservatoryStation} from '../src/m08ChapterWorld.js';
+import {loadM14ChapterAssets,createM14VaultWorld} from '../src/m14ChapterWorld.js';
+import {loadM15NativeAssets,createM15NativeCommunity} from '../src/m15ChapterWorld.js';
+import {loadM18ChapterAssets,createM18ChapterWorld} from '../src/m18ChapterWorld.js';
 import {MISSIONS} from '../src/story.js';
 import {PALETTES} from '../src/world.js';
 const q='?qaMissionSelect=1&shatteredOrbitPreview=1';
@@ -25,7 +33,7 @@ test('normal and opt-out never request geography; exact diagnostics distinguish 
   const result=await preloadChapterGeography(query,{2:()=>{throw Error('unexpected');},11:()=>{throw Error('unexpected');}});
   assert.equal(result[2].reason,'not requested');assert.equal(result[11].asset,null);assert.equal(chapterGeographyReport(query,2,{},result[2]).status,'disabled');
  }
- assert.equal(chapterGeographyReport(q,0,{},null),null);
+ assert.equal(chapterGeographyReport(q,1,{},null),null);
  assert.deepEqual(chapterGeographyReport(q,2,{chapterId:'M03.canyonDepot'},null,false),{status:'active',expected:'M03.canyonDepot',active:'M03.canyonDepot',displayed:false,reason:null});
  assert.equal(chapterGeographyReport(q,11,{}, {reason:'optional asset deadline'}).reason,'optional asset deadline');
  assert.equal(chapterGeographyReport(q,11,{}, {asset:{}},true,'native world construction failed').reason,'native world construction failed');
@@ -56,4 +64,16 @@ test('malformed prepared asset contracts reject before publication; actual pinne
  const scene=new T.Scene();
  assert.throws(()=>createM03RoadWorld(scene,{nodes:{},batches:[]},{}),/incomplete prepared geography/);
  assert.throws(()=>createM12TerraceWorld(scene,{nodes:{}},{}),/incomplete prepared geography/);assert.equal(scene.children.length,0);
+});
+
+test('combined QA geography loads ten exact real pinned GLB worlds concurrently and switches native host without duplication; no stock or opt-out loads',async()=>{
+ const loaders={0:loadM01ChapterAssets,2:loadM03ChapterAssets,3:loadM04ChapterAssets,6:loadM07ChapterAssets,7:loadM08ChapterAssets,9:loadM10ChapterAssets,11:loadChapterWorldAssets,13:loadM14ChapterAssets,14:loadM15NativeAssets,17:loadM18ChapterAssets};const ids={0:'M01.nocturneArchiveEscape',2:'M03.canyonDepot',3:'M04.prismGateCauseway',6:'M07.copperChannels',7:'M08.nocturneObservatoryDock',9:'M10.meridianRescueDepot',11:'M12.rebuiltTerrace',13:'M14.choirVaultGallery',14:'M15.restoredCommunity',17:'M18.wayfinderTerrace'};
+ let starts=[];const specs=Object.fromEntries(Object.entries(loaders).map(([i,f])=>[i,signal=>{starts.push(+i);return f({signal,loader:new GLTFLoader(),fetchAsset:get});}]));
+ for(const query of ['', '?shatteredOrbitPreview=1',q+'&chapterWorlds=0']){const disabled=await preloadChapterGeography(query,specs);assert.equal(starts.length,0);for(const i of Object.keys(ids))assert.equal(disabled[i].reason,'not requested');}
+ const rs=await preloadChapterGeography(q,specs);assert.deepEqual(starts,[0,2,3,6,7,9,11,13,14,17]);for(const i of Object.keys(ids))assert(rs[i].asset,rs[i].reason);
+ const scene=new T.Scene(),section=src.slice(src.indexOf('function loadMissionWorld('),src.indexOf('function resetHero('));
+ const ctx={world:null,scene,chapterWorldAssets:rs[11].asset,m03RoadAssets:rs[2].asset,m04GateAssets:rs[3].asset,m07ChannelAssets:rs[6].asset,m10DepotAssets:rs[9].asset,m01DistrictAssets:rs[0].asset,m08StationAssets:rs[7].asset,m14VaultAssets:rs[13].asset,m15NativeAssets:rs[14].asset,m18ChapterAssets:rs[17].asset,chapterWorldReview,createM12TerraceWorld,createM03RoadWorld,createM04GateWorld,createM07ChannelWorld,createM10DepotWorld,createM01NocturneDistrict,createM08ObservatoryStation,createM14VaultWorld,createM15NativeCommunity,createM18ChapterWorld,chapterGeographyFailure:null,enemies:[],removeEnemy(){},clearPickups(){},effects:{clearBolts(){},clearTrail(){}},pendingBooms:[],lockedTarget:null,run:{},marker:{visible:true},MISSIONS,PALETTES,previewSearch:q,input:{isTouch:true},save:{settings:{ps2:false}},templates:{},threatForMission:i=>i,threatNow:null,sun:new T.DirectionalLight(),sunDirV:new T.Vector3(),hemi:new T.HemisphereLight(),applyEnvironment(){},T,console:{warn(){}},buildWorld(){const group=new T.Group();group.name='stock';scene.add(group);return{group,setReflections(){},dispose(){group.removeFromParent();}};}};
+ const load=Function('ctx',`with(ctx){${section};return loadMissionWorld;}`)(ctx);try{for(const i of [0,2,3,6,7,9,11,13,14,17,0,17,14,7]){load(i);assert.equal(scene.children.length,1);assert.equal(ctx.world.chapterId,ids[i]);assert.equal(chapterGeographyReport(q,i,ctx.world,rs[i],false).displayed,false);}
+ ctx.previewSearch=q+'&chapterWorlds=0';load(3);assert.equal(ctx.world.group.name,'stock');ctx.previewSearch=q;ctx.m07ChannelAssets=null;load(6);assert.equal(ctx.world.group.name,'stock');assert.equal(chapterGeographyReport(q,6,ctx.world,{reason:'optional asset deadline'}).status,'fallback');load(9);assert.equal(ctx.world.chapterId,ids[9]);}
+ finally{ctx.world?.dispose();for(const a of Object.values(rs))a.asset?.dispose();}
 });

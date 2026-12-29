@@ -1,0 +1,16 @@
+{
+  "spots": 101,
+  "boxes": 97,
+  "navBoxes": 206,
+  "physical": 240,
+  "floors": 42,
+  "treads": 24,
+  "ramps": 2,
+  "derivedLowerBoxes": 50,
+  "removedAlcoveTriangles": 770,
+  "merged": 14,
+  "triangles": 144578,
+  "renderPrimitives": 33,
+  "uniqueGeometries": 33,
+  "uniqueMaterials": 26
+}

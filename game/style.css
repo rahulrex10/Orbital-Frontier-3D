@@ -703,3 +703,11 @@ body.inM09Quiet #dockTrialHUD h2 {font-size:clamp(13px,2.2vw,18px);margin:0 0 3p
 body.inM09Quiet #dockTrialHUD p {margin:2px 0}
 body.inM09Quiet #dockTrialHUD .m09QuietDialogue {color:#ffdfaa;font-size:clamp(11px,1.6vw,13px);text-align:left;padding-top:3px}
 body.inM09Quiet #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;z-index:15}
+
+/* M07: private playable dialogue is separate from the hidden tactical radio HUD. */
+#dockTrialHUD .m07DistributionDialogue{white-space:pre-line;color:#f4e4bd;font-size:clamp(12px,1.7vw,16px);line-height:1.35;margin:.55em 0 0;max-width:44ch;}
+#dockTrialHUD .m07DistributionDialogue:empty{display:none;}
+
+/* M02 local dialogue stays visible while the native HUD is hidden. */
+.m02RouteDialogue{white-space:pre-line;color:#f4e4b2;font-size:clamp(12px,2.7vw,16px);line-height:1.35;margin:.55em auto;max-width:44ch;}
+.m02RouteDialogue:empty{display:none;}

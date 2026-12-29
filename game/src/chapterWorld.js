@@ -14,12 +14,12 @@ const FLOOR=.17, X=24,ZMIN=-35,ZMAX=35;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const resources=root=>{const set=new Set();root?.traverse(o=>{if(o.geometry)set.add(o.geometry);for(const m of [o.material].flat())if(m){set.add(m);for(const t of Object.values(m))if(t?.isTexture)set.add(t);}});return set;};
 function disposeSet(set){for(const r of set)try{r.dispose?.();}catch{}}
-export function chapterWorldReview(search,mi){const q=new URLSearchParams(search);return [2,11].includes(mi)&&q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1'));}
-// Chapter geography is the visible purpose of the QA review. Its two bounded
+export function chapterWorldReview(search,mi){const q=new URLSearchParams(search);return [0,2,3,6,7,9,11,13,14,17].includes(mi)&&q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1'));}
+// Chapter geography is the visible purpose of the QA review. Its independently bounded
 // loads must not inherit the unrelated optional-character/model boot budget.
-// Start both together so either can succeed independently, even if its sibling
+// Start all together so any can succeed independently, even if its sibling
 // stalls. The loader owns late GLTF roots; this boundary owns returned bundles.
-const CHAPTER_IDS=Object.freeze({2:'M03.canyonDepot',11:'M12.rebuiltTerrace'});
+const CHAPTER_IDS=Object.freeze({0:'M01.nocturneArchiveEscape',2:'M03.canyonDepot',3:'M04.prismGateCauseway',6:'M07.copperChannels',7:'M08.nocturneObservatoryDock',9:'M10.meridianRescueDepot',11:'M12.rebuiltTerrace',13:'M14.choirVaultGallery',14:'M15.restoredCommunity',17:'M18.wayfinderTerrace'});
 export async function preloadChapterGeography(search,specs,{timeoutMs=8000,bounded=boundedOptionalLoad}={}){
  return Object.fromEntries(await Promise.all(Object.entries(specs).map(async ([id,load])=>{
   if(!chapterWorldReview(search,+id))return [id,{asset:null,reason:'not requested'}];

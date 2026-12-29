@@ -89,6 +89,8 @@ const finite = Number.isFinite;
 const V = (x, y, z) => new T.Vector3(x, y, z);
 
 export function m02TerraceGate(search, missionIdx, phaseIdx, phase, token, finished = false) {
+  if (finished || missionIdx !== 1) return null;
+  if (phaseIdx === 1 && phase?.type === 'wave' && phase.groups?.length === 2 && phase.groups[0]?.[0]==='drone' && phase.groups[0]?.[1]===4 && phase.groups[1]?.[0]==='walker' && phase.groups[1]?.[1]===1 && enabledRuntimeFlag('m02QuietSurvey', search)) return { mission:'M02', phase:'M02.C02', sourcePhase:phase, sourceToken:token, quietSurvey:true };
   if (!enabledRuntimeFlag(M02_TERRACE_FLAG, search)) return null;
   if (finished || missionIdx !== 1 || phaseIdx !== 2 || phase?.type !== 'reach') return null;
   return { mission: 'M02', phase: 'M02.C03', sourcePhase: phase, sourceToken: token };
@@ -692,6 +694,62 @@ export class TerraceGliderWalk {
   }
 }
 
+// Bible v3 p75: physically inspect the terrace irrigation and restore the dead survey beacon
+// BEFORE the existing C03 Taro glider prelude. No new source phase, no local currency.
+const surveyReceipts = new WeakSet();
+export const M02_QUIET_SURVEY_ROUTES = Object.freeze({
+  surveyCanal: Object.freeze([[9.65,13.9],[9.65,8.95]]),
+  surveyBeacon: Object.freeze([[9.65,8.95],[9.65,3.75],[9.8,0.63],[9.8,-3.53],[9.9,-6.25],[9.9,-9.5]]),
+  surveyReturn: Object.freeze([[9.9,-9.5],[9.9,-6.25],[9.8,-3.53],[9.8,0.63],[9.65,3.75],[9.65,8.95],[9.65,13.9]]),
+});
+const surveyLabels = {surveyCanal:'Survey the irrigation channel from the east terrace',surveyBeacon:'Climb the terrace stairs and restore the dead survey beacon',surveyReturn:'Return your survey report to the lower terrace',done:'Survey report received'};
+const surveyPrompts = {surveyCanal:'RECORD CHANNEL',surveyBeacon:'RESTORE BEACON',surveyReturn:'SEND REPORT'};
+export function claimM02QuietSurvey(runtime, receipt, phase, token) {
+  if (!(runtime instanceof QuietSurveyWalk) || !receipt || receipt.phase!==phase || receipt.sourceToken!==token || runtime.phase!==phase || runtime.token!==token || !runtime.handed || runtime.stage!=='done' || runtime.surveyEvidence!==3 || !surveyReceipts.has(receipt)) return false;
+  surveyReceipts.delete(receipt);return true;
+}
+export class QuietSurveyWalk extends TerraceGliderWalk {
+  constructor(options) {
+    super(options);
+    this.surveyEvidence=0;this.stage='surveyCanal';this.way=1;this.taro.root.visible=false;
+    this.surveyProps=new T.Group();this.surveyProps.name='M02_QuietSurvey_ProposedProps';
+    // Dedicated small local survey instrument; no invented existing asset identity.
+    const floor=this.surface.support(8.7,-9.5,999);
+    if(!floor || Math.hypot(floor.x-8.7,floor.z+9.5)>.15) throw Error('M02 survey beacon support unavailable');
+    const base=new T.Mesh(new T.CylinderGeometry(.18,.27,.18,8),new T.MeshStandardMaterial({color:0x6a6658,roughness:.9}));
+    const stem=new T.Mesh(new T.CylinderGeometry(.055,.085,.63,8),new T.MeshStandardMaterial({color:0x8b7048,roughness:.85}));
+    this.beaconLight=new T.Mesh(new T.SphereGeometry(.12,10,8),new T.MeshStandardMaterial({color:0x514b43,emissive:0x000000,roughness:.6}));
+    base.position.y=.09;stem.position.y=.43;this.beaconLight.position.y=.82;
+    this.surveyProps.add(base,stem,this.beaconLight);this.surveyProps.position.copy(floor);const oldStep=this.surface.stepTo;this.surface.stepTo=(from,x,z)=>{const next=oldStep(from,x,z);return next&&Math.hypot(next.x-floor.x,next.z-floor.z)>=HERO_RADIUS+.27?next:null;};this.view.scene.getObjectByName('M02_Terrace_World').add(this.surveyProps);
+    this.pose(0,0);
+  }
+  activeRoute(){return M02_QUIET_SURVEY_ROUTES[this.stage]||null;}
+  goalPos(){
+    const route=this.activeRoute();const point=route?.at(-1)||[this.entry[0],this.entry[2]];
+    const y=this.surface.groundHeight(point[0],point[1],999);
+    return [point[0],y,point[1]];
+  }
+  get inProximity(){return !!surveyPrompts[this.stage]&&this.near(this.goalPos(),1.1);}
+  get prompt(){return this.inProximity?surveyPrompts[this.stage]:'';}
+  get status(){return {...super.status,label:surveyLabels[this.stage]||'Survey bypassed',surveyEvidence:this.surveyEvidence,quietSurvey:true};}
+  action(){
+    if(!this.inProximity)return false;
+    this.setCheckpoint(this.p);this.assist=false;this.way=1;
+    if(this.stage==='surveyCanal'){this.surveyEvidence=1;this.stage='surveyBeacon';this.emit('surveyChannel',[['VERRIN / RADIO','The channel is flowing. Checking the outlying beacon.']]);}
+    else if(this.stage==='surveyBeacon'&&this.surveyEvidence===1){this.surveyEvidence=2;this.stage='surveyReturn';this.beaconLight.material.color.setHex(0x8fcabe);this.beaconLight.material.emissive.setHex(0x2d7162);this.emit('surveyRestored',[['VERRIN / RADIO','The beacon was dark. It is working now.']]);}
+    else if(this.stage==='surveyReturn'&&this.surveyEvidence===2){this.surveyEvidence=3;this.stage='done';this.neutral=true;this.emit('surveyReported',[['VERRIN / RADIO','Survey sent. I am returning to Taro.']]);}
+    else return false;
+    return true;
+  }
+  retry(){if(this.stage==='done'||this.stage==='bypassed')return;super.retry();}
+  tick(dt,c,token){
+    const h=super.tick(dt,c,token);
+    if(h&&this.stage==='done'&&this.surveyEvidence===3){
+      const receipt=Object.freeze({phase:this.phase,sourceToken:token,currencyDelta:0,completeSourcePhase:true,reason:'verified physical M02 survey report'});surveyReceipts.add(receipt);return receipt;
+    }
+    return h;
+  }
+}
 function disposeObjectTree(root, seen = new WeakSet()) {
   if (!root) return;
   safe(() => root.removeFromParent());
@@ -853,7 +911,8 @@ export async function mountM02Terrace({
     view = { scene, camera: new T.PerspectiveCamera(56, 1, 0.05, 220), marker };
     scene.add(worldGroup, propObj, heroGltf.scene, taroRoot, marker);
 
-    const runtime = new TerraceGliderWalk({
+    const Runtime = gate.quietSurvey ? QuietSurveyWalk : TerraceGliderWalk;
+    const runtime = new Runtime({
       surface,
       view,
       actor,

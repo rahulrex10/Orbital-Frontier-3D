@@ -1,0 +1,11 @@
+import './game/test/nodeImageShim.mjs';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {loadM05ChapterAssets,createM05ChapterWorld} from './game/src/m05ChapterWorld.js';
+import {PALETTES} from './game/src/world.js';
+import fs from 'node:fs/promises';
+globalThis.FileReader=class {readAsArrayBuffer(b){b.arrayBuffer().then(x=>{this.result=x;this.onloadend?.();});} readAsDataURL(b){b.arrayBuffer().then(x=>{this.result='data:'+b.type+';base64,'+Buffer.from(x).toString('base64');this.onloadend?.();});}};
+const a=await loadM05ChapterAssets({loader:new GLTFLoader(),fetchAsset:n=>fs.readFile('web/'+n)}), scene=new T.Scene(),w=createM05ChapterWorld(scene,a,PALETTES[1]);
+let tris=0,meshes=0;w.group.traverse(o=>{if(o.isMesh){meshes++;tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});console.log({meshes,tris,stats:w.stats});
+const glb=await new GLTFExporter().parseAsync(w.group,{binary:true});await fs.writeFile('../M05_Meridian_Exact_Geography.glb',Buffer.from(glb));w.dispose();a.dispose();

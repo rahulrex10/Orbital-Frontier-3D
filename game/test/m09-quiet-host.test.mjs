@@ -143,7 +143,7 @@ function hostFixture(search = '?m09QuietDiscovery=1', opts = {}) {
     moonTrial: null,
     shelterTrial: null,
     workshopTrial: null,
-    m02TerraceTrial: null,
+    m02TerraceTrial:null,m07DistributionTrial:null,m07ResolvedToken:null,m07DistributionEnabled:()=>false,
     bikeTrial: null,
     groundHandoffGuard: false,
     startStockWave() { counts.waves++; },
@@ -339,7 +339,7 @@ test('actual native restartPhase rotates only genuine C01 receipt across C02 ret
 test('native pause Restart selects quiet route recovery (not whole mission restart), including pending mount',async()=>{
   const h=hostFixture('?m09QuietDiscovery=1');let recoveries=0,restarts=0,whole=0;
   h.ctx.m09QuietTrial={runtime:{recover(){recoveries++},resume(){}},failed:false};
-  Object.assign(h.ctx,{audio:{sfx(){}},finalEncounter:null,moonTrial:null,m04Trial:null,onfootTrial:null,m02TerraceTrial:null,workshopTrial:null,shelterTrial:null,bikeTrial:null,carTrial:null,variantTrial:null,masswrightTrial:null,dockTrial:null,anomalyTrial:null,course:null,startMission(){whole++},restartPhase(){restarts++},closePause(){h.ctx.state='playing'}});
+  Object.assign(h.ctx,{audio:{sfx(){}},finalEncounter:null,moonTrial:null,m04Trial:null,onfootTrial:null,m02TerraceTrial:null,m07DistributionTrial:null,m07ResolvedToken:null,m07DistributionEnabled:()=>false,workshopTrial:null,shelterTrial:null,bikeTrial:null,carTrial:null,variantTrial:null,masswrightTrial:null,dockTrial:null,anomalyTrial:null,course:null,startMission(){whole++},restartPhase(){restarts++},closePause(){h.ctx.state='playing'}});
   const line=src.split('\n').find(l=>l.includes("click('btnRestart',"));
   vm.runInContext("let quietRestart;const click=(id,fn)=>{quietRestart=fn;};"+line, h.ctx);
   vm.runInContext('quietRestart()',h.ctx);assert.equal(recoveries,1);assert.equal(whole,0);

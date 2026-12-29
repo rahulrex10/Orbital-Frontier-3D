@@ -17,7 +17,7 @@ test('QA review only, explicit opt-out, exact M12 chapter index',()=>{
  assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',11),true);
  assert.equal(chapterWorldReview('?qaMissionSelect=1&chapterWorlds=1',11),true);
  for(const s of ['','?chapterWorlds=1','?shatteredOrbitPreview=1','?qaMissionSelect=1','?qaMissionSelect=1&chapterWorlds=0&shatteredOrbitPreview=1'])assert.equal(chapterWorldReview(s,11),false,s);
- for(let i=0;i<18;i++)if(i!==11&&i!==2)assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',i),false);
+ for(let i=0;i<18;i++)if(i!==11&&i!==2&&i!==3&&i!==9&&i!==6&&i!==7&&i!==13&&i!==17&&i!==14&&i!==0)assert.equal(chapterWorldReview('?qaMissionSelect=1&shatteredOrbitPreview=1',i),false);
 });
 test('pinned actual two GLBs; corrupted or aborted input refused',async()=>{
  await assert.rejects(loadChapterWorldAssets({loader:new GLTFLoader(),fetchAsset:async n=>{const b=await get(n);b[80]^=1;return b;},signal:new AbortController().signal,subtle:webcrypto.subtle}),/SHA/);
@@ -85,7 +85,7 @@ test('native wave controller actual source executes 6/2/2, emits one +30 and nat
  const factory=new Function('world','MISSIONS','T',`
  let missionIdx=11, runToken=7, elapsed=0, enemies=[], pendingBooms=[],lockedTarget=null,
      camYaw=0,camPitch=0,bikeSourceRecord=null,groundHandoffGuard=false;
- const finalEncounter=null,m04Trial=null,onfootTrial=null,shelterTrial=null,workshopTrial=null,m02TerraceTrial=null,bikeTrial=null,moonTrial=null,m09QuietTrial=null;
+ const finalEncounter=null,m04Trial=null,onfootTrial=null,shelterTrial=null,workshopTrial=null,m02TerraceTrial=null,m07DistributionTrial=null,m07ResolvedToken=null,m07DistributionEnabled=()=>false,bikeTrial=null,moonTrial=null,m09QuietTrial=null;
  const hero={pos:new T.Vector3(0,.17,11),vel:new T.Vector3(),stats:{maxHp:100,maxEnergy:100}};
  const run={phaseIdx:0,groupIdx:0,qaGroup:0,phaseStartPos:hero.pos.clone(),creditsEarned:0,finished:false};
  const save={credits:0},missionLab=null,previewSearch='',input={device:'touch'};

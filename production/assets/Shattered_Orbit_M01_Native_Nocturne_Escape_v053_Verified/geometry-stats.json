@@ -1,0 +1,40 @@
+{
+  "streetLinks": 11,
+  "districtTowers": 8,
+  "nocturneLandmarks": 1,
+  "gatePosts": 2,
+  "gantries": 3,
+  "spots": 151,
+  "boxes": 56,
+  "merged": 20,
+  "triangles": 42928,
+  "renderPrimitives": 32,
+  "uniqueGeometries": 32,
+  "uniqueMaterials": 32,
+  "marks": [
+    [
+      -28,
+      32
+    ],
+    [
+      16,
+      -40
+    ],
+    [
+      28,
+      16
+    ],
+    [
+      -28,
+      -20
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      16,
+      -12
+    ]
+  ]
+}

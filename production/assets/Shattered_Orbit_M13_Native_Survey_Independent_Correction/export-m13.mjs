@@ -1,0 +1,11 @@
+import './game/test/nodeImageShim.mjs';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {loadM13ChapterAssets,createM13SurveyStationWorld} from './game/src/m13ChapterWorld.js';
+import {PALETTES} from './game/src/world.js';
+import fs from 'node:fs/promises';
+globalThis.FileReader=class {readAsArrayBuffer(b){b.arrayBuffer().then(x=>{this.result=x;this.onloadend?.();});} readAsDataURL(b){b.arrayBuffer().then(x=>{this.result='data:'+b.type+';base64,'+Buffer.from(x).toString('base64');this.onloadend?.();});}};
+const a=await loadM13ChapterAssets({loader:new GLTFLoader(),fetchAsset:n=>fs.readFile('web/'+n),signal:new AbortController().signal}), scene=new T.Scene(),w=createM13SurveyStationWorld(scene,a,PALETTES[0]);
+let tris=0,meshes=0;w.group.traverse(o=>{if(o.isMesh){meshes++;tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});console.log({meshes,tris,stats:w.stats});
+const {MISSIONS}=await import('./game/src/story.js');w.setGravPads(MISSIONS[12].gravPads);const glb=await new GLTFExporter().parseAsync(w.group,{binary:true});await fs.writeFile('../M13_Survey_Corrected_Geometry.glb',Buffer.from(glb));w.dispose();a.dispose();

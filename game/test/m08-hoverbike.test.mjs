@@ -1,3 +1,4 @@
+import {MISSIONS} from '../src/story.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -32,7 +33,7 @@ class NodeLoader extends GLTFLoader {
   }
 }
 
-const ph = SOURCE.phases;
+const ph = MISSIONS[7].phases;
 const token = 31;
 const opts = { mode: 'race', biome: 1, label: 'NOCTURNE BREAKOUT' };
 const loader = new NodeLoader();

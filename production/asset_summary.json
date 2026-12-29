@@ -1,19 +1,19 @@
 {
-  "archive_count": 59,
-  "archive_members_included": 1425,
-  "archive_members_excluded": 149,
-  "archive_expanded_bytes_included": 682078978,
-  "unique_asset_content": 1202,
-  "duplicate_content_paths": 347,
+  "archive_count": 74,
+  "archive_members_included": 1515,
+  "archive_members_excluded": 292,
+  "archive_expanded_bytes_included": 774598758,
+  "unique_asset_content": 1290,
+  "duplicate_content_paths": 349,
   "formats": {
     "md": 63,
-    "py": 132,
-    "mjs": 133,
-    "json": 243,
+    "py": 147,
+    "mjs": 147,
+    "json": 251,
     "jpg": 172,
     "blend": 54,
-    "glb": 240,
-    "png": 297,
+    "glb": 254,
+    "png": 336,
     "js": 40,
     "txt": 37,
     "webp": 1,
@@ -22,7 +22,6 @@
     "bin": 1,
     "html": 1
   },
-  "unique_new_blob_bytes": 421423722,
-  "source_snapshot": "v053 verified game commit 22b023ad09ba53c379e8066714e6a3bcdf1aa3fd; CI release guard changed only for production-assets branch",
-  "new_pack_note": "M04 and M10 geography archive assets are development authoring snapshots, not currently integrated runtime; code patches/logs remain in their original archives."
+  "source_snapshot": "v056 verified game commit 0dbb06aefe077a786d78958017ecafbe542b200d; CI release guard changed only for production-assets branch",
+  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders; not all isolated maps are delivered in v056 runtime. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches."
 }

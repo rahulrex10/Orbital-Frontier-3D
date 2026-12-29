@@ -21,11 +21,11 @@ export function cylinder(a,b,c,r,top,bottom=0){
   const p=v?(bottom-a.y)/v:0,q=v?(top-a.y)/v:1;
   return entry(u*u+w*w,x*u+z*w,x*x+z*z-r*r,Math.max(0,Math.min(p,q)),Math.min(1,Math.max(p,q)));
 }
-function box(a,b,c,pad){
+function box(a,b,c,pad,bottom=0){
   let lo=0,hi=1;
   for(const axis of ['x','y','z']){
     const d=b[axis]-a[axis];
-    const min=(axis==='x'?c.minX:axis==='y'?0:c.minZ)-a[axis]-pad;
+    const min=(axis==='x'?c.minX:axis==='y'?bottom:c.minZ)-a[axis]-pad;
     const max=(axis==='x'?c.maxX:axis==='y'?c.top:c.maxZ)-a[axis]+pad;
     if(!d){if(min>0||max<0)return Infinity;continue;}
     lo=Math.max(lo,Math.min(min/d,max/d));
@@ -39,6 +39,9 @@ export function cover(a,b,world,ignore=null,solidOnly=false,pad=0){
   let t=a.y<=pad?0:b.y<=pad?(a.y-pad)/(a.y-b.y):Infinity, object=null;
   if(Math.min(a.y,b.y)<=.17+pad)t=Math.min(t,cylinder(a,b,origin,13+pad,.17+pad));
   for(const c of world.boxes)t=Math.min(t,box(a,b,c,pad));
+  // Optional native raised structures: test the actual vertical interval,
+  // never turn a roof into a ground obstruction or change legacy worlds.
+  for(const c of world.overhead??[])t=Math.min(t,box(a,b,c,pad,c.bottom??0));
   for(const c of world.circles){
     if(c.breakRef && (solidOnly||!c.breakRef.alive||ignore===c.breakRef))continue;
     const fraction=cylinder(a,b,c,c.r+pad,(c.topY??99)+pad,(c.bottom??0)-pad);
