@@ -147,7 +147,8 @@ function install(model,gltf){
     for(const chain of [['Thigh','Shin','Foot'],['UpperArm','Forearm','Hand']]){
       for(let i=0;i<2;i++){
         const a=chain[i]+side,b=chain[i+1]+side;
-        if(bones[a]&&bones[b])pairs.push({a,b,rest:bones[a].quaternion.clone()});
+        // The fallback pilot supplies only the core bones; skip IK pairs it lacks.
+        if(bones[a]&&bones[b]&&source[a]&&source[b])pairs.push({a,b,rest:bones[a].quaternion.clone()});
       }
     }
   }
@@ -160,7 +161,9 @@ function install(model,gltf){
   const mounts=[];
   for(const name of ['Sabre','Sidearm','Offhand']){
     const key=name==='Sidearm'?'HandR':'HandL';
-    const item=source[name],parent=item.parent;
+    const item=source[name];
+    if(!item||!bones[key])continue; // fallback pilot has its own gun, no stock Sabre to mount
+    const parent=item.parent;
     const anchor=new T.Group();
     bones[key].add(anchor);anchor.add(item);
     mounts.push({anchor,parent,item,key});
@@ -171,7 +174,7 @@ function install(model,gltf){
   const upper=poseLayer(),lower=poseLayer();
   const headRest=bones.Head.quaternion.clone();
   model.skinUpdate=(dt,s)=>{
-    for(const name of stock)source[name].visible=false;
+    for(const name of stock)if(source[name])source[name].visible=false;
     const state=motion(s);
     const movement=travel(s);
     const fallback=movement.startsWith('JogBack')?'RunBack':'RunForward';
@@ -209,7 +212,7 @@ function install(model,gltf){
     for(const {item,parent} of mounts)parent.add(item);
     root.removeFromParent();
     dispose(scene);
-    for(const n of stock)source[n].visible=true;
+    for(const n of stock)if(source[n])source[n].visible=true;
     model.removeSkin=model.skinUpdate=null;
   };
   return Object.keys(actions).length;
@@ -267,5 +270,22 @@ export function bindAvatar(model){
     const id=++request;
     return fetch('verrin.glb').then(r=>r.arrayBuffer()).then(data=>load(data,'verrin.glb',id))
       .catch(e=>{if(id===request)label.textContent=e.message;});
+  }
+  // Bundled animated Verrin (assets/characters/Verrin-Draco.glb shipped as
+  // verrin.glb by tools/build-game.mjs): one tap in Settings, no file picker.
+  // Loaded only on demand so the stock pilot + helmet toggle stay the default.
+  const bundledBtn=document.getElementById('loadBundledAvatar');
+  if(bundledBtn&&document.querySelector('meta[name="verrin-available"]')){
+    bundledBtn.classList.remove('hidden');
+    bundledBtn.onclick=async()=>{
+      const id=++request;label.textContent='Loading animated Verrin…';
+      bundledBtn.disabled=true;
+      try{
+        const res=await fetch('verrin.glb');
+        if(!res.ok)throw Error('Bundled pilot unavailable ('+res.status+')');
+        await load(await res.arrayBuffer(),'verrin.glb',id);
+      }catch(e){if(id===request)label.textContent=e.message;}
+      finally{bundledBtn.disabled=false;}
+    };
   }
 }

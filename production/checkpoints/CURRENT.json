@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063",
-  "checkpointPath": "production/checkpoints/v063.md",
+  "checkpointId": "v063-pr10-sync-01",
+  "checkpointPath": "production/checkpoints/v063-pr10-sync-01.md",
   "recordedDate": "2026-12-29",
   "transportParent": {
-    "commit": "2b4abc27c2dee0783d26bc0a6455ffbac216faac",
-    "tree": "878b7a03b760621a33903b99adc1fec3f4ed560b"
+    "commit": "d0d049877616da4f543c8d781acc93c42db733d0",
+    "tree": "8e1309908e9f36979f11854da1da588d6bf6df69"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -58,18 +58,26 @@
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
-    "finalPackageReadback": "verified"
+    "finalPackageReadback": "verified",
+    "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
-    "version": "v063",
+    "version": "v063-pr10-sync-01",
+    "mainParent": "03ae6888d2461c644d28348369e5a489dee70682",
+    "gameTree": "5d0b4fe6e200239547ecb6630822ff8f5ca55dff",
     "scope": [
-      "M13 native four-wheel grav-car C01 scout race physical completion",
-      "M13 chart and C03 binary survey authority preserved"
+      "PR #10 merge conflict resolution",
+      "Arena exploration and production native campaign coexistence"
     ],
-    "status": "verified and privately live",
-    "jointFreeze": "44fdb5541197a24d16fa5932871d5344dc996a95",
-    "fullRegressions": "local and independent 1046/1046, 189 unique files",
-    "live": true
+    "status": "integrated for review",
+    "live": false,
+    "tests": {
+      "targeted": 69,
+      "shipping": 7,
+      "game": "passed"
+    },
+    "browser": "Chromium SwiftShader temporary QA selector",
+    "device": "untested"
   },
   "remaining": [
     {

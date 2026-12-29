@@ -11,6 +11,7 @@ import { FastNoiseLite } from './noise.js';
 import { GridNav } from './nav.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { toCelMaterial, applyCelToTree, addInkOutline, addInkOutlines, toonGradient } from './toon.js';
+import { buildExplorationDressing } from './props.js';
 
 export const ARENA_R = 58;
 
@@ -410,6 +411,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const pal = PALETTES[districtIdx % 3];
   const nocturne = districtIdx % 3 === 1;
   const incursion = !!opts.incursion; // mission-17 chapter set dressing (Vale Prime collapse)
+  const gateProgress = opts.gateProgress ?? 1; // campaign unlock count driving the quarter dividers
   const rng = mulberry(seed * 131 + districtIdx * 17 + 3);
   const group = new T.Group(); scene.add(group);
   const circles = [], boxes = [], platforms = [];
@@ -559,6 +561,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     heart.position.set(-13,12,-46);
     heart.scale.setScalar(1.38);
     for (const [i,key] of ['Heart','MeridianRing','PolarRing','EquatorRing'].entries()){
+      if(!T2[key])continue; // foundry pack missing — citadel still renders without its heart mechanism
       const part=T2[key].clone();
       part.position.set(0,0,0);
       part.rotation.set(i*.71,i*.43,Math.PI/2);
@@ -1281,6 +1284,60 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   addGate(-21, 0, Math.PI / 2);
   addGate(0, 21, 0);
 
+  // ---------- quarter dividers (OrbitalGate segments opening with progress) ----------
+  // Four gate segments stand on the arena diagonals, hinged at one pylon.
+  // Each swings outward as the campaign unlock count crosses its threshold;
+  // the status orb runs red → green. Mostly-shut segments block their span.
+  const quarterGates = [];
+  {
+    const GATE_THRESHOLDS = [4, 8, 12, 16];
+    const GR = 50, HALF = 6.5;
+    const postMat = cel(new T.MeshStandardMaterial({ color: 0x2a3040, roughness: 0.6, metalness: 0.4 }));
+    for (let i = 0; i < 4; i++) {
+      const phi = Math.PI / 4 + i * Math.PI / 2;
+      const cx = Math.cos(phi) * GR, cz = Math.sin(phi) * GR;
+      const tx = -Math.sin(phi), tz = Math.cos(phi); // tangent along the rim
+      const pivot = new T.Group();
+      pivot.position.set(cx - tx * HALF, 0, cz - tz * HALF);
+      const baseRot = Math.atan2(-tz, tx); // local +X points along the tangent
+      pivot.rotation.y = baseRot;
+      let g;
+      if (T2.OrbitalGate) {
+        g = T2.OrbitalGate.clone(true);
+        g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+        celTree(g, { rimStrength: 0.25 });
+        let box = new T.Box3().setFromObject(g);
+        const size0 = new T.Vector3(); box.getSize(size0);
+        if (size0.z > size0.x) { g.rotation.y = Math.PI / 2; box = new T.Box3().setFromObject(g); }
+        const size = new T.Vector3(); box.getSize(size);
+        const s = (HALF * 2) / Math.max(size.x, 0.01);
+        g.scale.setScalar(s);
+        const ctr = new T.Vector3(); box.getCenter(ctr);
+        g.position.set(HALF - ctr.x * s, -box.min.y * s, -ctr.z * s);
+      } else {
+        g = proceduralGate();
+        g.scale.setScalar(1.8);
+        g.position.set(HALF, 0, 0);
+      }
+      pivot.add(g);
+      const post = new T.Mesh(track(new T.CylinderGeometry(0.16, 0.22, 3.4, 8)), postMat);
+      post.position.set(0.5, 1.7, 0); post.castShadow = true; pivot.add(post);
+      const orbMat = track(new T.MeshBasicMaterial({ color: 0xff4030 }));
+      const orb = new T.Mesh(track(new T.SphereGeometry(0.42, 12, 10)), orbMat);
+      orb.position.set(0.5, 3.7, 0); pivot.add(orb);
+      group.add(pivot);
+      const target = clamp((gateProgress - GATE_THRESHOLDS[i]) / 2, 0, 1);
+      if (target < 0.5) { // mostly shut: block both span ends
+        for (const sd of [-1, 1]) {
+          const wx = cx + sd * tx * HALF, wz = cz + sd * tz * HALF;
+          circles.push({ x: wx, z: wz, r: 1.15, topY: 12 });
+          addBlob(wx, wz, 3.4, 0.35);
+        }
+      }
+      quarterGates.push({ pivot, baseRot, target, cur: 0, orbMat });
+    }
+  }
+
   // ---------- blossom / crystal trees (instanced trunks + canopies) ----------
   const trunkMat = cel(new T.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.95, flatShading: true }), { rim: false });
   const canopyInstMat = cel(new T.MeshStandardMaterial({
@@ -1753,7 +1810,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
 
   // ---------- parked stylish ships ----------
   {
-    const shipKeys = ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip'].filter((k) => T2[k]);
+    // Full parked pool (incl. frontier Skiff + Atlas freighter). Pick three
+    // per mission from the seeded rng so every template renders across the
+    // campaign instead of the same trio every time.
+    const shipKeys = ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip', 'Skiff', 'Atlas'].filter((k) => T2[k]);
+    for (let i = shipKeys.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0;[shipKeys[i], shipKeys[j]] = [shipKeys[j], shipKeys[i]]; }
     shipKeys.slice(0, 3).forEach((k, i) => {
       const sh = T2[k].clone(true);
       const a = [2.4,3.55,.59][i];
@@ -1776,6 +1837,47 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       group.add(sh);
       circles.push({ x: sh.position.x, z: sh.position.z, r: 4.2, topY: 3 });
       addBlob(sh.position.x, sh.position.z, 9, 0.3);
+    }
+  }
+
+  // ---------- ambient sky traffic (in-arena lanes) ----------
+  // Small craft loop the arena on banked circular lanes above the fight,
+  // denser in the busier districts. Orientation mirrors the title flybys:
+  // lookAt along the lane, then -90° yaw (glTF nose +X) plus turn banking.
+  const traffic = [];
+  const _trafficNext = new T.Vector3();
+  {
+    const laneCounts = [4, 6, 8]; // Sunstone / Nocturne / Lumen
+    const keys = ['Finch', 'Skiff', 'Shuttle', 'Wisp', 'Meridian', 'Pathfinder'].filter((k) => T2[k]);
+    for (let i = 0; i < laneCounts[districtIdx % 3]; i++) {
+      let craft, topY = 1.6, midX = 0, midZ = 0, craftScale = 1.1;
+      if (keys.length) {
+        craft = T2[keys[(rng() * keys.length) | 0]].clone(true);
+        const box = new T.Box3().setFromObject(craft);
+        const size = new T.Vector3(); box.getSize(size);
+        const ctr = new T.Vector3(); box.getCenter(ctr);
+        craftScale = 7 / Math.max(size.x, size.z, 0.01);
+        craft.scale.setScalar(craftScale);
+        topY = box.max.y + 0.3; midX = ctr.x; midZ = ctr.z;
+        craft.traverse((o) => { if (o.isMesh) o.castShadow = false; });
+        celTree(craft, { rimStrength: 0.28 });
+      } else {
+        craft = buildFighter(rng() < 0.5 ? 0xff9a3c : 0x2fe0c0, false);
+        craft.scale.setScalar(craftScale);
+      }
+      const strobe = new T.Mesh(track(new T.SphereGeometry(0.3 / craftScale, 8, 6)), track(new T.MeshBasicMaterial({ color: 0xfff2cc })));
+      strobe.position.set(midX, topY, midZ);
+      craft.add(strobe);
+      group.add(craft);
+      const radius = 34 + rng() * 44;
+      const dir = rng() < 0.7 ? 1 : -1;
+      traffic.push({
+        mesh: craft, strobe, radius,
+        height: 13 + rng() * 13,
+        angle: rng() * Math.PI * 2,
+        speed: ((5.5 + rng() * 5) / radius) * dir,
+        dir, phase: rng() * Math.PI * 2,
+      });
     }
   }
 
@@ -1883,6 +1985,15 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     addBlob(x, z, 1.6, 0.4);
   }
 
+  // Exploration dressing (houses/stalls/lamps/benches/signs, Kestrel pad,
+  // terrace stashes, Lumen islet route) — seeded like the rest of the arena
+  // and placed before the blob flush so its contact shadows join the batch.
+  const dressing = buildExplorationDressing({
+    group, rng, pal, districtIdx, templates: T2, track, cel, celTree,
+    circles, boxes, platforms, breakables, addBlob,
+    fallbackShip: () => buildFighter(0xff9a3c, true),
+  });
+
   // Flush all static contact blobs into 1 instanced draw call
   if (staticBlobs.length) {
     const bTex = blobTexture();
@@ -1926,11 +2037,33 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     ring1.position.y = 3.5; g.add(ring1);
     const ring2 = ring1.clone(); ring2.scale.setScalar(1.35); g.add(ring2);
     const light = new T.PointLight(0x35c8ff, 60, 22, 2); light.position.y = 3.5; g.add(light); // physical falloff
+    // District relay accent so defend objectives read by district, not just palette:
+    // Sunstone gold gantry arch, Nocturne violet fins, Lumen teal crown crystal.
+    let accent = null;
+    const accentCols = [0xffb13c, 0x9d7bff, 0x2fe0c0];
+    const accentMat = cel(new T.MeshStandardMaterial({ color: 0x10131c, emissive: accentCols[districtIdx % 3], emissiveIntensity: 1.8, flatShading: true }), { rim: false, halftone: false });
+    if (districtIdx % 3 === 0) {
+      accent = new T.Mesh(track(new T.TorusGeometry(1.55, 0.09, 8, 24, Math.PI)), accentMat);
+      accent.position.y = 3.5; g.add(accent);
+    } else if (districtIdx % 3 === 1) {
+      accent = new T.Group();
+      for (let i = 0; i < 3; i++) {
+        const fin = new T.Mesh(track(new T.BoxGeometry(0.16, 2.1, 0.5)), accentMat);
+        const fa = (i / 3) * Math.PI * 2;
+        fin.position.set(Math.cos(fa) * 1.5, 3.6, Math.sin(fa) * 1.5);
+        fin.rotation.z = Math.cos(fa) * 0.28; fin.rotation.x = -Math.sin(fa) * 0.28;
+        accent.add(fin);
+      }
+      g.add(accent);
+    } else {
+      accent = new T.Mesh(track(new T.OctahedronGeometry(0.8)), accentMat);
+      accent.position.y = 4.75; accent.scale.y = 1.5; g.add(accent);
+    }
     addInkOutline(base, 0.024, 0x0b0d14);
     addInkOutline(pyl, 0.022, 0x0b0d14);
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
-    relay = { group: g, core: coreM, ring1, ring2, x, z, label };
+    relay = { group: g, core: coreM, ring1, ring2, accent, x, z, label };
     nav.invalidate();
     return relay;
   }
@@ -2020,6 +2153,23 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       if(p.y<=.58){p.support=null;nav.invalidate();}
     }
     if (ambientMat) ambientMat.uniforms.uTime.value = t;
+    for (const g of quarterGates) { // divider gates swing to their progress target
+      g.cur += (g.target - g.cur) * (1 - Math.exp(-dt * 1.1));
+      g.pivot.rotation.y = g.baseRot + g.cur * 1.5;
+      g.orbMat.color.setRGB(1 - g.cur * 0.85, 0.22 + g.cur * 0.68, 0.16 + g.cur * 0.2);
+    }
+    for (const c of traffic) { // lane traffic: banked loops with blinking strobes
+      c.angle += dt * c.speed;
+      const x = Math.cos(c.angle) * c.radius, z = Math.sin(c.angle) * c.radius;
+      const y = c.height + Math.sin(t * 0.6 + c.phase) * 1.1;
+      c.mesh.position.set(x, y, z);
+      const a2 = c.angle + 0.06 * c.dir;
+      _trafficNext.set(Math.cos(a2) * c.radius, y, Math.sin(a2) * c.radius);
+      c.mesh.lookAt(_trafficNext);
+      c.mesh.rotateY(-Math.PI / 2);
+      c.mesh.rotateZ(c.dir * 0.3);
+      c.strobe.visible = Math.sin(t * 2.6 + c.phase * 3) > 0.55;
+    }
     for (const c of valleyClouds) { c.sp.position.x += c.drift * dt; if (c.sp.position.x > 340) c.sp.position.x -= 680; }
     for (const m of valleyMists) { m.position.x += m.userData.drift * dt; if (m.position.x > 320) m.position.x -= 640; }
     for (const d of incursionDyn) {
@@ -2078,6 +2228,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       relay.ring1.rotation.x += dt * 1.8; relay.ring1.rotation.y += dt * 0.7;
       relay.ring2.rotation.y -= dt * 1.3; relay.ring2.rotation.z += dt * 0.9;
       relay.core.rotation.y += dt * 2.2;
+      if (relay.accent) relay.accent.rotation.y += dt * 1.1;
       relay.core.material.emissiveIntensity = 2.2 + Math.sin(t * 3.2) * 0.5;
     }
     for (const b of beacons) {
@@ -2110,6 +2261,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     group, pal, circles, boxes, platforms, breakables, barrels, boostPads, gravPads, setGravPads, animRings, spawnPoints, nav, setReflections, rumbleStrips,
     groundHeight, resolveXZ, createRelay, removeRelay, setBeacon, beacons,
     get relay() { return relay; },
+    exploreAnchors: dressing.anchors, npcSpots: dressing.npcSpots,
     update, dispose, skyInfo: pal,
   };
 }

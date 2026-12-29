@@ -1,4 +1,10 @@
 # Shattered Orbit — living production roadmap
+**Current repository checkpoint · [PR #10 integration](production/checkpoints/v063-pr10-sync-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json)**
+
+The production-assets branch incorporates main through PR #14. Arena Explore, shards, NPCs, district gates and the exploration pack coexist with the v063 mission selector and native geography. Local verification covers the web build, game and exploration tests, 69 targeted tests and seven shipping checks. Deployment and device acceptance remain separate. The private preview and original regression counts below refer to the published v063 baseline.
+
+## Previously published baseline
+
 **Checkpoint: v063 · 29 December 2026 · production-assets**  
 **Read this first before changing the game or assigning another AI worker.** [Current machine-readable state](production/checkpoints/CURRENT.json) · [Immutable v063 checkpoint](production/checkpoints/v063.md) · [Complete Bible v3](production/design/README.md) · [49 source phases (historical v061)](production/design/v061_phase_status.csv)
 

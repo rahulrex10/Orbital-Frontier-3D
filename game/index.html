@@ -42,6 +42,7 @@
       <canvas id="radar" width="132" height="132"></canvas>
       <div id="scoreBox">
         <div id="creditsText">◈ 0</div>
+        <div id="shardText" class="hidden" style="color:#c08bff;font-weight:900">◆ 0/0</div>
         <div id="scoreText">SCORE 0</div>
         <div id="comboText"></div>
       </div>
@@ -135,6 +136,7 @@
     <nav class="menuList">
       <button class="menuBtn primary" id="btnContinue"><b>▶</b><span id="continueLabel">NEW GAME</span><small>Start the campaign</small></button>
       <button class="menuBtn" id="btnCrossing"><b>✦</b>KESTREL FLIGHT<small>Grav Race · Dogfight · Convoy Escort</small></button>
+      <button class="menuBtn" id="btnExplore"><b>◎</b>EXPLORE<small>Free roam the districts · hunt lore shards · meet the locals</small></button>
       <button class="menuBtn" id="btnMissions"><b>◆</b>MISSION SELECT<small>18 operations · Sunstone / Nocturne / Lumen Sky</small></button>
       <button class="menuBtn" id="btnShop"><b>⬢</b>HANGAR UPGRADES<small>Spend salvage credits on Verrin's gear</small></button>
       <button class="menuBtn" id="btnSettings"><b>⚙</b>SETTINGS<small>Camera · sound · PS2 mode</small></button>
@@ -187,6 +189,13 @@
     </div>
   </div>
 
+  <!-- ================= explore district picker ================= -->
+  <div id="exploreScreen" class="screen panelScreen hidden">
+    <div class="panelHead"><h2>EXPLORE — FREE ROAM</h2><button class="backBtn" id="btnExploreBack">◂ BACK</button></div>
+    <p class="panelNote">Wander the orbital districts at your own pace — no waves, no timers. Hover the rooftops and terraces to recover lore shards, smash the stash crates, and talk to the merchants at the market stalls. Progress saves locally.</p>
+    <div id="exploreGrid"></div>
+  </div>
+
   <!-- ================= briefing ================= -->
   <div id="briefScreen" class="screen panelScreen hidden">
     <div class="panelHead"><h2 id="briefKicker">MISSION 01</h2><button class="backBtn" id="btnBriefBack">◂ BACK</button></div>
@@ -206,6 +215,8 @@
     <div class="panelHead"><h2>HANGAR — UPGRADES</h2><div class="shopRight"><span id="shopCredits">◈ 0</span><button class="backBtn" id="btnShopBack">◂ BACK</button></div></div>
     <p class="panelNote">Earn credits from KOs, smashed crates and mission ranks. Every upgrade is permanent.</p>
     <div id="benchTitle"></div><div id="shopGrid"></div>
+    <div id="shardArchiveHead">◆ LORE ARCHIVE</div>
+    <div id="shardRewardGrid"></div>
   </div>
 
   <!-- ================= settings ================= -->
@@ -217,6 +228,7 @@
         <label for="avatarFile">Pilot model <small id="avatarStatus" aria-live="polite">Verrin</small></label>
         <input hidden type="file" accept=".glb,.vrm" id="avatarFile">
         <button class="toggle" id="loadAvatar">Load</button>
+        <button class="toggle hidden" id="loadBundledAvatar" title="Bundled animated Verrin (Verrin-Draco.glb)">Animated</button>
         <button class="toggle" id="resetAvatar">Reset</button>
       </div>
       <div class="setRow"><label>Master volume</label><input type="range" id="setVolume" min="0" max="100" value="80"><span id="volVal">80</span></div>
