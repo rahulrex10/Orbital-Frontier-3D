@@ -4,7 +4,7 @@ The 33 original library models are made from mesh geometry and material paramete
 
 | Source | Objects | In-game role |
 | --- | --- | --- |
-| Foundry | Kestrel, Firewing, Nightjar | Player interceptor, hostile interceptors, patrol flybys |
+| Foundry | Kestrel, Firewing, Nightjar | Player interceptor, hostile interceptors, patrol flybys, landed launch-pad landmark (`props.js`) |
 | Foundry | Dreadnought, Bulwark, Freighter, Shuttle, Wisp | Capital ship, defense craft, transport, courier and drone |
 | Foundry | Heart, MeridianRing, EquatorRing, PolarRing | Animated crystal mechanism at the north gate |
 | Foundry | Railguns, Plating, TwinBoost, MissileRack, FinKit, FluxCell | Rotating equipment previews in the hangar |

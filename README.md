@@ -264,6 +264,7 @@ Missions now differ structurally, all procedurally from the mission seed:
 - **District set pieces:** Sunstone gains a launch gantry over the gate road;
   Nocturne (previously flavorless) gains 8 lit archive-vault slabs; Lumen
   gains a slow-turning ring of 16 floating crystal islets above the fence.
+- **Exploration dressing (`props.js`):** every arena also gains district houses with lit windows, market stalls with glowing valances, plaza lamps/benches/signposts, a landed Kestrel on a glowing launch pad, hover-reachable terrace stash Lockboxes, and on Lumen a floating-islet chain — seeded per mission, collider/nav registered, and kept clear of spawn, relay and gate-road points. Defend relays also wear a district accent (Sunstone gold arch, Nocturne violet fins, Lumen crown crystal).
 - **District enemy variants:** Lumen drones roll 30% **Hunters** (smaller,
   faster, fragile), Nocturne walkers roll 30% **Sieges** (bigger, tanky,
   heavy-hitting) — same rigs/brains, distinct stats, silhouettes, damage

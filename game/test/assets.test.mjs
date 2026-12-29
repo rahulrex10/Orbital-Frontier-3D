@@ -93,4 +93,22 @@ assert.ok(buildSrc.includes('Verrin-Draco.glb') && buildSrc.includes('verrin-ava
 assert.ok(read('game/src/avatar.js').includes('loadBundledAvatar'), 'avatar.js must wire the bundled-pilot button');
 assert.ok(read('game/index.html').includes('id="loadBundledAvatar"'), 'settings markup must contain the bundled-pilot button');
 
+// ---- exploration dressing (props.js, wired into every mission arena) -----
+assert.ok(existsSync(join(root, 'game/src/props.js')), 'exploration dressing module missing: game/src/props.js');
+const propsSrc = read('game/src/props.js');
+assert.ok(propsSrc.includes('export function buildExplorationDressing'), 'props.js must export buildExplorationDressing');
+assert.ok(worldSrc.includes("from './props.js'"), 'world.js must import the exploration dressing');
+assert.ok(worldSrc.includes('buildExplorationDressing({'), 'buildWorld must run the exploration dressing');
+for (const marker of ['launch pad', 'market stalls', 'terrace stashes', 'floating-islet route', 'district houses']) {
+  assert.ok(propsSrc.includes(marker), `props.js must build: ${marker}`);
+}
+assert.ok(propsSrc.includes('T2.Kestrel'), 'props.js must park the Foundry Kestrel on its launch pad');
+assert.ok(worldSrc.includes('templates: T2'), 'world.js must pass the template registry into the dressing');
+assert.ok(propsSrc.includes('fallbackShip'), 'launch pad must fall back to the procedural fighter when foundry.glb is absent');
+assert.ok(propsSrc.includes('stashCrate') && propsSrc.includes('breakables.push'), 'terrace/islet stashes must register breakable crates');
+assert.ok(propsSrc.includes('platforms.push') && propsSrc.includes('circles.push'), 'dressing must register standable/collider entries');
+assert.ok(worldSrc.includes('District relay accent'), 'createRelay must build the per-district relay accent');
+assert.ok(worldSrc.includes('relay.accent'), 'relay accent must animate with the relay');
+
 console.log('asset integration tests passed: GLB inventories, template consumers, pilot rigs, bundled Draco pilot OK');
+console.log('exploration tests passed: props dressing, Kestrel pad, terrace/islet stashes, relay accents OK');
