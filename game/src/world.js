@@ -11,6 +11,7 @@ import { FastNoiseLite } from './noise.js';
 import { GridNav } from './nav.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { toCelMaterial, applyCelToTree, addInkOutline, addInkOutlines } from './toon.js';
+import { buildExplorationDressing } from './props.js';
 
 export const ARENA_R = 58;
 
@@ -1834,6 +1835,15 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     addBlob(x, z, 1.6, 0.4);
   }
 
+  // Exploration dressing (houses/stalls/lamps/benches/signs, Kestrel pad,
+  // terrace stashes, Lumen islet route) — seeded like the rest of the arena
+  // and placed before the blob flush so its contact shadows join the batch.
+  buildExplorationDressing({
+    group, rng, pal, districtIdx, templates: T2, track, cel, celTree,
+    circles, boxes, platforms, breakables, addBlob,
+    fallbackShip: () => buildFighter(0xff9a3c, true),
+  });
+
   // Flush all static contact blobs into 1 instanced draw call
   if (staticBlobs.length) {
     const bTex = blobTexture();
@@ -1877,11 +1887,33 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     ring1.position.y = 3.5; g.add(ring1);
     const ring2 = ring1.clone(); ring2.scale.setScalar(1.35); g.add(ring2);
     const light = new T.PointLight(0x35c8ff, 60, 22, 2); light.position.y = 3.5; g.add(light); // physical falloff
+    // District relay accent so defend objectives read by district, not just palette:
+    // Sunstone gold gantry arch, Nocturne violet fins, Lumen teal crown crystal.
+    let accent = null;
+    const accentCols = [0xffb13c, 0x9d7bff, 0x2fe0c0];
+    const accentMat = cel(new T.MeshStandardMaterial({ color: 0x10131c, emissive: accentCols[districtIdx % 3], emissiveIntensity: 1.8, flatShading: true }), { rim: false, halftone: false });
+    if (districtIdx % 3 === 0) {
+      accent = new T.Mesh(track(new T.TorusGeometry(1.55, 0.09, 8, 24, Math.PI)), accentMat);
+      accent.position.y = 3.5; g.add(accent);
+    } else if (districtIdx % 3 === 1) {
+      accent = new T.Group();
+      for (let i = 0; i < 3; i++) {
+        const fin = new T.Mesh(track(new T.BoxGeometry(0.16, 2.1, 0.5)), accentMat);
+        const fa = (i / 3) * Math.PI * 2;
+        fin.position.set(Math.cos(fa) * 1.5, 3.6, Math.sin(fa) * 1.5);
+        fin.rotation.z = Math.cos(fa) * 0.28; fin.rotation.x = -Math.sin(fa) * 0.28;
+        accent.add(fin);
+      }
+      g.add(accent);
+    } else {
+      accent = new T.Mesh(track(new T.OctahedronGeometry(0.8)), accentMat);
+      accent.position.y = 4.75; accent.scale.y = 1.5; g.add(accent);
+    }
     addInkOutline(base, 0.024, 0x0b0d14);
     addInkOutline(pyl, 0.022, 0x0b0d14);
     g.position.set(x, 0, z); group.add(g);
     circles.push({ x, z, r: 2.1, topY: 4.4, relay: true });
-    relay = { group: g, core: coreM, ring1, ring2, x, z, label };
+    relay = { group: g, core: coreM, ring1, ring2, accent, x, z, label };
     nav.invalidate();
     return relay;
   }
@@ -2029,6 +2061,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       relay.ring1.rotation.x += dt * 1.8; relay.ring1.rotation.y += dt * 0.7;
       relay.ring2.rotation.y -= dt * 1.3; relay.ring2.rotation.z += dt * 0.9;
       relay.core.rotation.y += dt * 2.2;
+      if (relay.accent) relay.accent.rotation.y += dt * 1.1;
       relay.core.material.emissiveIntensity = 2.2 + Math.sin(t * 3.2) * 0.5;
     }
     for (const b of beacons) {
