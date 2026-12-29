@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "checkpointId": "v061",
+  "checkpointPath": "production/checkpoints/v061.md",
+  "recordedDate": "2026-12-29",
+  "transportParent": {
+    "commit": "060849604edd672157759f97f5a751fe5796df88",
+    "tree": "3cfe518ef468f56843ca5a32acf9c3aa51ec512d"
+  },
+  "repositoryRuntime": {
+    "version": "v061",
+    "sourceCommit": "2a746c5a053be5e44a71468d3584b556cb5acdb4",
+    "sourceTree": "baf855a5f36148be5b23a34943fea25d6837f251",
+    "sourceArchiveSha256": "37de40bfae320b205f9dece9b02e2db4b8f92458af1ad60b6216f22aa9b259f9"
+  },
+  "privatePreview": {
+    "version": "v061",
+    "revision": 29,
+    "confirmedAt": "2026-12-29T07:09:43Z",
+    "profile": "campaignProfile=production"
+  },
+  "evidence": {
+    "localTests": {
+      "passed": 969,
+      "total": 969
+    },
+    "independentTests": {
+      "passed": 969,
+      "total": 969
+    },
+    "testFiles": 180,
+    "nativeWorldShipping": {
+      "passed": 18,
+      "total": 18
+    },
+    "qaPhaseEntries": 49,
+    "phaseInventory": "production/design/v061_phase_status.csv",
+    "historicalBrowserVisuals": {
+      "version": "v060",
+      "captured": 18,
+      "total": 18
+    },
+    "androidSourceEntrySaveBoundary": "verified",
+    "currentApkCompilation": "blocked by Codex quota; build/source checks verified, signed APK pending",
+    "physicalAndroid": "untested",
+    "fullHumanCampaign": "untested",
+    "devicePerformance": "untested"
+  },
+  "candidate": {
+    "version": "v062",
+    "scope": [
+      "E M16/M17",
+      "F M14/M15",
+      "HUD"
+    ],
+    "status": "in progress",
+    "jointFreeze": "verified exact tree a1e67750221680303c18035d34d3b1aa36661105",
+    "fullRegressions": "local and independent 188-file runs in progress",
+    "live": false
+  },
+  "remaining": [
+    {
+      "owner": "Codex",
+      "scope": "v061 actual APK compile",
+      "status": "blocked",
+      "blocker": "Codex usage limit; resume at reset"
+    },
+    {
+      "owner": "integration",
+      "scope": "v062 full local and independent regressions and release gate",
+      "status": "in progress"
+    },
+    {
+      "owner": "independent audit",
+      "scope": "M13 C01 native car canonical integration (74/74 composed tests independent)",
+      "status": "queued"
+    },
+    {
+      "owner": "Antigravity",
+      "scope": "M01 opening",
+      "status": "paused",
+      "blocker": "signed-out session"
+    },
+    {
+      "owner": "campaign QA",
+      "scope": "full human campaign and physical device/performance",
+      "status": "untested"
+    }
+  ],
+  "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately."
+}

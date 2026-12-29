@@ -1,5 +1,7 @@
 # Shattered Orbit — versioned design library
 
+**Start here for current execution:** [Pipeline roadmap](../../PIPELINE_ROADMAP.md), [machine-readable current checkpoint](../checkpoints/CURRENT.json), [v061 checkpoint](../checkpoints/v061.md). The historical implementation addendum below records an earlier repository transport state; the living checkpoint records the latest confirmed state.
+
 Start with the **[canonical Complete Game Bible v3 (PDF)](Shattered_Orbit_Complete_Game_Bible_v3.pdf)** or its **[editable DOCX](Shattered_Orbit_Complete_Game_Bible_v3.docx)**. Both exact canonical files were already present in the repository and match original Drive SHA-256. The repository retains them unchanged.
 
 The **[v061 implementation addendum](Implementation_Addendum_v061.md)** and [49-phase status CSV](v061_phase_status.csv) describe the owner-private live web preview and explicit remaining acceptance; the repo runtime under this documentation commit is v060, and v061 runtime is a separate transport. Design intent, asset coverage, independently tested source and manually device-accepted gameplay are different levels of evidence.
