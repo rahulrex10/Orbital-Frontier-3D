@@ -8,6 +8,8 @@ The 33 original library models are made from mesh geometry and material paramete
 | Foundry | Dreadnought, Bulwark, Freighter, Shuttle, Wisp | Capital ship, defense craft, transport, courier and drone |
 | Foundry | Heart, MeridianRing, EquatorRing, PolarRing | Animated crystal mechanism at the north gate |
 | Foundry | Railguns, Plating, TwinBoost, MissileRack, FinKit, FluxCell | Rotating equipment previews in the hangar |
+| Frontier pack | Finch, Meridian, Pathfinder, Skiff, Atlas, Patrol | Parked ships (seeded rotation across missions), ambient flyby (Patrol) |
+| Frontier pack | Moon, Guardian, Sunstone, Nocturne, Lumen | Moon, north gate landmark, district skyline silhouettes |
 | Vanguard | Verrin | Playable pilot |
 | Wayfinder | Earlier Verrin, Jora, Cael, Lira, Astronomer, Taro | Studio reference and cinematic cast |
 | Wayfinder | Thorn, Lockbox | Proximity mine and stacked breakable cargo |

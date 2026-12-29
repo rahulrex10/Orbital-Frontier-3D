@@ -19,18 +19,39 @@ await esbuild.build({
   outfile: join(out, 'bundle.js'),
   logLevel: 'info',
 });
-let html=readFileSync(join(root,'game','index.html'),'utf8');
-const avatar=join(root,'web','verrin.glb');
-const built=join(out,'verrin.glb');
-if(existsSync(avatar)){
-  copyFileSync(avatar,built);
-  html=html.replace('</head>','<meta name="verrin" content="verrin.glb"></head>');
-}else if(existsSync(built))unlinkSync(built);
-writeFileSync(join(out,'index.html'),html);
-for(const file of ['draco_wasm_wrapper.js','draco_decoder.wasm']){
-  copyFileSync(join(root,'node_modules/three/examples/jsm/libs/draco/gltf',file),join(out,file));
+
+// Copy an optional asset when present; warn (never abort the whole build) when
+// a pack is missing — the loader degrades to procedural scenery per pack.
+function copyIfExists(src, destName) {
+  destName = destName || src.split(/[\\/]/).pop();
+  if (!existsSync(src)) { console.warn(`build-game: optional asset missing, skipping: ${destName}`); return false; }
+  copyFileSync(src, join(out, destName));
+  return true;
 }
-copyFileSync(join(root,'web/DRACO-LICENSE.txt'),join(out,'DRACO-LICENSE.txt'));
+
+let html = readFileSync(join(root, 'game', 'index.html'), 'utf8');
+// Bundled alternate pilot, in priority order:
+//  1. web/verrin.glb placed by a developer — auto-loaded as the stock pilot
+//     (meta[name=verrin], see docs/VANGUARD.md).
+//  2. assets/characters/Verrin-Draco.glb — the animated action library, shipped
+//     alongside the game and offered via Settings → Pilot model → Animated.
+//     It does NOT replace the stock pilot (or its helmet toggle) by default.
+const avatarDefault = join(root, 'web', 'verrin.glb');
+const avatarBundled = join(root, 'assets', 'characters', 'Verrin-Draco.glb');
+const built = join(out, 'verrin.glb');
+if (existsSync(avatarDefault)) {
+  copyFileSync(avatarDefault, built);
+  html = html.replace('</head>', '<meta name="verrin" content="verrin.glb"></head>');
+} else if (existsSync(avatarBundled)) {
+  copyFileSync(avatarBundled, built);
+  html = html.replace('</head>', '<meta name="verrin-available" content="verrin.glb"></head>');
+} else if (existsSync(built)) unlinkSync(built);
+writeFileSync(join(out, 'index.html'), html);
+
+for (const file of ['draco_wasm_wrapper.js', 'draco_decoder.wasm']) {
+  copyFileSync(join(root, 'node_modules/three/examples/jsm/libs/draco/gltf', file), join(out, file));
+}
+copyIfExists(join(root, 'web/DRACO-LICENSE.txt'));
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));
 // Meshoptimizer pack (web/frontier-opt.glb) preferred when generated —
@@ -39,10 +60,10 @@ const glbOpt = join(root, 'web', 'frontier-opt.glb');
 const glb = join(root, 'web', 'frontier.glb');
 if (existsSync(glbOpt)) copyFileSync(glbOpt, join(out, 'frontier-opt.glb'));
 else if (existsSync(glb)) copyFileSync(glb, join(out, 'frontier.glb'));
-const glb2 = join(root, 'web', 'frontier-v2.glb');
-if (existsSync(glb2)) copyFileSync(glb2, join(out, 'frontier-v2.glb'));
+else console.warn('build-game: no frontier pack (frontier-opt.glb / frontier.glb) — procedural scenery only');
+copyIfExists(join(root, 'web', 'frontier-v2.glb'));
 console.log('game/dist ready:', out);
-for (const name of ['vanguard.glb','wayfinder.glb','foundry.glb','THREE-LICENSE.txt','favicon.png']) {
-  copyFileSync(join(root,'web',name),join(out,name));
+for (const name of ['vanguard.glb', 'wayfinder.glb', 'foundry.glb', 'THREE-LICENSE.txt', 'favicon.png']) {
+  copyIfExists(join(root, 'web', name));
 }
-copyFileSync(join(root,'assets','OFL.txt'),join(out,'OFL.txt'));
+copyIfExists(join(root, 'assets', 'OFL.txt'));

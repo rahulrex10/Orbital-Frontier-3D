@@ -6,6 +6,8 @@ Open **Settings → Verrin’s helmet** to switch between the sculpted head and 
 
 Try [the compressed action library](../assets/characters/Verrin-Draco.glb) in the picker. It contains 20 actions. The picker recognizes all 20 states, including four diagonal jogs. The animated sample has an exposed face. The helmet setting applies to the stock character.
 
+The web build also ships the library as `verrin.glb` (`tools/build-game.mjs` copies `assets/characters/Verrin-Draco.glb` into `game/dist`), so **Settings → Pilot model → Animated** loads it in one tap with no file picker. It is intentionally not auto-loaded: the stock pilot and its helmet toggle remain the default. (Placing a file at `web/verrin.glb` before building keeps the older behaviour — auto-load as the default pilot.)
+
 ## Animation and compatibility
 
 The game loads [Vanguard](../web/vanguard.glb) with GLTFLoader. The stock character uses a live pose solver in `game/src/wayfinder.js`. It drives the hips from distance traveled, plants each ankle against the collision surface, solves two-bone leg and arm chains, and turns the clavicles, chest and wrists independently. A five-joint scarf and two fringe bones use damped springs. The arm solver accounts for the offset between the wrist and the bore. A blocked weapon or moving target can still cause a miss.

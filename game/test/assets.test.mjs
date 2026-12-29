@@ -1,0 +1,96 @@
+// Asset-integration tests: every GLB template the code looks up must exist in
+// the shipped pack, every consumed name must be registered at boot, and the
+// build inputs must be present. Pure Node (parses GLB JSON headers) — no
+// three.js, no GPU. Run: node game/test/assets.test.mjs
+import assert from 'node:assert';
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+
+function glbJson(rel) {
+  const buf = readFileSync(join(root, rel));
+  assert.equal(buf.readUInt32LE(0), 0x46546c67, `${rel}: glTF magic`);
+  const jsonLen = buf.readUInt32LE(12);
+  return JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+}
+const nodeNames = (js) => new Set((js.nodes || []).map((n) => n.name).filter(Boolean));
+const clipNames = (js) => new Set((js.animations || []).map((a) => a.name));
+
+function assertNodes(rel, expected, why) {
+  const names = nodeNames(glbJson(rel));
+  for (const name of expected) assert.ok(names.has(name), `${rel} must contain "${name}" (${why})`);
+  return names;
+}
+
+// ---- build inputs present -------------------------------------------------
+for (const rel of [
+  'web/vanguard.glb', 'web/wayfinder.glb', 'web/foundry.glb', 'web/frontier-v2.glb',
+  'web/DRACO-LICENSE.txt', 'web/favicon.png', 'assets/characters/Verrin-Draco.glb',
+]) assert.ok(existsSync(join(root, rel)), `build input missing: ${rel} (tools/build-game.mjs copies it)`);
+assert.ok(
+  existsSync(join(root, 'web/frontier-opt.glb')) || existsSync(join(root, 'web/frontier.glb')),
+  'frontier pack missing (frontier-opt.glb or frontier.glb)',
+);
+
+// ---- pack inventories vs boot() lookups (game.js) -------------------------
+const frontierRel = existsSync(join(root, 'web/frontier-opt.glb')) ? 'web/frontier-opt.glb' : 'web/frontier.glb';
+assertNodes(frontierRel, ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen'], 'boot frontier lookup');
+assertNodes('web/frontier-v2.glb', ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower'], 'boot frontier-v2 lookup');
+assertNodes('web/wayfinder.glb', ['Jora', 'Cael', 'Lira', 'Astronomer', 'Taro', 'Citadel', 'Thorn', 'Lockbox'], 'boot cast/citadel/mine/crate lookup');
+assertNodes('web/foundry.glb', [
+  // ambient flybys (game.js initFlybys)
+  'Kestrel', 'Nightjar', 'Firewing', 'Dreadnought', 'Freighter', 'Bulwark', 'Shuttle', 'Wisp',
+  // hangar bench exhibits (game.js inspectUpgrade)
+  'Railguns', 'Plating', 'TwinBoost', 'MissileRack', 'FinKit', 'FluxCell',
+  // rotating gate-heart mechanism (world.js)
+  'Heart', 'MeridianRing', 'PolarRing', 'EquatorRing',
+], 'foundry consumers');
+
+// ---- consumed names are registered + rendered -----------------------------
+const gameSrc = read('game/src/game.js');
+const worldSrc = read('game/src/world.js');
+const skywaySrc = read('game/src/skyway.js');
+for (const name of ['Kestrel', 'Nightjar', 'Firewing', 'Dreadnought', 'Freighter', 'Bulwark', 'Shuttle', 'Wisp', 'Railguns', 'Plating', 'TwinBoost', 'MissileRack', 'FinKit', 'FluxCell']) {
+  assert.ok(gameSrc.includes(`'${name}'`), `game.js must consume foundry template "${name}"`);
+}
+assert.ok(worldSrc.includes("'Heart'") && worldSrc.includes("'MeridianRing'"), 'world.js must consume the gate-heart parts');
+assert.ok(skywaySrc.includes("'Kestrel'") && skywaySrc.includes("'Thorn'"), 'skyway.js must consume player Kestrel + Thorn mines');
+for (const name of ['Moon', 'Citadel', 'SkyTower', 'LanternPylon', 'OrbitalGate', 'BlossomTree', 'Guardian', 'Lockbox']) {
+  assert.ok(worldSrc.includes(`T2.${name}`), `world.js must render template "${name}"`);
+}
+// Parked-ship pool: every frontier ship template renders on some mission.
+for (const name of ['VXShip', 'Finch', 'Meridian', 'Pathfinder', 'RiftShip', 'Skiff', 'Atlas']) {
+  assert.ok(worldSrc.includes(`'${name}'`), `world.js parked pool must include "${name}"`);
+}
+assert.ok(gameSrc.includes("'Patrol'"), 'game.js flybys must consume Patrol');
+// Boot registers the foundry pack wholesale (children -> templates).
+assert.ok(gameSrc.includes('foundry.scene.children'), 'boot must register foundry templates');
+
+// ---- stock pilot rig (wayfinder.js equipPilot) ----------------------------
+const rigNames = nodeNames(glbJson('web/vanguard.glb'));
+for (const bone of ['Hips', 'Spine', 'Spine1', 'Chest', 'Neck', 'Head', 'ClavicleL', 'ClavicleR', 'UpperArmL', 'UpperArmR', 'ForearmL', 'ForearmR', 'HandL', 'HandR', 'ThighL', 'ThighR', 'ShinL', 'ShinR', 'FootL', 'FootR', 'ToeL', 'ToeR', 'Silk0', 'Silk4', 'FringeL', 'FringeR', 'Sabre', 'Sidearm', 'Helmet', 'Crown', 'Unmasked']) {
+  assert.ok(rigNames.has(bone), `vanguard rig must contain "${bone}" (equipPilot)`);
+}
+assert.ok(gameSrc.includes('equipFallbackPilot') && gameSrc.includes("from './hero.js'"), 'game.js must wire the procedural fallback pilot');
+
+// ---- bundled animated pilot (avatar.js) -----------------------------------
+const draco = glbJson('assets/characters/Verrin-Draco.glb');
+assert.ok((draco.extensionsUsed || []).includes('KHR_draco_mesh_compression'), 'Verrin-Draco must be Draco-compressed (build copies the decoder)');
+const clips = clipNames(draco);
+for (const clip of ['Guard', 'Walk', 'Sprint', 'JogFront', 'JogBack', 'JogFrontLeft', 'JogBackRight', 'BraceAndFire', 'DrawCut', 'ReturnCut', 'OrbitCut', 'Dash', 'JetBoots', 'Stagger', 'RisingKick', 'Fall']) {
+  assert.ok(clips.has(clip), `Verrin-Draco must contain clip "${clip}" (avatar.js aliases)`);
+}
+const dracoBones = nodeNames(draco);
+for (const bone of ['Hips', 'Head', 'HandL', 'HandR', 'FootL', 'FootR', 'Sabre', 'Sidearm']) {
+  assert.ok(dracoBones.has(bone), `Verrin-Draco rig must contain "${bone}" (avatar humanoid check)`);
+}
+// Build ships it (bundled, on-demand — never auto-replaces the stock pilot).
+const buildSrc = read('tools/build-game.mjs');
+assert.ok(buildSrc.includes('Verrin-Draco.glb') && buildSrc.includes('verrin-available'), 'build-game must ship Verrin-Draco as the bundled pilot');
+assert.ok(read('game/src/avatar.js').includes('loadBundledAvatar'), 'avatar.js must wire the bundled-pilot button');
+assert.ok(read('game/index.html').includes('id="loadBundledAvatar"'), 'settings markup must contain the bundled-pilot button');
+
+console.log('asset integration tests passed: GLB inventories, template consumers, pilot rigs, bundled Draco pilot OK');
