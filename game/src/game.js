@@ -71,6 +71,7 @@ import {moonEnabled,moonGate,loadMoonAssets,moonInput,MoonRuntime} from './moonS
 import {eligibleEscortRelay} from './escortRelay.js';
 import {bindAvatar} from './avatar.js';
 import { equipPilot, styleCast } from './wayfinder.js';
+import { buildHero } from './hero.js'; // procedural fallback pilot when vanguard.glb is unavailable
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import {dressEnemy,react} from './sentinels.js';
@@ -80,7 +81,7 @@ import { Input } from './input.js';
 import {qaMissionEnabled,qaPhasePlan,freshQaCampaign,renderQaMissionCards} from './qaMissionSelect.js';
 import {updateTouchLockLabel,clearTouchLockLabel} from './touchLockLabel.js';
 import { MISSIONS, DISTRICTS } from './story.js';
-import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp, hostilesLabel, formatRankBonus } from './tuning.js';
+import { randRange, clamp, lerp, damp, angleLerp, angleDelta, TAU, finite, playerStats, UPGRADES, upgradeCost, missionRank, RANK_BONUS, ENEMIES, enemyHp, threatForMission, variantFor, sanitizeSaveData, falloff, formatTime, speedBlurDamp, hostilesLabel, formatRankBonus, SHARD_TIERS } from './tuning.js';
 const previewSearch = resolvePreviewSearch(location.search); // URL-only, no save writes or automatic enable
 const qaMissionSelect=qaMissionEnabled(previewSearch);
 let qaEntryPhase=0;
@@ -102,6 +103,7 @@ function defaultSave() {
     unlocked: 1, credits: 0,
     upgrades: { dmg: 0, hp: 0, jet: 0, heavy: 0, speed: 0, magnet: 0 },
     ranks: {}, best: {}, choices: {},
+    shards: [], explored: {}, shardRewards: [], mini: { stashes: {}, talks: {}, done: {} },
     settings: { volume: .64, music: .36, fx:.73, helmet:false, gyro:0, claw:false, sens: 1, assist: true, autoLock: true, autoFire: false, invert: false, shake: true, shadows: true, ps2: false, scan: false, bloom: !("ontouchstart" in window), grade: true },
     started: false,
   };
@@ -1560,13 +1562,15 @@ const pickupGeos = {
   credit: new T.OctahedronGeometry(0.22),
   health: new T.BoxGeometry(0.42, 0.42, 0.42),
   energy: new T.CylinderGeometry(0.14, 0.14, 0.44, 8),
+  shard: new T.OctahedronGeometry(0.34),
 };
 const pickupMats = {
   credit: new T.MeshStandardMaterial({ color: 0x2a1a02, emissive: 0xffb13c, emissiveIntensity: 2.0, flatShading: true }),
   health: new T.MeshStandardMaterial({ color: 0x0a2a12, emissive: 0x2fe06a, emissiveIntensity: 1.6, flatShading: true }),
   energy: new T.MeshStandardMaterial({ color: 0x02181f, emissive: 0x35e0ff, emissiveIntensity: 1.9, flatShading: true }),
+  shard: new T.MeshStandardMaterial({ color: 0x1a0830, emissive: 0xb46bff, emissiveIntensity: 2.4, flatShading: true }),
 };
-function spawnPickup(kind, x, y, z, value) {
+function spawnPickup(kind, x, y, z, value, id = null) {
   const m = new T.Mesh(pickupGeos[kind], pickupMats[kind]);
   if (kind === 'health') {
     m.material = pickupMats.health;
@@ -1577,7 +1581,9 @@ function spawnPickup(kind, x, y, z, value) {
   }
   m.position.set(x, Math.max(y, world ? world.groundHeight(x, z) + 0.6 : y), z);
   scene.add(m);
-  pickups.push({ mesh: m, kind, value, pos: m.position, vel: V((Math.random() - 0.5) * 3, 2.5, (Math.random() - 0.5) * 3), t: 0, alive: true });
+  const pickup = { mesh: m, kind, value, id, pos: m.position, vel: V((Math.random() - 0.5) * 3, 2.5, (Math.random() - 0.5) * 3), t: 0, alive: true };
+  pickups.push(pickup);
+  return pickup;
 }
 function clearPickups() { for (const p of pickups) scene.remove(p.mesh); pickups = []; }
 function updatePickups(dt) {
@@ -1603,12 +1609,24 @@ function updatePickups(dt) {
       scene.remove(p.mesh); pickups.splice(i, 1);
       continue;
     }
-    if (p.t > 22) { scene.remove(p.mesh); pickups.splice(i, 1); }
+    if (p.t > 22 && p.kind !== 'shard') { scene.remove(p.mesh); pickups.splice(i, 1); } // lore shards persist until found
   }
 }
 let healFlashT = 0;
 function collectPickup(p) {
-  if (p.kind === 'credit') { save.credits += p.value; run.creditsEarned += p.value; persist(); audio.sfx('credit'); }
+  if (p.kind === 'shard') {
+    if (p.id && !save.shards.includes(p.id)) {
+      save.shards.push(p.id); persist();
+      audio.sfx('pickup');
+      effects.burst(p.pos, { count: 20, colors: [0xb46bff, 0xffffff], speed: 4, life: 0.5, size: 6, grav: 0 });
+      dmgNumber(_v1.set(hero.pos.x, hero.pos.y + 1.85, hero.pos.z), '◆ LORE SHARD', 'heal');
+      if (exploring) {
+        toast(`◆ LORE SHARD FOUND — ${shardProgressText()}`, 2800, 1);
+        checkMiniObjectives();
+      }
+    }
+  }
+  else if (p.kind === 'credit') { save.credits += p.value; run.creditsEarned += p.value; persist(); audio.sfx('credit'); }
   else if (p.kind === 'health') {
     hero.hp = clamp(hero.hp + p.value, 0, hero.stats.maxHp);
     audio.sfx('pickup');
@@ -1632,6 +1650,7 @@ function damageProp(prop, dmg, hitPos, dir) {
   if (prop.kind==='barrel'){prime(pendingBooms,prop,.03);return;}
   prop.alive = false; prop.mesh.visible = false;
   if (world.nav) world.nav.invalidate();
+  if (prop.stash) onStashSmashed();
   if (prop.kind === 'crate') {
     effects.voxelBurst(V(prop.x, prop.y, prop.z), { count: 27, colors: [0xc8a06a, 0x8a6a3e, 0xa8845a], box: 1.15, speed: 6.5 });
     effects.smokePuff(V(prop.x, prop.y, prop.z), { count: 3, color: 0xa8916f, size: 1.6, life: 0.8, peak: 0.26 });
@@ -1660,7 +1679,34 @@ function updatePendingBooms(dt) {
 }
 
 // ---------------- world / mission loading ----------------
+// Height haze patch on every standard/toon material in the arena (delayed
+// fog beyond 37m, scaled by camera altitude) — shared by missions + Explore.
+function applyHeightHaze() {
+  const seen = new Set();
+  world.group.traverse(o => {
+    if (!o.isMesh || o.userData?.isOutline) return;
+    for (const mat of Array.isArray(o.material) ? o.material : [o.material]) {
+      if ((!mat?.isMeshStandardMaterial && !mat?.isMeshToonMaterial) || mat.userData?.isOutline || seen.has(mat) || mat.userData.haze) continue;
+      seen.add(mat); mat.userData.haze = true;
+      const original = mat.onBeforeCompile;
+      const prevKey = mat.customProgramCacheKey?.bind(mat);
+      mat.customProgramCacheKey = () => (prevKey ? prevKey() : '') + '-haze';
+      mat.onBeforeCompile = (shader, r) => {
+        if (original) original.call(mat, shader, r);
+        shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
+          #if defined(USE_FOG) && defined(FOG_EXP2)
+            float altitude=cameraPosition.y-dot(vViewPosition,viewMatrix[1].xyz);
+            float depth=max(0.,vFogDepth-28.)*fogDensity;
+            float haze=1.-exp(-depth*depth*exp(-.018*max(0.,altitude)));
+            gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,haze);
+          #endif`);
+      };
+      mat.needsUpdate = true;
+    }
+  });
+}
 function loadMissionWorld(idx) {
+  exploring = false; clearNpcs(); show($('shardText'), false);
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null; run.bossRef = null;
@@ -1669,35 +1715,14 @@ function loadMissionWorld(idx) {
   const mission = MISSIONS[idx];
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
-  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [] });
+  world = buildWorld(scene, mission.district, templates, idx + 1, { mobile:input.isTouch, incursion: !!mission.incursion, sunLift, gravPads: mission.gravPads || [], gateProgress: save.unlocked });
   world.setGravPads?.(mission.gravPads || []);
   threatNow = threatForMission(idx);
   world.setReflections(!save.settings.ps2);
   const pal = PALETTES[mission.district % 3];
   scene.fog = new T.FogExp2(pal.fog, pal.fogDensity * fogMul); // atmospheric scattering: exponential haze
   if (mission.incursion) { scene.fog.color.setHex(0x2e6a8a); scene.fog.density = pal.fogDensity * fogMul * 1.55; } // Vale Prime storm haze
-  const seen=new Set();
-  world.group.traverse(o=>{
-    if(!o.isMesh||o.userData?.isOutline)return;
-    for(const mat of Array.isArray(o.material)?o.material:[o.material]){
-      if((!mat?.isMeshStandardMaterial&&!mat?.isMeshToonMaterial)||mat.userData?.isOutline||seen.has(mat)||mat.userData.haze)continue;
-      seen.add(mat);mat.userData.haze=true;
-      const original=mat.onBeforeCompile;
-      const prevKey=mat.customProgramCacheKey?.bind(mat);
-      mat.customProgramCacheKey=()=> (prevKey ? prevKey() : '') + '-haze';
-      mat.onBeforeCompile=(shader,r)=>{
-        if(original)original.call(mat,shader,r);
-        shader.fragmentShader=shader.fragmentShader.replace('#include <fog_fragment>',`
-          #if defined(USE_FOG) && defined(FOG_EXP2)
-            float altitude=cameraPosition.y-dot(vViewPosition,viewMatrix[1].xyz);
-            float depth=max(0.,vFogDepth-28.)*fogDensity;
-            float haze=1.-exp(-depth*depth*exp(-.018*max(0.,altitude)));
-            gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,haze);
-          #endif`);
-      };
-      mat.needsUpdate=true;
-    }
-  });
+  applyHeightHaze();
   scene.background = new T.Color(pal.skyMid);
   sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
   sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * sunLift * 2, pal.sunDir[2] * 2);
@@ -1717,6 +1742,281 @@ function resetHero(pos) {
   hero.yaw = Math.PI; hero.grounded = true; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
   camYaw = Math.PI; camPitch = -0.06; boom.reset();
 }
+// ---------------- exploration mode ----------------
+// Free-roam district visits (title → Explore): a fixed-seed arena per
+// district with no waves/objectives — hover the rooftops, smash terrace
+// stashes, hunt lore shards at the dressing anchors, and talk to the
+// merchants/wanderers living at the market stalls.
+let exploring = false;
+let exploreDistrict = 0;
+let exploreShardTotal = 0;
+const EXPLORE_GRAV_PADS = [[-15, 16, 0.35, -0.94, 1], [15, -18, -0.35, 0.94, 1]];
+function shardProgressText() {
+  const found = save.shards.filter((id) => id.startsWith(`d${exploreDistrict}-`)).length;
+  return `◆ ${found}/${exploreShardTotal} LORE SHARDS`;
+}
+// ---- per-district mini-objectives (Explore): stashes / talks / shards ----
+// Each completion pays salvage once; finishing all three clears the district.
+const MINI_OBJECTIVES = [
+  [{ id: 'stashes', label: 'Smash terrace stashes', goal: 2 }, { id: 'talks', label: 'Talk with the locals', goal: 3 }, { id: 'shards', label: 'Recover lore shards', goal: 4 }],
+  [{ id: 'stashes', label: 'Smash terrace stashes', goal: 2 }, { id: 'talks', label: 'Talk with the locals', goal: 4 }, { id: 'shards', label: 'Recover lore shards', goal: 5 }],
+  [{ id: 'stashes', label: 'Smash terrace + islet stashes', goal: 3 }, { id: 'talks', label: 'Talk with the locals', goal: 3 }, { id: 'shards', label: 'Recover lore shards', goal: 7 }],
+];
+const MINI_REWARD = 150, MINI_CLEAR_BONUS = 400;
+function miniProgress(id) {
+  if (id === 'shards') return save.shards.filter((s) => s.startsWith(`d${exploreDistrict}-`)).length;
+  return save.mini?.[id]?.[String(exploreDistrict)] || 0;
+}
+function refreshExploreObjective() {
+  if (!exploring) return;
+  const done = save.mini.done[String(exploreDistrict)] || [];
+  const parts = MINI_OBJECTIVES[exploreDistrict % 3].map((o) =>
+    `${done.includes(o.id) ? '✓' : '○'} ${o.label.split(' ')[0]} ${Math.min(miniProgress(o.id), o.goal)}/${o.goal}`);
+  setObjective('EXPLORE', DISTRICTS[exploreDistrict].name + ' — ' + DISTRICTS[exploreDistrict].sub, parts.join(' · '));
+}
+function checkMiniObjectives() {
+  if (!exploring) return;
+  const d = exploreDistrict, k = String(d);
+  save.mini.done[k] = save.mini.done[k] || [];
+  const done = save.mini.done[k];
+  for (const obj of MINI_OBJECTIVES[d % 3]) {
+    if (done.includes(obj.id) || miniProgress(obj.id) < obj.goal) continue;
+    done.push(obj.id);
+    save.credits += MINI_REWARD; persist();
+    audio.sfx('pickup');
+    toast(`◆ MINI-OBJECTIVE — ${obj.label} (+${MINI_REWARD}◈)`, 3000, 1);
+  }
+  if (done.length >= 3 && !done.includes('cleared')) {
+    done.push('cleared');
+    save.credits += MINI_CLEAR_BONUS; persist();
+    banner('DISTRICT CLEARED', DISTRICTS[d].name.toUpperCase() + ` — +${MINI_CLEAR_BONUS}◈`, 2600, 1);
+  }
+  refreshExploreObjective();
+}
+function onStashSmashed() {
+  if (!exploring) return;
+  const k = String(exploreDistrict);
+  save.mini.stashes[k] = Math.min(99, (save.mini.stashes[k] || 0) + 1);
+  persist();
+  checkMiniObjectives();
+}
+function loadExploreWorld(d) {
+  for (const e of [...enemies]) removeEnemy(e);
+  enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
+  lockedTarget = null; run.bossRef = null;
+  if (world) world.dispose();
+  marker.visible = false;
+  world = buildWorld(scene, d, templates, 101 + d * 7, { mobile: input.isTouch, gravPads: EXPLORE_GRAV_PADS, gateProgress: save.unlocked });
+  world.setGravPads?.(EXPLORE_GRAV_PADS);
+  world.setReflections(!save.settings.ps2);
+  const pal = PALETTES[d % 3];
+  scene.fog = new T.FogExp2(pal.fog, pal.fogDensity);
+  applyHeightHaze();
+  scene.background = new T.Color(pal.skyMid);
+  sun.color.setHex(pal.sun); sun.intensity = pal.sunI;
+  sun.position.set(pal.sunDir[0] * 2, pal.sunDir[1] * 2, pal.sunDir[2] * 2);
+  sunDirV.set(pal.sunDir[0], pal.sunDir[1], pal.sunDir[2]).normalize();
+  sun.target.position.set(0, 0, 0);
+  hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
+  applyEnvironment(pal);
+}
+function spawnShard(id, an) {
+  const p = spawnPickup('shard', an.x, an.y, an.z, 0, id);
+  if (p) p.vel.set(0, 0, 0); // placed shards hover in place, never scatter
+}
+function nearestShardDir() {
+  let best = null, bd = Infinity;
+  for (const p of pickups) {
+    if (p.kind !== 'shard') continue;
+    const d = (p.pos.x - hero.pos.x) ** 2 + (p.pos.z - hero.pos.z) ** 2;
+    if (d < bd) { bd = d; best = p; }
+  }
+  if (!best) return null;
+  const dx = best.pos.x - hero.pos.x, dz = best.pos.z - hero.pos.z;
+  const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  const deg = ((Math.atan2(dx, -dz) * 180 / Math.PI) + 360) % 360;
+  return dirs[Math.round(deg / 45) % 8];
+}
+function startExplore(d) {
+  exitCourse();
+  runToken++;
+  exploring = true; exploreDistrict = d;
+  loadExploreWorld(d);
+  resetHero(SPAWN.clone());
+  hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
+  run.score = 0; run.combo = 0; run.maxCombo = 0; run.comboT = 0; run.kills = 0; run.shots = 0; run.hits = 0;
+  run.damageTaken = 0; run.creditsEarned = 0; run.startT = elapsed; run.deaths = 0; run.finished = false;
+  run.slingshots = 0; run.choiceOutcome = null; run.disruption = null; run.choice = null;
+  run.phaseIdx = 0; run.groupIdx = 0; run.groups = [];
+  run.phaseStartPos.copy(SPAWN);
+  clearRadio(); clearHitArcs(); hideChoiceUI();
+  exploreShardTotal = world.exploreAnchors?.length || 0;
+  exploreCurrentCount = exploreShardTotal;
+  exploreDistrictTotals[String(d)] = exploreShardTotal;
+  (world.exploreAnchors || []).forEach((an, i) => {
+    const id = `d${d}-${i}`;
+    if (!save.shards.includes(id)) spawnShard(id, an);
+  });
+  spawnNpcs();
+  if (!save.explored[String(d)]) { save.explored[String(d)] = true; persist(); }
+  $('missionTag').textContent = 'EXPLORE · ' + DISTRICTS[d].name.toUpperCase();
+  checkMiniObjectives(); // refreshes the objective checklist (grants anything already earned)
+  audio.setMood(d);
+  showScreen(null);
+  show($('hud'), true); show($('shardText'), true);
+  state = 'playing';
+  camera.fov = 62; camera.updateProjectionMatrix();
+  banner('EXPLORE', DISTRICTS[d].name.toUpperCase(), 2200, 1);
+  run.spawnGraceT = 2.0;
+  input.requestLock();
+  updateTouchVisibility();
+}
+
+// ---- exploration NPCs: stall merchants + wandering locals (cast clones) ----
+const NPC_ACTORS = ['JORA', 'CAEL', 'LIRA', 'ASTRONOMER', 'TARO'];
+const MERCHANT_LINES = [
+  ['The market has gone quiet since the relay wars. Shards still hum on the rooftops, scout.', 'Follow the violet glow — start with the launch pad and the terrace stashes.', 'The aqueduct keeper swears the old gauntlet rings hide the best ones.'],
+  ['Mind the vault steps, scout. The archive shards drift where the lamps lean.', 'Merchants talk, wanderers gossip — loudest signal wins.', 'Nocturne keeps its secrets high. Hover higher.'],
+  ['Crystals sing when a shard is near. Listen with your radar, pilot.', 'The floating islets carry the oldest songs in Lumen.', 'Street level is for tourists. The skyline is ours.'],
+];
+const DISTRICT_LEADS = ['JORA', 'CAEL', 'ASTRONOMER']; // merchant at stall 0, per district
+const GREETER_LINES = [
+  ['Kestrel sits hot on the pad — foundry tuned, supposedly. Mind the intake glow.', 'Pad crew say the terrace stashes are picked clean. Reckon again, scout.', 'Watch the doorstep glow on your way down. Shards like company.'],
+  ['Archives keep the pad logs, but the vault steps keep the shards.', 'Nocturne crews polish the landing ring nightly. Still drops violet sparks.', 'Follow the pad lights down, then look where the lamps lean.'],
+  ['The pad hums in tune with the islets today. Listen for the harmony.', 'Crystal crews swear shards drift near the apartment doors at dusk.', 'Hover the pad ring slowly — one shard rides the beacon shadow.'],
+];
+const AMBIENT_LINES = [
+  ['Spare a volt? The plaza lamps hum louder since the surge.', 'Grandad swears the old gauntlet rings still echo under the aqueduct.', 'Stall fruit is half price after the convoy lands. Word of honour.'],
+  ['The archive steps glow violet some nights. Tourists never notice.', 'Mind your step near the vault — the lamps lean like tired sentries.', 'Heard a shard hum under the market awnings. Probably nothing.'],
+  ['The islets sing when the wind harmonises. Best at dawn.', 'Crystal dust gets everywhere. Even in the bread. Especially the bread.', 'Skyline shards, street gossip — same rule, different altitude.'],
+];
+const npcs = [];
+let merchantNpc = null;
+let npcDialogueIdx = 0;
+function clearNpcs() {
+  for (const n of npcs) scene.remove(n.mesh); // cloned cast dressing: shared geo/mats stay with templates
+  npcs.length = 0;
+  merchantNpc = null;
+  const pr = $('prompt'); if (pr) pr.textContent = '';
+}
+function spawnNpcs() {
+  clearNpcs();
+  const spots = world.npcSpots || [];
+  let lead = DISTRICT_LEADS[exploreDistrict % 3];
+  if (!cast[lead]) lead = NPC_ACTORS.find((k) => cast[k]) || lead;
+  const pool = NPC_ACTORS.filter((k) => k !== lead);
+  const plazaPts = spots.filter((s) => s.kind === 'plaza').map((s) => ({ x: s.x, z: s.z }));
+  let pi = 0, stallIdx = 0;
+  for (const s of spots) {
+    let role = 'wander', key = null;
+    if (s.kind === 'pad') { role = 'greeter'; key = pool[pi++ % pool.length]; }
+    else if (s.kind === 'gate') { role = 'gate'; key = pool[pi++ % pool.length]; }
+    else if (s.kind === 'plaza') { role = 'roam'; key = pool[pi++ % pool.length]; }
+    else if (stallIdx++ === 0) { role = 'merchant'; key = lead; }
+    else key = pool[pi++ % pool.length];
+    const src = cast[key];
+    if (!src) continue;
+    const mesh = src.clone(true);
+    if (key === 'TARO') mesh.scale.setScalar(0.79);
+    else if (key === 'ASTRONOMER') mesh.scale.setScalar(1.14);
+    mesh.position.set(s.x, world.groundHeight(s.x, s.z, 999), s.z);
+    mesh.rotation.y = Math.atan2(s.x, s.z); // face the plaza (cast forward is -Z)
+    scene.add(mesh);
+    const npc = {
+      mesh, key, role,
+      home: { x: s.x, z: s.z }, target: null, wait: Math.random() * 2,
+      speed: role === 'roam' ? 1.5 + Math.random() * 0.4 : 0.7 + Math.random() * 0.5,
+      phase: Math.random() * TAU, talkCd: 0, lineIdx: (Math.random() * 3) | 0,
+      wp: (Math.random() * Math.max(1, plazaPts.length)) | 0,
+      waypoints: role === 'roam' ? plazaPts : null,
+    };
+    npcs.push(npc);
+    if (role === 'merchant') merchantNpc = npc;
+  }
+}
+function faceTowardObj(mesh, tx, tz, dt, rate = 7) {
+  const want = Math.atan2(-(tx - mesh.position.x), -(tz - mesh.position.z)); // cast forward is -Z
+  mesh.rotation.y = angleLerp(mesh.rotation.y, want, Math.min(1, dt * rate));
+}
+function npcStepToward(npc, tx, tz, dt) {
+  const mp = npc.mesh.position;
+  const dx = tx - mp.x, dz = tz - mp.z;
+  const dist = Math.hypot(dx, dz);
+  if (dist < 0.05) return true;
+  faceTowardObj(npc.mesh, tx, tz, dt);
+  mp.x += (dx / dist) * npc.speed * dt;
+  mp.z += (dz / dist) * npc.speed * dt;
+  return dist < 0.6;
+}
+function talkToMerchant(npc) {
+  const lines = MERCHANT_LINES[exploreDistrict % 3];
+  const line = lines[npcDialogueIdx++ % lines.length];
+  radio(npc.key === 'LIRA' ? 'LIRA / RADIO' : npc.key, line, 4.2);
+  audio.sfx('ui');
+  const dir = nearestShardDir();
+  if (dir) setTimeout(() => { if (exploring) toast(`◆ Nearest shard signal: ${dir.toUpperCase()} — watch the radar diamond`, 3200, 1); }, 2800);
+}
+function talkToNpc(npc) {
+  if (exploring) { // every conversation counts toward the district mini-objectives
+    const k = String(exploreDistrict);
+    save.mini.talks[k] = Math.min(99, (save.mini.talks[k] || 0) + 1);
+    persist();
+    checkMiniObjectives();
+  }
+  if (npc.role === 'merchant') { talkToMerchant(npc); return; }
+  let line;
+  if (npc.role === 'gate') {
+    const opened = [4, 8, 12, 16].filter((t) => save.unlocked >= t + 2).length;
+    line = opened >= 4
+      ? 'All four quarter gates stand open. The Hollow Gate itself is next, scout.'
+      : `${opened} of 4 quarter gates open — the dividers part as your record grows.`;
+  } else {
+    const lines = (npc.role === 'greeter' ? GREETER_LINES : AMBIENT_LINES)[exploreDistrict % 3];
+    line = lines[npc.lineIdx++ % lines.length];
+  }
+  radio(npc.key === 'LIRA' ? 'LIRA / RADIO' : npc.key, line, 4.2);
+  audio.sfx('ui');
+}
+function updateNpcs(dt) {
+  if (!exploring) return;
+  let promptText = '';
+  let nearest = null, nearestD = 3.4;
+  for (const npc of npcs) {
+    npc.talkCd = Math.max(0, npc.talkCd - dt);
+    const mp = npc.mesh.position;
+    const dh = Math.hypot(hero.pos.x - mp.x, hero.pos.z - mp.z);
+    if (dh < nearestD) { nearestD = dh; nearest = npc; }
+    const stationary = npc.role === 'merchant' || npc.role === 'greeter' || npc.role === 'gate';
+    const moving = !stationary && dh >= 4.5;
+    if (dh < (npc.role === 'merchant' ? 6 : 4.5)) faceTowardObj(npc.mesh, hero.pos.x, hero.pos.z, dt);
+    else if (moving) {
+      if (npc.role === 'roam' && npc.waypoints?.length) {
+        if (npc.wait > 0) npc.wait -= dt;
+        else {
+          const wp = npc.waypoints[npc.wp % npc.waypoints.length];
+          if (npcStepToward(npc, wp.x, wp.z, dt)) { npc.wp++; npc.wait = 0.8 + Math.random() * 1.8; }
+        }
+      } else if (npc.target) {
+        if (npcStepToward(npc, npc.target.x, npc.target.z, dt)) { npc.target = null; npc.wait = 1 + Math.random() * 3; }
+      } else {
+        npc.wait -= dt;
+        if (npc.wait <= 0) {
+          const a = Math.random() * TAU, r = 1 + Math.random() * 3;
+          npc.target = { x: npc.home.x + Math.cos(a) * r, z: npc.home.z + Math.sin(a) * r };
+        }
+      }
+    }
+    const bobbing = moving && (npc.wait <= 0 || npc.target);
+    mp.y = world.groundHeight(mp.x, mp.z, 999) + (bobbing ? Math.abs(Math.sin(elapsed * 6 + npc.phase)) * 0.045 : 0);
+  }
+  if (nearest) {
+    promptText = 'E — TALK TO ' + nearest.key;
+    if (input.pressed.has('melee') && nearest.talkCd <= 0) { talkToNpc(nearest); nearest.talkCd = 3; }
+  }
+  const pr = $('prompt');
+  if (pr && pr.textContent !== promptText) pr.textContent = promptText;
+}
+
 // ---------------- phases ----------------
 // Experimental local opt-in: only replace M02's final exploration/reach environment.
 function enterM02CanyonTrial(idx, ph) {
@@ -1791,6 +2091,15 @@ function recoverM02Trial() {
   toast(world.isM13Chart?'CHART SPUR — SAFE RECOVERY':world.isM09Observatory?'OBSERVATORY — SAFE RECOVERY':'CANYON ENTRY — SAFE RECOVERY',1200);
 }
 function currentObjectivePos() {
+  if (exploring) { // guidance arrow tracks the nearest uncollected lore shard
+    let best = null, bd = Infinity;
+    for (const p of pickups) {
+      if (p.kind !== 'shard') continue;
+      const d = (p.pos.x - hero.pos.x) ** 2 + (p.pos.z - hero.pos.z) ** 2;
+      if (d < bd) { bd = d; best = p; }
+    }
+    return best ? _v1.set(best.pos.x, 0, best.pos.z) : null;
+  }
   const m = MISSIONS[missionIdx];
   const ph = m.phases[run.phaseIdx];
   if (!ph) return null;
@@ -2166,6 +2475,20 @@ function restartPhase(silent = false) {
   for (const e of [...enemies]) removeEnemy(e);
   enemies = []; clearPickups(); effects.clearBolts(); effects.clearTrail(); pendingBooms = [];
   lockedTarget = null;
+  if (exploring) { // dead on a stroll: respawn at the plaza with shards intact
+    hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy; hero.heat = 0; hero.overheated = false;
+    hero.deadT = -1; hero.vel.set(0, 0, 0);
+    hero.flight = false; hero.grounded = true; hero.airDashUsed = false;
+    hero.chain = 0; hero.meleeT = -1; hero.dashT = 0; hero.jetT = 0;
+    hero.pos.copy(SPAWN); hero.pos.y = world.groundHeight(SPAWN.x, SPAWN.z, 999);
+    camYaw = Math.PI; camPitch = -0.06;
+    (world.exploreAnchors || []).forEach((an, i) => {
+      const id = `d${exploreDistrict}-${i}`;
+      if (!save.shards.includes(id)) spawnShard(id, an);
+    });
+    spawnNpcs();
+    return;
+  }
   hero.hp = hero.stats.maxHp; hero.energy = hero.stats.maxEnergy; hero.heat = 0; hero.overheated = false;
   hero.deadT = -1; hero.vel.set(0, 0, 0);
   hero.flight=false;hero.grounded=true;hero.airDashUsed=false;
@@ -2304,6 +2627,7 @@ function failMissionToTitle() {
   if(finalEncounter)settleFinalEncounter();
   missionLab?.abandon(missionIdx,runToken);
   exitCourse();
+  exploring = false; clearNpcs(); show($('shardText'), false);
   clearRadio();
   clearHitArcs();
   hideChoiceUI();
@@ -3585,6 +3909,7 @@ function updateHUD(dt) {
   [...hp2.children].forEach((el, i) => el.classList.toggle('on', i < chargePips));
   hp2.classList.toggle('charging', hero.charge > 0);
   setText('creditsText', '◈ ' + save.credits);
+  if (exploring) setText('shardText', shardProgressText());
   setText('scoreText', 'SCORE ' + run.score.toLocaleString());
   if (run.combo >= 3 && run.comboT > 0) {
     const mult = run.combo >= 30 ? '×3' : run.combo >= 15 ? '×2' : run.combo >= 7 ? '×1.5' : '';
@@ -3693,6 +4018,12 @@ function drawRadar() {
     else { ctx.beginPath(); ctx.arc(px, py, size, 0, TAU); ctx.fill(); }
   };
   const aliveEnemies = enemies.filter((e) => !e.dead);
+  if (exploring) {
+    for (const p of pickups) if (p.kind === 'shard') plot(p.pos.x, p.pos.z, '#c08bff', 4, 'diamond', true);
+    if (merchantNpc) plot(merchantNpc.mesh.position.x, merchantNpc.mesh.position.z, '#ffc76e', 5, 'diamond');
+    const op = currentObjectivePos();
+    if (op) plot(op.x, op.z, '#ffd27a', 6, 'diamond');
+  }
   const m = MISSIONS[missionIdx]; const ph = m?.phases?.[run.phaseIdx];
   const lastFew = ph && (ph.type === 'wave' || ph.type === 'defend') && (!ph.groups || run.groupIdx >= ph.groups.length - 1) && aliveEnemies.length > 0 && aliveEnemies.length <= 2;
   for (const e of aliveEnemies) plot(e.pos.x, e.pos.z, '#ff5540', e.kind === 'boss' || e.kind === 'brute' ? 5 : 3, 'dot', lastFew);
@@ -3852,7 +4183,7 @@ function updateCutscene(dt) {
 
 // ---------------- screens / menus ----------------
 function showScreen(el) {
-  for (const id of ['titleScreen', 'flightScreen', 'missionScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'pauseMenu', 'deadScreen', 'resultScreen']) {
+  for (const id of ['titleScreen', 'flightScreen', 'missionScreen', 'exploreScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'pauseMenu', 'deadScreen', 'resultScreen']) {
     show($(id), $(id) === el);
   }
   updateTouchVisibility();
@@ -3878,7 +4209,14 @@ function refreshTitle() {
   $('titleCredits').textContent = '◈ ' + save.credits + ' CREDITS';
   $('continueLabel').textContent = save.started ? 'CONTINUE — MISSION ' + clamp(save.unlocked, 1, MC) : 'NEW GAME';
   $('saveNote').textContent = save.started ? 'PILOT RECORD: ' + Object.keys(save.ranks).length + '/' + MC + ' MISSIONS RANKED' : 'NEW PILOT RECORD';
+  if (save.shards.length) $('continueLabel').textContent += ` · ◆${save.shards.length} SHARDS`;
 }
+// Per-district shard totals come from the deterministic dressing anchors:
+// cached when an Explore world for that district is loaded (exact), else 0
+// ("—" in menu displays; the live HUD always shows the exact count).
+const exploreDistrictTotals = {};
+function districtShardTotal(d) { return exploreDistrictTotals[String(d)] || 0; }
+let exploreCurrentCount = null;
 function loadMenuScene(fixedIdx) {
   if(joraOverlay||caelOverlay||liraOverlay||taroOverlay)clearGuest();
   const idx = fixedIdx !== undefined ? fixedIdx : qaMissionSelect ? 0 : clamp(save.unlocked - 1, 0, MISSIONS.length - 1);
@@ -3918,6 +4256,27 @@ function renderMissionGrid() {
       (save.ranks[i] ? '<div class="mRank">' + save.ranks[i] + '</div>' : '') +
       (locked ? '<div class="mLock">🔒</div>' : '');
     b.onclick = () => { audio.init(); audio.sfx('ui'); openBrief(i); };
+    g.appendChild(b);
+  });
+}
+function renderExploreGrid() {
+  const g = $('exploreGrid'); if (!g) return;
+  g.innerHTML = '';
+  DISTRICTS.slice(0, 3).forEach((dist, d) => {
+    const foundIds = save.shards.filter((id) => id.startsWith(`d${d}-`));
+    const found = foundIds.length;
+    const b = document.createElement('button');
+    b.className = 'fCard xCard d' + d;
+    const tag = save.explored[String(d)] ? 'VISITED' : 'NEW';
+    const total = districtShardTotal(d);
+    const shardLine = total > 0
+      ? `◆ ${found}/${total} SHARDS RECOVERED`
+      : `◆ ${found} SHARD${found === 1 ? '' : 'S'} RECOVERED`;
+    b.innerHTML = `<span class="fTag explore">${tag}</span>
+      <h3>${dist.name}</h3>
+      <p>${dist.sub} — cruise the rooftops, terrace stashes and market stalls, and recover the lost lore shards.</p>
+      <span class="expTag">${shardLine}</span>`;
+    b.onclick = () => { audio.init(); audio.sfx('ui'); startExplore(d); };
     g.appendChild(b);
   });
 }
@@ -3972,6 +4331,34 @@ function renderShop() {
     card.appendChild(btn);
     g.appendChild(card);
   }
+  // ---- lore archive: one-time salvage tiers per shard-count milestone ----
+  const head = $('shardArchiveHead');
+  if (head) head.textContent = `◆ LORE ARCHIVE — ${save.shards.length}/${SHARD_TIERS[SHARD_TIERS.length - 1].shards} SHARDS`;
+  const sg = $('shardRewardGrid');
+  if (sg) {
+    sg.innerHTML = '';
+    SHARD_TIERS.forEach((tier, i) => {
+      const claimed = save.shardRewards.includes(i);
+      const unlocked = save.shards.length >= tier.shards;
+      const card = document.createElement('div');
+      card.className = 'uCard shardCard' + (unlocked && !claimed ? ' affordable' : '');
+      card.innerHTML = '<h4>◆ ' + tier.name + '</h4><p>Recover ' + tier.shards + ' lore shards' +
+        (tier.sigil ? ' — grants the Archivist Sigil: +25 hull, +15 energy' : '') + '</p>';
+      const btn = document.createElement('button');
+      btn.className = 'uBuy';
+      btn.textContent = claimed ? 'CLAIMED ★' : unlocked ? 'CLAIM — ◈ ' + tier.credits : '◆ ' + save.shards.length + '/' + tier.shards;
+      btn.disabled = claimed || !unlocked;
+      btn.onclick = () => {
+        if (claimed || save.shards.length < tier.shards) return;
+        save.credits += tier.credits;
+        save.shardRewards.push(i);
+        hero.stats = playerStats(save);
+        persist(); audio.sfx('pickup'); renderShop(); refreshTitle();
+      };
+      card.appendChild(btn);
+      sg.appendChild(card);
+    });
+  }
 }
 
 // settings wiring
@@ -3984,8 +4371,10 @@ bench.add(new T.HemisphereLight(0xeefaff,0x9d8bba,1.8),workLight);
 let exhibit;
 function inspectUpgrade(key){
   const part={dmg:'Railguns',hp:'Plating',jet:'TwinBoost',heavy:'MissileRack',speed:'FinKit',magnet:'FluxCell'}[key];
-  if(exhibit)bench.remove(exhibit);
-  exhibit=templates[part].clone();
+  if(exhibit){bench.remove(exhibit);exhibit=null;}
+  const tpl=templates?.[part];
+  if(!tpl){$('benchTitle').textContent=UPGRADES[key].name+' — preview unavailable';return;}
+  exhibit=tpl.clone();
   exhibit.position.set(0,0,0);
   exhibit.scale.setScalar(1.84/new T.Box3().setFromObject(exhibit).getSize(_v1).length());
   bench.add(exhibit);bench.environment=scene.environment;
@@ -4075,7 +4464,9 @@ function openPause() {
   input.clearHeld();
   audio.setRadioDuck(false);
   input.exitLock();
-  $('pauseMission').textContent = 'MISSION ' + (missionIdx + 1) + ' — ' + MISSIONS[missionIdx].title.toUpperCase();
+  $('pauseMission').textContent = exploring
+    ? 'EXPLORE — ' + DISTRICTS[exploreDistrict].name.toUpperCase()
+    : 'MISSION ' + (missionIdx + 1) + ' — ' + MISSIONS[missionIdx].title.toUpperCase();
   showScreen($('pauseMenu'));
   updateTouchVisibility();
 }
@@ -4102,6 +4493,8 @@ function bindUI() {
   const click = (id, fn) => $(id).addEventListener('click', () => { audio.init(); fn(); });
   click('btnCrossing', () => { audio.sfx('ui'); state = 'missions'; showScreen($('flightScreen')); });
   click('btnFlightBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
+  click('btnExplore', () => { audio.sfx('ui'); state = 'missions'; renderExploreGrid(); showScreen($('exploreScreen')); });
+  click('btnExploreBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   document.querySelectorAll('#flightModeGrid .fCard').forEach((card) => {
     card.addEventListener('click', () => {
       audio.init(); audio.sfx('ui');
@@ -4164,10 +4557,13 @@ function bindUI() {
 const flybys = [];
 function initFlybys() {
   if (!templates) return;
-  const makers = [['Kestrel',1.75],['Nightjar',1.42],['Firewing',1.28],['Dreadnought',2.14],['Freighter',1.33],['Bulwark',1.21],['Shuttle',1.4],['Wisp',1.7]];
+  // Filter to packs that actually loaded — a missing foundry pack must not
+  // throw here (the procedural-fighter branch below covers that case).
+  const makers = [['Kestrel',1.75],['Nightjar',1.42],['Firewing',1.28],['Dreadnought',2.14],['Freighter',1.33],['Bulwark',1.21],['Shuttle',1.4],['Wisp',1.7]]
+    .filter(([key]) => templates[key]);
   if (templates.RiftShip) makers.push(['RiftShip', 2.1], ['RiftShip', 1.7]);
   if (templates.VXShip) makers.push(['VXShip', 1.9]);
-  if (!makers.length && templates.Patrol) makers.push(['Patrol', 1.8]);
+  if (templates.Patrol) makers.push(['Patrol', 1.8]);
   if (!makers.length) { // no GLB ships: fly the procedural fighter
     for (let i = 0; i < 2; i++) {
       const mesh = buildFighter(i ? 0xff4050 : 0xff9a3c);
@@ -4269,7 +4665,7 @@ function frame(timestamp) {
   if(anomalyTrial){tickAnomalyTrial(dt);input.postUpdate();return;}
   if(course){ fly(gdt);input.postUpdate();return; }
   if(state==='shop'){
-    exhibit.rotation.y+=dt*.6;
+    if(exhibit)exhibit.rotation.y+=dt*.6;
     benchCam.aspect=camera.aspect;benchCam.updateProjectionMatrix();
     benchCam.setViewOffset(innerWidth,innerHeight,innerWidth*.30,0,innerWidth,innerHeight);
     renderer.render(bench,benchCam);input.postUpdate();return;
@@ -4307,7 +4703,8 @@ function frame(timestamp) {
       safeStep('effects', () => effects.update(gdt, onBoltMove));
       safeStep('pickups', () => updatePickups(gdt));
       safeStep('booms', () => updatePendingBooms(gdt));
-      safeStep('phase', () => updatePhase(gdt));
+      if (exploring) safeStep('npcs', () => updateNpcs(gdt));
+      else safeStep('phase', () => updatePhase(gdt));
       if (run.comboT > 0) { run.comboT -= gdt; if (run.comboT <= 0) run.combo = 0; }
       if(hero.deadT>=0)updateCamera(gdt);
       updateLock(gdt);
@@ -4362,9 +4759,46 @@ function frame(timestamp) {
   gradePass.enabled = !!save.settings.grade && !save.settings.ps2;
   gradePass.uniforms.uTime.value = elapsed;
   gradePass.uniforms.uCA.value = speedBlur * 0.0035;
-  if(verrinRecoilEnabled)renderSceneWithVisualRecoil(gdt,()=>{if(bloomOn)composer.render();else renderer.render(scene,camera);});
-  else if (bloomOn) composer.render(); else renderer.render(scene, camera);
+  // Route through the composer whenever any of its passes is actually live —
+  // previously the filmic grade and speed afterimage were silently bypassed
+  // whenever bloom was off (the touch default). Bloom stays heeded via its
+  // own enabled flag; on touch the composer only engages while the
+  // afterimage is active, keeping the cheap direct-render path otherwise.
+  bloomPass.enabled = bloomOn;
+  const useComposer = bloomOn || (gradePass.enabled && !input.isTouch) || afterimagePass.uniforms['damp'].value > 0.015;
+  if(verrinRecoilEnabled)renderSceneWithVisualRecoil(gdt,()=>{if(useComposer)composer.render();else renderer.render(scene,camera);});
+  else if (useComposer) composer.render(); else renderer.render(scene, camera);
   input.postUpdate();
+}
+
+// Procedural fallback pilot (hero.js): used only when vanguard.glb cannot be
+// loaded, so a missing pack degrades to a chunky stylized pilot instead of a
+// black screen. Adapts buildHero()'s rig to the heroModel contract that
+// combat, contact shadows and the avatar loader already rely on
+// (parts.muzzle/leftMuzzle/tip/guard/flash, bones.FootL/FootR, animate,
+// fadeNearCamera).
+function equipFallbackPilot(model) {
+  const rig = buildHero();
+  model.group.clear();
+  model.group.add(rig.group);
+  const P = rig.parts;
+  model.bones = {
+    Hips: P.hips, Spine: P.torso, Chest: P.torso, Head: P.head,
+    HandL: P.armL.el, HandR: P.armR.el,
+    FootL: P.legL.knee, FootR: P.legR.knee,
+  };
+  model.parts.muzzle = P.muzzle;
+  model.parts.leftMuzzle = P.muzzle;
+  model.parts.tip = P.muzzle;
+  model.parts.guard = P.armL.el;
+  model.parts.flash = new T.PointLight(0x62ebff, 0, 2.8, 2);
+  (model.group.parent || model.group).add(model.parts.flash);
+  model.animate = (dt, s) => rig.animate(dt, { speed: 0, grounded: true, meleeT: -1, deadT: -1, aiming: false, firing: false, jetting: false, landT: 0, aimPitch: 0, ...s });
+  model.fadeNearCamera = () => {};
+  model.skinUpdate = null;
+  model.removeSkin = null;
+  model.helmet = false;
+  model.pilotMode = 'fallback-hero';
 }
 
 // ---------------- boot ----------------
@@ -4401,6 +4835,8 @@ async function boot() {
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};
+  const packStatus = {};
+  if (window.renderProbe) window.templates = templates; // live registry for playtest probes
   const loadMan = new T.LoadingManager();
   loadMan.onProgress = (u, loaded, total) => {
     const pc = total ? Math.round((loaded / total) * 100) : 0;
@@ -4408,24 +4844,37 @@ async function boot() {
     $('loadText').textContent = `LOADING DISTRICTS… ${pc}%`;
   };
   const makeLoader = () => { const l = new GLTFLoader(loadMan); l.setMeshoptDecoder(MeshoptDecoder); return l; };
-  let gltf = null;
-  try { gltf = await makeLoader().loadAsync('frontier-opt.glb'); } catch (_) { /* no optimized pack — use raw */ }
-  try {
-    if (!gltf) gltf = await makeLoader().loadAsync('frontier.glb');
+  // Per-pack isolation: one missing/corrupt GLB must never black-screen the
+  // game. Every consumer of templates[] already falls back to procedural
+  // scenery (world.js / skyway.js cloneSafe / buildFighter), so a failed pack
+  // simply leaves its slots empty.
+  const loadPack = async (url) => {
+    try { const g = await makeLoader().loadAsync(url); packStatus[url] = true; return g; }
+    catch (err) { packStatus[url] = false; console.warn(`asset pack unavailable: ${url} (procedural fallback)`, err); return null; }
+  };
+  let gltf = await loadPack('frontier-opt.glb');
+  if (!gltf) gltf = await loadPack('frontier.glb');
+  if (gltf) {
     for (const name of ['Finch', 'Meridian', 'Pathfinder', 'Skiff', 'Atlas', 'Patrol', 'Moon', 'Guardian', 'Sunstone', 'Nocturne', 'Lumen']) {
       const o = gltf.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
-  } catch (err) { console.warn('frontier.glb unavailable, procedural scenery only', err); }
-  try { // Blender v2 pack (tools/models_v2.py) — optional, merged when generated
-    const gltf2 = await makeLoader().loadAsync('frontier-v2.glb');
+  }
+  const gltf2 = await loadPack('frontier-v2.glb'); // Blender v2 pack (tools/models_v2.py) — optional
+  if (gltf2) {
     for (const name of ['VXShip', 'RiftShip', 'OrbitalGate', 'BlossomTree', 'LanternPylon', 'SkyTower']) {
       const o = gltf2.scene.getObjectByName(name);
       if (o) templates[name] = o;
     }
     if (templates.VXShip || templates.RiftShip) console.log('Blender v2 assets loaded');
-  } catch (_) { /* v2 pack not generated yet — procedural equivalents are built in */ }
+  }
+  const explorationPack = await loadPack('exploration.glb'); // authored exploration pack — optional, props fall back procedurally
+  if (explorationPack) {
+    const o = explorationPack.scene.getObjectByName('ArchiveObelisk');
+    if (o) templates.ArchiveObelisk = o;
+  }
   const [actors, foundry, pilot] = await loadRequiredAssets(() => Promise.all(['wayfinder.glb','foundry.glb','vanguard.glb'].map(url=>makeLoader().loadAsync(url))));
+  packStatus['wayfinder.glb'] = packStatus['foundry.glb'] = packStatus['vanguard.glb'] = true;
   let selectedPilot=pilot;
   if(enabledRuntimeFlag('verrinHuman',previewSearch)){const selection=await boundedOptionalLoad(signal=>selectHumanFamily({search:previewSearch,stock:pilot,loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner??signal});if(!r.ok)throw Error('Human family HTTP '+r.status);return r.arrayBuffer();}}));if(selection){selectedPilot=selection.gltf;humanVisualFamily=true;}}
   if(!humanVisualFamily&&enabledRuntimeFlag('verrinV002',previewSearch)){
@@ -4435,11 +4884,14 @@ async function boot() {
     selectedPilot=selection?.gltf??pilot;
   }
   // One-time equip only. Existing stock procedural animation, bindings and user avatar option stay intact.
-  equipPilot(heroModel,selectedPilot.scene);heroModel.helmet=save.settings.helmet;
+  equipPilot(heroModel,selectedPilot.scene);heroModel.helmet=save.settings.helmet;heroModel.pilotMode='vanguard';
   await bindAvatar(heroModel);
   if(verrinRecoilEnabled)try{visualRecoilPose=createRecoilRenderPose({root:selectedPilot.scene,THREE:T});}catch(err){console.warn('Optional Verrin visual recoil unavailable',err);}
   for(const name of ['Jora','Cael','Lira','Astronomer','Taro'])cast[name.toUpperCase()]=actors.scene.getObjectByName(name);
   styleCast(cast);
+  templates.Citadel = actors.scene.getObjectByName('Citadel');
+  for (const name of ['Thorn', 'Lockbox']) templates[name] = actors.scene.getObjectByName(name);
+  for (const obj of foundry.scene.children) templates[obj.name] = obj;
   if(enabledRuntimeFlag('joraVisualLab',previewSearch)){
     const jora=await boundedOptionalLoad(async signal=>{
       const r=await fetch('wayfinder.glb',{signal});if(!r.ok||!globalThis.crypto?.subtle)throw Error('Jora source asset unavailable');
@@ -4545,6 +4997,14 @@ async function boot() {
   if(liraBundle)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{liraOverlay?.close();}catch{}try{liraBundle?.dispose();}catch{}liraOverlay=liraBundle=null;});
   if(caelBundle||kestrelSelection)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{caelOverlay?.close();}catch{}try{caelBundle?.dispose();}catch{}try{kestrelSelection?.close();}catch{}caelOverlay=caelBundle=kestrelSelection=null;});
   initFlybys();
+  if (window.renderProbe) {
+    window.assetStatus = () => ({
+      packs: { ...packStatus },
+      pilot: heroModel.pilotMode || 'unknown',
+      templates: Object.keys(templates).filter((k) => templates[k]).sort(),
+      drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+    });
+  }
   $('loadFill').style.width = '80%';
   $('loadText').textContent = 'ARMING BLASTER…';
   loadMenuScene();
