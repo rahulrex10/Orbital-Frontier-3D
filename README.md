@@ -291,7 +291,11 @@ On same-repository pull requests, the bot updates one comment with the public br
 
 These are debug builds. A fresh runner can use a different signing key. If Android reports a signature conflict, uninstalling the old build will erase its local saves.
 
-For a local build with JDK 17 and Android SDK 35, run `npm ci --ignore-scripts`, `npm run build:game` and `cd mobile && ./gradlew :app:assembleDebug`. The output is `mobile/app/build/outputs/apk/debug/app-debug.apk`.
+For a local build with JDK 17 and Android SDK 35, run `npm ci --ignore-scripts`, `npm run build:game` and `cd mobile && ./gradlew :app:assembleStockDebug :app:assemblePreviewDebug`. The outputs are:
+- Stock (`io.orbital.frontier`, launches `/index.html`): `mobile/app/build/outputs/apk/stock/debug/app-stock-debug.apk`
+- Preview (`io.orbital.frontier.preview`, side-by-side install, launches `?shatteredOrbitPreview=1&m17Escape=1`): `mobile/app/build/outputs/apk/preview/debug/app-preview-debug.apk`
+
+If Maven Central rate-limits Gradle with HTTP 429, pass `--init-script` pointing to the official Google Maven Central mirror (`https://maven-central.storage-download.googleapis.com/maven2/`).
 
 Touch controls appear automatically. The APK includes the game assets for offline play.
 

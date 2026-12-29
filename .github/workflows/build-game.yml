@@ -44,30 +44,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('mobile/**/*.gradle*', 'mobile/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
       # Google retired the old "tools" package. Request only what the app uses.
       - uses: android-actions/setup-android@v4
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
-      - name: Build debug APK
+      - name: Build stock and preview debug APKs
         working-directory: mobile
-        run: ./gradlew :app:assembleDebug --no-daemon
-      - name: Verify APK signature and game assets
+        run: ./gradlew :app:assembleStockDebug :app:assemblePreviewDebug --no-daemon
+      - name: Verify APK signatures and game assets
         run: |
-          apk=mobile/app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
-          python3 - "$apk" <<'PYTHON'
-          import sys
-          from pathlib import Path
-          from zipfile import ZipFile
-
-          with ZipFile(sys.argv[1]) as apk:
-              for path in Path("game/dist").rglob("*"):
-                  if path.is_file() and apk.read("assets/" + path.relative_to("game/dist").as_posix()) != path.read_bytes():
-                      sys.exit(f"Packaged asset differs from web build: {path}")
-          PYTHON
-          cp "$apk" Orbital-Frontier-3D-debug.apk
+          stock_apk=mobile/app/build/outputs/apk/stock/debug/app-stock-debug.apk
+          preview_apk=mobile/app/build/outputs/apk/preview/debug/app-preview-debug.apk
+          for apk in "$stock_apk" "$preview_apk"; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk"
+            python3 -c "import sys,pathlib,zipfile; z=zipfile.ZipFile(sys.argv[1]); bad=[str(p) for p in pathlib.Path('game/dist').rglob('*') if p.is_file() and z.read('assets/'+p.relative_to('game/dist').as_posix())!=p.read_bytes()]; sys.exit(f'Packaged asset differs: {bad}') if bad else None" "$apk"
+          done
+          cp "$stock_apk" Orbital-Frontier-3D-debug.apk
+          cp "$preview_apk" Orbital-Frontier-3D-preview-debug.apk
       - name: Upload installable Android APK
         id: apk
         uses: actions/upload-artifact@v7
@@ -76,6 +79,13 @@ jobs:
           archive: false
           if-no-files-found: error
           retention-days: 90
+      - name: Upload preview Android APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: Orbital-Frontier-3D-preview-debug.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
       - name: Link APK in the run summary
         env:
           APK_URL: ${{ steps.apk.outputs.artifact-url }}

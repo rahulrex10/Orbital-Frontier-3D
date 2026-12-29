@@ -5,12 +5,31 @@ plugins {
 android {
     namespace = "io.orbital.frontier"
     compileSdk = 35
+    buildFeatures {
+        buildConfig = true
+    }
     defaultConfig {
         applicationId = "io.orbital.frontier"
         minSdk = 26
         targetSdk = 35
         versionCode = 7
         versionName = "0.7.0"
+    }
+    flavorDimensions += "channel"
+    productFlavors {
+        create("stock") {
+            dimension = "channel"
+            applicationId = "io.orbital.frontier"
+            resValue("string", "app_name", "Orbital Frontier 3D")
+            buildConfigField("String", "START_URL", "\"https://appassets.androidplatform.net/index.html\"")
+        }
+        create("preview") {
+            dimension = "channel"
+            applicationId = "io.orbital.frontier.preview"
+            versionNameSuffix = "-preview"
+            resValue("string", "app_name", "Orbital Frontier Preview")
+            buildConfigField("String", "START_URL", "\"https://appassets.androidplatform.net/index.html?shatteredOrbitPreview=1&m17Escape=1\"")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

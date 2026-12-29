@@ -29,7 +29,8 @@ class MainActivity : Activity() {
         game.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(view: WebView, result: ValueCallback<Array<Uri>>,
                                            params: FileChooserParams): Boolean {
-                if (picker != null || view.url != "https://$host/index.html") return false
+                val u = Uri.parse(view.url.orEmpty())
+                if (picker != null || u.scheme != "https" || u.host != host || u.path != "/index.html") return false
                 picker = result
                 val pick = Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
@@ -67,7 +68,7 @@ class MainActivity : Activity() {
                     emptyMap(), ByteArrayInputStream(ByteArray(0)))
             }
         }
-        game.loadUrl("https://$host/index.html")
+        game.loadUrl(BuildConfig.START_URL)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
