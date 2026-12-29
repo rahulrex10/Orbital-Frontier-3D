@@ -492,12 +492,14 @@ function settleFinalEncounter(){
 }
 function enterFinalEncounter(present){
   const postFinale=run.finished&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts);
-  const escapeMode=!postFinale&&canStartM17Escape(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets.M17Escape,finalSourceReceipts);
+  const escapeMode=!postFinale&&run.finished&&!(heroModel.skinUpdate||heroModel.removeSkin)&&(!humanVisualFamily||finalEncounterAssets.M17Escape?.human===true)&&canStartM17Escape(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets.M17Escape,finalSourceReceipts);
   if(!postFinale&&!escapeMode&&!canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts))return false;
   const mission=postFinale?"M18":encounterMission(missionIdx);
   let view,panel,labels=[],abort;
   try{
-    view=postFinale?makePostFinaleView():escapeMode?makeM17EscapeView({assets:finalEncounterAssets.M17Escape,reducedMotion:motionReduced()}):makeFinalEncounterView(mission);abort=new AbortController();
+    const sourceShip=escapeMode?sourceFlightTemplates(templates,kestrelSelection,false).Kestrel:null;
+    const escapeAssets=escapeMode&&sourceShip?{...finalEncounterAssets.M17Escape,kestrel:{scene:sourceShip}}:finalEncounterAssets.M17Escape;
+    view=postFinale?makePostFinaleView():escapeMode?makeM17EscapeView({assets:escapeAssets,reducedMotion:motionReduced()}):makeFinalEncounterView(mission);abort=new AbortController();
     panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',escapeMode?'Optional M17 evacuation escape route':'Optional '+mission+' post-boss scene');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
@@ -533,6 +535,7 @@ function tickFinalEncounter(dt){
   const d=finalEncounter;if(!d)return;let settle=d.failed;
   try{
     if(d.escapeMode){
+      if(d.settlement.token!==runToken||missionIdx!==16||run.phaseIdx!==3||!run.finished){closeFinalEncounter();return;}
       if(!settle&&state==='playing'){
         input.poll(dt);const c=translateM17EscapeInput(input);
         if(c.pause)openPause();
@@ -542,7 +545,7 @@ function tickFinalEncounter(dt){
         const s=d.controller.snapshot();
         d.caption.textContent=s.stage==='transition'?'CHAPTER TRANSITION · M18 READY':'VALE PRIME · EVACUATION ROUTE';
         d.objective.textContent=s.awaitNeutral?'Release controls to continue':s.objective;
-        d.marks.textContent=s.stage==='transition'?'M17 → M18: THE LAST ROAD · ORIGINAL RESULT SAVED':'RELAYS '+s.clearedCount+'/'+s.totalRelays+' · '+Math.round(s.deckProgress*100)+'% TO EXIT'+(s.notice?' · '+s.notice:'');
+        d.marks.textContent=s.stage==='transition'?'M17 → M18: THE LAST ROAD · ORIGINAL RESULT SAVED':'RELAYS '+s.clearedCount+'/'+s.totalRelays+' · '+Math.round(s.deckProgress*100)+'% TO EXIT'+(s.sprintLatched?' · SPRINT ON':'')+(s.notice?' · '+s.notice:'');
         d.controls.textContent=input.isTouch?'Stick walk · Drag look · INTERACT · REROUTE · SPRINT · SKIP':'WASD walk · Look orbit · E/Enter interact · Q reroute · Ctrl sprint · Shift skip';
         d.panel.style.display=state==='playing'?'':'none';
         d.view.pose(s,camera.aspect,dt,s.moving,motionReduced());renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
@@ -1021,7 +1024,7 @@ function tickMoonTrial(dt){
       d.controls.textContent=input.isTouch?'INNER / OUTER · stick steer · BOOST · CONFIRM · CONTINUE ROUTE':'Q inner / E outer · WASD steer · fire boost · Enter retry/confirm · Shift continue route';
       d.panel.style.display=state==='playing'?'':'none';
       renderer.setRenderTarget(null);
-      if(d.runtime?.view)d.runtime.view.draw(renderer,camera.aspect,!!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+      if(d.runtime?.view)d.runtime.view.draw(renderer,camera.aspect,motionReduced());
       else renderer.render(scene,camera);
     }
   }catch(err){console.warn('Optional moon survey runtime fallback',err);handoff={opts:d.opts};}
@@ -1206,6 +1209,8 @@ const impactClock = new HitStopClock();
 const motionQuery = combatFeelEnabled ? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
 const recoilMotionQuery = verrinRecoilEnabled ? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
 const recoilMotionReduced = () => !!recoilMotionQuery?.matches;
+const osMotionQuery = motionQuery ?? recoilMotionQuery ?? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
+const motionReduced = () => !!osMotionQuery?.matches;
 const joraMotionQuery=enabledRuntimeFlag('joraQuietExpression',previewSearch)?globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'):null;
 const joraMotionReduced=()=>!!joraMotionQuery?.matches;
 const liraMotionQuery = enabledRuntimeFlag('liraVisualLab',previewSearch)?globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'):null;
@@ -1214,7 +1219,6 @@ const taroMotionQuery = enabledRuntimeFlag('taroVisualLab',previewSearch)?global
 const taroMotionReduced=()=>!!taroMotionQuery?.matches;
 const m07FxMotionQuery = m07ResonanceFxEnabled ? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
 const m07FxMotionReduced = () => !!m07FxMotionQuery?.matches;
-const motionReduced = () => !!motionQuery?.matches;
 // Hit-stop (game-feel): one owner; deadline only extends, slowest scale wins,
 // decay/restore run on real time so overlapping hits never re-speed the game.
 function triggerHitStop(dur, slow = 0.08) {
@@ -2006,7 +2010,7 @@ function completePhase() {
   save.credits += 30; run.creditsEarned += 30;
   const m = MISSIONS[missionIdx];
   if (run.phaseIdx + 1 >= m.phases.length) {
-    if(canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts)||(missionIdx===17&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts))||(missionIdx===16&&enabledRuntimeFlag('m17Escape',previewSearch)&&!!finalEncounterAssets.M17Escape&&finalSourceReceipts.length===4)){
+    if(canStartFinalEncounter(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets,finalSourceReceipts)||(missionIdx===17&&canStartPostFinale(previewSearch,missionIdx,run.phaseIdx,runToken,m18SourceReceipts))||(missionIdx===16&&!(heroModel.skinUpdate||heroModel.removeSkin)&&(!humanVisualFamily||finalEncounterAssets.M17Escape?.human===true)&&canStartM17Escape(previewSearch,missionIdx,run.phaseIdx,finalEncounterAssets.M17Escape,finalSourceReceipts))){
       // Commit the entire original result now, before any optional asynchronous scene or input.
       const present=missionComplete({deferPresentation:true});
       if(present&&!enterFinalEncounter(present))present();
@@ -4463,7 +4467,12 @@ async function boot() {
   await Promise.all([['M07','m07Resonance'],['M17','m17Incursion']].filter(([,flag])=>enabledRuntimeFlag(flag,previewSearch)).map(async([mission])=>{
     finalEncounterAssets[mission]=await boundedOptionalLoad(signal=>loadFinalEncounterAssets(mission,{loader:makeLoader(),fetchAsset:async name=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Encounter HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional final encounter asset fallback',err)});
   }));
-  if(enabledRuntimeFlag('m17Escape',previewSearch))finalEncounterAssets.M17Escape=await boundedOptionalLoad(signal=>loadM17EscapeAssets({loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{const s=inner??signal;const r=await fetch(name,{signal:s});if(!r.ok)throw Error('M17 escape HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional M17 escape asset fallback',err)});
+  if(enabledRuntimeFlag('m17Escape',previewSearch)&&!(heroModel.skinUpdate||heroModel.removeSkin)){
+    let candidate=null;
+    finalEncounterAssets.M17Escape=await boundedOptionalLoad(async signal=>{candidate=await loadM17EscapeAssets({loader:makeLoader(),signal,human:humanVisualFamily,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner??signal});if(!r.ok)throw Error('M17 escape HTTP '+r.status);return r.arrayBuffer();}});return candidate;},{onFailure:err=>console.warn('Optional M17 escape asset fallback',err)});
+    // Shared review budget may discard an otherwise completed value: retire that owner too.
+    if(!finalEncounterAssets.M17Escape)candidate?.dispose();
+  }
   if(enabledRuntimeFlag('m13Chart',previewSearch))m13ChartAssets=await boundedOptionalLoad(signal=>loadM13ChartBundle({signal,loader:makeLoader(),timeoutMs:6500,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('M13 chart HTTP '+r.status);return r.arrayBuffer();}}),{onFailure:err=>console.warn('Optional M13 chart asset fallback',err)});
   if(enabledRuntimeFlag('caelVisualLab',previewSearch)){
     const selected=await boundedOptionalLoad(async signal=>{
@@ -4511,6 +4520,7 @@ async function boot() {
   // Only release session-owned templates when the actual document retires; stock
   // course disposal never disposes borrowed template resources, and bfcache may resume.
   if(moonEnabled(previewSearch))window.addEventListener('pagehide',event=>{if(!event.persisted)clearMoonTrial();});
+  if(finalEncounterAssets.M17Escape)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(finalEncounter?.escapeMode)closeFinalEncounter();}finally{finalEncounterAssets.M17Escape?.dispose();finalEncounterAssets.M17Escape=null;}});
   if(taroBundle)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{taroOverlay?.close();}catch{}try{taroBundle?.dispose();}catch{}taroOverlay=taroBundle=null;});
   if(liraBundle)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{liraOverlay?.close();}catch{}try{liraBundle?.dispose();}catch{}liraOverlay=liraBundle=null;});
   if(caelBundle||kestrelSelection)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{caelOverlay?.close();}catch{}try{caelBundle?.dispose();}catch{}try{kestrelSelection?.close();}catch{}caelOverlay=caelBundle=kestrelSelection=null;});

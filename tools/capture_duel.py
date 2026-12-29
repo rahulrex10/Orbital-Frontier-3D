@@ -13,8 +13,10 @@ handler = partial(SimpleHTTPRequestHandler, directory=str(root/'game'/'dist'))
 server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
 Thread(target=server.serve_forever, daemon=True).start()
 
+import os, shutil
+_chrome = os.environ.get('CHROMIUM') or shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path='/usr/bin/chromium',
+    browser = playwright.chromium.launch(**({'executable_path': _chrome} if _chrome else {}),
                                          args=['--enable-unsafe-swiftshader'])
     page = browser.new_page(viewport={'width':960, 'height':540}, has_touch=True)
     errors = []

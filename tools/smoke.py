@@ -11,8 +11,10 @@ server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,dire
 Thread(target=server.serve_forever,daemon=True).start()
 out=root/'build/screens'
 out.mkdir(parents=True,exist_ok=True)
+import os, shutil
+_chrome = os.environ.get('CHROMIUM') or shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser')
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--enable-unsafe-swiftshader'])
+    browser=p.chromium.launch(**({'executable_path': _chrome} if _chrome else {}),args=['--enable-unsafe-swiftshader'])
     page=browser.new_page(viewport={'width':960,'height':480},has_touch=True)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))

@@ -15,6 +15,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { orbitStep, cameraRelative, orbitWanted } from './groundOrbit.js';
 import { SOURCE } from './prototypes/encounter/final/encounter_state.mjs';
+import { HUMAN_ASSETS } from './verrinHumanFamily.js';
 
 export const M17_ESCAPE_FLAG = 'm17Escape';
 export const M17_MISSION_INDEX = 16;
@@ -455,37 +456,64 @@ export function buildBatchedM17Visual(sourceScene) {
  * Load and SHA-verify all M17 escape assets. Required scene+collisions fail hard
  * so caller falls back cleanly to stock result screen. Optional actor/ships degrade safely.
  */
-export async function loadM17EscapeAssets({ fetchAsset, loader, signal, subtle = globalThis.crypto?.subtle }) {
+export async function loadM17EscapeAssets({ fetchAsset, loader, signal, human = false, subtle = globalThis.crypto?.subtle }) {
   if (!fetchAsset || !loader || !subtle) throw Error('M17 escape loader dependencies missing');
+  const abort = new AbortController(), roots = new Set(), released = new Set();
+  let closed = false;
+  const dispose = () => {
+    if (closed) return;
+    closed = true;
+    abort.abort();
+    for (const root of roots) disposeObjectResources(root, released);
+    roots.clear();
+  };
+  const onAbort = () => dispose();
+  signal?.addEventListener('abort', onAbort, { once: true });
+  if (signal?.aborted) dispose();
+  const ensure = () => { if (closed || signal?.aborted) throw Error('M17 escape load cancelled'); };
   const parse = async spec => {
-    const raw = await fetchAsset(spec.name, signal);
+    ensure();
+    const raw = await fetchAsset(spec.name, abort.signal);
+    ensure();
     const verified = await verifyAssetBytes(spec, raw, subtle);
-    if (signal?.aborted) throw Error('M17 escape load cancelled');
+    ensure();
     const gltf = await loader.parseAsync(verified, '');
-    if (!gltf?.scene) throw Error(`M17 escape GLTF scene missing: ${spec.name}`);
+    if (!gltf?.scene) throw Error('M17 escape GLTF scene missing: ' + spec.name);
+    if (closed || signal?.aborted) {
+      disposeObjectResources(gltf.scene, released);
+      throw Error('M17 escape late decode cancelled');
+    }
+    roots.add(gltf.scene);
     return gltf;
   };
-  const [sceneGltf, colGltf] = await Promise.all([
-    parse(M17_ESCAPE_ASSETS.scene),
-    parse(M17_ESCAPE_ASSETS.collisions),
-  ]);
-  const optional = async spec => {
-    try { return await parse(spec); } catch { return null; }
+  const optional = async spec => { try { return await parse(spec); } catch { return null; } };
+  const work = async () => {
+    const [sceneGltf, colGltf] = await Promise.all([
+      parse(M17_ESCAPE_ASSETS.scene),
+      parse(M17_ESCAPE_ASSETS.collisions),
+    ]);
+    ensure();
+    // Selected human family is atomic: never substitute older v002/stand-in on a failed human pin.
+    const [verrin, kestrel, shuttle] = await Promise.all([
+      human ? parse(HUMAN_ASSETS.pose) : optional(M17_ESCAPE_ASSETS.verrin),
+      optional(M17_ESCAPE_ASSETS.kestrel),
+      optional(M17_ESCAPE_ASSETS.shuttle),
+    ]);
+    ensure();
+    const world = compileM17Collisions(colGltf.scene);
+    return { scene: sceneGltf.scene, collisions: colGltf.scene, world, verrin, kestrel, shuttle, human, dispose };
   };
-  const [verrin, kestrel, shuttle] = await Promise.all([
-    optional(M17_ESCAPE_ASSETS.verrin),
-    optional(M17_ESCAPE_ASSETS.kestrel),
-    optional(M17_ESCAPE_ASSETS.shuttle),
-  ]);
-  const world = compileM17Collisions(colGltf.scene);
-  return {
-    scene: sceneGltf.scene,
-    collisions: colGltf.scene,
-    world,
-    verrin,
-    kestrel,
-    shuttle,
-  };
+  try {
+    ensure();
+    const cancelled = new Promise((_, reject) =>
+      abort.signal.addEventListener('abort', () => reject(Error('M17 escape load cancelled')), { once: true }));
+    return await Promise.race([work(), cancelled]);
+  } catch (err) {
+    dispose();
+    throw err;
+  } finally {
+    signal?.removeEventListener('abort', onAbort);
+  }
 }
 
 function makeHumanStandIn() {
@@ -833,7 +861,8 @@ export function translateM17EscapeInput(input) {
     lookDY: finite(input?.lookDY) ? input.lookDY : 0,
     interact: has('confirm') || has('melee'),
     reroute: has('lock'),
-    sprint: has('jump') || !!input?.sprintHeld || !!input?.run,
+    sprint: has('jump') || !!(input?.keys?.has('ControlLeft') || input?.keys?.has('ControlRight') || input?.keys?.has('Space') || input?.sprint || input?.cruise || input?.padSprint || input?.sprintHeld || input?.run),
+    ...(input?.device === 'touch' ? { sprintToggle: has('jump') } : {}),
     skip: has('dash'),
     pause: has('pause'),
     held: !!(input?.firing || input?.aim || input?.heavyHeld || input?.padHeavy),
@@ -846,6 +875,7 @@ function isNeutral(c) {
     Math.abs(c.moveY) < 0.05 &&
     !c.interact &&
     !c.reroute &&
+    !c.sprint && !c.sprintToggle &&
     !c.skip &&
     !c.pause &&
     !c.held
@@ -875,6 +905,7 @@ export class M17EscapeController {
     this.awaitNeutral = true;
     this.prevInteract = false;
     this.prevReroute = false;
+    this.sprintLatched = false;
     this.acc = 0;
     this.elapsed = 0;
     this.exitDwell = 0;
@@ -899,6 +930,7 @@ export class M17EscapeController {
   pause() {
     if (this.stage === 'complete') return;
     this.paused = true;
+    this.sprintLatched = false;
     this.awaitNeutral = true;
     this.acc = 0;
   }
@@ -915,6 +947,7 @@ export class M17EscapeController {
    */
   retry(full = false) {
     this.paused = false;
+    this.sprintLatched = false;
     this.awaitNeutral = true;
     this.acc = 0;
     this.exitDwell = 0;
@@ -1019,6 +1052,7 @@ export class M17EscapeController {
       interact: !!rawControls.interact,
       reroute: !!rawControls.reroute,
       sprint: !!rawControls.sprint,
+      sprintToggle: !!rawControls.sprintToggle,
       skip: !!rawControls.skip,
       pause: !!rawControls.pause,
       held: !!rawControls.held,
@@ -1059,6 +1093,7 @@ export class M17EscapeController {
       return null;
     }
 
+    if (c.sprintToggle) this.sprintLatched = !this.sprintLatched;
     // Orbit camera safely with player touch/mouse drag.
     if (Math.abs(c.lookDX) > 0 || Math.abs(c.lookDY) > 0) {
       this.orbit = orbitStep(this.orbit.yaw, this.orbit.pitch, c.lookDX, c.lookDY);
@@ -1075,7 +1110,7 @@ export class M17EscapeController {
     this.acc += safeDt;
     while (this.acc + 1e-9 >= FIXED_DT) {
       this.acc = Math.max(0, this.acc - FIXED_DT);
-      if (this._stepFixed(mx, mz, c.sprint)) movedAny = true;
+      if (this._stepFixed(mx, mz, c.sprint || this.sprintLatched)) movedAny = true;
     }
     this.lastMoving = movedAny;
     this.snapCamera = false;
@@ -1160,6 +1195,7 @@ export class M17EscapeController {
       notice: this.noticeT > 0 ? this.notice : '',
       snapCamera: this.snapCamera,
       moving: this.lastMoving,
+      sprintLatched: this.sprintLatched,
       currencyDelta: 0,
       rewardAuthority: 'stock-only',
       skipped: this.skipped,

@@ -19,7 +19,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm run test:game
+      - run: npm run test:candidate
       - run: npm run build:game
       - uses: actions/upload-artifact@v7
         with:
@@ -92,7 +92,7 @@ jobs:
   publish:
     name: Public branch APK
     needs: [web, apk]
-    if: github.event_name != 'pull_request' && github.ref_type == 'branch' && !github.event.deleted
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.deleted
     runs-on: ubuntu-latest
     permissions:
       actions: read

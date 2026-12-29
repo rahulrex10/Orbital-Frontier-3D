@@ -54,6 +54,8 @@ export const PROTOTYPES=Object.freeze({
  masswright:Object.freeze({mode:'staged-test-only',phase:'M11.C02',module:'prototypes/masswright/masswright-traversal.mjs'}),
  gravCarRoute:Object.freeze({mode:'runtime-opt-in',flag:'gravCarRoute',phase:'M13.C01',type:'crossing-prelude',assets:['M13_AethelGravCar_base.glb','M13_AethelGravCar_collision.glb','M13_orbital_vehicle_manifest.json','M08_meridian_modular_kit.glb'],module:'gravCarRuntime.js'}),
  car:Object.freeze({mode:'staged-test-only',phase:'M13.C01',module:'prototypes/vehicle/vehicle-controls.mjs'}),
+ escortRelay:Object.freeze({mode:'runtime-opt-in',flag:'escortRelay',preset:false,phase:'M03.C01/M10.C01',type:'convoy-relay-guidance',assets:[],module:'escortRelay.js'}),
+ m09SurveyFlyby:Object.freeze({mode:'runtime-opt-in',flag:'m09SurveyFlyby',preset:false,phase:'M09.C02',type:'moon-survey-flyby',assets:[],module:'moonSurveyRuntime.js'}),
  m18Finale:Object.freeze({mode:'runtime-opt-in',flag:'m18Finale',phase:'M18.C03',type:'post-source-victory',assets:['GliderChild_base_v001.glb','Harmonic_Sovereign_Base.glb','m02_sunstone_modular_kit.glb','m18_wayfinder_collisions.glb','m18_wayfinder_scene.glb'],module:'finalePostRuntime.js'}),
  incursionEscape:Object.freeze({mode:'staged-test-only',phase:'M17.C04',module:'prototypes/encounter/encounter_state.mjs'}),
 });

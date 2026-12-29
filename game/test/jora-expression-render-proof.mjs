@@ -7,4 +7,6 @@ function sample(label,t){scene.updateMatrixWorld(true);let meshes=[],w,head=null
  const camera=portraitCutsceneShot({aspect:390/844,two:false,focusX:1.54,focusZ:0,baseY:0,heroX:0,guestX:1.54,guestScale:1,side:-1,tight:true,t});frames.push({label,t,morphWeights:w,head,camera,actorMeshes:meshes,stockPosition:stock.position.toArray(),actorScale:view.model.scale.toArray()});}
 sample('neutral',0);for(let i=1;i<=180;i++){assert(view.update(1/60,{state:'cutscene',runToken:'offline-proof',guest:stock}));if(i===87)sample('blink',i/60);if(i===174)sample('gaze',i/60);}
 assert(frames[1].morphWeights[0]>.95&&frames[2].morphWeights[1]>.6);view.close();bundle.dispose();
-await fs.writeFile(new URL('../../../host-evaluated-poses.json',import.meta.url),JSON.stringify(frames));console.log(frames.map(f=>({label:f.label,t:f.t,morph:f.morphWeights,meshCount:f.actorMeshes.length,camera:f.camera.fov,actorScale:f.actorScale})));
+import os from 'node:os';import path from 'node:path';
+const proofOut=process.env.JORA_POSE_OUT||path.join(os.tmpdir(),'host-evaluated-poses.json');
+await fs.writeFile(proofOut,JSON.stringify(frames));console.log(frames.map(f=>({label:f.label,t:f.t,morph:f.morphWeights,meshCount:f.actorMeshes.length,camera:f.camera.fov,actorScale:f.actorScale})));
