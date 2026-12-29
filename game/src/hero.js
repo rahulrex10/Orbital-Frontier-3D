@@ -31,7 +31,7 @@ function scratchTexture() {
   return _scratchTex;
 }
 const paint = (c, rough = 0.42, metal = 0.15) =>
-  new T.MeshPhysicalMaterial({ color: c, roughness: rough, roughnessMap: scratchTexture(), metalness: metal, clearcoat: 0.85, clearcoatRoughness: 0.32, flatShading: true });
+  new T.MeshPhysicalMaterial({ color: c, roughness: rough, roughnessMap: scratchTexture(), metalness: metal, clearcoat: 0.45, clearcoatRoughness: 0.48, flatShading: true });
 const matte = (c, rough = 0.85) =>
   new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0.05, flatShading: true });
 const glow = (c, e, ei = 2.2) =>

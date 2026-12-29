@@ -5,6 +5,7 @@ import * as T from 'three';
 
 let _toonGrad = null;
 const _outlineMatCache = new Map();
+export const celSharedUniforms = { uCelPixelRatio: { value: 1 } };
 
 /**
  * Returns a cached 3-step toon gradient DataTexture (shadow / mid / highlight)
@@ -66,12 +67,14 @@ export function applyCelPatch(mat, opts = {}) {
     shader.uniforms.uCelRimStrength = { value: rimStrength };
     shader.uniforms.uCelRimPower = { value: rimPower };
     shader.uniforms.uCelHalftone = { value: halftoneStrength };
+    shader.uniforms.uCelPixelRatio = celSharedUniforms.uCelPixelRatio;
 
     const decls = `
       uniform vec3 uCelRimColor;
       uniform float uCelRimStrength;
       uniform float uCelRimPower;
       uniform float uCelHalftone;
+      uniform float uCelPixelRatio;
     `;
 
     let celBody = '';
@@ -79,12 +82,12 @@ export function applyCelPatch(mat, opts = {}) {
       celBody += `
         float _celLum = dot(totalDiffuse, vec3(0.299, 0.587, 0.114));
         float _celStep = _celLum < 0.20 ? 0.34 : (_celLum < 0.56 ? 0.72 : 1.08);
-        vec3 _celDiff = totalDiffuse * (_celStep / max(_celLum, 0.035));
+        vec3 _celDiff = totalDiffuse * min(_celStep / max(_celLum, 0.08), 2.2);
       `;
       if (halftoneEnabled) {
         celBody += `
           float _htFade = 1.0 - smoothstep(0.18, 0.38, _celLum);
-          vec2 _htCell = fract(gl_FragCoord.xy / 6.0) - 0.5;
+          vec2 _htCell = fract(gl_FragCoord.xy / (6.0 * max(1.0, uCelPixelRatio))) - 0.5;
           float _htDot = step(length(_htCell), 0.25 * _htFade);
           _celDiff *= (1.0 - _htDot * uCelHalftone);
         `;
@@ -96,7 +99,7 @@ export function applyCelPatch(mat, opts = {}) {
       celBody += `
         float _toonDirect = dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114));
         float _htFade = 1.0 - smoothstep(0.12, 0.32, _toonDirect);
-        vec2 _htCell = fract(gl_FragCoord.xy / 6.0) - 0.5;
+        vec2 _htCell = fract(gl_FragCoord.xy / (6.0 * max(1.0, uCelPixelRatio))) - 0.5;
         float _htDot = step(length(_htCell), 0.24 * _htFade);
         outgoingLight *= (1.0 - _htDot * uCelHalftone);
       `;

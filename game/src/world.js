@@ -23,7 +23,7 @@ const PALETTES = [
   },
   { // Nocturne — moonlit slate, worn bronze, restrained archive garden
     // Preserve the existing fog identity (source lighting uses it for the warm rim selector).
-    skyTop: 0x08131d, skyMid: 0x243645, horizon: 0x5b7680, fog: 0x14182e, fogNear: 40, fogFar: 190, fogDensity: 0.0094,
+    skyTop: 0x08131d, skyMid: 0x243645, horizon: 0x5b7680, fog: 0x14182e, rimHex: 0xffb06a, fogNear: 40, fogFar: 190, fogDensity: 0.0094,
     sun: 0xbfd4df, sunI: 2.65, sunDir: [-31, 53, -52], hemiSky: 0xaebdc7, hemiGnd: 0x676052, hemiI: 0.78, gradeHi: [1.02, 1.0, 0.97], gradeSh: [0.96, 1.01, 1.06],
     ground: '#77766f', groundLine: '#484c4c', planet: 0x546f83, moon: true,
     motes: 0x98afb1, canopy: [0x5d706a, 0x75706e, 0x596777, 0x8a8379],
@@ -482,8 +482,9 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
           float trans = 1.0;
           vec3 scol = vec3(0.0);
           float maxMask = 0.0;
-          for (int i = 0; i < 6; i++) {
-            float fr = (float(i) + 0.5) / 6.0;
+          const int CLOUD_STEPS = ${opts.mobile || opts.ps2 ? 3 : 6};
+          for (int i = 0; i < CLOUD_STEPS; i++) {
+            float fr = (float(i) + 0.5) / float(CLOUD_STEPS);
             float tt = mix(tEnter, tExit, fr);
             vec3 p = d * tt;
             float dens = fbm2(p.xz * 0.0042 + wind + vec2(float(i) * 0.31, float(i) * -0.17));
@@ -500,6 +501,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
           c += vec3(0.72, 0.8, 1.0) * moonGlint * maxMask * 0.4 * horizonFade;
         }
         gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   });
@@ -518,8 +520,8 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   { // ringed planet + moon
     const planet = new T.Group();
     const tex = track(canvasTex(256, 128, (ctx, w, h) => {
-      const c = new T.Color(pal.planet);
-      for (let y = 0; y < h; y++) { const k = 0.75 + 0.35 * Math.sin(y * 0.35) * Math.sin(y * 0.07 + 2); ctx.fillStyle = `rgb(${Math.min(255, c.r * 255 * k) | 0},${Math.min(255, c.g * 255 * k) | 0},${Math.min(255, c.b * 255 * k) | 0})`; ctx.fillRect(0, y, w, 1); }
+      const pr = (pal.planet >> 16) & 255, pg = (pal.planet >> 8) & 255, pb = pal.planet & 255;
+      for (let y = 0; y < h; y++) { const k = 0.78 + 0.32 * Math.sin(y * 0.35) * Math.sin(y * 0.07 + 2); ctx.fillStyle = `rgb(${Math.min(255, pr * k) | 0},${Math.min(255, pg * k) | 0},${Math.min(255, pb * k) | 0})`; ctx.fillRect(0, y, w, 1); }
     }));
     planet.add(new T.Mesh(track(new T.SphereGeometry(38, 28, 18)), track(new T.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0, emissive: new T.Color(pal.planet), emissiveIntensity: 0.25 }))));
     const ring = new T.Mesh(track(new T.RingGeometry(50, 68, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon, transparent: true, opacity: 0.5, side: T.DoubleSide, fog: false })));
@@ -610,11 +612,11 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       shader.fragmentShader = 'uniform sampler2D uProbe; uniform float uMirror; varying vec4 vProjected;\n' + shader.fragmentShader.replace(
         '#include <opaque_fragment>', `
           float pool = 1.0-smoothstep(.645,.743,roughnessFactor);
-          vec2 uvMirror=vProjected.xy/vProjected.w;
           vec2 ripple=texture2D(normalMap,vNormalMapUv).rg-.5;
-          vec3 reflection=texture2D(uProbe,uvMirror+ripple*.035).rgb;
+          vec2 uvMirror=clamp(vProjected.xy/vProjected.w+ripple*.035,0.0,1.0);
+          vec3 reflection=texture2D(uProbe,uvMirror).rgb;
           float grazing=pow(1.0-max(0.,dot(normal,normalize(vViewPosition))),2.);
-          outgoingLight+=min(reflection,vec3(1.3))*(.001+.023*pool)*(.25+.53*grazing)*uMirror;
+          outgoingLight+=min(reflection,vec3(1.3))*(.002+.045*pool)*(.28+.58*grazing)*uMirror;
           #include <opaque_fragment>`);
     };
     const capture = plazaMirror.onBeforeRender;
@@ -2003,12 +2005,6 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   }
 
   let elapsed = 0;
-  if(opts.mobile)group.traverse(o=>{
-    if(o===plazaMirror||o===plaza||o.children.length||o.isLight)return;
-    const m=o.material;
-    if(!m||m.emissiveMap||m.emissive?.getHex()||m.isShaderMaterial)return;
-    if(o.isMesh||o.isPoints||o.isSprite)omit.push(o);
-  });
   function update(dt, t) {
     elapsed += dt;
     for(const p of breakables){

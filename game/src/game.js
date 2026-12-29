@@ -10,6 +10,7 @@ import {acquire,cover,cylinder,lead,prime,Recoil,sphere,vent} from './combat.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildWorld, buildFighter, ARENA_R, PALETTES, makeBlobShadow } from './world.js';
+import { celSharedUniforms } from './toon.js';
 import { prepareM02Canyon, createM02World, useM02Canyon } from './m02Canyon.js';
 import { createM02GliderWorld, useM02Glider, loadM02GliderBundle } from './m02GliderMode.js';
 import { DockTrialController, loadDockingAssets, makeDockingView, canStartDockTrial, recordDockSourcePhase, dockInput, sourceElapsedDelta } from './dockingRuntime.js';
@@ -182,10 +183,11 @@ camera.rotation.order = 'YXZ';
 // Only standard materials in the arena use the delayed height haze.
 // Skyway and the hangar retain their own lighting and fog.
 const hemi = new T.HemisphereLight(0xbdd7ff, 0x8a5a3a, 0.85); scene.add(hemi);
+const isCoarsePointer = matchMedia("(pointer: coarse)").matches;
 const sun = new T.DirectionalLight(0xffd9a0, 2.6);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -44; sun.shadow.camera.right = 44; sun.shadow.camera.top = 44; sun.shadow.camera.bottom = -44;
+sun.shadow.mapSize.set(isCoarsePointer ? 1024 : 2048, isCoarsePointer ? 1024 : 2048);
+sun.shadow.camera.left = -36; sun.shadow.camera.right = 36; sun.shadow.camera.top = 36; sun.shadow.camera.bottom = -36;
 sun.shadow.camera.near = 10; sun.shadow.camera.far = 240; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun); scene.add(sun.target);
 const sunDirV = new T.Vector3(-0.5, 0.75, 0.35).normalize(); // follows the player (threejs-materials-lighting)
@@ -194,7 +196,7 @@ const effects = new Effects(scene);
 if (new URLSearchParams(location.search).has('debug')) Object.assign(window, { renderer, scene, camera }); // playtest probe
 
 // HDR post stack: bloom for emissives/lanterns + afterimage speed-blur on boosts.
-const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: 4, type: T.HalfFloatType }));
+const composer = new EffectComposer(renderer, new T.WebGLRenderTarget(window.innerWidth, window.innerHeight, { samples: isCoarsePointer ? 0 : 4, type: T.HalfFloatType }));
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
   new T.Vector2(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Math.floor(window.innerHeight / 2))),
@@ -207,12 +209,13 @@ bloomPass.setSize(Math.max(1, Math.floor(window.innerWidth / 2)), Math.max(1, Ma
 const gradePass = new ShaderPass({
   uniforms: {
     tDiffuse: { value: null }, uTime: { value: 0 }, uCA: { value: 0 },
+    uResolution: { value: new T.Vector2(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight)) },
     uShadowTint: { value: new T.Vector3(0.9, 1.04, 1.15) },
     uHiTint: { value: new T.Vector3(1.1, 1.0, 0.88) },
   },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse; uniform float uTime, uCA; uniform vec3 uShadowTint, uHiTint; varying vec2 vUv;
+    uniform sampler2D tDiffuse; uniform float uTime, uCA; uniform vec2 uResolution; uniform vec3 uShadowTint, uHiTint; varying vec2 vUv;
     float hashg(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     void main(){
       vec2 d = vUv - 0.5;
@@ -229,12 +232,13 @@ const gradePass = new ShaderPass({
       c += vec3(0.006, 0.008, 0.012) * (1.0 - clamp(lum, 0.0, 1.0));
       float vig = 1.0 - smoothstep(0.38, 0.92, length(d) * 1.42);
       c *= mix(0.82, 1.0, vig);
-      c += (hashg(vUv * vec2(1920.0, 1080.0) + fract(uTime) * 7.13) - 0.5) * 0.003;
+      c += (hashg(vUv * uResolution + fract(uTime) * 7.13) - 0.5) * 0.003;
       gl_FragColor = vec4(c, 1.0);
     }`,
 });
 composer.addPass(gradePass);
 const afterimagePass = new AfterimagePass(0);
+afterimagePass.enabled = false;
 composer.addPass(afterimagePass);
 composer.addPass(new OutputPass());
 let bloomOn = true;
@@ -273,7 +277,7 @@ function applyEnvironment(pal) {
   _envRT = rt;
   scene.environment = rt.texture;
   if(previousEnv)try{previousEnv.dispose();}catch(err){console.warn('Previous environment disposal',err);}
-  rim.color.setHex(pal.fog===0x14182e?0xffb06a:pal.horizon);
+  rim.color.setHex(pal.rimHex ?? (pal.fog===0x14182e?0xffb06a:pal.horizon));
   rim.intensity = 0.55 + pal.sunI * 0.22;
   gradePass.uniforms.uShadowTint.value.set(pal.gradeSh[0], pal.gradeSh[1], pal.gradeSh[2]);
   gradePass.uniforms.uHiTint.value.set(pal.gradeHi[0], pal.gradeHi[1], pal.gradeHi[2]);
@@ -290,8 +294,12 @@ function applyPixelRatio() {
   const pr = currentPixelRatio();
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
-  sun.shadow.mapSize.set(ps2 ? 512 : 1024, ps2 ? 512 : 1024);
-  if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+  celSharedUniforms.uCelPixelRatio.value = pr;
+  const shadowSize = ps2 ? 512 : (!isCoarsePointer && perfScale >= 0.85 ? 2048 : 1024);
+  if (sun.shadow.mapSize.x !== shadowSize || sun.shadow.mapSize.y !== shadowSize) {
+    sun.shadow.mapSize.set(shadowSize, shadowSize);
+    if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+  }
   resize();
 }
 function resize() {
@@ -300,8 +308,10 @@ function resize() {
   const pr = currentPixelRatio();
   renderer.setPixelRatio(pr);
   renderer.setSize(w, h, false);
-  composer._pixelRatio = pr;
+  composer.setPixelRatio(pr);
   composer.setSize(w, h);
+  celSharedUniforms.uCelPixelRatio.value = pr;
+  gradePass.uniforms.uResolution.value.set(Math.max(1, w * pr), Math.max(1, h * pr));
   const bw = Math.max(1, Math.floor(w / 2)), bh = Math.max(1, Math.floor(h / 2));
   bloomPass.resolution.set(bw, bh);
   bloomPass.setSize(bw, bh);
@@ -499,7 +509,7 @@ function enterFinalEncounter(present){
   try{
     const sourceShip=escapeMode?sourceFlightTemplates(templates,kestrelSelection,false).Kestrel:null;
     const escapeAssets=escapeMode&&sourceShip?{...finalEncounterAssets.M17Escape,kestrel:{scene:sourceShip}}:finalEncounterAssets.M17Escape;
-    view=postFinale?makePostFinaleView():escapeMode?makeM17EscapeView({assets:escapeAssets,reducedMotion:motionReduced()}):makeFinalEncounterView(mission);abort=new AbortController();
+    view=postFinale?makePostFinaleView():escapeMode?makeM17EscapeView({assets:escapeAssets,reducedMotion:motionReduced(),environment:typeof scene!=='undefined'?scene.environment:null}):makeFinalEncounterView(mission);abort=new AbortController();
     panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',escapeMode?'Optional M17 evacuation escape route':'Optional '+mission+' post-boss scene');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
@@ -757,7 +767,8 @@ function enterShelterTrial(ph){
   if(!gate||shelterUsedToken===runToken||shelterTrial)return false;shelterUsedToken=runToken;
   let view,panel,labels=[],abort;
   try{
-    view=physicalM06?makeM06WalkView():makeShelterView(gate.mission);abort=new AbortController();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',physicalM06?'Optional physical shelter guide':physicalM12?'Optional M12 physical water restoration':'Optional '+gate.mission+' discrete survey');
+    const sharedEnv=typeof scene!=='undefined'?scene.environment:null;
+    view=physicalM06?makeM06WalkView(sharedEnv):makeShelterView(gate.mission,sharedEnv);abort=new AbortController();panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label',physicalM06?'Optional physical shelter guide':physicalM12?'Optional M12 physical water restoration':'Optional '+gate.mission+' discrete survey');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
     const names=physicalM06?{fire:'—',aim:'—',heavy:'—',lock:'GUIDE ASSIST',melee:'INTERACT',jump:'—',dash:'SKIP GUIDE'}:physicalM12?{fire:'—',aim:'—',heavy:'—',lock:'—',melee:'OPERATE',jump:'—',dash:'SKIP'}:{fire:'—',aim:'—',heavy:'—',lock:'SELECT ROUTE',melee:'INTERACT',jump:'MOVE MARKER',dash:'SKIP SURVEY'};
@@ -4345,7 +4356,9 @@ function frame(timestamp) {
   sun.position.set(hero.pos.x + sunDirV.x * 85, hero.pos.y + sunDirV.y * 85, hero.pos.z + sunDirV.z * 85);
   sun.target.position.set(hero.pos.x, hero.pos.y, hero.pos.z);
   const speedBlur = speedBlurDamp(Math.hypot(hero.vel.x, hero.vel.z), { dashing: hero.dashT > 0, boost: fovKick });
-  afterimagePass.uniforms['damp'].value = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
+  const nextDamp = damp(afterimagePass.uniforms['damp'].value, speedBlur, 11, dt);
+  afterimagePass.uniforms['damp'].value = nextDamp;
+  afterimagePass.enabled = nextDamp > 0.005;
   gradePass.enabled = !!save.settings.grade && !save.settings.ps2;
   gradePass.uniforms.uTime.value = elapsed;
   gradePass.uniforms.uCA.value = speedBlur * 0.0035;
@@ -4375,6 +4388,13 @@ async function boot() {
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
         kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger
       }))
+    });
+    window.renderProbe=()=>({
+      state,missionIdx,perfScale,bloomOn,
+      activeTrial:finalEncounter?(finalEncounter.escapeMode?'m17Escape':finalEncounter.mission):shelterTrial?(shelterTrial.physicalM06?'m06ShelterWalk':shelterTrial.physicalM12?'m12Physical':shelterTrial.mission):null,
+      calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+      shadowSize:sun.shadow.mapSize.x,pixelRatio:renderer.getPixelRatio(),
+      afterimageEnabled:afterimagePass.enabled,
     });
   }
   bindUI(); bindSettings(); applySettings(); applyPixelRatio(); resize();

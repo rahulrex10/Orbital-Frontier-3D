@@ -552,7 +552,7 @@ function makeLandmarkStandIn(color, sx, sy, sz, name) {
  * Supports desktop + mobile touch input, fixed 120Hz stepping, pause/resume,
  * safe checkpoint retry, skip, reduced motion, and deterministic teardown.
  */
-export function makeM17EscapeView({ assets, reducedMotion = false } = {}) {
+export function makeM17EscapeView({ assets, reducedMotion = false, environment = null } = {}) {
   const world = assets?.world ?? compileM17Collisions(assets.collisions);
   const scene = new T.Scene();
   const bgColor = new T.Color(STORM_BG);
@@ -560,15 +560,23 @@ export function makeM17EscapeView({ assets, reducedMotion = false } = {}) {
   const fog = new T.FogExp2(STORM_FOG, 0.014);
   scene.background = bgColor;
   scene.fog = fog;
+  if (environment) {
+    scene.environment = environment;
+    scene.environmentIntensity = 0.35;
+  }
 
-  const hemi = new T.HemisphereLight(0xcbe2f2, 0x45342b, 1.9);
+  const hemi = new T.HemisphereLight(0xcbe2f2, 0x45342b, 1.85);
   const key = new T.DirectionalLight(0xffddb0, 2.35);
   key.position.set(16, 32, 18);
   const rim = new T.DirectionalLight(0x6fb8e8, 1.25);
   rim.position.set(-18, 12, -32);
   const coreLight = new T.PointLight(0xff9e44, 10, 34, 1.6);
   coreLight.position.set(0, 6.65, -12);
-  scene.add(hemi, key, rim, coreLight);
+  const relayLight = new T.PointLight(0xffb347, 5.5, 11, 1.8);
+  relayLight.position.set(M17_RELAYS[0].pos[0], M17_RELAYS[0].pos[1] + 2.0, M17_RELAYS[0].pos[2]);
+  const exitLight = new T.PointLight(0x66d9ff, 2.5, 12, 1.8);
+  exitLight.position.set(M17_EXIT_POS[0], M17_EXIT_POS[1] + 1.8, M17_EXIT_POS[2]);
+  scene.add(hemi, key, rim, coreLight, relayLight, exitLight);
 
   const camera = new T.PerspectiveCamera(56, 1, 0.1, 220);
   const env = buildBatchedM17Visual(assets.scene);
@@ -791,6 +799,14 @@ export function makeM17EscapeView({ assets, reducedMotion = false } = {}) {
 
     // Exit zone + boarding tether cues.
     const exitReady = clearedCount === M17_RELAYS.length;
+    const activeRelay = M17_RELAYS[clearedCount];
+    if (activeRelay) {
+      relayLight.position.set(activeRelay.pos[0], activeRelay.pos[1] + 2.0, activeRelay.pos[2]);
+      relayLight.intensity = isReduced ? 5.5 : 4.8 + 1.2 * Math.sin(snap.elapsed * 4);
+    } else {
+      relayLight.intensity = 0;
+    }
+    exitLight.intensity = exitReady ? (isReduced ? 7.0 : 6.0 + 1.8 * Math.sin(snap.elapsed * 3.5)) : 2.2;
     exitRingMat.color.setHex(exitReady ? 0x67f0ff : 0x6b7f91);
     exitRingMat.opacity = exitReady ? (isReduced ? 0.92 : 0.72 + 0.25 * Math.sin(snap.elapsed * 4)) : 0.25;
     exitPillarMat.opacity = exitReady ? 0.14 : 0.03;
@@ -846,6 +862,7 @@ export function makeM17EscapeView({ assets, reducedMotion = false } = {}) {
     ownedGeos.forEach(g => bestEffort(() => g.dispose()));
     ownedMats.forEach(m => bestEffort(() => m.dispose()));
     fxGroup.clear();
+    scene.environment = null;
     scene.clear();
   };
 
