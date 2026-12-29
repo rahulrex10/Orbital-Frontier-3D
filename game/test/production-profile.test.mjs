@@ -48,3 +48,17 @@ test('Group D explicit production profile only: ordered issued Prism/Masswright 
  assert(prismGate(expanded,10,0,m[0],t,false,false));assert(!prismGate('',10,0,m[0],t,false,false));assert(!prismGate(expanded,10,1,m[1],t,false,false));assert(m11Gate(expanded,10,1,m[1],t,r,false).resolution);assert(!m11Gate(expanded,10,1,m[1],t,{...r},false));assert(!m11Gate(expanded,10,1,m[1],t+1,r,false));assert(!m11Gate(resolvePreviewSearch(q+'&masswrightRoute=0'),10,1,m[1],t,r,false));assert.equal(m11Gate(resolvePreviewSearch(q+'&m11MasswrightResolve=0'),10,1,m[1],t,r,false).resolution,false);
  assert(binarySurveyEligible(expanded,12,2,b[2],t,chart,moons));assert(!binarySurveyEligible(expanded,12,2,b[2],t+1,chart,moons));assert(!binarySurveyEligible(expanded,12,2,b[2],t,null,moons));assert(!binarySurveyEligible(resolvePreviewSearch(q+'&m13Chart=0'),12,2,b[2],t,chart,moons));assert(!binarySurveyEligible(resolvePreviewSearch(q+'&m13BinarySurvey=0'),12,2,b[2],t,chart,moons));
 });
+test('Group E accepted exact separate production owners; individual rollback and QA priority',()=>{
+ const owners=['m16MirrorPursuit','m16ChoirEcho','m17CoreStabilization'];
+ for(const k of owners){
+  assert(PRODUCTION_FLAGS.includes(k));assert(enabledRuntimeFlag(k,expanded));assert(!enabledRuntimeFlag(k,''));assert(!enabledRuntimeFlag(k,resolvePreviewSearch('?shatteredOrbitPreview=1')));assert(!enabledRuntimeFlag(k,resolvePreviewSearch(q+'&qaMissionSelect=1')));assert(enabledRuntimeFlag(k,resolvePreviewSearch('?qaMissionSelect=1&'+k+'=1')));assert(!enabledRuntimeFlag(k,resolvePreviewSearch(q+'&'+k+'=0')));
+ }
+ assert(enabledRuntimeFlag('m16LastGate',expanded));assert(enabledRuntimeFlag('m17Escape',expanded));
+});
+
+test('Group F native M14 owners selected only in production profile or explicit review; M15 closure remains QA only',()=>{
+ for(const k of ['m14WorkerRescue','m14RelayPulse']){assert(PRODUCTION_FLAGS.includes(k));assert(enabledRuntimeFlag(k,expanded));assert(!enabledRuntimeFlag(k,''));assert(!enabledRuntimeFlag(k,resolvePreviewSearch('?shatteredOrbitPreview=1')));assert(!enabledRuntimeFlag(k,resolvePreviewSearch(q+'&qaMissionSelect=1')));assert(enabledRuntimeFlag(k,resolvePreviewSearch('?qaMissionSelect=1&'+k+'=1')));assert(!enabledRuntimeFlag(k,resolvePreviewSearch(q+'&'+k+'=0')));}
+ assert(!PRODUCTION_FLAGS.includes('m15CabinClosure'));assert(!enabledRuntimeFlag('m15CabinClosure',expanded));assert(!enabledRuntimeFlag('m15CabinClosure',resolvePreviewSearch(q+'&qaMissionSelect=1')));assert(enabledRuntimeFlag('m15CabinClosure','?qaMissionSelect=1&m15CabinClosure=1'));
+ assert.equal(chapterWorldReview('?m14WorkerRescue=1',13),true);assert.equal(chapterWorldReview('?m14RelayPulse=1',13),true);assert.equal(chapterWorldReview('?m14RelayPulse=1&chapterWorlds=0',13),false);
+ const lines=src.split('\n').filter(l=>l.includes("addEventListener('pagehide'")&&l.includes('m14VaultAssets'));assert.equal(lines.length,1);assert.match(lines[0],/if\(event.persisted\)return/);assert.match(lines[0],/m14WorkerAssets\?\.dispose\(\)/);assert.match(lines[0],/m14VaultAssets\?\.dispose\(\)/);
+});

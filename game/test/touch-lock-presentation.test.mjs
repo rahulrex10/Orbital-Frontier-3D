@@ -22,3 +22,4 @@ test('native lock touch target retains 44 CSS px even in smallest landscape scal
  }
  assert.match(css,/\.tbtn\.lock \{[^}]+border-radius:13px/);
 });
+test('native contextual worker assist, pulse sync and earlier dry inspection coexist and retire to stock lock',()=>{const b=button();updateTouchLockLabel(b,'ground',true,true);for(const [mode,text,label] of [['worker','ASSIST','Assist worker or confirm relay access'],['pulse','SYNC','Synchronize listening position'],['survey','INSPECT','Inspect dry conduit or confirm approach']]){updateTouchLockLabel(b,mode,true,true);check(b,mode,text,null,label);assert.equal(b.getAttribute('aria-description'),null);}updateTouchLockLabel(b,'ground');check(b,'unlocked','LOCK','false');});

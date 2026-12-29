@@ -1,19 +1,24 @@
 /* Runtime bridge for M16 'The Last Blank Spot' physical Last Gate (?m16LastGate=1, preset: false).
    Borrows the exact live stock arena without disposing it, restores exact source state and pickups
    before the native Hollow Choir encounter (phase 2), and safely abandons both worlds on quit/error. */
+import { MISSIONS } from './story.js';
+const sourceReceipts=new WeakSet();
 import { M16_SOURCE_EVIDENCE, useM16LastGate } from './m16LastGate.js';
 
 export function recordM16SourceCrossing(mi, pi, ph, token) {
-  if (mi !== 15 || pi !== 0 || ph?.type !== 'crossing' || ph.mode !== 'dogfight'
-      || ph.label !== 'HOLLOW RIFT SCREEN' || !Number.isInteger(token)) {
+  if (mi !== 15 || pi !== 0 || ph!==MISSIONS[15].phases[0] || ph?.type !== 'crossing' || ph.mode !== 'dogfight'
+      || ph.label !== 'HOLLOW RIFT SCREEN' || !Number.isSafeInteger(token) || token<0) {
     return null;
   }
-  return Object.freeze({ evidence: M16_SOURCE_EVIDENCE, token });
+  const receipt=Object.freeze({ evidence: M16_SOURCE_EVIDENCE, token });
+  sourceReceipts.add(receipt);return receipt;
 }
 
 export function canMountM16LastGate(search, mi, pi, ph, token, prepared, receipt, finished = false) {
   return !finished
-    && Number.isInteger(token)
+    && Number.isSafeInteger(token) && token>=0
+    && ph===MISSIONS[15].phases[1]
+    && sourceReceipts.has(receipt)
     && receipt?.token === token
     && ph?.pos?.[0] === -30
     && ph?.pos?.[1] === -30

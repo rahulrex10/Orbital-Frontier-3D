@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { MISSIONS } from '../src/story.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -51,8 +52,8 @@ const makePress = (...keys) => {
   return { pressed: set };
 };
 
-const M16_CROSSING_PHASE = Object.freeze({ type: 'crossing', mode: 'dogfight', biome: 4, label: 'HOLLOW RIFT SCREEN', text: 'Break the crimson rift squadron & their Ace' });
-const M16_REACH_PHASE = Object.freeze({ type: 'reach', pos: [-30, -30], text: 'Step through the last gate', marker: 'The Last Gate' });
+const M16_CROSSING_PHASE = MISSIONS[15].phases[0];
+const M16_REACH_PHASE = MISSIONS[15].phases[1];
 
 test('default off, preset false, and strict crossing receipt gating', () => {
   assert.equal(PROTOTYPES.m16LastGate.flag, M16_FLAG);
@@ -71,6 +72,8 @@ test('default off, preset false, and strict crossing receipt gating', () => {
   const receipt = recordM16SourceCrossing(15, 0, M16_CROSSING_PHASE, 7);
   assert.equal(receipt.evidence, M16_SOURCE_EVIDENCE);
   assert.equal(receipt.token, 7);
+  assert.equal(recordM16SourceCrossing(15,0,{...M16_CROSSING_PHASE},7),null);
+  assert.equal(canMountM16LastGate('?m16LastGate=1',15,1,M16_REACH_PHASE,7,{mode:'m16LastGateV001'},{...receipt}),false);
 
   const prepared = { mode: 'm16LastGateV001' };
   assert.equal(canMountM16LastGate('?m16LastGate=1', 15, 1, M16_REACH_PHASE, 7, prepared, receipt, false), true);

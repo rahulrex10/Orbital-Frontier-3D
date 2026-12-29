@@ -3,7 +3,7 @@
 import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Y=V(0,1,0),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=f=>f*f*(3-2*f),wrap=x=>Math.atan2(Math.sin(x),Math.cos(x)),lerpAngle=(a,b,t)=>a+wrap(b-a)*t;
 const STEP=1/120;
-function floor(w,x,z,y=5){let g=w.floor(x,z,y);return g&&Math.abs(g.top-y)<.002?g:null}
+function floor(w,x,z,y=w.level??5){let g=w.floor(x,z,y);return g&&Math.abs(g.top-y)<.002?g:null}
 function heading(a,b){return Math.atan2(-(b.x-a.x),-(b.z-a.z));}
 export function bindFactionActor(gltf,profile){
  const scene=gltf.scene,bones={},skins=[],rest={};scene.updateMatrixWorld(true);scene.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){skins.push(o);o.skeleton.update();}});
@@ -65,7 +65,8 @@ function poseAt(a,w,plan,time,stepSec,mode='Walk'){
  }
  return {position:root.toArray(),heading:bodyYaw+Math.PI,grounded:true,contact:{node:ground.name,y:ground.top,edgeFallback:false},stair:null,mode:u>=last+1?'Arrived':mode==='Idle'?'Hold':'Walk',animation:mode+' native upper + measured flat-route IK',done:u>=last+1,stance,swing,targets,step:k,fraction:f};
 }
-export function makeFactionWalker(actor,world,plan){
+export function makeFactionWalker(actor,world,plan,{sampleHz=120}={}){
+ const tickStep=sampleHz===30?1/30:STEP;
  const stepSec=actor.clip.Walk.duration/2;let t=0,acc=0,paused=false,disposed=false,fault=null,stopAt=null,held=true;
  let p=poseAt(actor,world,plan,t,stepSec,'Idle');if(!p)throw Error('initial faction pose rejected');
  const snapshot=()=>({p:actor.scene.position.clone(),q:actor.scene.quaternion.clone(),bones:Object.values(actor.bones).map(b=>[b,b.position.clone(),b.quaternion.clone(),b.scale.clone()])});
@@ -75,8 +76,8 @@ export function makeFactionWalker(actor,world,plan){
  advance(dt,guide){if(disposed||paused||fault||p.done)return;if(!Number.isFinite(dt)||dt<0){acc=0;return;}
   if(guide){held=false;stopAt=null;}else if(!held&&stopAt===null)stopAt=Math.ceil((t-1e-9)/stepSec)*stepSec;
   if(held&&!guide)return;
-  acc+=Math.min(dt,.1);while(acc>=STEP-1e-9){acc=Math.max(0,acc-STEP);
-   let next=t+STEP;
+  acc+=Math.min(dt,.1);while(acc>=tickStep-1e-9){acc=Math.max(0,acc-tickStep);
+   let next=t+tickStep;
    if(stopAt!==null&&next>=stopAt-1e-9){if(doPose(stopAt,'Idle')){held=true;stopAt=null;}acc=0;break;}
    if(!doPose(next,'Walk')||p.done){acc=0;break;}
   }

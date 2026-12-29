@@ -262,7 +262,7 @@ test('quiet survey fallback, pending skip and stock nonzero wave group remain sa
   if(mode==='failure')await wait(()=>c.m02TerraceTrial?.failed);
   c.tickM02TerraceTrial(1/60);assert.equal(c.m02TerraceTrial,null);assert.equal(h.counts.waves,mode==='stale'?0:1);assert.equal(h.save.credits,100);assert.equal(h.counts.advances,0);
  }
- assert.match(src,/if\(run.groupIdx\) startStockWave\(ph\);\s*else if\(typeof enterM04Calibration==='function'&&enterM04Calibration\(ph\)\)return;\s*else if\(typeof enterM08StationAccess==='function'&&enterM08StationAccess\(ph\)\)return;\s*else if\(missionIdx===11&&typeof m12SurveyGate==='function'&&typeof enterM12TerraceSurvey==='function'&&enterM12TerraceSurvey\(ph\)\)return;\s*else if\(!enterM09QuietTrial\(ph\)\)\{if\(!enterM02TerraceTrial\(ph\)/);
+ assert.match(src,/if\(run.groupIdx\) startStockWave\(ph\);\s*else if\(typeof enterM04Calibration==='function'&&enterM04Calibration\(ph\)\)return;\s*else if\(typeof enterM08StationAccess==='function'&&enterM08StationAccess\(ph\)\)return;\s*else if\(missionIdx===11&&typeof m12SurveyGate==='function'&&typeof enterM12TerraceSurvey==='function'&&enterM12TerraceSurvey\(ph\)\)return;\s*else if\(missionIdx===13&&typeof enterM14WorkerRescue==='function'&&enabledRuntimeFlag\('m14WorkerRescue',previewSearch\)&&enterM14WorkerRescue\(ph\)\)return;\s*else if\(!enterM09QuietTrial\(ph\)\)\{if\(!enterM02TerraceTrial\(ph\)/);
 });
 test('actual v055 host loads real M02 native geometry and stock optout/failed asset fallback once; BFCache preserves session',async()=>{
  const {chapterWorldReview,chapterGeographyReport}=await import('../src/chapterWorld.js'),scene=new T.Scene(),q='?qaMissionSelect=1&shatteredOrbitPreview=1';

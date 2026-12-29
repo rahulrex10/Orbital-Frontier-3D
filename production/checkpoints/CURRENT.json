@@ -1,89 +1,99 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v061",
-  "checkpointPath": "production/checkpoints/v061.md",
+  "checkpointId": "v062",
+  "checkpointPath": "production/checkpoints/v062.md",
   "recordedDate": "2026-12-29",
   "transportParent": {
-    "commit": "060849604edd672157759f97f5a751fe5796df88",
-    "tree": "3cfe518ef468f56843ca5a32acf9c3aa51ec512d"
+    "commit": "44f121b88b2afadcda26f06296e8b479e05d09a1",
+    "tree": "fcf90423ff9dfcb764bdca21d5fb885b9d512f9d"
   },
   "repositoryRuntime": {
-    "version": "v061",
-    "sourceCommit": "2a746c5a053be5e44a71468d3584b556cb5acdb4",
-    "sourceTree": "baf855a5f36148be5b23a34943fea25d6837f251",
-    "sourceArchiveSha256": "37de40bfae320b205f9dece9b02e2db4b8f92458af1ad60b6216f22aa9b259f9"
+    "version": "v062",
+    "sourceCommit": "6230cf9311329767209661b5421444ea56e40fb7",
+    "sourceTree": "a1e67750221680303c18035d34d3b1aa36661105",
+    "sourceArchiveSha256": "da271cd5e9210a9f37ff4bdaad69a86ea1f3ff6117bde27e7453e6081ea0062d",
+    "webArchiveSha256": "cda797dc1ee8a741de0626a3b082b69639490d80aad535865ebbf6233a34e2cf"
   },
   "privatePreview": {
-    "version": "v061",
-    "revision": 29,
-    "confirmedAt": "2026-12-29T07:09:43Z",
+    "version": "v062",
+    "revision": 30,
+    "confirmedAt": "2026-12-29T07:41:34Z",
     "profile": "campaignProfile=production"
   },
   "evidence": {
     "localTests": {
-      "passed": 969,
-      "total": 969
+      "passed": 1036,
+      "total": 1036
     },
     "independentTests": {
-      "passed": 969,
-      "total": 969
+      "passed": 1036,
+      "total": 1036
     },
-    "testFiles": 180,
+    "testFiles": 188,
     "nativeWorldShipping": {
       "passed": 18,
       "total": 18
     },
+    "shippingOrdinary": {
+      "passed": 7,
+      "total": 7
+    },
+    "shippingLab": {
+      "passed": 7,
+      "total": 7
+    },
     "qaPhaseEntries": 49,
+    "productionFlags": 62,
+    "qaExplicitFlags": 56,
     "phaseInventory": "production/design/v061_phase_status.csv",
+    "phaseInventoryNote": "Historical v061 phase map; v062 changes are recorded only in immutable v062 checkpoint, not a claim of 49 accepted objectives.",
     "historicalBrowserVisuals": {
       "version": "v060",
       "captured": 18,
       "total": 18
     },
-    "androidSourceEntrySaveBoundary": "verified",
-    "currentApkCompilation": "blocked by Codex quota; build/source checks verified, signed APK pending",
+    "currentBrowserVisuals": "untested; Codex quota and local browser binary unavailable",
+    "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
+    "currentApkCompilation": "blocked by Codex quota; signed APK compilation still pending",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
-    "devicePerformance": "untested"
+    "devicePerformance": "untested",
+    "finalPackageReadback": "verified"
   },
   "candidate": {
     "version": "v062",
     "scope": [
-      "E M16/M17",
-      "F M14/M15",
-      "HUD"
+      "Group E M16 mirror/Choir and M17 core",
+      "Group F M14 worker/pulse and M15 cabin QA only",
+      "HUD pause/input clearance"
     ],
-    "status": "in progress",
-    "jointFreeze": "verified exact tree a1e67750221680303c18035d34d3b1aa36661105",
-    "fullRegressions": "local and independent 188-file runs in progress",
-    "live": false
+    "status": "verified and privately live",
+    "jointFreeze": "a1e67750221680303c18035d34d3b1aa36661105",
+    "fullRegressions": "local and independent 1036/1036, 188 unique files",
+    "live": true
   },
   "remaining": [
     {
       "owner": "Codex",
-      "scope": "v061 actual APK compile",
+      "scope": "actual v062 browser retest and signed APK build",
       "status": "blocked",
-      "blocker": "Codex usage limit; resume at reset"
+      "blocker": "Codex quota; no local browser binary/Android SDK"
     },
     {
       "owner": "integration",
-      "scope": "v062 full local and independent regressions and release gate",
-      "status": "in progress"
+      "scope": "M13 native four-wheel car C01",
+      "status": "queued",
+      "evidence": "74/74 independent composed route, not part of v062"
     },
     {
-      "owner": "independent audit",
-      "scope": "M13 C01 native car canonical integration (74/74 composed tests independent)",
-      "status": "queued"
-    },
-    {
-      "owner": "Antigravity",
-      "scope": "M01 opening",
-      "status": "paused",
-      "blocker": "signed-out session"
+      "owner": "native gameplay implementation",
+      "scope": "M01 physical boarding/docking",
+      "status": "in progress",
+      "evidence": "30/60 candidate proof; corrected seam retest pending, not live; Antigravity signed-out branch remains historical, no duplication"
     },
     {
       "owner": "campaign QA",
-      "scope": "full human campaign and physical device/performance",
+      "scope": "full 49-phase human campaign, physical Android and performance",
       "status": "untested"
     }
   ],

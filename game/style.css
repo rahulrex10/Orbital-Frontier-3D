@@ -726,3 +726,17 @@ body.inM09Quiet #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);wid
 .inBinarySurvey #routeMeter { white-space:normal; line-height:1.25; }
 .inBinarySurvey #routeSling { top:29vh; max-width:90vw; font-size:clamp(11px,2vh,16px); }
 .inBinarySurvey #routeHint { width:min(74vw,440px); max-width:74vw; text-wrap:balance; }
+
+/* All optional playable scenes share the same HUD and native pause target.
+   Reserve a 44px touch button + 12px clear gap at the safe-area right edge.
+   This must follow scene-specific width declarations (notably M05 pursuit);
+   do not raise the whole native HUD above route captions or change input. */
+body.inDockTrial #dockTrialHUD {
+  top:var(--sa-top);left:var(--sa-left);right:calc(var(--sa-right) + 56px);
+  width:auto;max-width:670px;margin-inline:auto;transform:none;
+}
+body.inDockTrial.inM05Pursuit #dockTrialHUD {max-width:600px}
+body.inDockTrial #hud #btnPauseTouch {
+  top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
+  pointer-events:auto;
+}

@@ -25,7 +25,7 @@ test('launch query actual registry selects all accepted production/QA features; 
  for(const key of [...PRODUCTION_FLAGS,...PREVIEW_FLAGS])assert.equal(new URLSearchParams(expanded).get(key),'1',key);
  for(const key of PRODUCTION_FLAGS){assert.equal(new URLSearchParams(prod).get(key),'1',key);if(PROTOTYPES[key])assert(enabledRuntimeFlag(key,prod),key);}
  assert(productionCampaignEnabled(debug.search));assert(!productionCampaignEnabled(qa.search));assert(!productionCampaignEnabled(release.search));
- assert(qaMissionEnabled(qa.search));assert(!qaMissionEnabled(debug.search));assert(!qaMissionEnabled(release.search));
+ assert(!PRODUCTION_FLAGS.includes('m15CabinClosure'));assert(enabledRuntimeFlag('m15CabinClosure',qa.search));assert(!enabledRuntimeFlag('m15CabinClosure',prod));assert(qaMissionEnabled(qa.search));assert(!qaMissionEnabled(debug.search));assert(!qaMissionEnabled(release.search));
  assert(!enabledRuntimeFlag('missionLab',qa.search));assert(!enabledRuntimeFlag('missionLab',debug.search));assert.equal(resolvePreviewSearch(release.search),'');
  assert.equal(MISSIONS.length,18);assert.equal(MISSIONS.reduce((n,m)=>n+m.phases.length,0),49);
  for(let i=0;i<18;i++){assert(chapterWorldReview(prod,i));assert(chapterWorldReview(expanded,i));assert(!chapterWorldReview(release.search,i));}
