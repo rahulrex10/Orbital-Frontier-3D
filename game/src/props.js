@@ -27,6 +27,8 @@ export function buildExplorationDressing(ctx) {
   const kit = KITS[ctx.districtIdx % 3];
   const rr = (a, b) => a + rng() * (b - a);
   const placed = []; // dressing footprints {x,z,r} for mutual spacing
+  const anchors = []; // stable exploration points (lore shards hang here in Explore mode)
+  const npcSpots = []; // stall spots for wanderers/merchants (Explore mode)
 
   const clearOf = (x, z, need) => {
     if (Math.abs(x) < 7 && z < -28) return false; // north gate road stays open
@@ -123,6 +125,7 @@ export function buildExplorationDressing(ctx) {
     circles.push({ x: px, z: pz, r: 4.3, topY: 2.7 });
     platforms.push({ minX: px - 6.2, maxX: px + 6.2, minZ: pz - 6.2, maxZ: pz + 6.2, top: 0.3 });
     addBlob(px, pz, 11, 0.32);
+    anchors.push({ x: px - Math.cos(padSpot.a) * 5, y: 1.3, z: pz - Math.sin(padSpot.a) * 5, kind: 'pad' });
   }
 
   // ---------- district houses (outer ring, facing the plaza) ----------
@@ -147,6 +150,8 @@ export function buildExplorationDressing(ctx) {
     group.add(g);
     circles.push({ x, z, r: 3.2, topY: 5.6 });
     addBlob(x, z, 8, 0.3);
+    if (anchors.filter((an) => an.kind === 'doorstep').length < 3)
+      anchors.push({ x: x - Math.cos(a) * 3.8, y: 1.4, z: z - Math.sin(a) * 3.8, kind: 'doorstep' });
   }
 
   // ---------- market stalls ----------
@@ -169,6 +174,7 @@ export function buildExplorationDressing(ctx) {
     group.add(g);
     circles.push({ x, z, r: 2.0, topY: 2.9 });
     addBlob(x, z, 5, 0.3);
+    npcSpots.push({ x, z, a });
   }
 
   // ---------- plaza lamps (instanced poles/globes/bases) ----------
@@ -242,6 +248,7 @@ export function buildExplorationDressing(ctx) {
     boxes.push({ minX: x - 1.2, maxX: x + 1.2, minZ: z + 2.3, maxZ: z + 3.8, top: 1.15, h: 1.15 });
     stashCrate(x - 1.1, TERRACE_TOP, z - 1.0);
     addBlob(x, z, 7, 0.3);
+    anchors.push({ x: x + 1.2, y: TERRACE_TOP + 0.9, z: z + 1.1, kind: 'terrace' });
   }
 
   // ---------- Lumen floating-islet route (hover-reachable chain) ----------
@@ -262,7 +269,9 @@ export function buildExplorationDressing(ctx) {
       group.add(cry);
       platforms.push({ minX: x - 2.45, maxX: x + 2.45, minZ: z - 2.45, maxZ: z + 2.45, top });
       circles.push({ x, z, r: 2.2, topY: top });
+      anchors.push({ x, y: top + 0.9, z, kind: 'islet' });
       if (i === chain.length - 1) stashCrate(x - 0.8, top, z - 0.6);
     });
   }
+  return { anchors, npcSpots };
 }

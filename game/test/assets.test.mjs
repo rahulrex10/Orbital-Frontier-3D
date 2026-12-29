@@ -108,7 +108,24 @@ assert.ok(propsSrc.includes('fallbackShip'), 'launch pad must fall back to the p
 assert.ok(propsSrc.includes('stashCrate') && propsSrc.includes('breakables.push'), 'terrace/islet stashes must register breakable crates');
 assert.ok(propsSrc.includes('platforms.push') && propsSrc.includes('circles.push'), 'dressing must register standable/collider entries');
 assert.ok(worldSrc.includes('District relay accent'), 'createRelay must build the per-district relay accent');
+assert.ok(propsSrc.includes('anchors.push') && propsSrc.includes('npcSpots'), 'dressing must record shard anchors + NPC stall spots for Explore mode');
 assert.ok(worldSrc.includes('relay.accent'), 'relay accent must animate with the relay');
 
 console.log('asset integration tests passed: GLB inventories, template consumers, pilot rigs, bundled Draco pilot OK');
 console.log('exploration tests passed: props dressing, Kestrel pad, terrace/islet stashes, relay accents OK');
+
+// ---- exploration mode (Phase 2): free roam, lore shards, NPCs -------------
+const tuningSrc = read('game/src/tuning.js');
+const indexSrc = read('game/index.html');
+const styleSrc = read('game/style.css');
+assert.ok(tuningSrc.includes('cleanShards') && tuningSrc.includes('cleanExplored'), 'save sanitizer must clean shards/explored');
+assert.ok(indexSrc.includes('id="btnExplore"'), 'title screen must offer Explore mode');
+assert.ok(indexSrc.includes('id="exploreScreen"'), 'Explore district picker screen must exist');
+assert.ok(styleSrc.includes('#exploreGrid'), 'Explore grid must be styled');
+for (const marker of ['function startExplore', 'function spawnNpcs', 'function updateNpcs', 'function loadExploreWorld', "kind === 'shard'", "spawnPickup('shard'"]) {
+  assert.ok(gameSrc.includes(marker), `game.js must wire Explore mode: ${marker}`);
+}
+assert.ok(gameSrc.includes('world.exploreAnchors'), 'Explore must spawn shards at the dressing anchors');
+assert.ok(worldSrc.includes('exploreAnchors: dressing.anchors'), 'world must expose the dressing anchors');
+
+console.log('exploration mode tests passed: free roam, lore shards, NPC merchants/wanderers OK');
