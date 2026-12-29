@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "method": "real GLTFLoader.parseAsync and AnimationMixer + actual SkinnedMesh.getVertexPosition",
+  "characters": [
+    {
+      "name": "Jora",
+      "file": "jora_character_base.glb",
+      "bytes": 621224,
+      "bones": 22,
+      "skinnedPrimitiveInstances": 23,
+      "verticesAfterMaterialSplit": 10846,
+      "triangles": 15304,
+      "maxWeightSumError": 2.9802322387695312e-8,
+      "maxJointIndex": 20,
+      "idle": {
+        "name": "Idle",
+        "duration": 2.0333333015441895,
+        "tracks": 66,
+        "movedVertices": 9140,
+        "maxMidpointDeformationM": 0.019270341238581606,
+        "closureErrorM": 9.813077866773595e-18
+      },
+      "heightM": 1.734006921064045,
+      "collision": {
+        "bytes": 9952,
+        "dimsXYZM": [
+          0.4099999964237213,
+          1.7400000095367432,
+          0.4099999964237213
+        ]
+      }
+    },
+    {
+      "name": "Cael",
+      "file": "cael_character_base.glb",
+      "bytes": 588880,
+      "bones": 22,
+      "skinnedPrimitiveInstances": 25,
+      "verticesAfterMaterialSplit": 9824,
+      "triangles": 13830,
+      "maxWeightSumError": 2.9802322387695312e-8,
+      "maxJointIndex": 20,
+      "idle": {
+        "name": "Idle",
+        "duration": 2.0333333015441895,
+        "tracks": 66,
+        "movedVertices": 8416,
+        "maxMidpointDeformationM": 0.020302138407379978,
+        "closureErrorM": 9.813077866773595e-18
+      },
+      "heightM": 1.853530606929554,
+      "collision": {
+        "bytes": 9948,
+        "dimsXYZM": [
+          0.46000000834465027,
+          1.8600000143051147,
+          0.46000000834465027
+        ]
+      }
+    }
+  ],
+  "limitations": "Asset-only load and skeletal deformation, not actual in-game shot/retarget, locomotion, face rig, physics, Android rendering or device FPS"
+}

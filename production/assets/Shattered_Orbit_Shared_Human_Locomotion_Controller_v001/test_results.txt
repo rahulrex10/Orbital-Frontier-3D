@@ -1,0 +1,13 @@
+starting actual Verrin 30 fixture
+loaded actual Verrin 30
+actual Verrin upper motion passed 30
+actual Verrin stair/recovery passed 30
+starting actual Verrin 60 fixture
+loaded actual Verrin 60
+actual Verrin upper motion passed 60
+actual Verrin stair/recovery passed 60
+actual Taro up 30
+actual Taro up 60
+actual Taro down 30
+actual Taro down 60
+PASS actual 59/23 human rigs, native M14 stair entry/recovery + hop/run/backpedal; M02 8 stairs both directions; 30/60 parity, pause/neutral/recovery, no wrapper rewards, alien/unsupported rejection

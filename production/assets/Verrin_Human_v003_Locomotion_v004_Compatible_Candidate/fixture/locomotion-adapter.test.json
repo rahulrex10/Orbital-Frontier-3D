@@ -1,0 +1,1522 @@
+{
+  "status": "PASS",
+  "upper": [
+    {
+      "fps": 30,
+      "running": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.3666666666666643,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.305000000000008,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.694999999999993
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.694999999999993
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Run",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "Run",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "back": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 2.366666666666661,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.305000000000008,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.694999999999993
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.694999999999993
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Backpedal",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run",
+            "WalkForward",
+            "Backpedal"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "Backpedal",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "result": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 9.766666666666753,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": true,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "WalkForward",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run",
+            "WalkForward",
+            "Backpedal",
+            "HopAir",
+            "LandContact"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "WalkForward",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      }
+    },
+    {
+      "fps": 60,
+      "running": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.3499999999999976,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.235000000000007,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.764999999999993
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.764999999999993
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Run",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "Run",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "back": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 2.3499999999999943,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.235000000000007,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.764999999999993
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.764999999999993
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Backpedal",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run",
+            "WalkForward",
+            "Backpedal"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "Backpedal",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "result": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 9.750000000000087,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": true,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "WalkForward",
+          "modes": [
+            "Idle",
+            "Turn",
+            "Run",
+            "WalkForward",
+            "Backpedal",
+            "HopAir",
+            "LandContact"
+          ],
+          "turnFrames": 29,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 0,
+            "down": 0
+          },
+          "stairContacts": {
+            "up": [],
+            "down": []
+          },
+          "maxFootError": 0,
+          "lastStair": null
+        },
+        "actualAnimation": "WalkForward",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      }
+    }
+  ],
+  "lower": [
+    {
+      "fps": 30,
+      "arrived": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "route-select",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 0.7,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": null,
+          "progress": 0,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 15
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": true,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": {
+          "state": "worker-ready",
+          "position": {
+            "x": 0,
+            "y": -2,
+            "z": 13.78
+          },
+          "progress": 18.979999999999997,
+          "worker": false,
+          "ladderEnabled": false
+        },
+        "actualHeroPosition": [
+          0,
+          -2.000000089406967,
+          13.78
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Idle",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown"
+          ],
+          "turnFrames": 84,
+          "visualYaw": 0,
+          "stairSamples": {
+            "up": 0,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "Idle",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      },
+      "returned": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 120,
+          "ledger": [
+            "worker_assisted"
+          ],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.524999999999997,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P01",
+          "routeChoice": "upper",
+          "progress": 0,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker"
+          ],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P01"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          15
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Idle",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown",
+            "StairUp"
+          ],
+          "turnFrames": 180,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 1008,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_00"
+            ],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "Idle",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      },
+      "result": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 8.791666666666808,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "WalkForward",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown",
+            "StairUp",
+            "Run"
+          ],
+          "turnFrames": 180,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 1008,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_00"
+            ],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "WalkForward",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      }
+    },
+    {
+      "fps": 60,
+      "arrived": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "route-select",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 0.7,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": null,
+          "progress": 0,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 15
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": true,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": {
+          "state": "worker-ready",
+          "position": {
+            "x": 0,
+            "y": -2,
+            "z": 13.78
+          },
+          "progress": 18.979999999999997,
+          "worker": false,
+          "ladderEnabled": false
+        },
+        "actualHeroPosition": [
+          0,
+          -2.000000089406967,
+          13.78
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "WalkForward",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown"
+          ],
+          "turnFrames": 84,
+          "visualYaw": 0,
+          "stairSamples": {
+            "up": 0,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "WalkForward",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      },
+      "returned": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 120,
+          "ledger": [
+            "worker_assisted"
+          ],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.5083333333333304,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P01",
+          "routeChoice": "upper",
+          "progress": 0,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker"
+          ],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P01"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          15
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "Idle",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown",
+            "StairUp"
+          ],
+          "turnFrames": 180,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 1008,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_00"
+            ],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "Idle",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      },
+      "result": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 8.758333333333477,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": true,
+        "movement": {
+          "state": "WalkForward",
+          "modes": [
+            "Idle",
+            "Turn",
+            "WalkForward",
+            "StairDown",
+            "StairUp",
+            "Run"
+          ],
+          "turnFrames": 180,
+          "visualYaw": 3.141592653589793,
+          "stairSamples": {
+            "up": 1008,
+            "down": 1009
+          },
+          "stairContacts": {
+            "up": [
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_00"
+            ],
+            "down": [
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23"
+            ]
+          },
+          "maxFootError": 2.2409458520321705e-8,
+          "lastStair": null
+        },
+        "actualAnimation": "WalkForward",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": -2.000000089406967,
+          "maxY": 2.085000019520521,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_ADD_M14_SourceTrim_Entry",
+            "COL_ADD_M14_UpperStairLanding",
+            "COL_ADD_M14_Stair_00",
+            "COL_ADD_M14_Stair_01",
+            "COL_ADD_M14_Stair_02",
+            "COL_ADD_M14_Stair_03",
+            "COL_ADD_M14_Stair_04",
+            "COL_ADD_M14_Stair_05",
+            "COL_ADD_M14_Stair_06",
+            "COL_ADD_M14_Stair_07",
+            "COL_ADD_M14_Stair_08",
+            "COL_ADD_M14_Stair_09",
+            "COL_ADD_M14_Stair_10",
+            "COL_ADD_M14_Stair_11",
+            "COL_ADD_M14_Stair_12",
+            "COL_ADD_M14_Stair_13",
+            "COL_ADD_M14_Stair_14",
+            "COL_ADD_M14_Stair_15",
+            "COL_ADD_M14_Stair_16",
+            "COL_ADD_M14_Stair_17",
+            "COL_ADD_M14_Stair_18",
+            "COL_ADD_M14_Stair_19",
+            "COL_ADD_M14_Stair_20",
+            "COL_ADD_M14_Stair_21",
+            "COL_ADD_M14_Stair_22",
+            "COL_ADD_M14_Stair_23",
+            "COL_ADD_M14_StairSeamPlate",
+            "COL_ADD_M14_LowerCrossDeck",
+            "COL_ADD_M14_LowerUnderpass",
+            "COL_ADD_M14_WorkerSafePlatform",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 2
+        },
+        "noLegacyRewards": true
+      }
+    }
+  ],
+  "scope": "actual GLTFLoader, original gait clips, real 24-tread geometric adaptation, mocked exclusive host, no production/Android test"
+}

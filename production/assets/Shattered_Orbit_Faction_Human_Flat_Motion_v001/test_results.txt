@@ -1,0 +1,140 @@
+plan 27 heading range -0.1076900292047366 0.12676764785014855 support 180
+Basin_Civilian_Preview 30 {
+  n: 516,
+  maxStancePen: 1.7763568394002505e-15,
+  maxSwingPen: 0,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 2.5121479338940403e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 1.7763568394002505e-15,
+  maxSoleSlide: 5.329070518200751e-15,
+  soleSamples: 87204,
+  bodySamples: 287056,
+  maxBodyRadius: 0.3824841830166032,
+  maxHeight: 1.7982178327745988,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+Basin_Civilian_Preview 60 {
+  n: 1032,
+  maxStancePen: 1.7763568394002505e-15,
+  maxSwingPen: 0,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 2.5121479338940403e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 1.7763568394002505e-15,
+  maxSoleSlide: 5.329070518200751e-15,
+  soleSamples: 174408,
+  bodySamples: 561064,
+  maxBodyRadius: 0.3879577269930818,
+  maxHeight: 1.7982176686685527,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+Sky_Civilian_Preview 30 {
+  n: 516,
+  maxStancePen: 1.7763568394002505e-15,
+  maxSwingPen: 0,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 2.5121479338940403e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 1.7763568394002505e-15,
+  maxSoleSlide: 5.329070518200751e-15,
+  soleSamples: 87204,
+  bodySamples: 268048,
+  maxBodyRadius: 0.3800594484454657,
+  maxHeight: 1.7914295592351355,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+Sky_Civilian_Preview 60 {
+  n: 1032,
+  maxStancePen: 1.7763568394002505e-15,
+  maxSwingPen: 0,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 2.5121479338940403e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 1.7763568394002505e-15,
+  maxSoleSlide: 5.329070518200751e-15,
+  soleSamples: 174408,
+  bodySamples: 523912,
+  maxBodyRadius: 0.38482377620954006,
+  maxHeight: 1.7914274711016915,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+Order_Guard_Preview 30 {
+  n: 516,
+  maxStancePen: 0.0015522814561528264,
+  maxSwingPen: 0.001414264171342161,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 1.9860273225978185e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 0.0025184344699455963,
+  maxSoleSlide: 5.0242958677880805e-15,
+  soleSamples: 94428,
+  bodySamples: 408716,
+  maxBodyRadius: 0.44343547197385264,
+  maxHeight: 1.8014523004887977,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+Order_Guard_Preview 60 {
+  n: 1032,
+  maxStancePen: 0.0015522814561528264,
+  maxSwingPen: 0.0015190748513882468,
+  maxStanceGap: 1.7763568394002505e-15,
+  maxFootError: 2.5121479338940403e-15,
+  maxSlip: 8.881784197001252e-16,
+  maxSoleStanceGap: 0.0025184344699455963,
+  maxSoleSlide: 5.0242958677880805e-15,
+  soleSamples: 188856,
+  bodySamples: 798854,
+  maxBodyRadius: 0.4455442650027955,
+  maxHeight: 1.8014523004887977,
+  headingMin: -0.10769002920473447,
+  headingMax: 0.1267676478501487,
+  contactNodes: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair'
+  ],
+  done: true,
+  time: 18.566666666666254
+}
+PASS three exact faction human models, fixed 30/60 guided flat movement, stable stop, actual skin contacts, route heading and unsupported recovery hold.

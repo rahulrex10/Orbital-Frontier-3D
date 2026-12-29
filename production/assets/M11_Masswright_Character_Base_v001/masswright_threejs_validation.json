@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "engine_revision": "180",
+  "scope": "Standalone real GLTFLoader and AnimationMixer/skin vertex test; not game integration or visual/render/Android FPS check",
+  "skinned_primitives": 26,
+  "bones": 59,
+  "triangles": 11368,
+  "vertices_checked": 13652,
+  "maxWeightError": 2.9802322387695312e-8,
+  "nonzeroInfluences": 15168,
+  "sockets": [
+    {
+      "name": "OrbitSocket_LowL",
+      "parent": "Hips",
+      "rest_error_m": 1.2963153741971461e-8
+    },
+    {
+      "name": "OrbitSocket_LowR",
+      "parent": "Hips",
+      "rest_error_m": 1.2963153741971461e-8
+    },
+    {
+      "name": "OrbitSocket_UpperL",
+      "parent": "Chest",
+      "rest_error_m": 3.3729330401373963e-8
+    },
+    {
+      "name": "OrbitSocket_UpperR",
+      "parent": "Chest",
+      "rest_error_m": 3.3729330401373963e-8
+    },
+    {
+      "name": "OrbitSocket_Crown",
+      "parent": "Head",
+      "rest_error_m": 1.0490449879068416e-7
+    },
+    {
+      "name": "FieldSocket_HandL",
+      "parent": "HandL",
+      "rest_error_m": 3.039766111554922e-8
+    },
+    {
+      "name": "FieldSocket_HandR",
+      "parent": "HandR",
+      "rest_error_m": 3.039766111554922e-8
+    }
+  ],
+  "clips": [
+    {
+      "name": "FieldGesture",
+      "duration_seconds": 2,
+      "tracks": 177
+    },
+    {
+      "name": "Idle",
+      "duration_seconds": 2,
+      "tracks": 177
+    }
+  ],
+  "boneMovementMeters": {
+    "HandL": 0.8041697587753165,
+    "HandR": 0.7876427744466311,
+    "FootL": 0,
+    "FootR": 0,
+    "Silk4": 0.103872086887619
+  },
+  "skin_samples": 1893,
+  "movedSkinSamples": 1410,
+  "maxSkinMoveMeters": 1.0375597800946683,
+  "stoneNames": [
+    "P_MasswrightOrbitStone_01",
+    "P_MasswrightOrbitStone_02",
+    "P_MasswrightOrbitStone_03",
+    "P_MasswrightOrbitStone_04",
+    "P_MasswrightOrbitStone_05"
+  ],
+  "collisionDimensionsGLTFMeters": [
+    0.7300000190734863,
+    2.2849999330937862,
+    0.7300000190734863
+  ]
+}

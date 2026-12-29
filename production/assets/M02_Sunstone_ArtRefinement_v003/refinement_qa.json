@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "geometryExactWorldTriangleCoordinates1e4": [
+    {
+      "old": "source_base/m02_sunstone_scene.glb",
+      "new": "m02_sunstone_scene_v003.glb",
+      "geometry": {
+        "triangles": 119771,
+        "sha256": "ba9825618faa5c5c83b6003ba84fa7a2aa6a9ac4c6703b1f277543816e1c7935"
+      },
+      "oldStats": {
+        "primitives": 2024,
+        "materials": 21,
+        "textures": 0,
+        "vertices": 241389
+      },
+      "newStats": {
+        "primitives": 2024,
+        "materials": 21,
+        "textures": 8,
+        "vertices": 241389
+      }
+    },
+    {
+      "old": "source_v002/m02_glider_extension_visual_v002.glb",
+      "new": "m02_glider_extension_visual_v003.glb",
+      "geometry": {
+        "triangles": 7288,
+        "sha256": "c44fe7ea4b1f6eeadf3db7f15c815f214e6de40c111ae566ebf8a40c8be4e1fe"
+      },
+      "oldStats": {
+        "primitives": 128,
+        "materials": 10,
+        "textures": 0,
+        "vertices": 12720
+      },
+      "newStats": {
+        "primitives": 128,
+        "materials": 10,
+        "textures": 7,
+        "vertices": 12720
+      }
+    },
+    {
+      "old": "source_base/m02_sunstone_modular_kit.glb",
+      "new": "m02_sunstone_modular_kit_v003.glb",
+      "geometry": {
+        "triangles": 4603,
+        "sha256": "ad66841b214880bd8e3b87b2fab3650a30ed229ce1f530e305b70ef1f2fe7a84"
+      },
+      "oldStats": {
+        "primitives": 75,
+        "materials": 19,
+        "textures": 0,
+        "vertices": 8629
+      },
+      "newStats": {
+        "primitives": 75,
+        "materials": 19,
+        "textures": 7,
+        "vertices": 8629
+      }
+    }
+  ],
+  "collisionProxies": 58,
+  "gliderDynamicOrigin": [
+    -5.25,
+    5.159999847412109,
+    -0.5
+  ],
+  "triangles": 127059,
+  "renderPrimitiveOriginal": 361,
+  "renderPrimitiveCandidate": 361,
+  "deviceFpsVerified": false
+}

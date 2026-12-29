@@ -1,0 +1,1098 @@
+{
+  "schema": 1,
+  "asset_id": "CHAR.MASSWRIGHT.BASE@v001",
+  "mission": "M11 (not M17 Vayan)",
+  "identity": "Original stern human-faced Masswright, approved bronze/ivory layered asym armor and teal cloth. No franchise costume, no weapons. Original geometry only.",
+  "coordinate": "Blender Z-up metres, forward +Y; glTF Y-up, forward -Z. Origin foot plane.",
+  "references": [
+    "S06_0.jpg",
+    "S06_1.jpg",
+    "M11_MASSWRIGHT_0.jpg",
+    "M11_MASSWRIGHT_1.jpg",
+    "M11_MASSWRIGHT_2.jpg",
+    "M11_MASSWRIGHT_3.jpg",
+    "M11_MASSWRIGHT_4.jpg"
+  ],
+  "height_m": 2.317,
+  "bounds_xyz_m": [
+    1.374,
+    0.6441,
+    2.295
+  ],
+  "mesh_vertices": 6215,
+  "mesh_triangles": 11368,
+  "material_count": 26,
+  "bone_count": 59,
+  "joint_map": [
+    {
+      "name": "Hips",
+      "parent": null,
+      "rest_blender_xyz_m": [
+        0.0,
+        0.0,
+        1.045
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.045,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "rest_blender_xyz_m": [
+        0.0,
+        0.0,
+        1.185
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.185,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Spine1",
+      "parent": "Spine",
+      "rest_blender_xyz_m": [
+        0.0,
+        0.0,
+        1.38
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.38,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine1",
+      "rest_blender_xyz_m": [
+        0.0,
+        0.0,
+        1.58
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.58,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "rest_blender_xyz_m": [
+        0.0,
+        0.006,
+        1.94
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.94,
+        -0.006
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "rest_blender_xyz_m": [
+        0.0,
+        0.008,
+        2.018
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        2.018,
+        -0.008
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ClavicleL",
+      "parent": "Chest",
+      "rest_blender_xyz_m": [
+        -0.105,
+        0.0,
+        1.81
+      ],
+      "rest_gltf_xyz_m": [
+        -0.105,
+        1.81,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "UpperArmL",
+      "parent": "ClavicleL",
+      "rest_blender_xyz_m": [
+        -0.325,
+        -0.005,
+        1.79
+      ],
+      "rest_gltf_xyz_m": [
+        -0.325,
+        1.79,
+        0.005
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ForearmL",
+      "parent": "UpperArmL",
+      "rest_blender_xyz_m": [
+        -0.448,
+        0.005,
+        1.43
+      ],
+      "rest_gltf_xyz_m": [
+        -0.448,
+        1.43,
+        -0.005
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "HandL",
+      "parent": "ForearmL",
+      "rest_blender_xyz_m": [
+        -0.566,
+        0.025,
+        1.15
+      ],
+      "rest_gltf_xyz_m": [
+        -0.566,
+        1.15,
+        -0.025
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ThighL",
+      "parent": "Hips",
+      "rest_blender_xyz_m": [
+        -0.176,
+        0.0,
+        1.035
+      ],
+      "rest_gltf_xyz_m": [
+        -0.176,
+        1.035,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ShinL",
+      "parent": "ThighL",
+      "rest_blender_xyz_m": [
+        -0.193,
+        0.025,
+        0.58
+      ],
+      "rest_gltf_xyz_m": [
+        -0.193,
+        0.58,
+        -0.025
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "FootL",
+      "parent": "ShinL",
+      "rest_blender_xyz_m": [
+        -0.205,
+        0.008,
+        0.132
+      ],
+      "rest_gltf_xyz_m": [
+        -0.205,
+        0.132,
+        -0.008
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ToeL",
+      "parent": "FootL",
+      "rest_blender_xyz_m": [
+        -0.205,
+        0.165,
+        0.077
+      ],
+      "rest_gltf_xyz_m": [
+        -0.205,
+        0.077,
+        -0.165
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb1L",
+      "parent": "HandL",
+      "rest_blender_xyz_m": [
+        -0.54,
+        0.065,
+        1.095
+      ],
+      "rest_gltf_xyz_m": [
+        -0.54,
+        1.095,
+        -0.065
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb2L",
+      "parent": "Thumb1L",
+      "rest_blender_xyz_m": [
+        -0.515,
+        0.082,
+        1.067
+      ],
+      "rest_gltf_xyz_m": [
+        -0.515,
+        1.067,
+        -0.082
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb3L",
+      "parent": "Thumb2L",
+      "rest_blender_xyz_m": [
+        -0.49,
+        0.099,
+        1.039
+      ],
+      "rest_gltf_xyz_m": [
+        -0.49,
+        1.039,
+        -0.099
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index1L",
+      "parent": "HandL",
+      "rest_blender_xyz_m": [
+        -0.56,
+        0.026,
+        1.068
+      ],
+      "rest_gltf_xyz_m": [
+        -0.56,
+        1.068,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index2L",
+      "parent": "Index1L",
+      "rest_blender_xyz_m": [
+        -0.57,
+        0.034,
+        1.029
+      ],
+      "rest_gltf_xyz_m": [
+        -0.57,
+        1.029,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index3L",
+      "parent": "Index2L",
+      "rest_blender_xyz_m": [
+        -0.58,
+        0.042,
+        0.99
+      ],
+      "rest_gltf_xyz_m": [
+        -0.58,
+        0.99,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle1L",
+      "parent": "HandL",
+      "rest_blender_xyz_m": [
+        -0.586,
+        0.026,
+        1.076
+      ],
+      "rest_gltf_xyz_m": [
+        -0.586,
+        1.076,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle2L",
+      "parent": "Middle1L",
+      "rest_blender_xyz_m": [
+        -0.596,
+        0.034,
+        1.037
+      ],
+      "rest_gltf_xyz_m": [
+        -0.596,
+        1.037,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle3L",
+      "parent": "Middle2L",
+      "rest_blender_xyz_m": [
+        -0.606,
+        0.042,
+        0.998
+      ],
+      "rest_gltf_xyz_m": [
+        -0.606,
+        0.998,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring1L",
+      "parent": "HandL",
+      "rest_blender_xyz_m": [
+        -0.612,
+        0.026,
+        1.068
+      ],
+      "rest_gltf_xyz_m": [
+        -0.612,
+        1.068,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring2L",
+      "parent": "Ring1L",
+      "rest_blender_xyz_m": [
+        -0.622,
+        0.034,
+        1.029
+      ],
+      "rest_gltf_xyz_m": [
+        -0.622,
+        1.029,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring3L",
+      "parent": "Ring2L",
+      "rest_blender_xyz_m": [
+        -0.632,
+        0.042,
+        0.99
+      ],
+      "rest_gltf_xyz_m": [
+        -0.632,
+        0.99,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little1L",
+      "parent": "HandL",
+      "rest_blender_xyz_m": [
+        -0.638,
+        0.026,
+        1.06
+      ],
+      "rest_gltf_xyz_m": [
+        -0.638,
+        1.06,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little2L",
+      "parent": "Little1L",
+      "rest_blender_xyz_m": [
+        -0.648,
+        0.034,
+        1.021
+      ],
+      "rest_gltf_xyz_m": [
+        -0.648,
+        1.021,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little3L",
+      "parent": "Little2L",
+      "rest_blender_xyz_m": [
+        -0.658,
+        0.042,
+        0.982
+      ],
+      "rest_gltf_xyz_m": [
+        -0.658,
+        0.982,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "FringeL",
+      "parent": "Head",
+      "rest_blender_xyz_m": [
+        -0.14,
+        -0.012,
+        2.18
+      ],
+      "rest_gltf_xyz_m": [
+        -0.14,
+        2.18,
+        0.012
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ClavicleR",
+      "parent": "Chest",
+      "rest_blender_xyz_m": [
+        0.105,
+        0.0,
+        1.81
+      ],
+      "rest_gltf_xyz_m": [
+        0.105,
+        1.81,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "UpperArmR",
+      "parent": "ClavicleR",
+      "rest_blender_xyz_m": [
+        0.325,
+        -0.005,
+        1.79
+      ],
+      "rest_gltf_xyz_m": [
+        0.325,
+        1.79,
+        0.005
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ForearmR",
+      "parent": "UpperArmR",
+      "rest_blender_xyz_m": [
+        0.448,
+        0.005,
+        1.43
+      ],
+      "rest_gltf_xyz_m": [
+        0.448,
+        1.43,
+        -0.005
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "HandR",
+      "parent": "ForearmR",
+      "rest_blender_xyz_m": [
+        0.566,
+        0.025,
+        1.15
+      ],
+      "rest_gltf_xyz_m": [
+        0.566,
+        1.15,
+        -0.025
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ThighR",
+      "parent": "Hips",
+      "rest_blender_xyz_m": [
+        0.176,
+        0.0,
+        1.035
+      ],
+      "rest_gltf_xyz_m": [
+        0.176,
+        1.035,
+        -0.0
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ShinR",
+      "parent": "ThighR",
+      "rest_blender_xyz_m": [
+        0.193,
+        0.025,
+        0.58
+      ],
+      "rest_gltf_xyz_m": [
+        0.193,
+        0.58,
+        -0.025
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "FootR",
+      "parent": "ShinR",
+      "rest_blender_xyz_m": [
+        0.205,
+        0.008,
+        0.132
+      ],
+      "rest_gltf_xyz_m": [
+        0.205,
+        0.132,
+        -0.008
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "ToeR",
+      "parent": "FootR",
+      "rest_blender_xyz_m": [
+        0.205,
+        0.165,
+        0.077
+      ],
+      "rest_gltf_xyz_m": [
+        0.205,
+        0.077,
+        -0.165
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb1R",
+      "parent": "HandR",
+      "rest_blender_xyz_m": [
+        0.54,
+        0.065,
+        1.095
+      ],
+      "rest_gltf_xyz_m": [
+        0.54,
+        1.095,
+        -0.065
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb2R",
+      "parent": "Thumb1R",
+      "rest_blender_xyz_m": [
+        0.515,
+        0.082,
+        1.067
+      ],
+      "rest_gltf_xyz_m": [
+        0.515,
+        1.067,
+        -0.082
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Thumb3R",
+      "parent": "Thumb2R",
+      "rest_blender_xyz_m": [
+        0.49,
+        0.099,
+        1.039
+      ],
+      "rest_gltf_xyz_m": [
+        0.49,
+        1.039,
+        -0.099
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index1R",
+      "parent": "HandR",
+      "rest_blender_xyz_m": [
+        0.56,
+        0.026,
+        1.068
+      ],
+      "rest_gltf_xyz_m": [
+        0.56,
+        1.068,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index2R",
+      "parent": "Index1R",
+      "rest_blender_xyz_m": [
+        0.57,
+        0.034,
+        1.029
+      ],
+      "rest_gltf_xyz_m": [
+        0.57,
+        1.029,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Index3R",
+      "parent": "Index2R",
+      "rest_blender_xyz_m": [
+        0.58,
+        0.042,
+        0.99
+      ],
+      "rest_gltf_xyz_m": [
+        0.58,
+        0.99,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle1R",
+      "parent": "HandR",
+      "rest_blender_xyz_m": [
+        0.586,
+        0.026,
+        1.076
+      ],
+      "rest_gltf_xyz_m": [
+        0.586,
+        1.076,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle2R",
+      "parent": "Middle1R",
+      "rest_blender_xyz_m": [
+        0.596,
+        0.034,
+        1.037
+      ],
+      "rest_gltf_xyz_m": [
+        0.596,
+        1.037,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Middle3R",
+      "parent": "Middle2R",
+      "rest_blender_xyz_m": [
+        0.606,
+        0.042,
+        0.998
+      ],
+      "rest_gltf_xyz_m": [
+        0.606,
+        0.998,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring1R",
+      "parent": "HandR",
+      "rest_blender_xyz_m": [
+        0.612,
+        0.026,
+        1.068
+      ],
+      "rest_gltf_xyz_m": [
+        0.612,
+        1.068,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring2R",
+      "parent": "Ring1R",
+      "rest_blender_xyz_m": [
+        0.622,
+        0.034,
+        1.029
+      ],
+      "rest_gltf_xyz_m": [
+        0.622,
+        1.029,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Ring3R",
+      "parent": "Ring2R",
+      "rest_blender_xyz_m": [
+        0.632,
+        0.042,
+        0.99
+      ],
+      "rest_gltf_xyz_m": [
+        0.632,
+        0.99,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little1R",
+      "parent": "HandR",
+      "rest_blender_xyz_m": [
+        0.638,
+        0.026,
+        1.06
+      ],
+      "rest_gltf_xyz_m": [
+        0.638,
+        1.06,
+        -0.026
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little2R",
+      "parent": "Little1R",
+      "rest_blender_xyz_m": [
+        0.648,
+        0.034,
+        1.021
+      ],
+      "rest_gltf_xyz_m": [
+        0.648,
+        1.021,
+        -0.034
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Little3R",
+      "parent": "Little2R",
+      "rest_blender_xyz_m": [
+        0.658,
+        0.042,
+        0.982
+      ],
+      "rest_gltf_xyz_m": [
+        0.658,
+        0.982,
+        -0.042
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "FringeR",
+      "parent": "Head",
+      "rest_blender_xyz_m": [
+        0.14,
+        -0.012,
+        2.18
+      ],
+      "rest_gltf_xyz_m": [
+        0.14,
+        2.18,
+        0.012
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Silk0",
+      "parent": "Chest",
+      "rest_blender_xyz_m": [
+        0.0,
+        -0.18,
+        1.74
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.74,
+        0.18
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Silk1",
+      "parent": "Silk0",
+      "rest_blender_xyz_m": [
+        0.0,
+        -0.192,
+        1.44
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.44,
+        0.192
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Silk2",
+      "parent": "Silk1",
+      "rest_blender_xyz_m": [
+        0.0,
+        -0.204,
+        1.14
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        1.14,
+        0.204
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Silk3",
+      "parent": "Silk2",
+      "rest_blender_xyz_m": [
+        0.0,
+        -0.216,
+        0.84
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        0.84,
+        0.216
+      ],
+      "edit_axis_blender": "+Z"
+    },
+    {
+      "name": "Silk4",
+      "parent": "Silk3",
+      "rest_blender_xyz_m": [
+        0.0,
+        -0.228,
+        0.54
+      ],
+      "rest_gltf_xyz_m": [
+        0.0,
+        0.54,
+        0.228
+      ],
+      "edit_axis_blender": "+Z"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "OrbitSocket_LowL",
+      "bone": "Hips",
+      "rest_blender_xyz_m": [
+        -0.95,
+        -0.08,
+        1.12
+      ],
+      "rest_gltf_xyz_m": [
+        -0.95,
+        1.12,
+        0.08
+      ]
+    },
+    {
+      "name": "OrbitSocket_LowR",
+      "bone": "Hips",
+      "rest_blender_xyz_m": [
+        0.95,
+        -0.08,
+        1.12
+      ],
+      "rest_gltf_xyz_m": [
+        0.95,
+        1.12,
+        0.08
+      ]
+    },
+    {
+      "name": "OrbitSocket_UpperL",
+      "bone": "Chest",
+      "rest_blender_xyz_m": [
+        -1.1,
+        -0.04,
+        1.9
+      ],
+      "rest_gltf_xyz_m": [
+        -1.1,
+        1.9,
+        0.04
+      ]
+    },
+    {
+      "name": "OrbitSocket_UpperR",
+      "bone": "Chest",
+      "rest_blender_xyz_m": [
+        1.1,
+        -0.04,
+        1.9
+      ],
+      "rest_gltf_xyz_m": [
+        1.1,
+        1.9,
+        0.04
+      ]
+    },
+    {
+      "name": "OrbitSocket_Crown",
+      "bone": "Head",
+      "rest_blender_xyz_m": [
+        0,
+        -0.22,
+        2.64
+      ],
+      "rest_gltf_xyz_m": [
+        0,
+        2.64,
+        0.22
+      ]
+    },
+    {
+      "name": "FieldSocket_HandL",
+      "bone": "HandL",
+      "rest_blender_xyz_m": [
+        -0.59,
+        0.12,
+        1.1
+      ],
+      "rest_gltf_xyz_m": [
+        -0.59,
+        1.1,
+        -0.12
+      ]
+    },
+    {
+      "name": "FieldSocket_HandR",
+      "bone": "HandR",
+      "rest_blender_xyz_m": [
+        0.59,
+        0.12,
+        1.1
+      ],
+      "rest_gltf_xyz_m": [
+        0.59,
+        1.1,
+        -0.12
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "Idle",
+      "fps": 30,
+      "frames": [
+        1,
+        60
+      ],
+      "loop": true,
+      "motion": "in-place subtle posture breathing/cloth"
+    },
+    {
+      "name": "FieldGesture",
+      "fps": 30,
+      "frames": [
+        1,
+        60
+      ],
+      "loop": false,
+      "motion": "noncombat original upper-body field flourish; returns to rest; no actual field physics"
+    }
+  ],
+  "files": {
+    "skin": "masswright_character_base.glb",
+    "stones": "masswright_orbit_stones.glb",
+    "collision": "masswright_collision_capsule.glb"
+  },
+  "capsule": {
+    "radius_m": 0.365,
+    "height_m": 2.285,
+    "centre_from_floor_m": 1.1775,
+    "purpose": "coarse collision suggestion; final controller and per-limb hit volumes pending"
+  },
+  "retarget_status": "Exact 59 stock joint names, parent graph, Blender +Z axis convention from tools/vanguard.py. Custom proportions & A-pose, cloth/finger placement; no runtime stock pose solver compatibility claimed. Retarget existing animation library and validate before shipping.",
+  "validation": {
+    "skin_mesh": "Masswright_Skinned_Mesh",
+    "bones": 59,
+    "weighted_vertices": 6215,
+    "min_influences": 1,
+    "max_influences": 2,
+    "weight_sum_error_max": 6.276369094848633e-05,
+    "nonfinite_positions": 0,
+    "moved_vertices_gt_5mm": 4746,
+    "max_deformation_m": 1.042577227137934,
+    "region_deformation": {
+      "FootL": {
+        "vertices": 111,
+        "mean_move_m": 0.0,
+        "max_move_m": 0.0
+      },
+      "FootR": {
+        "vertices": 111,
+        "mean_move_m": 0.0,
+        "max_move_m": 0.0
+      },
+      "UpperArmL": {
+        "vertices": 289,
+        "mean_move_m": 0.22105,
+        "max_move_m": 0.47664
+      },
+      "ForearmL": {
+        "vertices": 174,
+        "mean_move_m": 0.61679,
+        "max_move_m": 0.83705
+      },
+      "HandR": {
+        "vertices": 105,
+        "mean_move_m": 0.84019,
+        "max_move_m": 0.93751
+      },
+      "Silk4": {
+        "vertices": 184,
+        "mean_move_m": 0.14598,
+        "max_move_m": 0.17853
+      }
+    },
+    "status": "PASS",
+    "tested": "evaluated Blender Armature modifier rest vs FieldGesture frame 28; planted feet, active upper-body/cloth; no runtime or intersection claim"
+  },
+  "limitations": [
+    "No animation library beyond Idle and FieldGesture; no boss combat behaviour, physics, LOD, textures, device test or engine integration",
+    "Separate orbit stone asset GLB not bound to the character skin; use named attachment empties for visual choreography later",
+    "Capsule collision coarse body only; no physics/hitbox integration",
+    "Visual pass is base mesh art, future sculpt/UV/texture/shading polish"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "asset_id": "ENV.ENCOUNTER.VALE_ANOMALY@v001",
+  "proposal_only": true,
+  "axis": "Blender Z up, glTF Y up, meters; X-route bridge",
+  "source": {
+    "classification": "Vale Anomaly, S02_4 purple floating crystal aggregate. Proposed environmental visual hazard, no named source enemy or confirmed M17 binding.",
+    "reused": [
+      "lumen_modular_kit.glb:P_LumenMirrorSplinter two instances"
+    ],
+    "collision_scope": "Conservative separate visual reference envelope only. No collision activation or scripted exposure."
+  },
+  "files": {
+    "base": "Vale_Anomaly_Base.glb",
+    "editable": "Vale_Anomaly_Base.blend",
+    "collision_reference": "Vale_Anomaly_Collision_Reference.glb"
+  },
+  "counts": {
+    "Anomaly_EmbeddedFacet_00": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_EmbeddedFacet_01": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_EmbeddedFacet_02": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_EmbeddedFacet_03": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_EmbeddedFacet_04": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_Faceted_Core": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "P_LumenMirrorSplinter": {
+      "triangles": 56,
+      "material_slots": 3,
+      "reused_original_module": "P_LumenMirrorSplinter"
+    },
+    "P_LumenMirrorSplinter_Reuse2": {
+      "triangles": 56,
+      "material_slots": 3,
+      "reused_original_module": "P_LumenMirrorSplinter"
+    },
+    "Anomaly_Shard_02": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_Shard_03": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Anomaly_Shard_04": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "REF_Anomaly_OuterEnvelope": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    }
+  },
+  "pivots": {
+    "Anomaly_CorePivot": {
+      "mid_displacement_m": 0.1500000961124589,
+      "loop_error_m": 0.0
+    },
+    "Anomaly_FloatingShard_Pivot00": {
+      "mid_displacement_m": 0.23366627602890444,
+      "loop_error_m": 0.0
+    },
+    "Anomaly_FloatingShard_Pivot01": {
+      "mid_displacement_m": 0.2336664765591124,
+      "loop_error_m": 0.0
+    },
+    "Anomaly_FloatingShard_Pivot02": {
+      "mid_displacement_m": 0.23366650595358807,
+      "loop_error_m": 0.0
+    },
+    "Anomaly_FloatingShard_Pivot03": {
+      "mid_displacement_m": 0.2336664765591124,
+      "loop_error_m": 0.0
+    },
+    "Anomaly_FloatingShard_Pivot04": {
+      "mid_displacement_m": 0.23366647905016982,
+      "loop_error_m": 0.0
+    }
+  },
+  "animation": {
+    "seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "fps": 30
+  },
+  "status": "Base visuals and pivot animation only; no gameplay, physics, APK or device performance claim."
+}

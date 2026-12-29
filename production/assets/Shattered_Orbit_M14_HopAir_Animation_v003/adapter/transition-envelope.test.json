@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "maxPenetration": 4.163336342344337e-17,
+  "maxX": 0.4211631049918474,
+  "maxFront": 0.5029526220008018,
+  "maxRear": 1.0627563302171603,
+  "maxHeight": 1.8968280296161173,
+  "variants": [
+    {
+      "clip": "Idle",
+      "t": 0.2,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0.171875,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0.34375,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0.515625,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0.6875,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 0.859375,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 1.03125,
+      "minWorldY": -4.163336342344337e-17
+    },
+    {
+      "clip": "Walk",
+      "t": 1.203125,
+      "minWorldY": -4.163336342344337e-17
+    }
+  ],
+  "sampleCount": 522,
+  "scope": "actual loaded 59-bone rig and crossfade, Node texture decode stub; not game runtime"
+}

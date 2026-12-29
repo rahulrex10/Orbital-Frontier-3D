@@ -1,0 +1,106 @@
+{
+  "RedWingPilot": {
+    "glb_bytes": 408188,
+    "mesh_nodes": 1,
+    "mesh_definitions": 1,
+    "material_primitives": 23,
+    "triangles": 10530,
+    "gltf_vertex_count_total": 6212,
+    "skin_count": 1,
+    "joint_names": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "joint_count": 23,
+    "weights_max_error": 2.9802322387695312e-08,
+    "joint_max_index": 21,
+    "animations": [
+      {
+        "name": "Idle",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 2
+      },
+      {
+        "name": "Gesture",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 4
+      }
+    ],
+    "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+  },
+  "FactionCaptain": {
+    "glb_bytes": 447344,
+    "mesh_nodes": 1,
+    "mesh_definitions": 1,
+    "material_primitives": 18,
+    "triangles": 9974,
+    "gltf_vertex_count_total": 7306,
+    "skin_count": 1,
+    "joint_names": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "joint_count": 23,
+    "weights_max_error": 2.9802322387695312e-08,
+    "joint_max_index": 21,
+    "animations": [
+      {
+        "name": "Idle",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 2
+      },
+      {
+        "name": "Gesture",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 4
+      }
+    ],
+    "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+  }
+}

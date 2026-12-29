@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {MISSIONS} from '../src/story.js';import {CATALOG,legacyAlias} from '../src/prototypes/mission/mission_catalog.mjs';
+import {PROTOTYPES,enabledRuntimeFlag,selectRuntimePhase,sourcePhaseId} from '../src/prototypeRegistry.js';
+test('all 18 original missions and 49 source phases agree with canonical adapters',()=>{
+ assert.equal(MISSIONS.length,18);let count=0;MISSIONS.forEach((m,mi)=>{const c=Object.values(CATALOG)[mi];assert.equal(c.title,m.title);assert.equal(c.reward,m.reward);assert.equal(c.legacy.length,m.phases.length);m.phases.forEach((p,pi)=>{count++;assert.equal(sourcePhaseId(mi,pi).canonical,legacyAlias(mi,pi));assert.equal(c.legacy[pi].mode,p.type+(p.mode?':'+p.mode:''));})});assert.equal(count,49);
+});
+test('default and all staged query flags route legacy even with assets present',()=>{for(const key of Object.keys(PROTOTYPES).filter(k=>PROTOTYPES[k].mode==='staged-test-only')){assert.equal(enabledRuntimeFlag(key,'?'+key+'=1'),false);assert.equal(selectRuntimePhase('?'+key+'=1',1,2,'reach',true),'legacy')}MISSIONS.forEach((m,i)=>m.phases.forEach((p,j)=>assert.equal(selectRuntimePhase('',i,j,p.type,true),'legacy')))});
+test('only M02.C03 reach with assets loaded and explicit opt-in routes to M02',()=>{assert.equal(selectRuntimePhase('?m02Canyon=1',1,2,'reach',true),'m02Canyon');for(const [mi,pi,t,a] of [[1,2,'reach',false],[1,1,'wave',true],[0,2,'reach',true],[1,2,'boss',true]])assert.equal(selectRuntimePhase('?m02Canyon=1',mi,pi,t,a),'legacy');assert.equal(enabledRuntimeFlag('combatFeel','?combatFeel=1'),true);assert.equal(enabledRuntimeFlag('combatFeel','?combatFeel=true'),false);});

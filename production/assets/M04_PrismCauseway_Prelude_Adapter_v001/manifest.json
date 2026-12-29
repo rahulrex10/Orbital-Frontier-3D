@@ -1,0 +1,28 @@
+{
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "gate": "?m04Prelude=1 M04.P00",
+  "source_choices_preserved": true,
+  "source_completion": false,
+  "source_currency": 0,
+  "physical_exit": [
+    0,
+    4.3,
+    -9.4
+  ],
+  "geometry": {
+    "triangles": 7800,
+    "raw_primitives": 272,
+    "batched_primitives": 39,
+    "colliders": 22,
+    "actual_floor_headroom_probes": 445
+  },
+  "tests": 5,
+  "actual_actor_optional": true,
+  "assets": {
+    "assets/Verrin_v002_PosePreview.glb": "e1847f8311f88521f58d7c518093ac295e67d8220cf5880ad0108a09272cc9fc",
+    "assets/m04_prism_gate_scene.glb": "c1bf6f72c8431f4a299bad3b943f1164993bff18521a6313f23cd3d2ee78145c",
+    "assets/m04_prism_gate_collisions.glb": "c2506eab2e696a98e6f8e3e133d20070bbcfbbbfe5d6c4725bac9dc32bb5b589",
+    "assets/lumen_asset_manifest.json": "cf98a90b5fb67f17f6a4af698024e1fb35954cc4b0363245a750921c9a4929f1",
+    "assets/m04_prism_gate_batched.glb": "fee5592b96568ac1b224c84df48603dca4d0dc57dc3f3788b3322e1a757d7d10"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "status": "not_attempted",
+  "reason": "Local Chromium executable remains unavailable, optional browser scene preview omitted. Actual GLTFLoader scene and ray checks performed in Node. Route plan is a technical diagram, not a browser screenshot."
+}

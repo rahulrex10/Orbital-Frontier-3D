@@ -1,0 +1,480 @@
+{
+  "schema": 1,
+  "asset_id": "CHAR.VILLAIN.S9_VAYAN_SKYSHACKLE@v001",
+  "title": "S-9 Vayan \u2014 The Skyshackle",
+  "mission": "M17 Vale Prime; not The Harmonic Sovereign or Masswright",
+  "identity_basis": "Original adaptation of verified current procedural brute/sentinel appearance, masked machine-priest label, orange core and cyan orbit props. Approved relevant S02_3/S02_4 and M17 reference panels guide shape language only; no other named silhouettes copied.",
+  "sources": [
+    "game/src/story.js (M17 phase skyshackle)",
+    "game/src/game.js (spawnEnemy and skyshackle gear)",
+    "game/src/enemies.js (buildBrute pivot names)",
+    "game/src/sentinels.js (red/iron/gold armor)",
+    "game/src/tuning.js (boss radius=2.0m height=5.0m)",
+    "docs/manifest.json (no standalone Vayan GLB present)",
+    "Stitch/S02_3.jpg",
+    "Stitch/S02_4.jpg",
+    "Stitch/M17_0.jpg",
+    "Stitch/M17_1.jpg",
+    "Stitch/M17_2.jpg",
+    "Stitch/M17_INCURSION_2.jpg"
+  ],
+  "files": {
+    "editable": "S9_Vayan_Skyshackle_Base.blend",
+    "model": "S9_Vayan_Skyshackle_Base.glb",
+    "collision": "S9_Vayan_Collision.glb"
+  },
+  "axis": "Blender -Y forward +Z up; glTF +Z forward +Y up; transform (x,y,z) -> (x,z,-y); 1 unit = 1 m",
+  "bounds_body_rest_blender_xyz_m": [
+    [
+      -1.99,
+      -0.88,
+      -0.0
+    ],
+    [
+      1.99,
+      0.88,
+      5.19727
+    ]
+  ],
+  "bounds_body_idle_mid_blender_xyz_m": [
+    [
+      -2.00834,
+      -0.91808,
+      -0.0
+    ],
+    [
+      1.97609,
+      0.84173,
+      5.19666
+    ]
+  ],
+  "body_floor": "z=0; halo/crown decorative outside capsule allowed",
+  "counts": {
+    "S9_Vayan_Body": {
+      "triangles": 4672,
+      "vertices": 2616,
+      "materials": [
+        "Iron",
+        "Bronze",
+        "Burgundy",
+        "GoldEdge",
+        "CyanGuide",
+        "Obsidian",
+        "EdgeSteel",
+        "OxideRed",
+        "CoreAmber",
+        "IvoryMask",
+        "EyeRed",
+        "IvoryShade",
+        "JointRubber",
+        "Tabard",
+        "TabardShade"
+      ]
+    },
+    "S9_Vayan_Optional_Magnetic_Rings": {
+      "triangles": 720,
+      "vertices": 384,
+      "materials": [
+        "CyanGuide",
+        "Bronze"
+      ]
+    },
+    "COL_S9_Vayan_Capsule": {
+      "triangles": 240,
+      "vertices": 122,
+      "materials": [
+        "Iron"
+      ]
+    }
+  },
+  "source_collision": {
+    "radius_m": 2.0,
+    "height_m": 5.0,
+    "note": "standalone low-poly prototype proxy; don't replace live runtime collider without tests"
+  },
+  "joints": [
+    {
+      "name": "Root",
+      "parent": null,
+      "head_blender_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        0.3
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.1
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        2.4
+      ]
+    },
+    {
+      "name": "Torso",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.4
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.97
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        3.97
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        4.68
+      ]
+    },
+    {
+      "name": "Core",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        -0.47,
+        3.31
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        -0.47,
+        3.62
+      ]
+    },
+    {
+      "name": "Crown",
+      "parent": "Head",
+      "head_blender_xyz_m": [
+        0,
+        0.27,
+        4.27
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0.27,
+        4.91
+      ]
+    },
+    {
+      "name": "ArmL_Sh",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        -1.02,
+        0,
+        3.78
+      ],
+      "tail_blender_xyz_m": [
+        -1.36,
+        0,
+        2.96
+      ]
+    },
+    {
+      "name": "ArmL_El",
+      "parent": "ArmL_Sh",
+      "head_blender_xyz_m": [
+        -1.36,
+        0,
+        2.96
+      ],
+      "tail_blender_xyz_m": [
+        -1.47,
+        -0.05,
+        2.15
+      ]
+    },
+    {
+      "name": "HandL",
+      "parent": "ArmL_El",
+      "head_blender_xyz_m": [
+        -1.47,
+        -0.05,
+        2.15
+      ],
+      "tail_blender_xyz_m": [
+        -1.5,
+        -0.1,
+        1.82
+      ]
+    },
+    {
+      "name": "LegL_Hip",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.45,
+        0,
+        2.08
+      ],
+      "tail_blender_xyz_m": [
+        -0.56,
+        0,
+        1.2
+      ]
+    },
+    {
+      "name": "LegL_Knee",
+      "parent": "LegL_Hip",
+      "head_blender_xyz_m": [
+        -0.56,
+        0,
+        1.2
+      ],
+      "tail_blender_xyz_m": [
+        -0.61,
+        0,
+        0.32
+      ]
+    },
+    {
+      "name": "FootL",
+      "parent": "LegL_Knee",
+      "head_blender_xyz_m": [
+        -0.61,
+        0,
+        0.32
+      ],
+      "tail_blender_xyz_m": [
+        -0.61,
+        -0.46,
+        0.14
+      ]
+    },
+    {
+      "name": "TassetL",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.58,
+        -0.12,
+        2.27
+      ],
+      "tail_blender_xyz_m": [
+        -0.81,
+        -0.12,
+        0.98
+      ]
+    },
+    {
+      "name": "RobeBackL",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.36,
+        0.37,
+        2.31
+      ],
+      "tail_blender_xyz_m": [
+        -0.66,
+        0.5,
+        0.44
+      ]
+    },
+    {
+      "name": "ArmR_Sh",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        1.02,
+        0,
+        3.78
+      ],
+      "tail_blender_xyz_m": [
+        1.36,
+        0,
+        2.96
+      ]
+    },
+    {
+      "name": "ArmR_El",
+      "parent": "ArmR_Sh",
+      "head_blender_xyz_m": [
+        1.36,
+        0,
+        2.96
+      ],
+      "tail_blender_xyz_m": [
+        1.47,
+        -0.05,
+        2.15
+      ]
+    },
+    {
+      "name": "HandR",
+      "parent": "ArmR_El",
+      "head_blender_xyz_m": [
+        1.47,
+        -0.05,
+        2.15
+      ],
+      "tail_blender_xyz_m": [
+        1.5,
+        -0.1,
+        1.82
+      ]
+    },
+    {
+      "name": "LegR_Hip",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.45,
+        0,
+        2.08
+      ],
+      "tail_blender_xyz_m": [
+        0.56,
+        0,
+        1.2
+      ]
+    },
+    {
+      "name": "LegR_Knee",
+      "parent": "LegR_Hip",
+      "head_blender_xyz_m": [
+        0.56,
+        0,
+        1.2
+      ],
+      "tail_blender_xyz_m": [
+        0.61,
+        0,
+        0.32
+      ]
+    },
+    {
+      "name": "FootR",
+      "parent": "LegR_Knee",
+      "head_blender_xyz_m": [
+        0.61,
+        0,
+        0.32
+      ],
+      "tail_blender_xyz_m": [
+        0.61,
+        -0.46,
+        0.14
+      ]
+    },
+    {
+      "name": "TassetR",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.58,
+        -0.12,
+        2.27
+      ],
+      "tail_blender_xyz_m": [
+        0.81,
+        -0.12,
+        0.98
+      ]
+    },
+    {
+      "name": "RobeBackR",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.36,
+        0.37,
+        2.31
+      ],
+      "tail_blender_xyz_m": [
+        0.66,
+        0.5,
+        0.44
+      ]
+    },
+    {
+      "name": "Tabard",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0,
+        -0.45,
+        2.25
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        -0.58,
+        0.42
+      ]
+    },
+    {
+      "name": "MagRing_A",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        3.0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.38
+      ]
+    },
+    {
+      "name": "MagRing_B",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        3.0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.38
+      ]
+    }
+  ],
+  "runtime_roles": {
+    "hips": "Hips",
+    "torso": "Torso",
+    "head": "Head",
+    "armL.sh": "ArmL_Sh",
+    "armL.el": "ArmL_El",
+    "armR.sh": "ArmR_Sh",
+    "armR.el": "ArmR_El",
+    "legL.hip": "LegL_Hip",
+    "legL.knee": "LegL_Knee",
+    "legR.hip": "LegR_Hip",
+    "legR.knee": "LegR_Knee",
+    "core": "Core",
+    "magRings": [
+      "MagRing_A",
+      "MagRing_B"
+    ],
+    "adapter_status": "rig role map only. Not installed in game; existing procedural animations, scaling and physics untouched."
+  },
+  "animation": {
+    "name": "Vayan_Idle_Base_2s",
+    "fps": 30,
+    "frames": [
+      1,
+      61
+    ],
+    "duration_sec": 2,
+    "rigid_plate_weight": 1.0,
+    "body_eval_max_mid_displacement_m": 0.15519,
+    "body_eval_loop_error_m": 0.0,
+    "finite_vertices": true
+  },
+  "status": "original base mesh export, source-compatible visual proposal; no gameplay, Android FPS or collision validation claim"
+}

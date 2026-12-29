@@ -1,0 +1,30 @@
+{
+  "down": {
+    "samples": 288,
+    "missing": 0,
+    "first": [],
+    "maxStance": 3.580361673049448e-15,
+    "maxSwing": 3.552713678800501e-15,
+    "maxClamp": 0,
+    "contacts": 24,
+    "soleSamples": 5568,
+    "maxStancePenetration": 0.003999879275448759,
+    "maxSwingPenetration": 0,
+    "maxStanceGap": 0.0010000181673097686,
+    "worstSwing": null
+  },
+  "up": {
+    "samples": 288,
+    "missing": 0,
+    "first": [],
+    "maxStance": 3.5596458096434965e-15,
+    "maxSwing": 3.552713678800501e-15,
+    "maxClamp": 0,
+    "contacts": 24,
+    "soleSamples": 5568,
+    "maxStancePenetration": 0.003999879275448537,
+    "maxSwingPenetration": 0,
+    "maxStanceGap": 0.0010000181673097686,
+    "worstSwing": null
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "status": "pass",
+  "scope": "Route-based fictional game state, no free-world geometry/climb simulation or production integration.",
+  "choices": {
+    "M05": {
+      "id": "ch05_timestamp",
+      "flags": [
+        "broadcast_raw",
+        "sealed_vault"
+      ]
+    },
+    "M14": {
+      "id": "ch14_choir",
+      "flags": [
+        "broadcast_choir",
+        "archived_choir"
+      ]
+    }
+  },
+  "meridian": {
+    "anchors": {
+      "start": {
+        "x": 0,
+        "y": 0.36,
+        "z": 0
+      },
+      "junction": {
+        "x": -8.7,
+        "y": 0.36,
+        "z": 0
+      },
+      "witnessEnd": {
+        "x": -8.7,
+        "y": 0.36,
+        "z": 9
+      },
+      "console": {
+        "x": -8.7,
+        "y": 0.36,
+        "z": -2.5
+      }
+    },
+    "supports": [
+      {
+        "id": "C_MainDeck_1",
+        "x": 0,
+        "z": 4,
+        "y": 0.36,
+        "halfX": 3.6,
+        "halfZ": 4
+      },
+      {
+        "id": "C_MainDeck_2",
+        "x": 0,
+        "z": -4,
+        "y": 0.36,
+        "halfX": 3.6,
+        "halfZ": 4
+      },
+      {
+        "id": "C_ArchiveDeck_0",
+        "x": -8.7,
+        "z": 8,
+        "y": 0.36,
+        "halfX": 1.325,
+        "halfZ": 2
+      },
+      {
+        "id": "C_ArchiveDeck_1",
+        "x": -8.7,
+        "z": 4,
+        "y": 0.36,
+        "halfX": 1.325,
+        "halfZ": 2
+      },
+      {
+        "id": "C_ArchiveDeck_2",
+        "x": -8.7,
+        "z": 0,
+        "y": 0.36,
+        "halfX": 1.325,
+        "halfZ": 2
+      },
+      {
+        "id": "C_ArchiveDeck_3",
+        "x": -8.7,
+        "z": -4,
+        "y": 0.36,
+        "halfX": 1.325,
+        "halfZ": 2
+      },
+      {
+        "id": "C_ArchiveBridge",
+        "x": -7.25,
+        "z": 0,
+        "y": 0.36,
+        "halfX": 3.65,
+        "halfZ": 2.15
+      }
+    ]
+  },
+  "choir": {
+    "gates": {
+      "vaultStart": 6,
+      "vaultEnd": 9,
+      "climbStart": 12,
+      "climbEnd": 15,
+      "worker": 18,
+      "sentinel": 24,
+      "exit": 30
+    },
+    "supports": [
+      {
+        "id": "COL_Choir_Walk_00",
+        "x": 0,
+        "y": 2,
+        "z": 15,
+        "halfX": 1.8,
+        "halfZ": 3
+      },
+      {
+        "id": "COL_Choir_Walk_01",
+        "x": 0,
+        "y": 2,
+        "z": 9,
+        "halfX": 1.8,
+        "halfZ": 3
+      },
+      {
+        "id": "COL_Choir_Walk_02",
+        "x": 0,
+        "y": 2,
+        "z": 3,
+        "halfX": 1.8,
+        "halfZ": 3
+      },
+      {
+        "id": "COL_Choir_Walk_03",
+        "x": 0,
+        "y": 2,
+        "z": -3,
+        "halfX": 1.8,
+        "halfZ": 3
+      },
+      {
+        "id": "COL_Choir_Walk_04",
+        "x": 0,
+        "y": 2,
+        "z": -9,
+        "halfX": 1.8,
+        "halfZ": 3
+      },
+      {
+        "id": "COL_Choir_Walk_05",
+        "x": 0,
+        "y": 2,
+        "z": -15,
+        "halfX": 1.8,
+        "halfZ": 3
+      }
+    ]
+  },
+  "reports": {
+    "M05_pursuit": [
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 250,
+        "ledger": [
+          "witness_trace",
+          "timestamp_evidence",
+          "choice:ch05_timestamp"
+        ],
+        "flags": {
+          "broadcast_raw": true
+        },
+        "completed": true,
+        "elapsed": 2.366666666666661,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "pursuit",
+        "progress": 4.999999999999995,
+        "pathLength": 4.999999999999995,
+        "position": {
+          "x": -8.7,
+          "y": 0.36,
+          "z": -2.5
+        },
+        "witness": "spoken",
+        "witnessPosition": {
+          "x": -7.535416666666659,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": true,
+        "evidence": true,
+        "choice": null,
+        "checkpoint": {
+          "state": "console-ready",
+          "progress": 4.999999999999995
+        }
+      },
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 250,
+        "ledger": [
+          "witness_trace",
+          "timestamp_evidence",
+          "choice:ch05_timestamp"
+        ],
+        "flags": {
+          "broadcast_raw": true
+        },
+        "completed": true,
+        "elapsed": 2.3499999999999943,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "pursuit",
+        "progress": 4.999999999999995,
+        "pathLength": 4.999999999999995,
+        "position": {
+          "x": -8.7,
+          "y": 0.36,
+          "z": -2.5
+        },
+        "witness": "spoken",
+        "witnessPosition": {
+          "x": -7.535416666666659,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": true,
+        "evidence": true,
+        "choice": null,
+        "checkpoint": {
+          "state": "console-ready",
+          "progress": 4.999999999999995
+        }
+      }
+    ],
+    "M05_quiet": [
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 230,
+        "ledger": [
+          "witness_trace",
+          "timestamp_evidence",
+          "choice:ch05_timestamp"
+        ],
+        "flags": {
+          "broadcast_raw": true
+        },
+        "completed": true,
+        "elapsed": 6.233333333333433,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "quiet",
+        "progress": 11.2,
+        "pathLength": 11.2,
+        "position": {
+          "x": -8.7,
+          "y": 0.36,
+          "z": -2.5
+        },
+        "witness": "terminal-trace",
+        "witnessPosition": {
+          "x": -4.5,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": true,
+        "evidence": true,
+        "choice": null,
+        "checkpoint": {
+          "state": "console-ready",
+          "progress": 11.2
+        }
+      },
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 230,
+        "ledger": [
+          "witness_trace",
+          "timestamp_evidence",
+          "choice:ch05_timestamp"
+        ],
+        "flags": {
+          "broadcast_raw": true
+        },
+        "completed": true,
+        "elapsed": 6.233333333333433,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "quiet",
+        "progress": 11.2,
+        "pathLength": 11.2,
+        "position": {
+          "x": -8.7,
+          "y": 0.36,
+          "z": -2.5
+        },
+        "witness": "terminal-trace",
+        "witnessPosition": {
+          "x": -4.5,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": true,
+        "evidence": true,
+        "choice": null,
+        "checkpoint": {
+          "state": "console-ready",
+          "progress": 11.2
+        }
+      }
+    ],
+    "missedWitness": {
+      "state": "complete",
+      "paused": false,
+      "score": 225,
+      "ledger": [
+        "witness_trace",
+        "timestamp_evidence",
+        "choice:ch05_timestamp"
+      ],
+      "flags": {
+        "sealed_vault": true
+      },
+      "completed": true,
+      "elapsed": 14.09999999999984,
+      "recoveries": 1,
+      "reducedMotion": false,
+      "visualFootY": 0.36,
+      "mission": "M05",
+      "phase": "M05.P00",
+      "routeChoice": "pursuit",
+      "progress": 11.5,
+      "pathLength": 11.5,
+      "position": {
+        "x": -8.7,
+        "y": 0.36,
+        "z": -2.5
+      },
+      "witness": "clue-collected",
+      "witnessPosition": {
+        "x": -8.7,
+        "y": 0.36,
+        "z": 9
+      },
+      "trace": true,
+      "evidence": true,
+      "choice": null,
+      "checkpoint": {
+        "state": "console-ready",
+        "progress": 11.5
+      },
+      "events": [
+        {
+          "type": "route",
+          "time": 0,
+          "v": "pursuit"
+        },
+        {
+          "type": "witness-missed",
+          "time": 5.625000000000069,
+          "fallback": "witnessEnd"
+        },
+        {
+          "type": "clue-ready",
+          "time": 10.6916666666667
+        },
+        {
+          "type": "reward",
+          "time": 10.700000000000033,
+          "id": "witness_trace",
+          "points": 40,
+          "score": 40
+        },
+        {
+          "type": "missed-witness-clue",
+          "time": 10.700000000000033
+        },
+        {
+          "type": "interaction-not-ready",
+          "time": 10.700000000000033
+        },
+        {
+          "type": "recovering",
+          "time": 10.700000000000033
+        },
+        {
+          "type": "recovered",
+          "time": 11.299999999999999
+        },
+        {
+          "type": "console-ready",
+          "time": 14.09999999999984
+        },
+        {
+          "type": "reward",
+          "time": 14.09999999999984,
+          "id": "timestamp_evidence",
+          "points": 100,
+          "score": 140
+        },
+        {
+          "type": "timestamp-evidence",
+          "time": 14.09999999999984,
+          "timestamp": "02:14",
+          "choice": "ch05_timestamp",
+          "phase": "M05.P00"
+        },
+        {
+          "type": "reward",
+          "time": 14.09999999999984,
+          "id": "choice:ch05_timestamp",
+          "points": 85,
+          "score": 225
+        },
+        {
+          "type": "choice-resolved",
+          "time": 14.09999999999984,
+          "id": "ch05_timestamp",
+          "flag": "sealed_vault"
+        }
+      ]
+    },
+    "pause": {
+      "pre": {
+        "state": "quiet-inspect",
+        "paused": true,
+        "score": 0,
+        "ledger": [],
+        "flags": {},
+        "completed": false,
+        "elapsed": 0.9999999999999989,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "quiet",
+        "progress": 1.7999999999999956,
+        "pathLength": 11.2,
+        "position": {
+          "x": -1.7999999999999958,
+          "y": 0.36,
+          "z": 0
+        },
+        "witness": "trace-at-terminal",
+        "witnessPosition": {
+          "x": -4.5,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": false,
+        "evidence": false,
+        "choice": null,
+        "checkpoint": {
+          "state": "quiet-inspect",
+          "progress": 0
+        }
+      },
+      "post": {
+        "state": "quiet-inspect",
+        "paused": true,
+        "score": 0,
+        "ledger": [],
+        "flags": {},
+        "completed": false,
+        "elapsed": 0.9999999999999989,
+        "recoveries": 0,
+        "reducedMotion": false,
+        "visualFootY": 0.36,
+        "mission": "M05",
+        "phase": "M05.P00",
+        "routeChoice": "quiet",
+        "progress": 1.7999999999999956,
+        "pathLength": 11.2,
+        "position": {
+          "x": -1.7999999999999958,
+          "y": 0.36,
+          "z": 0
+        },
+        "witness": "trace-at-terminal",
+        "witnessPosition": {
+          "x": -4.5,
+          "y": 0.36,
+          "z": 0
+        },
+        "trace": false,
+        "evidence": false,
+        "choice": null,
+        "checkpoint": {
+          "state": "quiet-inspect",
+          "progress": 0
+        }
+      }
+    },
+    "M14_parkour": [
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 420,
+        "ledger": [
+          "traversal:vault",
+          "traversal:climb",
+          "worker_assisted",
+          "sentinel_passage",
+          "choice:ch14_choir"
+        ],
+        "flags": {
+          "archived_choir": true
+        },
+        "completed": true,
+        "elapsed": 9.266666666666781,
+        "recoveries": 1,
+        "reducedMotion": false,
+        "mission": "M14",
+        "phase": "M14.P02",
+        "routeChoice": "parkour",
+        "progress": 30,
+        "position": {
+          "x": 0,
+          "y": 2,
+          "z": -15
+        },
+        "visualArc": 0,
+        "workerHelped": true,
+        "gatePassed": true,
+        "timingOpen": false,
+        "assist": true,
+        "done": [
+          "vault",
+          "climb",
+          "worker",
+          "sentinel"
+        ],
+        "checkpoint": {
+          "s": 30,
+          "state": "choice",
+          "phase": "M14.P02"
+        },
+        "action": null,
+        "choice": null
+      },
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 420,
+        "ledger": [
+          "traversal:vault",
+          "traversal:climb",
+          "worker_assisted",
+          "sentinel_passage",
+          "choice:ch14_choir"
+        ],
+        "flags": {
+          "archived_choir": true
+        },
+        "completed": true,
+        "elapsed": 9.23333333333345,
+        "recoveries": 1,
+        "reducedMotion": false,
+        "mission": "M14",
+        "phase": "M14.P02",
+        "routeChoice": "parkour",
+        "progress": 30,
+        "position": {
+          "x": 0,
+          "y": 2,
+          "z": -15
+        },
+        "visualArc": 0,
+        "workerHelped": true,
+        "gatePassed": true,
+        "timingOpen": false,
+        "assist": true,
+        "done": [
+          "vault",
+          "climb",
+          "worker",
+          "sentinel"
+        ],
+        "checkpoint": {
+          "s": 30,
+          "state": "choice",
+          "phase": "M14.P02"
+        },
+        "action": null,
+        "choice": null
+      }
+    ],
+    "M14_upper": [
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 360,
+        "ledger": [
+          "worker_assisted",
+          "sentinel_passage",
+          "choice:ch14_choir"
+        ],
+        "flags": {
+          "archived_choir": true
+        },
+        "completed": true,
+        "elapsed": 8.166666666666844,
+        "recoveries": 1,
+        "reducedMotion": false,
+        "mission": "M14",
+        "phase": "M14.P02",
+        "routeChoice": "upper",
+        "progress": 30,
+        "position": {
+          "x": 0,
+          "y": 2,
+          "z": -15
+        },
+        "visualArc": 0,
+        "workerHelped": true,
+        "gatePassed": true,
+        "timingOpen": false,
+        "assist": true,
+        "done": [
+          "worker",
+          "sentinel"
+        ],
+        "checkpoint": {
+          "s": 30,
+          "state": "choice",
+          "phase": "M14.P02"
+        },
+        "action": null,
+        "choice": null
+      },
+      {
+        "state": "complete",
+        "paused": false,
+        "score": 360,
+        "ledger": [
+          "worker_assisted",
+          "sentinel_passage",
+          "choice:ch14_choir"
+        ],
+        "flags": {
+          "archived_choir": true
+        },
+        "completed": true,
+        "elapsed": 8.166666666666844,
+        "recoveries": 1,
+        "reducedMotion": false,
+        "mission": "M14",
+        "phase": "M14.P02",
+        "routeChoice": "upper",
+        "progress": 30,
+        "position": {
+          "x": 0,
+          "y": 2,
+          "z": -15
+        },
+        "visualArc": 0,
+        "workerHelped": true,
+        "gatePassed": true,
+        "timingOpen": false,
+        "assist": true,
+        "done": [
+          "worker",
+          "sentinel"
+        ],
+        "checkpoint": {
+          "s": 30,
+          "state": "choice",
+          "phase": "M14.P02"
+        },
+        "action": null,
+        "choice": null
+      }
+    ],
+    "failedVaultAlternate": {
+      "state": "complete",
+      "paused": false,
+      "score": 340,
+      "ledger": [
+        "worker_assisted",
+        "sentinel_passage",
+        "choice:ch14_choir"
+      ],
+      "flags": {
+        "broadcast_choir": true
+      },
+      "completed": true,
+      "elapsed": 8.633333333333484,
+      "recoveries": 1,
+      "reducedMotion": false,
+      "mission": "M14",
+      "phase": "M14.P02",
+      "routeChoice": "upper",
+      "progress": 30,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": -15
+      },
+      "visualArc": 0,
+      "workerHelped": true,
+      "gatePassed": true,
+      "timingOpen": false,
+      "assist": false,
+      "done": [
+        "worker",
+        "sentinel"
+      ],
+      "checkpoint": {
+        "s": 30,
+        "state": "choice",
+        "phase": "M14.P02"
+      },
+      "action": null,
+      "choice": null,
+      "events": [
+        {
+          "type": "route",
+          "time": 0,
+          "v": "parkour"
+        },
+        {
+          "type": "vault-ready",
+          "time": 1.4333333333333307
+        },
+        {
+          "type": "vault",
+          "time": 1.4333333333333307
+        },
+        {
+          "type": "recovering",
+          "time": 1.4333333333333307,
+          "reason": "missed-vault",
+          "checkpoint": 6
+        },
+        {
+          "type": "recovered",
+          "time": 2.0833333333333286
+        },
+        {
+          "type": "safe-upper",
+          "time": 2.4333333333333274
+        },
+        {
+          "type": "worker-ready",
+          "time": 5.291666666666719
+        },
+        {
+          "type": "reward",
+          "time": 5.300000000000053,
+          "id": "worker_assisted",
+          "points": 120,
+          "score": 120
+        },
+        {
+          "type": "worker-assisted",
+          "time": 5.300000000000053,
+          "geometry": "safe higher-catwalk interaction; lower physical rescue path not implemented"
+        },
+        {
+          "type": "sentinel-ready",
+          "time": 6.733333333333458
+        },
+        {
+          "type": "wait-safe-window",
+          "time": 6.733333333333458
+        },
+        {
+          "type": "reward",
+          "time": 7.200000000000148,
+          "id": "sentinel_passage",
+          "points": 100,
+          "score": 220
+        },
+        {
+          "type": "sentinel-passage",
+          "time": 7.200000000000148,
+          "noWave": true
+        },
+        {
+          "type": "choice",
+          "time": 8.633333333333484
+        },
+        {
+          "type": "reward",
+          "time": 8.633333333333484,
+          "id": "choice:ch14_choir",
+          "points": 120,
+          "score": 340
+        },
+        {
+          "type": "choice-resolved",
+          "time": 8.633333333333484,
+          "id": "ch14_choir",
+          "flag": "broadcast_choir"
+        }
+      ]
+    }
+  },
+  "reducedMotion": "visual arc disabled",
+  "input": "pause/release/gamepad disconnect pass"
+}

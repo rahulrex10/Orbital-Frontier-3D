@@ -1,0 +1,45 @@
+{
+  "sourceSHA": "2360ca0cf673fb1bca9d82b2c126449724a9034c8912b31abdfb71cc1d4b457b",
+  "candidateSHA": "bfcee4520e3cf2e3cba46c6128793ff91ddb38327fcc112ab002fec93bf4847c",
+  "original_bytes": 892020,
+  "candidate_bytes": 892020,
+  "same_json_except_chosen_image_view_and_possible_buffer_length": true,
+  "unchanged_other_bufferviews": 281,
+  "texture_count": 7,
+  "new_texture_count": 0,
+  "dimensions": [
+    256,
+    256
+  ],
+  "new_estimated_GPU_bytes": 0,
+  "original_tile_metrics": {
+    "mean": [
+      154.13218688964844,
+      111.23004150390625,
+      86.28678894042969
+    ],
+    "std": [
+      11.325158464591404,
+      7.9125525829016565,
+      5.688158339227278
+    ],
+    "seam_x": 3.4322916666666665,
+    "seam_y": 2.4322916666666665
+  },
+  "candidate_tile_metrics": {
+    "mean": [
+      149.37290954589844,
+      107.59475708007812,
+      83.17971801757812
+    ],
+    "std": [
+      11.00850242331808,
+      9.12838687156855,
+      7.66057084826367
+    ],
+    "seam_x": 3.2864583333333335,
+    "seam_y": 2.9986979166666665
+  },
+  "material_maker_executed": false,
+  "blender_graph_baked": true
+}

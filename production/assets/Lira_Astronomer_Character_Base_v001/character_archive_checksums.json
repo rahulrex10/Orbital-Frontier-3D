@@ -1,0 +1,23 @@
+{
+  "README.md": "21b357e53f1185150e5c2d23e63f0af464eedf1ebb7b9bb4058c6fe830aed221",
+  "Lira_base_v001.glb": "94a05675b70d5804b8e401661aea8c47f7ce4aab86b9c7c95af58d80e0302b5d",
+  "AlienAstronomer_base_v001.glb": "3ef06932bbfd690866f329b2b5d22ee484e8f420044a64728e13d3ddba5a7634",
+  "Lira_Astronomer_CharacterBase_v001.blend": "ac23c922a58dc3bb06c8c579f25681168837b3e40ab6cf29d4f2cb3041d6bed7",
+  "Lira_Astronomer_Character_Preview_v001.png": "0c97ac093f4b84663a095289b4b3ac91654c41e520dbb638c4cbc0b52f9c92f5",
+  "character_manifest.json": "cb9774af364369a5cd50ecba61f74637afb1d3db489d79ae7d3b40e84819eb68",
+  "character_deformation_qa.json": "8279692a0927086f60e2cf20912eb191f45442891535d91787c07a592892bdd2",
+  "character_export_qa.json": "5813061357b478ca54cca4f1bebc65c463ea944d86260b0a7b37408db075d4e7",
+  "character_reimport_qa.json": "c0ee147ba184f58bf8235bf098e22442b77775cbfd4d9eaf6c408ffdc6ef8129",
+  "generate_characters.py": "ea7e6ab2f4cd82a84ea5ae920441ee4bcb95a7de3c5ebb06135961024e902c47",
+  "validate_character_exports.py": "9598ebf7766d91f92c85306c1d1bf01b723e558f11c812ad64e03ec6fb0addf3",
+  "import_pose_smoke.py": "b9a1bea31fe23acbda2d60f3e8c3d7c4254169cc8f67b006bfaa09f5db4f2c45",
+  "package_characters.py": "e65ae1c958bd8c9fc171565cbcda19db2e1e80911a374f68e5dcb56305f49c78",
+  "Lira_front.png": "d8182d5496b6437c76d75d8c3edfc24c08a9d575273d73915aa5ee5c44265cd9",
+  "Lira_side.png": "e3a479949745a7abb055905352af34f2a69daa69858a031019e926d40d36c047",
+  "Lira_back.png": "499cdc3201798b05fe6b68b7152c2b5b56c9642b2e42fa5f125e6ff9808deb29",
+  "Lira_face.png": "c502a641d8ca6b8399106754f138dd1d80abc812a7321a62bdc4bb6fb7aa986e",
+  "AlienAstronomer_front.png": "6d04673a2cbcc44e3a5fb38dab5dcb66615d59a77d9dde707a44dbcf3c3f6b29",
+  "AlienAstronomer_side.png": "4ac19fa509a83eb08217c5159c84ed8f31cd755bf13e2fbc197ad9e40b136dd0",
+  "AlienAstronomer_back.png": "88ef9331be2a86223d8db1c7e2f10af4b9785b2d564aec54484c7d6fc4b4e1fc",
+  "AlienAstronomer_face.png": "d09d969ccf728eafbcad0d97b2400ed1eda084321c54def3c3b4ec3c508c9115"
+}

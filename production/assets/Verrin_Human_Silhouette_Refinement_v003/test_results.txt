@@ -1,0 +1,94 @@
+source rig contract {
+  jointCount: 59,
+  skinPrimitives: 30,
+  skinVertices: 18991,
+  sourceVertices: 25564,
+  changedWeightLayouts: [
+    {
+      part: 'FlightSuit',
+      stockVertices: 7336,
+      candidateVertices: 7313
+    },
+    { part: 'Sunbreak_1', stockVertices: 1056, candidateVertices: 592 },
+    { part: 'Sunbreak_2', stockVertices: 592, candidateVertices: 160 },
+    { part: 'Sunbreak_3', stockVertices: 1048, candidateVertices: 48 },
+    { part: 'Sunbreak_4', stockVertices: 1362, candidateVertices: 416 },
+    { part: 'Sunbreak_5', stockVertices: 1534, candidateVertices: 336 },
+    { part: 'Sunbreak_7', stockVertices: 688, candidateVertices: 112 },
+    { part: 'Sunbreak_9', stockVertices: 532, candidateVertices: 442 },
+    {
+      part: 'Sunbreak_10',
+      stockVertices: 1976,
+      candidateVertices: 236
+    },
+    { part: 'Sunbreak_13', stockVertices: 648, candidateVertices: 504 },
+    { part: 'Unmasked_1', stockVertices: 612, candidateVertices: 532 },
+    { part: 'Unmasked_4', stockVertices: 404, candidateVertices: 524 }
+  ],
+  sourceSkinnedTriangles: 45080,
+  candidateSkinnedTriangles: 33362,
+  parts: [
+    'FlightSuit',
+    'Mantle',
+    'Sunbreak',
+    'Unmasked',
+    'Helmet',
+    'Crown',
+    'Sidearm',
+    'Sabre'
+  ]
+} v002-to-v003 {
+  jointCount: 59,
+  skinPrimitives: 30,
+  skinVertices: 18991,
+  sourceVertices: 25581,
+  changedWeightLayouts: [
+    { part: 'Sunbreak_1', stockVertices: 1056, candidateVertices: 592 },
+    { part: 'Sunbreak_2', stockVertices: 592, candidateVertices: 160 },
+    { part: 'Sunbreak_3', stockVertices: 1048, candidateVertices: 48 },
+    { part: 'Sunbreak_4', stockVertices: 1362, candidateVertices: 416 },
+    { part: 'Sunbreak_5', stockVertices: 1534, candidateVertices: 336 },
+    { part: 'Sunbreak_7', stockVertices: 688, candidateVertices: 112 },
+    { part: 'Sunbreak_9', stockVertices: 532, candidateVertices: 442 },
+    {
+      part: 'Sunbreak_10',
+      stockVertices: 1976,
+      candidateVertices: 236
+    },
+    { part: 'Sunbreak_13', stockVertices: 648, candidateVertices: 504 }
+  ],
+  sourceSkinnedTriangles: 45080,
+  candidateSkinnedTriangles: 33362,
+  parts: [
+    'FlightSuit',
+    'Mantle',
+    'Sunbreak',
+    'Unmasked',
+    'Helmet',
+    'Crown',
+    'Sidearm',
+    'Sabre'
+  ]
+} sha 815eab07911de0f4b0550f96e50eb7944f0b816cfe4ea906dd878d08c5e4f365 total triangles 57592 45874
+FlightSuit [ '0.0073', '0.0075' ] [ -0.3551378808915615, 0.023012779653072357, -0.1591520607471466 ] [ 0.3551868461072445, 1.6419916152954102, 0.14217302203178406 ]
+Mantle [ '0.0000', '0.0000' ] [ -0.15228000283241272, 1.515999987244605, 0.1489999983459711 ] [ 0.07211341178755193, 1.5729293823242188, 1.0604300580112886 ]
+Sunbreak [ '0.0440', '0.0671' ] [ -0.3320798836648464, 0.0010000000474974513, -0.2029999941587448 ] [ 0.3320798836648464, 1.654327392578125, 0.14595454931259155 ]
+Unmasked [ '0.0030', '0.0005' ] [ -0.1305825412273407, 1.5779999494552612, -0.12999999523162842 ] [ 0.1305825412273407, 1.8289999961853027, 0.10100000351667404 ]
+Helmet [ '0.0000', '0.0000' ] [ -0.13199999991059297, 1.5728199297812144, -0.1620937227011929 ] [ 0.13199999991059297, 1.847299919778354, 0.11200567167781478 ]
+Crown [ '0.0077', '0.0150' ] [ -0.18535307049751282, 1.6198303699493408, -0.14561577141284943 ] [ 0.12190721184015274, 1.8447686433792114, 0.15768028795719147 ]
+Sidearm [ '0.0000', '0.0000' ] [ 0.2629999965429306, 0.49549999947792933, -0.16950001782099997 ] [ 0.3570000007748604, 0.8410000158078876, 0.07566950142877218 ]
+Sabre [ '0.0000', '0.0000' ] [ -0.39099999889731407, -0.4490544795989948, -0.06900001572755865 ] [ -0.2289999984204769, 0.9869999908978526, 0.03499998836152406 ]
+✔ exact v002 hash preserved and stock + new rig contract actual load (108.491048ms)
+✔ source individual contact/geometry envelope, boots and sockets retained (150.3596ms)
+✔ existing authored demonstration clips and exact names/timings retained, finite real deformed skin (53.853239ms)
+Verified actual garment vertex colors: 236 and texture maps preserved
+✔ actual equipPilot procedural motion preserves source logical contact transforms (1449.70877ms)
+✔ actual FlightSuit textile colors differ by garment zone and preserve original PBR texture maps (7.930293ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5774.504537

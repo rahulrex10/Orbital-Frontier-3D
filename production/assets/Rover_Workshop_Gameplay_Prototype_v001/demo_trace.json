@@ -1,0 +1,3933 @@
+[
+  {
+    "label": "board driver",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "open ramp",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "load a1",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        }
+      ]
+    }
+  },
+  {
+    "label": "load a2",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "close ramp",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Bravo staging obstruction",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "bravo",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "reroute Bravo waiting group to Alpha",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "Charlie staging obstruction",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "reroute Charlie waiting group to Alpha",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "open ramp",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "load b1",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "load b2",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "waiting",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        }
+      ]
+    }
+  },
+  {
+    "label": "load c1",
+    "result": "interaction_saved",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "close ramp",
+    "result": "committed",
+    "phase": "M10.P_EVACUATION_ARRIVAL",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "complete loading",
+    "result": "phase_transition",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "open ramp for transfer",
+    "result": "committed",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 0,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a1",
+          "seat": "RoverCopilotSeat"
+        },
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "transfer a1",
+    "result": "interaction_saved",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 1,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "a2",
+          "seat": "RoverRescueSeat_L1"
+        },
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "transfer a2",
+    "result": "interaction_saved",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 2,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "b1",
+          "seat": "RoverRescueSeat_L2"
+        },
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "transfer b1",
+    "result": "interaction_saved",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 3,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "b2",
+          "seat": "RoverRescueSeat_R1"
+        },
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "transfer b2",
+    "result": "interaction_saved",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "onboard",
+          "seat": "RoverRescueSeat_R2"
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 4,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": [
+        {
+          "id": "c1",
+          "seat": "RoverRescueSeat_R2"
+        }
+      ]
+    }
+  },
+  {
+    "label": "transfer c1",
+    "result": "interaction_saved",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": true,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "close ramp",
+    "result": "committed",
+    "phase": "M10.P_SHELTER_ALPHA",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "complete transfer",
+    "result": "phase_transition",
+    "phase": "M10.P_SHELTER_BRAVO",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "idle"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "request existing escort source controller",
+    "result": "escort_requested",
+    "phase": "M10.P_SHELTER_BRAVO",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "requested"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "SIMULATED controller acknowledged completion",
+    "result": "phase_final",
+    "phase": "M10.P_SHELTER_BRAVO",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "completed"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "M10 result",
+    "result": "mission_finished",
+    "phase": "M10.P_SHELTER_BRAVO",
+    "record": {
+      "missionId": "M10",
+      "passengers": [
+        {
+          "id": "a1",
+          "name": "Ena Marr",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "a2",
+          "name": "Arel Nox",
+          "bay": "alpha",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b1",
+          "name": "Sorin Vale",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "b2",
+          "name": "Vela Rin",
+          "bay": "bravo",
+          "loadingBay": "alpha",
+          "mandatory": true,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c1",
+          "name": "Nemi Taal",
+          "bay": "charlie",
+          "loadingBay": "alpha",
+          "mandatory": false,
+          "status": "transferred",
+          "seat": null
+        },
+        {
+          "id": "c2",
+          "name": "Jon Vale",
+          "bay": "charlie",
+          "loadingBay": "charlie",
+          "mandatory": false,
+          "status": "alternate_transfer",
+          "seat": null
+        }
+      ],
+      "transferred": 5,
+      "deferred": 0,
+      "alternate": 1,
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "timestamp": null,
+        "shelterEntries": []
+      },
+      "escort": "completed"
+    },
+    "visual": {
+      "environment": {
+        "file": "meridian_prototype/meridian_assembled_scene.glb",
+        "sha256": "747df9ccf9077c9b6b1dda88b53ab3b35f8d2d5a10e08d047ac26d26a2b62bf1"
+      },
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "collision": {
+        "file": "meridian_prototype/meridian_collision_proxies.glb",
+        "sha256": "73d44bd7b6a55b9e5d0577a976a6c54b0377b37f573bd59eb360db6691b263c9"
+      },
+      "loadingState": {
+        "id": "alpha",
+        "gltf_position": [
+          5.25,
+          0.36,
+          -12
+        ],
+        "source_floor_sample": {
+          "route": "rescue_pad",
+          "xy_m": [
+            5.25,
+            12
+          ],
+          "proxy_z": 0.36,
+          "visible_z": 0.36,
+          "pass": true
+        },
+        "visual_node": "RescuePad_116",
+        "collision_node": "C_RescuePad"
+      },
+      "driver": "RoverDriverSeat",
+      "rampOpen": false,
+      "passengerSeats": []
+    }
+  },
+  {
+    "label": "M15 begin",
+    "result": "begin",
+    "phase": "M15.P_MARKET_HOMECOMING",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "idle",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "market",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "visit market",
+    "result": "interaction_saved",
+    "phase": "M15.P_MARKET_HOMECOMING",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "idle",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "market",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "homecoming",
+    "result": "phase_transition",
+    "phase": "M15.P_ORBITAL_CAR_CHASE",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "idle",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "market",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "request separate car controller",
+    "result": "car_requested",
+    "phase": "M15.P_ORBITAL_CAR_CHASE",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "requested",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "market",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "SIMULATED car controller acknowledged completion",
+    "result": "phase_transition",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "workshop",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "walk to repair plate",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "pending",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "repair_plate",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "pending"
+    }
+  },
+  {
+    "label": "inspect rover",
+    "result": "interaction_saved",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "inspected",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "repair_plate",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "inspected"
+    }
+  },
+  {
+    "label": "semantic repair record",
+    "result": "interaction_saved",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 1,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "repair_plate",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "return workshop",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 1,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "workshop",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "visit bench",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 1,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "bench",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "preview fin cosmetic",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 1,
+      "owned": [
+        "baseline"
+      ],
+      "selected": "baseline",
+      "preview": "FinKit",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "bench",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": {
+        "id": "FinKit",
+        "art_only": true,
+        "asset": {
+          "file": "vx_rift_module_base/FinKit_base_v001.glb",
+          "sha256": "b10b72977a17893c1b60214fbbe795d64855c5d0885a9c61b9c27a2a5d4f5336"
+        },
+        "pivot": {
+          "node": "FinKit_VisualRootPivot",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "token_cost": 1
+      },
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "optional cosmetic voucher redemption",
+    "result": "interaction_saved",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "baseline",
+      "preview": "FinKit",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "bench",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": {
+        "id": "FinKit",
+        "art_only": true,
+        "asset": {
+          "file": "vx_rift_module_base/FinKit_base_v001.glb",
+          "sha256": "b10b72977a17893c1b60214fbbe795d64855c5d0885a9c61b9c27a2a5d4f5336"
+        },
+        "pivot": {
+          "node": "FinKit_VisualRootPivot",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "token_cost": 1
+      },
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "select fin look",
+    "result": "selected",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "FinKit",
+      "preview": "FinKit",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "bench",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": {
+        "id": "FinKit",
+        "art_only": true,
+        "asset": {
+          "file": "vx_rift_module_base/FinKit_base_v001.glb",
+          "sha256": "b10b72977a17893c1b60214fbbe795d64855c5d0885a9c61b9c27a2a5d4f5336"
+        },
+        "pivot": {
+          "node": "FinKit_VisualRootPivot",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "token_cost": 1
+      },
+      "selected": {
+        "id": "FinKit",
+        "art_only": true,
+        "asset": {
+          "file": "vx_rift_module_base/FinKit_base_v001.glb",
+          "sha256": "b10b72977a17893c1b60214fbbe795d64855c5d0885a9c61b9c27a2a5d4f5336"
+        },
+        "pivot": {
+          "node": "FinKit_VisualRootPivot",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "token_cost": 1
+      },
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "art unavailable fallback",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "bench",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "return workshop",
+    "result": "committed",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "workshop",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "complete workshop",
+    "result": "phase_final",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "workshop",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  },
+  {
+    "label": "M15 result",
+    "result": "mission_finished",
+    "phase": "M15.P_WORKSHOP_RESOLUTION",
+    "record": {
+      "missionId": "M15",
+      "repair": "repaired",
+      "cosmeticTokens": 0,
+      "owned": [
+        "baseline",
+        "FinKit"
+      ],
+      "selected": "baseline",
+      "preview": "baseline",
+      "car": "completed",
+      "prior": {
+        "shuttle": "saved_shuttle",
+        "choir": null,
+        "transferCounts": {
+          "transferred": 5,
+          "deferred": 0
+        }
+      }
+    },
+    "visual": {
+      "environment": {
+        "file": "sunstone_expansion/m15_restored_community_named_scene.glb",
+        "sha256": "66c8bdf12a0e28dbdfcda1b7faff8302753e72dc3bd7e6740b018778a4e12c3b"
+      },
+      "location": "workshop",
+      "rover": {
+        "file": "orbital_vehicle_base/BasinRescueRover_base.glb",
+        "sha256": "ffdca21986c1d524d819190537fff495b1244ab4b4d478c9431fb18717f72af7"
+      },
+      "kestrel": {
+        "file": "small_fleet_vehicle_base/Kestrel_base_v001.glb",
+        "sha256": "b570753f144c9a73d023e7e931818d1511e25c86356686009cd6e12116b8a8a4"
+      },
+      "preview": null,
+      "selected": null,
+      "baselineViable": true,
+      "repair": "repaired"
+    }
+  }
+]

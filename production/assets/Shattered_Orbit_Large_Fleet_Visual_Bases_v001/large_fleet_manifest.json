@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "status": "original art variants / preproduction asset base; runtime stock unchanged",
+  "references": [
+    "171741.png",
+    "S03_1.jpg",
+    "S03_2.jpg"
+  ],
+  "source_asset_manifest": "docs/manifest.json cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "assets": [
+    {
+      "asset_id": "VEHICLE.LARGE_FLEET.FREIGHTER.ART_BASE@v001",
+      "name": "Freighter",
+      "stock_role": "cargo transport / Atlas convoy; stacked removable-case silhouette",
+      "stock_manifest_glTF_XYZ_m": [
+        8.8996,
+        2.608,
+        3.78
+      ],
+      "stock_triangles": 22172,
+      "new_triangles": 5768,
+      "material_primitives": 11,
+      "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+      "source_path": "tools/foundry.py + docs/manifest.json + docs/MESHES.md",
+      "visual_file": "Freighter_ArtBase_v001.glb",
+      "collision_file": "Freighter_BoundsProxy_v001.glb",
+      "coordinates": "meters, +X nose stock convention, centered pivot, Blender Z-up / glTF Y-up",
+      "sockets": [
+        {
+          "name": "Freighter_FX_AftL",
+          "local_blender_xyz_m": [
+            -4.476171970367432,
+            -1.0044000148773193,
+            -0.12920112907886505
+          ],
+          "local_gltf_xyz_m": [
+            -4.476171970367432,
+            -0.12920112907886505,
+            1.0044000148773193
+          ]
+        },
+        {
+          "name": "Freighter_FX_AftR",
+          "local_blender_xyz_m": [
+            -4.476171970367432,
+            1.0044000148773193,
+            -0.12920112907886505
+          ],
+          "local_gltf_xyz_m": [
+            -4.476171970367432,
+            -0.12920112907886505,
+            -1.0044000148773193
+          ]
+        },
+        {
+          "name": "Freighter_Socket_Dock",
+          "local_blender_xyz_m": [
+            3.587632179260254,
+            0.0,
+            -0.8751051425933838
+          ],
+          "local_gltf_xyz_m": [
+            3.587632179260254,
+            -0.8751051425933838,
+            -0.0
+          ]
+        },
+        {
+          "name": "Freighter_Socket_Cargo",
+          "local_blender_xyz_m": [
+            0.13896115124225616,
+            0.0,
+            1.042933702468872
+          ],
+          "local_gltf_xyz_m": [
+            0.13896115124225616,
+            1.042933702468872,
+            -0.0
+          ]
+        },
+        {
+          "name": "Freighter_Socket_RelayBeacon",
+          "local_blender_xyz_m": [
+            3.181906223297119,
+            0.0,
+            1.373262643814087
+          ],
+          "local_gltf_xyz_m": [
+            3.181906223297119,
+            1.373262643814087,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "VEHICLE.LARGE_FLEET.BULWARK.ART_BASE@v001",
+      "name": "Bulwark",
+      "stock_role": "defense corvette; blunt reinforced hull, external panel language only",
+      "stock_manifest_glTF_XYZ_m": [
+        7.1596,
+        2.83,
+        3.78
+      ],
+      "stock_triangles": 15788,
+      "new_triangles": 2124,
+      "material_primitives": 11,
+      "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+      "source_path": "tools/foundry.py + docs/manifest.json + docs/MESHES.md",
+      "visual_file": "Bulwark_ArtBase_v001.glb",
+      "collision_file": "Bulwark_BoundsProxy_v001.glb",
+      "coordinates": "meters, +X nose stock convention, centered pivot, Blender Z-up / glTF Y-up",
+      "sockets": [
+        {
+          "name": "Bulwark_FX_AftL",
+          "local_blender_xyz_m": [
+            -3.596085786819458,
+            -0.8957812786102295,
+            -0.300826758146286
+          ],
+          "local_gltf_xyz_m": [
+            -3.596085786819458,
+            -0.300826758146286,
+            0.8957812786102295
+          ]
+        },
+        {
+          "name": "Bulwark_FX_AftR",
+          "local_blender_xyz_m": [
+            -3.596085786819458,
+            0.8957812786102295,
+            -0.300826758146286
+          ],
+          "local_gltf_xyz_m": [
+            -3.596085786819458,
+            -0.300826758146286,
+            -0.8957812786102295
+          ]
+        },
+        {
+          "name": "Bulwark_Socket_Dock",
+          "local_blender_xyz_m": [
+            0.27176758646965027,
+            0.0,
+            -1.3704330921173096
+          ],
+          "local_gltf_xyz_m": [
+            0.27176758646965027,
+            -1.3704330921173096,
+            -0.0
+          ]
+        },
+        {
+          "name": "Bulwark_FX_VisualBarrierOrigin",
+          "local_blender_xyz_m": [
+            3.6815855503082275,
+            0.0,
+            -0.300826758146286
+          ],
+          "local_gltf_xyz_m": [
+            3.6815855503082275,
+            -0.300826758146286,
+            -0.0
+          ]
+        },
+        {
+          "name": "Bulwark_Socket_RelayBeacon",
+          "local_blender_xyz_m": [
+            -0.8987669348716736,
+            0.0,
+            1.4707087278366089
+          ],
+          "local_gltf_xyz_m": [
+            -0.8987669348716736,
+            1.4707087278366089,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "VEHICLE.LARGE_FLEET.DREADNOUGHT.ART_BASE@v001",
+      "name": "Dreadnought",
+      "stock_role": "capital command vessel; long tapered split prow and stacked dorsal command bridge, no weapon internals",
+      "stock_manifest_glTF_XYZ_m": [
+        13.6296,
+        3.3514,
+        5.46
+      ],
+      "stock_triangles": 16804,
+      "new_triangles": 4236,
+      "material_primitives": 12,
+      "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+      "source_path": "tools/foundry.py + docs/manifest.json + docs/MESHES.md",
+      "visual_file": "Dreadnought_ArtBase_v001.glb",
+      "collision_file": "Dreadnought_BoundsProxy_v001.glb",
+      "coordinates": "meters, +X nose stock convention, centered pivot, Blender Z-up / glTF Y-up",
+      "sockets": [
+        {
+          "name": "Dreadnought_FX_AftL",
+          "local_blender_xyz_m": [
+            -6.855743408203125,
+            -1.6165882349014282,
+            -0.5521411299705505
+          ],
+          "local_gltf_xyz_m": [
+            -6.855743408203125,
+            -0.5521411299705505,
+            1.6165882349014282
+          ]
+        },
+        {
+          "name": "Dreadnought_FX_AftR",
+          "local_blender_xyz_m": [
+            -6.855743408203125,
+            1.6165882349014282,
+            -0.5521411299705505
+          ],
+          "local_gltf_xyz_m": [
+            -6.855743408203125,
+            -0.5521411299705505,
+            -1.6165882349014282
+          ]
+        },
+        {
+          "name": "Dreadnought_Socket_Dock",
+          "local_blender_xyz_m": [
+            -0.9189515709877014,
+            0.0,
+            -1.6536694765090942
+          ],
+          "local_gltf_xyz_m": [
+            -0.9189515709877014,
+            -1.6536694765090942,
+            -0.0
+          ]
+        },
+        {
+          "name": "Dreadnought_Socket_Command",
+          "local_blender_xyz_m": [
+            -2.6249263286590576,
+            0.0,
+            1.7390378713607788
+          ],
+          "local_gltf_xyz_m": [
+            -2.6249263286590576,
+            1.7390378713607788,
+            -0.0
+          ]
+        },
+        {
+          "name": "Dreadnought_Socket_RelayBeacon",
+          "local_blender_xyz_m": [
+            3.516582489013672,
+            0.0,
+            0.05369947478175163
+          ],
+          "local_gltf_xyz_m": [
+            3.516582489013672,
+            0.05369947478175163,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "VEHICLE.LARGE_FLEET.SHUTTLE.ART_BASE@v001",
+      "name": "Shuttle",
+      "stock_role": "civilian passenger/courier and rescue; enclosed boxy teal cabin",
+      "stock_manifest_glTF_XYZ_m": [
+        5.8996,
+        2.5695,
+        3.78
+      ],
+      "stock_triangles": 14396,
+      "new_triangles": 1808,
+      "material_primitives": 12,
+      "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+      "source_path": "tools/foundry.py + docs/manifest.json + docs/MESHES.md",
+      "visual_file": "Shuttle_ArtBase_v001.glb",
+      "collision_file": "Shuttle_BoundsProxy_v001.glb",
+      "coordinates": "meters, +X nose stock convention, centered pivot, Blender Z-up / glTF Y-up",
+      "sockets": [
+        {
+          "name": "Shuttle_FX_AftL",
+          "local_blender_xyz_m": [
+            -3.000582456588745,
+            -0.9346479177474976,
+            -0.10158492624759674
+          ],
+          "local_gltf_xyz_m": [
+            -3.000582456588745,
+            -0.10158492624759674,
+            0.9346479177474976
+          ]
+        },
+        {
+          "name": "Shuttle_FX_AftR",
+          "local_blender_xyz_m": [
+            -3.000582456588745,
+            0.9346479177474976,
+            -0.10158492624759674
+          ],
+          "local_gltf_xyz_m": [
+            -3.000582456588745,
+            -0.10158492624759674,
+            -0.9346479177474976
+          ]
+        },
+        {
+          "name": "Shuttle_Socket_Dock",
+          "local_blender_xyz_m": [
+            0.079485684633255,
+            0.0,
+            -1.3803592920303345
+          ],
+          "local_gltf_xyz_m": [
+            0.079485684633255,
+            -1.3803592920303345,
+            -0.0
+          ]
+        },
+        {
+          "name": "Shuttle_Socket_PassengerDoor",
+          "local_blender_xyz_m": [
+            -0.11922839283943176,
+            1.8929578065872192,
+            -0.19719421863555908
+          ],
+          "local_gltf_xyz_m": [
+            -0.11922839283943176,
+            -0.19719421863555908,
+            -1.8929578065872192
+          ]
+        },
+        {
+          "name": "Shuttle_Socket_RescueMarker",
+          "local_blender_xyz_m": [
+            0.33339810371398926,
+            0.0,
+            1.332554578781128
+          ],
+          "local_gltf_xyz_m": [
+            0.33339810371398926,
+            1.332554578781128,
+            -0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": "No functional weapons, physics internals, vehicle controller, flight performance or game logic; visual decorative hull descriptors and anchor transforms only. Fit exact original stock dimensions; not physical-scale astronomy."
+}

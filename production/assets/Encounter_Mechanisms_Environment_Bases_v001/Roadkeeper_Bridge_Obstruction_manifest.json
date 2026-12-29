@@ -1,0 +1,81 @@
+{
+  "asset_id": "ENV.ENCOUNTER.ROADKEEPER_BRIDGE_OBSTRUCTION@v001",
+  "proposal_only": true,
+  "axis": "Blender Z up, glTF Y up, meters; X-route bridge",
+  "source": {
+    "classification": "M15 ROADKEEPER source current brute (story.js line 379); proposed physical bridge obstruction per Bible v3, not new character.",
+    "reused": [
+      "sunstone_expansion_modular_kit.glb:P_RebuiltBridgeDeck",
+      "sunstone_expansion_modular_kit.glb:P_DamSluicePanel",
+      "sunstone_expansion_modular_kit.glb:P_DamPier two instances"
+    ],
+    "collision_scope": "Separate static closed-position reference boxes. Must be explicitly updated during gameplay integration. At maximum lift panel bottom 2.824m above deck, no actual navigation/player controller claim."
+  },
+  "files": {
+    "base": "Roadkeeper_Bridge_Obstruction_Base.glb",
+    "editable": "Roadkeeper_Bridge_Obstruction_Base.blend",
+    "collision_reference": "Roadkeeper_Bridge_Obstruction_Collision_Reference.glb"
+  },
+  "counts": {
+    "P_DamPier": {
+      "triangles": 168,
+      "material_slots": 5,
+      "reused_original_module": "P_DamPier"
+    },
+    "P_DamPier_ReuseRight": {
+      "triangles": 168,
+      "material_slots": 5,
+      "reused_original_module": "P_DamPier"
+    },
+    "P_RebuiltBridgeDeck": {
+      "triangles": 612,
+      "material_slots": 2,
+      "reused_original_module": "P_RebuiltBridgeDeck"
+    },
+    "P_DamSluicePanel": {
+      "triangles": 140,
+      "material_slots": 2,
+      "reused_original_module": "P_DamSluicePanel"
+    },
+    "Roadkeeper_DiamondSeal": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "REF_Roadkeeper_ClosedPanel": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    },
+    "REF_Roadkeeper_Deck": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    },
+    "REF_Roadkeeper_PostL": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    },
+    "REF_Roadkeeper_PostR": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    }
+  },
+  "pivots": {
+    "Roadkeeper_LiftingPanel_Pivot": {
+      "mid_displacement_m": 2.7999999420983444,
+      "loop_error_m": 0.0
+    }
+  },
+  "animation": {
+    "seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "fps": 30
+  },
+  "status": "Base visuals and pivot animation only; no gameplay, physics, APK or device performance claim."
+}

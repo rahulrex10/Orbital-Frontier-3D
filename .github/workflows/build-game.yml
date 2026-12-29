@@ -2,7 +2,7 @@ name: Build game + APK
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: ['production-assets', 'production-assets/**']
   pull_request:
   workflow_dispatch:
 
@@ -92,7 +92,7 @@ jobs:
   publish:
     name: Public branch APK
     needs: [web, apk]
-    if: github.event_name != 'pull_request' && github.ref_type == 'branch' && !github.event.deleted
+    if: github.event_name != 'pull_request' && github.ref_type == 'branch' && !github.event.deleted && github.ref_name != 'production-assets' && !startsWith(github.ref_name, 'production-assets/')
     runs-on: ubuntu-latest
     permissions:
       actions: read

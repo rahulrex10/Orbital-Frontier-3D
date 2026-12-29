@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "status": "proposed M13 ground reach only; stock race/upload wave unchanged",
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "spawn_gltf": [
+    0,
+    4.3,
+    14
+  ],
+  "upper_path_target_gltf": [
+    0,
+    4.3,
+    -15.8
+  ],
+  "glider_target_gltf": [
+    -6.2,
+    4.3,
+    2
+  ],
+  "false_stand": [
+    -6.2,
+    4.3,
+    2
+  ],
+  "chart_stand": [
+    1.2,
+    4.3,
+    -13.1
+  ],
+  "route": [
+    [
+      0,
+      4.3,
+      14
+    ],
+    [
+      0,
+      4.3,
+      8
+    ],
+    [
+      0,
+      4.3,
+      2
+    ],
+    [
+      0,
+      4.3,
+      -6
+    ],
+    [
+      0,
+      4.3,
+      -12
+    ],
+    [
+      0,
+      4.3,
+      -15.8
+    ]
+  ],
+  "branch": [
+    [
+      0,
+      4.3,
+      2
+    ],
+    [
+      -3,
+      4.3,
+      2
+    ],
+    [
+      -5.25,
+      4.3,
+      2
+    ],
+    [
+      -6.2,
+      4.3,
+      2
+    ]
+  ],
+  "source_reach_xz": [
+    0,
+    -42
+  ],
+  "collision": {
+    "proxies": [
+      {
+        "name": "COL_M13_MainCauseway",
+        "kind": "walkable",
+        "gltf_center": [
+          0,
+          4.05,
+          2
+        ],
+        "gltf_size_xyz": [
+          4.3,
+          0.5,
+          30
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_FalseBranch",
+        "kind": "walkable",
+        "gltf_center": [
+          -4.05,
+          4.05,
+          2
+        ],
+        "gltf_size_xyz": [
+          4.4,
+          0.5,
+          3.8
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_FalseStop",
+        "kind": "walkable",
+        "gltf_center": [
+          -7.25,
+          4.05,
+          2
+        ],
+        "gltf_size_xyz": [
+          3.0,
+          0.5,
+          4.5
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_ChartDeck",
+        "kind": "walkable",
+        "gltf_center": [
+          0,
+          4.05,
+          -14
+        ],
+        "gltf_size_xyz": [
+          9.8,
+          0.5,
+          7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_0_-1",
+        "kind": "barrier",
+        "gltf_center": [
+          -2.05,
+          4.66,
+          14
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_0_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          14
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_1_-1",
+        "kind": "barrier",
+        "gltf_center": [
+          -2.05,
+          4.66,
+          10
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_1_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          10
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_2_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          6
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_3_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          -2
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_4_-1",
+        "kind": "barrier",
+        "gltf_center": [
+          -2.05,
+          4.66,
+          -6
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_4_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          -6
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_5_-1",
+        "kind": "barrier",
+        "gltf_center": [
+          -2.05,
+          4.66,
+          -10
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Rail_5_1",
+        "kind": "barrier",
+        "gltf_center": [
+          2.05,
+          4.66,
+          -10
+        ],
+        "gltf_size_xyz": [
+          0.16,
+          0.72,
+          3.7
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_BranchRail_0.22",
+        "kind": "barrier",
+        "gltf_center": [
+          -4.1,
+          4.66,
+          0.22
+        ],
+        "gltf_size_xyz": [
+          4.25,
+          0.72,
+          0.14
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_BranchRail_3.78",
+        "kind": "barrier",
+        "gltf_center": [
+          -4.1,
+          4.66,
+          3.78
+        ],
+        "gltf_size_xyz": [
+          4.25,
+          0.72,
+          0.14
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_FalseRelay",
+        "kind": "barrier",
+        "gltf_center": [
+          -7.65,
+          5.55,
+          2
+        ],
+        "gltf_size_xyz": [
+          1.46,
+          2.5,
+          1.46
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_ChartPedestal",
+        "kind": "barrier",
+        "gltf_center": [
+          2.65,
+          5.05,
+          -14
+        ],
+        "gltf_size_xyz": [
+          1.8,
+          1.5,
+          1.8
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Aperture_-2.25",
+        "kind": "barrier",
+        "gltf_center": [
+          -2.25,
+          5.925,
+          -17
+        ],
+        "gltf_size_xyz": [
+          0.72,
+          3.25,
+          0.98
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Aperture_2.25",
+        "kind": "barrier",
+        "gltf_center": [
+          2.25,
+          5.925,
+          -17
+        ],
+        "gltf_size_xyz": [
+          0.72,
+          3.25,
+          0.98
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_ChartPylon_-4.4",
+        "kind": "barrier",
+        "gltf_center": [
+          -4.4,
+          5.15,
+          -14
+        ],
+        "gltf_size_xyz": [
+          1.1,
+          1.7,
+          1.1
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_ChartPylon_4.4",
+        "kind": "barrier",
+        "gltf_center": [
+          4.4,
+          5.15,
+          -14
+        ],
+        "gltf_size_xyz": [
+          1.1,
+          1.7,
+          1.1
+        ],
+        "rotation_about_y": 0
+      },
+      {
+        "name": "COL_M13_Reset",
+        "kind": "reset_volume",
+        "gltf_center": [
+          0,
+          -8,
+          0
+        ],
+        "gltf_size_xyz": [
+          60,
+          1,
+          65
+        ],
+        "rotation_about_y": 0
+      }
+    ]
+  },
+  "visual_nodes": [
+    "MainCauseway",
+    "MainCauseway_Support_0",
+    "MainCauseway_Support_1",
+    "FalseBranch",
+    "FalseBranch_Support_0",
+    "FalseBranch_Support_1",
+    "FalseStop",
+    "FalseStop_Support_0",
+    "FalseStop_Support_1",
+    "ChartDeck",
+    "ChartDeck_Support_0",
+    "ChartDeck_Support_1",
+    "SpurTile_0",
+    "SpurTile_1",
+    "SpurTile_2",
+    "SpurTile_3",
+    "SpurTile_4",
+    "SpurTile_5",
+    "SpurTile_6",
+    "Rail_0_-1",
+    "Rail_0_1",
+    "Rail_1_-1",
+    "Rail_1_1",
+    "Rail_2_1",
+    "Rail_3_1",
+    "Rail_4_-1",
+    "Rail_4_1",
+    "Rail_5_-1",
+    "Rail_5_1",
+    "BranchRail_0.22",
+    "BranchRail_3.78",
+    "M13_FalseRelay",
+    "M13_ChartDisk",
+    "ChartPedestal",
+    "M13_ChartMap",
+    "M13_SpurAperture",
+    "ChartPylon_-4.4",
+    "ChartPylon_4.4",
+    "CrystalIsland_0",
+    "CrystalSpire_0",
+    "CrystalIsland_1",
+    "CrystalSpire_1",
+    "CrystalIsland_2",
+    "CrystalSpire_2",
+    "CrystalIsland_3",
+    "CrystalSpire_3",
+    "CrystalIsland_4",
+    "CrystalSpire_4",
+    "CrystalIsland_5",
+    "CrystalSpire_5",
+    "CrystalIsland_6",
+    "CrystalSpire_6",
+    "CrystalIsland_7",
+    "CrystalSpire_7",
+    "CrystalIsland_8",
+    "CrystalSpire_8",
+    "CrystalIsland_9",
+    "CrystalSpire_9",
+    "CrystalIsland_10",
+    "CrystalSpire_10",
+    "M13_ColdMoon",
+    "M13_WarmMoon"
+  ],
+  "visual_triangles": 5502,
+  "floor_qa": {
+    "samples": 744,
+    "failures": 0,
+    "max_height_error": 0.043999671936035156,
+    "headroom_min_m": 1.72
+  }
+}

@@ -1,0 +1,967 @@
+{
+  "schema": 1,
+  "threeRevision": "180",
+  "files": {
+    "lumen_prototype/m09_lumen_observatory_scene.glb": {
+      "bytes": 242448,
+      "sha256": "70c07e0e322f2ba6e07066e77ca8306a230b825b303df6893206c4ce9d3e7f18"
+    },
+    "lumen_prototype/m09_lumen_observatory_collisions.glb": {
+      "bytes": 43852,
+      "sha256": "2c75138e483d76d07588f9c6328b402729cb4530ac2e1453f5b0393e22d96a45"
+    },
+    "lumen_prototype/lumen_modular_kit.glb": {
+      "bytes": 436304,
+      "sha256": "b1407d38f24eb40122ce3da8716bb0eff4a2d7447a222a1ff741d0a99afb246a"
+    },
+    "vale_prototype/m18_wayfinder_scene.glb": {
+      "bytes": 431896,
+      "sha256": "3e2458a79cbfe44b20b16777a7275ecbb7aa258ddcfd8e6e481eb0b11d1c59e6"
+    },
+    "vale_prototype/m18_wayfinder_collisions.glb": {
+      "bytes": 25164,
+      "sha256": "1c8a3f0eb9de1de6dee2e2d956e8cf96f0bd237e7c2fccb3666a716c7d7857ab"
+    },
+    "lira_astronomer_character_base/AlienAstronomer_base_v001.glb": {
+      "bytes": 417208,
+      "sha256": "3ef06932bbfd690866f329b2b5d22ee484e8f420044a64728e13d3ddba5a7634"
+    },
+    "harmonic_sovereign_base/Harmonic_Sovereign_Base.glb": {
+      "bytes": 603684,
+      "sha256": "2f964b56f9b08cffcd88f213f5e20bc9333c9f7d4f9a09a615385ae3ece741bc"
+    },
+    "taro_glider_child_base/GliderChild_base_v001.glb": {
+      "bytes": 316940,
+      "sha256": "bcd0f0c8b079b2c55f82e2961f3cdf184dc1a491a404ae01b904910042256d12"
+    },
+    "m02_prototype/m02_sunstone_modular_kit.glb": {
+      "bytes": 281216,
+      "sha256": "ae56a8e02547b658b80f5482a1ccc6ad33b757cf09e114c9ab2e1407cc2e5274"
+    },
+    "story_props_base/P_CopperCompass.glb": {
+      "bytes": 87744,
+      "sha256": "87d9b613cd8a94eb1eb1416ebebf72fcfa7a0268cfb1965a66d06178ff8b2324"
+    },
+    "story_props_base/P_BrokenRingHandheld.glb": {
+      "bytes": 10608,
+      "sha256": "7498e5892d2f046fe03cfeaf64ac2de0eb54253ddd452a8657700f57c6e70975"
+    }
+  },
+  "M09": {
+    "landingPadModule": {
+      "name": "P_LumenLandingPad",
+      "position": [
+        26,
+        0,
+        -30
+      ],
+      "bounds": [
+        [
+          22.5,
+          0,
+          -33.5
+        ],
+        [
+          29.5,
+          0.4812820255756378,
+          -26.5
+        ]
+      ],
+      "assetId": "ENV.LUMEN_CRYSTAL.ARCH.LANDING_PAD@v001"
+    },
+    "landingPlacement": "Existing modular landing pad is not placed by name in the M09 sample scene. Proposed landing transition is abstract and requires an authored scene marker, not physical touchdown test.",
+    "routeVisuals": [
+      {
+        "name": "P_LumenCrystalTerrace_000",
+        "position": [
+          0,
+          1.7000000476837158,
+          14
+        ],
+        "bounds": [
+          [
+            -2,
+            1.7000000476837158,
+            12
+          ],
+          [
+            2,
+            2.2095000743865967,
+            16
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001"
+      },
+      {
+        "name": "P_LumenCrystalTerrace_003",
+        "position": [
+          0,
+          1.7000000476837158,
+          10
+        ],
+        "bounds": [
+          [
+            -2,
+            1.7000000476837158,
+            8
+          ],
+          [
+            2,
+            2.2095000743865967,
+            12
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001"
+      },
+      {
+        "name": "P_LumenCrystalTerrace_006",
+        "position": [
+          0,
+          1.7000000476837158,
+          6
+        ],
+        "bounds": [
+          [
+            -2,
+            1.7000000476837158,
+            4
+          ],
+          [
+            2,
+            2.2095000743865967,
+            8
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001"
+      },
+      {
+        "name": "P_LumenCrystalStairs_009",
+        "position": [
+          0,
+          2.200000047683716,
+          1.899999976158142
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.200000047683716,
+            -0.19999992847442627
+          ],
+          [
+            1.7999999523162842,
+            3.88700008392334,
+            3.9999998807907104
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_STAIRS@v001"
+      },
+      {
+        "name": "P_LumenCrystalTerrace_010",
+        "position": [
+          0,
+          3.380000114440918,
+          -2.200000047683716
+        ],
+        "bounds": [
+          [
+            -2,
+            3.380000114440918,
+            -4.200000047683716
+          ],
+          [
+            2,
+            3.889500141143799,
+            -0.20000004768371582
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001"
+      },
+      {
+        "name": "P_LumenCrystalTerrace_011",
+        "position": [
+          0,
+          3.380000114440918,
+          -4.449999809265137
+        ],
+        "bounds": [
+          [
+            -2,
+            3.380000114440918,
+            -4.949999809265137
+          ],
+          [
+            2,
+            3.889500141143799,
+            -3.9499998092651367
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001"
+      },
+      {
+        "name": "P_LumenObservatoryDisk_012",
+        "position": [
+          0,
+          3.430000066757202,
+          -9
+        ],
+        "bounds": [
+          [
+            -5,
+            3.430000066757202,
+            -13.963544368743896
+          ],
+          [
+            5,
+            3.914000064134598,
+            -4.0364556312561035
+          ]
+        ],
+        "assetId": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_DISK@v001"
+      }
+    ],
+    "referenceColliderPath": [
+      {
+        "name": "COL_M09_Terrace_0",
+        "position": [
+          0,
+          1.9500000476837158,
+          14
+        ],
+        "bounds": [
+          [
+            -1.9600000381469727,
+            1.7000000476837158,
+            12
+          ],
+          [
+            1.9600000381469727,
+            2.200000047683716,
+            16
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Terrace_1",
+        "position": [
+          0,
+          1.9500000476837158,
+          10
+        ],
+        "bounds": [
+          [
+            -1.9600000381469727,
+            1.7000000476837158,
+            8
+          ],
+          [
+            1.9600000381469727,
+            2.200000047683716,
+            12
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Terrace_2",
+        "position": [
+          0,
+          1.9500000476837158,
+          6
+        ],
+        "bounds": [
+          [
+            -1.9600000381469727,
+            1.7000000476837158,
+            4
+          ],
+          [
+            1.9600000381469727,
+            2.200000047683716,
+            8
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_0",
+        "position": [
+          0,
+          2.305000066757202,
+          3.737499952316284
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.2000000700354576,
+            3.474999964237213
+          ],
+          [
+            1.7999999523162842,
+            2.4100000634789467,
+            3.9999999403953552
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_1",
+        "position": [
+          0,
+          2.4100000858306885,
+          3.2125000953674316
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.2000000923871994,
+            2.9500001072883606
+          ],
+          [
+            1.7999999523162842,
+            2.6200000792741776,
+            3.4750000834465027
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_2",
+        "position": [
+          0,
+          2.515000104904175,
+          2.6875
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.2000001072883606,
+            2.425000011920929
+          ],
+          [
+            1.7999999523162842,
+            2.830000102519989,
+            2.949999988079071
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_3",
+        "position": [
+          0,
+          2.619999885559082,
+          2.1624999046325684
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.199999898672104,
+            1.8999999165534973
+          ],
+          [
+            1.7999999523162842,
+            3.03999987244606,
+            2.4249998927116394
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_4",
+        "position": [
+          0,
+          2.7249999046325684,
+          1.6375000476837158
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.1999999284744263,
+            1.3750000596046448
+          ],
+          [
+            1.7999999523162842,
+            3.2499998807907104,
+            1.9000000357627869
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_5",
+        "position": [
+          0,
+          2.8299999237060547,
+          1.1124999523162842
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.1999999284744263,
+            0.8499999642372131
+          ],
+          [
+            1.7999999523162842,
+            3.459999918937683,
+            1.3749999403953552
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_6",
+        "position": [
+          0,
+          2.934999942779541,
+          0.5874999761581421
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.1999999284744263,
+            0.32499998807907104
+          ],
+          [
+            1.7999999523162842,
+            3.6699999570846558,
+            0.8499999642372131
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_Stair_7",
+        "position": [
+          0,
+          3.0399999618530273,
+          0.0625
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            2.199999988079071,
+            -0.19999998807907104
+          ],
+          [
+            1.7999999523162842,
+            3.8799999356269836,
+            0.32499998807907104
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_UpperTerrace",
+        "position": [
+          0,
+          3.630000114440918,
+          -2.200000047683716
+        ],
+        "bounds": [
+          [
+            -1.9600000381469727,
+            3.380000114440918,
+            -4.200000047683716
+          ],
+          [
+            1.9600000381469727,
+            3.880000114440918,
+            -0.20000004768371582
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_DiskConnector",
+        "position": [
+          0,
+          3.630000114440918,
+          -4.449999809265137
+        ],
+        "bounds": [
+          [
+            -1.9600000381469727,
+            3.380000114440918,
+            -4.949999809265137
+          ],
+          [
+            1.9600000381469727,
+            3.880000114440918,
+            -3.9499998092651367
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_DiskEntry",
+        "position": [
+          0,
+          3.6549999713897705,
+          -5.849999904632568
+        ],
+        "bounds": [
+          [
+            -1.75,
+            3.429999977350235,
+            -7.574999928474426
+          ],
+          [
+            1.75,
+            3.879999965429306,
+            -4.1249998807907104
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_M09_DiskInner",
+        "position": [
+          0,
+          3.6549999713897705,
+          -9.300000190734863
+        ],
+        "bounds": [
+          [
+            -3.125,
+            3.429999977350235,
+            -11.300000190734863
+          ],
+          [
+            3.125,
+            3.879999965429306,
+            -7.300000190734863
+          ]
+        ],
+        "assetId": null
+      }
+    ],
+    "observatoryDisk": {
+      "name": "P_LumenObservatoryDisk_012",
+      "position": [
+        0,
+        3.430000066757202,
+        -9
+      ],
+      "bounds": [
+        [
+          -5,
+          3.430000066757202,
+          -13.963544368743896
+        ],
+        [
+          5,
+          3.914000064134598,
+          -4.0364556312561035
+        ]
+      ],
+      "assetId": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_DISK@v001"
+    },
+    "armillary": {
+      "name": "P_LumenArmillary_013",
+      "position": [
+        0,
+        3.880000114440918,
+        -10.050000190734863
+      ],
+      "bounds": [
+        [
+          -1.659999966621399,
+          3.880000114440918,
+          -11.464677810668945
+        ],
+        [
+          1.659999966621399,
+          9.34000015258789,
+          -8.635322570800781
+        ]
+      ],
+      "assetId": "ENV.LUMEN_CRYSTAL.OBSERVATORY.ARMILLARY@v001"
+    },
+    "starMap": {
+      "name": "P_LumenStarMap_014",
+      "position": [
+        -2.200000047683716,
+        3.880000114440918,
+        -8.449999809265137
+      ],
+      "bounds": [
+        [
+          -3.100000023841858,
+          3.880000114440918,
+          -9.349999785423279
+        ],
+        [
+          -1.3000000715255737,
+          4.460000097751617,
+          -7.549999833106995
+        ]
+      ],
+      "assetId": "ENV.LUMEN_CRYSTAL.PROP.STAR_MAP@v001"
+    },
+    "astronomer": {
+      "assetName": "Alien Astronomer",
+      "bones": 23,
+      "skinnedPrimitives": 20,
+      "triangles": 10212,
+      "clip": "Idle",
+      "duration": 2.5416667461395264,
+      "actualEvaluatedVertices": 6532,
+      "maxQuarterDisplacementM": 0.014660785963492866,
+      "loopErrorM": 0,
+      "scope": "Loaded actual original GLB visual rig; no actor placement, lip-sync, gameplay or cutscene implemented."
+    },
+    "contactPlacement": "Proposed contact at final disk; actor not currently placed in scene. Verify runtime ground height and safe walk area later."
+  },
+  "M18": {
+    "gateVisuals": [
+      {
+        "name": "P_WayfinderGateSector_gate_0",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            2.3351850509643555,
+            4.918992184102535,
+            -7.610000014305115
+          ],
+          [
+            5.608642578125,
+            9.615521907806396,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      },
+      {
+        "name": "P_WayfinderGateSector_gate_1",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            -2.6974448613947857,
+            8.765667240119342,
+            -7.610000014305115
+          ],
+          [
+            2.697445055975397,
+            10.474477887730046,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      },
+      {
+        "name": "P_WayfinderGateSector_gate_2",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            -5.608641881036501,
+            4.918992219846243,
+            -7.610000014305115
+          ],
+          [
+            -2.335184800620062,
+            9.615521731967426,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      },
+      {
+        "name": "P_WayfinderGateSector_gate_3",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            -5.608642567336151,
+            0.024478181011395428,
+            -7.610000014305115
+          ],
+          [
+            -2.335184714677333,
+            4.721007765912936,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      },
+      {
+        "name": "P_WayfinderGateSector_gate_4",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            -2.6974447539797533,
+            -0.8344774038315279,
+            -7.610000014305115
+          ],
+          [
+            2.69744501814732,
+            0.8743332596353737,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      },
+      {
+        "name": "P_WayfinderGateSector_gate_5",
+        "position": [
+          0,
+          4.820000171661377,
+          -7
+        ],
+        "bounds": [
+          [
+            2.3351850479724257,
+            0.024478328487020917,
+            -7.610000014305115
+          ],
+          [
+            5.608642285329722,
+            4.721008210059324,
+            -5.960000038146973
+          ]
+        ],
+        "assetId": "ENV.VALE_WAYFINDER.WAYFINDER.P_WAYFINDERGATESECTOR@v001"
+      }
+    ],
+    "referenceColliderPath": [
+      {
+        "name": "COL_Wayfinder_Walk_00",
+        "position": [
+          0,
+          0.75,
+          15
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            0.5,
+            12
+          ],
+          [
+            1.7999999523162842,
+            1,
+            18
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_Wayfinder_Walk_01",
+        "position": [
+          0,
+          0.75,
+          9
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            0.5,
+            6
+          ],
+          [
+            1.7999999523162842,
+            1,
+            12
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_Wayfinder_Walk_02",
+        "position": [
+          0,
+          0.75,
+          3
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            0.5,
+            0
+          ],
+          [
+            1.7999999523162842,
+            1,
+            6
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_Wayfinder_Walk_03",
+        "position": [
+          0,
+          0.75,
+          -3
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            0.5,
+            -6
+          ],
+          [
+            1.7999999523162842,
+            1,
+            0
+          ]
+        ],
+        "assetId": null
+      },
+      {
+        "name": "COL_Wayfinder_Walk_04",
+        "position": [
+          0,
+          0.75,
+          -9
+        ],
+        "bounds": [
+          [
+            -1.7999999523162842,
+            0.5,
+            -12
+          ],
+          [
+            1.7999999523162842,
+            1,
+            -6
+          ]
+        ],
+        "assetId": null
+      }
+    ],
+    "gateCollider": {
+      "name": "COL_WayfinderGate",
+      "position": [
+        0,
+        4.820000171661377,
+        -7
+      ],
+      "bounds": [
+        [
+          -5.659999847412109,
+          -0.8399996757507324,
+          -7.850000023841858
+        ],
+        [
+          5.659999847412109,
+          10.480000019073486,
+          -6.149999976158142
+        ]
+      ],
+      "assetId": null
+    },
+    "visualChannelAnchorGroups": {
+      "north": [
+        "P_WayfinderGateSector_gate_0",
+        "P_WayfinderGateSector_gate_1"
+      ],
+      "south": [
+        "P_WayfinderGateSector_gate_2",
+        "P_WayfinderGateSector_gate_3"
+      ],
+      "middle": [
+        "P_WayfinderGateSector_gate_4",
+        "P_WayfinderGateSector_gate_5"
+      ]
+    },
+    "channelNote": "Proposed abstract channel assignment to pairs of existing sector nodes; no real resonance simulation or source visual change.",
+    "sovereign": {
+      "assetName": "Harmonic Sovereign",
+      "bones": 31,
+      "skinnedPrimitives": 19,
+      "triangles": 5724,
+      "clip": "Sovereign_Resonance_Base_3s",
+      "duration": 3,
+      "actualEvaluatedVertices": 10892,
+      "maxQuarterDisplacementM": 1.151091602182857,
+      "loopErrorM": 0,
+      "scope": "Loaded actual original GLB visual rig; no actor placement, lip-sync, gameplay or cutscene implemented."
+    },
+    "child": {
+      "assetName": "Glider Child",
+      "bones": 23,
+      "skinnedPrimitives": 16,
+      "triangles": 8854,
+      "clip": "Wave",
+      "duration": 2.5416667461395264,
+      "actualEvaluatedVertices": 4612,
+      "maxQuarterDisplacementM": 0.5202108462751854,
+      "loopErrorM": 0,
+      "scope": "Loaded actual original GLB visual rig; no actor placement, lip-sync, gameplay or cutscene implemented."
+    },
+    "glider": {
+      "name": "P_PaperGlider",
+      "position": [
+        0,
+        0,
+        -48
+      ],
+      "bounds": [
+        [
+          -0.28999999165534973,
+          0.029999999329447746,
+          -48.270000010728836
+        ],
+        [
+          0.28999999165534973,
+          0.12999999523162842,
+          -47.69999998807907
+        ]
+      ],
+      "assetId": "P_PaperGlider"
+    },
+    "compass": {
+      "bounds": [
+        [
+          -0.04881354048848152,
+          0,
+          -0.06000000238418579
+        ],
+        [
+          0.04899999871850014,
+          0.020999999716877937,
+          0.04899999871850014
+        ]
+      ],
+      "meshNodes": []
+    },
+    "broken": {
+      "bounds": [
+        [
+          -0.05789845064282417,
+          0,
+          -0.05890883505344391
+        ],
+        [
+          0.05811390280723572,
+          0.021726418286561966,
+          0.056552063673734665
+        ]
+      ],
+      "meshNodes": []
+    },
+    "epilogueNote": "Actual glider prop available from existing M02 modular kit. No child or guardian placed in M18 sample scene; epilogue and departure transitions are state-only."
+  },
+  "status": "pass",
+  "scope": "Actual 11 archived GLBs, named source visual/collision anchors, static reference walking continuity and imported rig pose evaluation. No runtime character controller, landing physics, real resonance, UI, gameplay or cutscene integration."
+}

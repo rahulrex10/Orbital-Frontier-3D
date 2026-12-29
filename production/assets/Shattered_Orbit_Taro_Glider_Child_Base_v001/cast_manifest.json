@@ -1,0 +1,748 @@
+{
+  "schema": "story-cast-base-v001",
+  "coordinate": "Blender Z-up, +Y forward; glTF Y-up, -Z forward; meters",
+  "status": "original proposed replacements, not integrated; no game repo changes",
+  "reference": "S02_1 portrait; Development Bible v3 recommends adult Taro Basin-4 crew 172cm, separate child for final paper glider; legacy docs/manifest.json Taro 1.9605m, 20,166 triangles, tools/wayfinder.py Taro khaki/teal, original static earlier cast. docs/VANGUARD.md recommends standing named humanoid, in-place clips. Individual build/parts/Taro.glb was not tracked/accessible; inspected source and manifest, not its binary.",
+  "characters": {
+    "TaroVance": {
+      "asset_id": "CHAR.TAROVANCE@v001",
+      "file": "TaroVance_base_v001.glb",
+      "rig": "TaroVance_Rig",
+      "bones": 23,
+      "vertices": 5709,
+      "triangles": 11100,
+      "materials": 16,
+      "bounds_xyz_m_blender": [
+        [
+          -0.3758,
+          0.3758
+        ],
+        [
+          -0.1734,
+          0.1756
+        ],
+        [
+          0.0,
+          1.7327
+        ]
+      ],
+      "collision_proxy_proposed": {
+        "height_m": 1.733,
+        "radius_m": 0.23,
+        "note": "standing body capsule excludes moving arms; no collider or gameplay engine code"
+      },
+      "animations": [
+        "Idle",
+        "Wave"
+      ],
+      "validation": {
+        "vertices": 5709,
+        "fully_weighted": true,
+        "max_weight_error": 2.9802322387695312e-08,
+        "bind_max_m": 1.3470736772892339e-07,
+        "wave_max_displacement_m": 0.8298492233838908,
+        "wave_moved_vertices": 475,
+        "wave_hand_above_shoulder_m": 0.19966161251068115,
+        "idle_max_displacement_m": 0.01971465308749982,
+        "return_error_m": 0.0,
+        "finite_pose": true,
+        "bone_count": 23
+      },
+      "role": "adult Basin-4 worker and family anchor",
+      "joints": [
+        {
+          "name": "Root",
+          "head": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.10824
+          ],
+          "parent": null
+        },
+        {
+          "name": "Hips",
+          "head": [
+            0.0,
+            0.0,
+            0.84788
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.9651400000000001
+          ],
+          "parent": "Root"
+        },
+        {
+          "name": "Spine",
+          "head": [
+            0.0,
+            0.0,
+            0.9651400000000001
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.1094600000000001
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "Spine1",
+          "head": [
+            0.0,
+            0.0,
+            1.1094600000000001
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.2447599999999999
+          ],
+          "parent": "Spine"
+        },
+        {
+          "name": "Spine2",
+          "head": [
+            0.0,
+            0.0,
+            1.2447599999999999
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.33496
+          ],
+          "parent": "Spine1"
+        },
+        {
+          "name": "Neck",
+          "head": [
+            0.0,
+            0.0,
+            1.33496
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.4161400000000002
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "Head",
+          "head": [
+            0.0,
+            0.0,
+            1.4161400000000002
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.69576
+          ],
+          "parent": "Neck"
+        },
+        {
+          "name": "LeftShoulder",
+          "head": [
+            0.0,
+            0.0,
+            1.3079
+          ],
+          "tail": [
+            -0.20020000000000002,
+            0.0,
+            1.31692
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "LeftArm",
+          "head": [
+            -0.20020000000000002,
+            0.0,
+            1.31692
+          ],
+          "tail": [
+            -0.28665,
+            0.01365,
+            1.13201
+          ],
+          "parent": "LeftShoulder"
+        },
+        {
+          "name": "LeftForeArm",
+          "head": [
+            -0.28665,
+            0.01365,
+            1.13201
+          ],
+          "tail": [
+            -0.34125,
+            0.03185,
+            0.9561200000000001
+          ],
+          "parent": "LeftArm"
+        },
+        {
+          "name": "LeftHand",
+          "head": [
+            -0.34125,
+            0.03185,
+            0.9561200000000001
+          ],
+          "tail": [
+            -0.35854,
+            0.04732,
+            0.87043
+          ],
+          "parent": "LeftForeArm"
+        },
+        {
+          "name": "LeftUpLeg",
+          "head": [
+            -0.10101,
+            0.0,
+            0.84788
+          ],
+          "tail": [
+            -0.10738,
+            0.0,
+            0.47806000000000004
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "LeftLeg",
+          "head": [
+            -0.10738,
+            0.0,
+            0.47806000000000004
+          ],
+          "tail": [
+            -0.11102000000000001,
+            0.0,
+            0.1353
+          ],
+          "parent": "LeftUpLeg"
+        },
+        {
+          "name": "LeftFoot",
+          "head": [
+            -0.11102000000000001,
+            0.0,
+            0.1353
+          ],
+          "tail": [
+            -0.11466,
+            0.1274,
+            0.06314
+          ],
+          "parent": "LeftLeg"
+        },
+        {
+          "name": "LeftToeBase",
+          "head": [
+            -0.11466,
+            0.1274,
+            0.06314
+          ],
+          "tail": [
+            -0.11466,
+            0.1911,
+            0.05412
+          ],
+          "parent": "LeftFoot"
+        },
+        {
+          "name": "RightShoulder",
+          "head": [
+            0.0,
+            0.0,
+            1.3079
+          ],
+          "tail": [
+            0.20020000000000002,
+            0.0,
+            1.31692
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "RightArm",
+          "head": [
+            0.20020000000000002,
+            0.0,
+            1.31692
+          ],
+          "tail": [
+            0.28665,
+            0.01365,
+            1.13201
+          ],
+          "parent": "RightShoulder"
+        },
+        {
+          "name": "RightForeArm",
+          "head": [
+            0.28665,
+            0.01365,
+            1.13201
+          ],
+          "tail": [
+            0.34125,
+            0.03185,
+            0.9561200000000001
+          ],
+          "parent": "RightArm"
+        },
+        {
+          "name": "RightHand",
+          "head": [
+            0.34125,
+            0.03185,
+            0.9561200000000001
+          ],
+          "tail": [
+            0.35854,
+            0.04732,
+            0.87043
+          ],
+          "parent": "RightForeArm"
+        },
+        {
+          "name": "RightUpLeg",
+          "head": [
+            0.10101,
+            0.0,
+            0.84788
+          ],
+          "tail": [
+            0.10738,
+            0.0,
+            0.47806000000000004
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "RightLeg",
+          "head": [
+            0.10738,
+            0.0,
+            0.47806000000000004
+          ],
+          "tail": [
+            0.11102000000000001,
+            0.0,
+            0.1353
+          ],
+          "parent": "RightUpLeg"
+        },
+        {
+          "name": "RightFoot",
+          "head": [
+            0.11102000000000001,
+            0.0,
+            0.1353
+          ],
+          "tail": [
+            0.11466,
+            0.1274,
+            0.06314
+          ],
+          "parent": "RightLeg"
+        },
+        {
+          "name": "RightToeBase",
+          "head": [
+            0.11466,
+            0.1274,
+            0.06314
+          ],
+          "tail": [
+            0.11466,
+            0.1911,
+            0.05412
+          ],
+          "parent": "RightFoot"
+        }
+      ]
+    },
+    "GliderChild": {
+      "asset_id": "CHAR.GLIDERCHILD@v001",
+      "file": "GliderChild_base_v001.glb",
+      "rig": "GliderChild_Rig",
+      "bones": 23,
+      "vertices": 4564,
+      "triangles": 8854,
+      "materials": 16,
+      "bounds_xyz_m_blender": [
+        [
+          -0.2891,
+          0.2891
+        ],
+        [
+          -0.0953,
+          0.1351
+        ],
+        [
+          0.0,
+          1.1913
+        ]
+      ],
+      "collision_proxy_proposed": {
+        "height_m": 1.191,
+        "radius_m": 0.16,
+        "note": "standing body capsule excludes moving arms; no collider or gameplay engine code"
+      },
+      "animations": [
+        "Idle",
+        "Wave"
+      ],
+      "validation": {
+        "vertices": 4564,
+        "fully_weighted": true,
+        "max_weight_error": 2.9802322387695312e-08,
+        "bind_max_m": 1.1920928955078125e-07,
+        "wave_max_displacement_m": 0.5247542329792998,
+        "wave_moved_vertices": 439,
+        "wave_hand_above_shoulder_m": 0.13224440813064575,
+        "idle_max_displacement_m": 0.01620152696420806,
+        "return_error_m": 0.0,
+        "finite_pose": true,
+        "bone_count": 23
+      },
+      "role": "distinct child; returns paper-glider motif in epilogue; noncombatant",
+      "joints": [
+        {
+          "name": "Root",
+          "head": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.06763636363636362
+          ],
+          "parent": null
+        },
+        {
+          "name": "Hips",
+          "head": [
+            0.0,
+            0.0,
+            0.544
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.6201886792452831
+          ],
+          "parent": "Root"
+        },
+        {
+          "name": "Spine",
+          "head": [
+            0.0,
+            0.0,
+            0.6201886792452831
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.7137735849056603
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "Spine1",
+          "head": [
+            0.0,
+            0.0,
+            0.7137735849056603
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.8015094339622642
+          ],
+          "parent": "Spine"
+        },
+        {
+          "name": "Spine2",
+          "head": [
+            0.0,
+            0.0,
+            0.8015094339622642
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.86
+          ],
+          "parent": "Spine1"
+        },
+        {
+          "name": "Neck",
+          "head": [
+            0.0,
+            0.0,
+            0.86
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            0.905
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "Head",
+          "head": [
+            0.0,
+            0.0,
+            0.905
+          ],
+          "tail": [
+            0.0,
+            0.0,
+            1.1585714285714284
+          ],
+          "parent": "Neck"
+        },
+        {
+          "name": "LeftShoulder",
+          "head": [
+            0.0,
+            0.0,
+            0.8424528301886792
+          ],
+          "tail": [
+            -0.154,
+            0.0,
+            0.8483018867924528
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "LeftArm",
+          "head": [
+            -0.154,
+            0.0,
+            0.8483018867924528
+          ],
+          "tail": [
+            -0.22049999999999997,
+            0.010499999999999999,
+            0.7283962264150943
+          ],
+          "parent": "LeftShoulder"
+        },
+        {
+          "name": "LeftForeArm",
+          "head": [
+            -0.22049999999999997,
+            0.010499999999999999,
+            0.7283962264150943
+          ],
+          "tail": [
+            -0.26249999999999996,
+            0.0245,
+            0.6143396226415095
+          ],
+          "parent": "LeftArm"
+        },
+        {
+          "name": "LeftHand",
+          "head": [
+            -0.26249999999999996,
+            0.0245,
+            0.6143396226415095
+          ],
+          "tail": [
+            -0.2758,
+            0.036399999999999995,
+            0.5587735849056604
+          ],
+          "parent": "LeftForeArm"
+        },
+        {
+          "name": "LeftUpLeg",
+          "head": [
+            -0.07769999999999999,
+            0.0,
+            0.544
+          ],
+          "tail": [
+            -0.08259999999999999,
+            0.0,
+            0.29872727272727273
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "LeftLeg",
+          "head": [
+            -0.08259999999999999,
+            0.0,
+            0.29872727272727273
+          ],
+          "tail": [
+            -0.08539999999999999,
+            0.0,
+            0.08454545454545453
+          ],
+          "parent": "LeftUpLeg"
+        },
+        {
+          "name": "LeftFoot",
+          "head": [
+            -0.08539999999999999,
+            0.0,
+            0.08454545454545453
+          ],
+          "tail": [
+            -0.0882,
+            0.098,
+            0.03945454545454545
+          ],
+          "parent": "LeftLeg"
+        },
+        {
+          "name": "LeftToeBase",
+          "head": [
+            -0.0882,
+            0.098,
+            0.03945454545454545
+          ],
+          "tail": [
+            -0.0882,
+            0.147,
+            0.03381818181818181
+          ],
+          "parent": "LeftFoot"
+        },
+        {
+          "name": "RightShoulder",
+          "head": [
+            0.0,
+            0.0,
+            0.8424528301886792
+          ],
+          "tail": [
+            0.154,
+            0.0,
+            0.8483018867924528
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "RightArm",
+          "head": [
+            0.154,
+            0.0,
+            0.8483018867924528
+          ],
+          "tail": [
+            0.22049999999999997,
+            0.010499999999999999,
+            0.7283962264150943
+          ],
+          "parent": "RightShoulder"
+        },
+        {
+          "name": "RightForeArm",
+          "head": [
+            0.22049999999999997,
+            0.010499999999999999,
+            0.7283962264150943
+          ],
+          "tail": [
+            0.26249999999999996,
+            0.0245,
+            0.6143396226415095
+          ],
+          "parent": "RightArm"
+        },
+        {
+          "name": "RightHand",
+          "head": [
+            0.26249999999999996,
+            0.0245,
+            0.6143396226415095
+          ],
+          "tail": [
+            0.2758,
+            0.036399999999999995,
+            0.5587735849056604
+          ],
+          "parent": "RightForeArm"
+        },
+        {
+          "name": "RightUpLeg",
+          "head": [
+            0.07769999999999999,
+            0.0,
+            0.544
+          ],
+          "tail": [
+            0.08259999999999999,
+            0.0,
+            0.29872727272727273
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "RightLeg",
+          "head": [
+            0.08259999999999999,
+            0.0,
+            0.29872727272727273
+          ],
+          "tail": [
+            0.08539999999999999,
+            0.0,
+            0.08454545454545453
+          ],
+          "parent": "RightUpLeg"
+        },
+        {
+          "name": "RightFoot",
+          "head": [
+            0.08539999999999999,
+            0.0,
+            0.08454545454545453
+          ],
+          "tail": [
+            0.0882,
+            0.098,
+            0.03945454545454545
+          ],
+          "parent": "RightLeg"
+        },
+        {
+          "name": "RightToeBase",
+          "head": [
+            0.0882,
+            0.098,
+            0.03945454545454545
+          ],
+          "tail": [
+            0.0882,
+            0.147,
+            0.03381818181818181
+          ],
+          "parent": "RightFoot"
+        }
+      ]
+    }
+  }
+}

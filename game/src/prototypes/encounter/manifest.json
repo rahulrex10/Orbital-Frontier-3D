@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "M07 Gate + M17 Incursion Game-State Prototype",
+  "source_repo": "rahulrex10/Orbital-Frontier-3D",
+  "source_blob_sha": "705161e7e4d713a92e3986c2e50475b98cefbfde",
+  "status": "Proposed local tested JS modules, no game integration.",
+  "missions": {
+    "M07": {
+      "source_reward": 290,
+      "source_phase_count": 2,
+      "phase_id": "M07/PX/triple-ring-resonance",
+      "source_boss": "GATE SENTINEL"
+    },
+    "M17": {
+      "source_reward": 1200,
+      "source_phase_count": 4,
+      "phase_id": "M17/PX/post-vayan-stabilize-rescue-escape",
+      "source_boss": "S-9 VAYAN \u2014 THE SKYSHACKLE"
+    }
+  },
+  "verification": {
+    "tests_passed": 16,
+    "named_glbs_verified": 6,
+    "M07_ring_nodes": 13,
+    "M07_contiguous_reference_floors": 6,
+    "M17_route_visual_and_collision_segments": 8,
+    "scripted_trace_success": {
+      "M07": true,
+      "M17": true
+    },
+    "currency_delta": 0,
+    "scope": "Pure state logic, GLB anchor lookup and collider-box reference continuity only."
+  },
+  "files": [
+    "README.md",
+    "encounter_state.mjs",
+    "test_encounter.mjs",
+    "state_test.log",
+    "demo_trace.mjs",
+    "demo_trace.json",
+    "verify_anchors.mjs",
+    "anchor_map.json",
+    "manifest.json",
+    "package_prototype.py"
+  ]
+}

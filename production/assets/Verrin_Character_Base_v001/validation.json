@@ -1,0 +1,43 @@
+{
+  "pass": true,
+  "source_git_blob_hashes_verified": true,
+  "ordered_joint_names_equal": true,
+  "static_rest_joint_trs_equal": true,
+  "mesh_nodes": [
+    "Crown",
+    "FlightSuit",
+    "Helmet",
+    "Mantle",
+    "Sabre",
+    "Sidearm",
+    "Sunbreak",
+    "Unmasked"
+  ],
+  "triangles": 57592,
+  "materials": 26,
+  "textures": 2,
+  "primitive_count": 53,
+  "preview_clips": [
+    {
+      "name": "Idle",
+      "channels": 177
+    },
+    {
+      "name": "LandContact",
+      "channels": 177
+    },
+    {
+      "name": "Turn",
+      "channels": 177
+    },
+    {
+      "name": "Walk",
+      "channels": 177
+    }
+  ],
+  "sampled_deformation_checks": 80,
+  "all_deformation_samples_finite": true,
+  "max_vertex_displacement_m": 0.58844,
+  "inverse_bind_matrices_byte_identical": true,
+  "preview_glb_blender_reimport": "PASS: 59 bones; four imported actions (Idle, LandContact, Turn, Walk)"
+}

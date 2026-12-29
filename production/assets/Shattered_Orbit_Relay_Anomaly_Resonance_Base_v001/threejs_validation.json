@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "revision": "180",
+  "scope": "Actual Three.js loader, mesh finiteness, original catalog dependency metadata, separate proxy and boundary nodes, visual animation transform tests ONLY; no physics or gameplay integration",
+  "anomaly": {
+    "triangles": 11954,
+    "primitives": 151,
+    "nodes": 189,
+    "materials": 24,
+    "animations": [
+      {
+        "name": "Anomaly_Disc_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      },
+      {
+        "name": "Debris_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      }
+    ]
+  },
+  "resonance": {
+    "triangles": 4592,
+    "primitives": 29,
+    "nodes": 43,
+    "materials": 13,
+    "animations": [
+      {
+        "name": "Resonance_Crystal_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      },
+      {
+        "name": "Resonance_Ring_0_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      },
+      {
+        "name": "Resonance_Ring_1_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      },
+      {
+        "name": "Resonance_Ring_2_VisualLoop",
+        "lengthSeconds": 4.0333333015441895,
+        "tracks": 1
+      }
+    ]
+  },
+  "markers": {
+    "triangles": 1920,
+    "primitives": 48,
+    "nodes": 49,
+    "materials": 1,
+    "animations": []
+  },
+  "proxy": {
+    "triangles": 528,
+    "primitives": 1,
+    "nodes": 2,
+    "materials": 1,
+    "animations": []
+  },
+  "proxyDimensionsMeters": [
+    31.999988555908203,
+    32,
+    31.999995231628418
+  ],
+  "checked": [
+    {
+      "clip": "Anomaly_Disc_VisualLoop",
+      "pivot": "Accretion_Disc_Pivot",
+      "angleAtOneSecondRadians": 1.518650698847016,
+      "durationSeconds": 4.0333333015441895
+    },
+    {
+      "clip": "Debris_VisualLoop",
+      "pivot": "Relay_Debris_Orbit_Pivot",
+      "angleAtOneSecondRadians": 1.5186508629880335,
+      "durationSeconds": 4.0333333015441895
+    },
+    {
+      "clip": "Resonance_Crystal_VisualLoop",
+      "pivot": "Resonance_Crystal_Pivot",
+      "angleAtOneSecondRadians": 1.518650698847016,
+      "durationSeconds": 4.0333333015441895
+    },
+    {
+      "clip": "Resonance_Ring_0_VisualLoop",
+      "pivot": "Resonance_Rotor_0_Spin",
+      "angleAtOneSecondRadians": 1.518650698847016,
+      "durationSeconds": 4.0333333015441895
+    },
+    {
+      "clip": "Resonance_Ring_1_VisualLoop",
+      "pivot": "Resonance_Rotor_1_Spin",
+      "angleAtOneSecondRadians": 1.5186507135170144,
+      "durationSeconds": 4.0333333015441895
+    },
+    {
+      "clip": "Resonance_Ring_2_VisualLoop",
+      "pivot": "Resonance_Rotor_2_Spin",
+      "angleAtOneSecondRadians": 1.5186506988017405,
+      "durationSeconds": 4.0333333015441895
+    }
+  ]
+}

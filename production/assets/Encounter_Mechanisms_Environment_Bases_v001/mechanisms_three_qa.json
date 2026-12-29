@@ -1,0 +1,273 @@
+{
+  "status": "pass",
+  "engineRevision": "180",
+  "models": {
+    "Vale_Anomaly": {
+      "triangles": 328,
+      "renderablePrimitives": 42,
+      "collisionTriangles": 12,
+      "collisionPrimitives": 1,
+      "clips": [
+        {
+          "name": "Anomaly_CorePivot",
+          "seconds": 2
+        },
+        {
+          "name": "Anomaly_FloatingShard_Pivot00",
+          "seconds": 2
+        },
+        {
+          "name": "Anomaly_FloatingShard_Pivot01",
+          "seconds": 2
+        },
+        {
+          "name": "Anomaly_FloatingShard_Pivot02",
+          "seconds": 2
+        },
+        {
+          "name": "Anomaly_FloatingShard_Pivot03",
+          "seconds": 2
+        },
+        {
+          "name": "Anomaly_FloatingShard_Pivot04",
+          "seconds": 2
+        }
+      ],
+      "stats": {
+        "Anomaly_CorePivot": {
+          "move": 0.15000009536743164,
+          "err": 0
+        },
+        "Anomaly_FloatingShard_Pivot00": {
+          "move": 0.2336662787683431,
+          "err": 0
+        },
+        "Anomaly_FloatingShard_Pivot01": {
+          "move": 0.23366647390783732,
+          "err": 0
+        },
+        "Anomaly_FloatingShard_Pivot02": {
+          "move": 0.23366650451795562,
+          "err": 0
+        },
+        "Anomaly_FloatingShard_Pivot03": {
+          "move": 0.23366647390783732,
+          "err": 0
+        },
+        "Anomaly_FloatingShard_Pivot04": {
+          "move": 0.23366647853124073,
+          "err": 0
+        }
+      },
+      "restBounds": [
+        [
+          -1.609000063598156,
+          0.9299999475479126,
+          -0.8897007364191966
+        ],
+        [
+          1.5708728846824123,
+          3.752474357817797,
+          1.007966120023419
+        ]
+      ],
+      "midBounds": [
+        [
+          -1.7284292623518127,
+          1.0639564575470957,
+          -0.976378613725691
+        ],
+        [
+          1.7497334762718528,
+          3.9690996532578913,
+          0.9680389148517732
+        ]
+      ],
+      "collisionRefBounds": [
+        [
+          -1.899999976158142,
+          0.3499999940395355,
+          -1.2000000476837158
+        ],
+        [
+          1.899999976158142,
+          4.150000095367432,
+          1.2000000476837158
+        ]
+      ]
+    },
+    "Hollow_Choir_Obstruction": {
+      "triangles": 2512,
+      "renderablePrimitives": 44,
+      "collisionTriangles": 36,
+      "collisionPrimitives": 3,
+      "clips": [
+        {
+          "name": "Choir_VoicePivot_00",
+          "seconds": 2
+        },
+        {
+          "name": "Choir_VoicePivot_01",
+          "seconds": 2
+        },
+        {
+          "name": "Choir_VoicePivot_02",
+          "seconds": 2
+        }
+      ],
+      "stats": {
+        "Choir_VoicePivot_00": {
+          "move": 0.2493993045082203,
+          "err": 0
+        },
+        "Choir_VoicePivot_01": {
+          "move": 0.19924842086949932,
+          "err": 0
+        },
+        "Choir_VoicePivot_02": {
+          "move": 0.2493993045082203,
+          "err": 0
+        }
+      },
+      "restBounds": [
+        [
+          -3.162499964237213,
+          0,
+          -0.4424999915063381
+        ],
+        [
+          3.162499964237213,
+          5.126400031900403,
+          0.3850316256284714
+        ]
+      ],
+      "midBounds": [
+        [
+          -3.162499964237213,
+          0,
+          -0.4424999915063381
+        ],
+        [
+          3.162499964237213,
+          5.126400031900403,
+          0.4576955107713687
+        ]
+      ],
+      "collisionRefBounds": [
+        [
+          -2.555000066757202,
+          0.10000000149011612,
+          -0.42500001192092896
+        ],
+        [
+          2.555000066757202,
+          5.034999847412109,
+          0.42500001192092896
+        ]
+      ]
+    },
+    "Roadkeeper_Bridge_Obstruction": {
+      "triangles": 1112,
+      "renderablePrimitives": 18,
+      "collisionTriangles": 48,
+      "collisionPrimitives": 4,
+      "clips": [
+        {
+          "name": "Roadkeeper_LiftingPanel_Pivot",
+          "seconds": 2
+        }
+      ],
+      "stats": {
+        "Roadkeeper_LiftingPanel_Pivot": {
+          "move": 2.799999952316284,
+          "err": 0
+        }
+      },
+      "restBounds": [
+        [
+          -3.1500000953674316,
+          -0.25999999046325684,
+          -2.1015000559985637
+        ],
+        [
+          3.1500000953674316,
+          5.658799967718124,
+          2.1015000559985637
+        ]
+      ],
+      "midBounds": [
+        [
+          -3.1500000953674316,
+          -0.25999999046325684,
+          -2.1015000559985637
+        ],
+        [
+          3.1500000953674316,
+          5.658799967718124,
+          2.1015000559985637
+        ]
+      ],
+      "collisionRefBounds": [
+        [
+          -3.1500000953674316,
+          -0.25999999046325684,
+          -2.109999895095825
+        ],
+        [
+          3.1500000953674316,
+          5.664999961853027,
+          2.109999895095825
+        ]
+      ],
+      "closedPanelBounds": [
+        [
+          -0.4420002337317585,
+          0.024000000417232492,
+          -1.3494001021454973
+        ],
+        [
+          -0.15724985674138936,
+          2.7120000963211055,
+          1.3494002026459244
+        ]
+      ],
+      "raisedPanelBounds": [
+        [
+          -0.4420002337317585,
+          2.8239999527335167,
+          -1.3494001021454973
+        ],
+        [
+          -0.15724985674138936,
+          5.51200004863739,
+          1.3494002026459244
+        ]
+      ],
+      "closedReferenceBounds": [
+        [
+          -0.5,
+          0,
+          -1.3600000143051147
+        ],
+        [
+          -0.10000000149011612,
+          2.799999952316284,
+          1.3600000143051147
+        ]
+      ],
+      "deckBounds": [
+        [
+          -3.1500000953674316,
+          -0.25999999046325684,
+          -1.399999976158142
+        ],
+        [
+          3.1500000953674316,
+          1.090000033378601,
+          1.399999976158142
+        ]
+      ],
+      "centralClearanceY": 2.8239999527335167
+    }
+  }
+}

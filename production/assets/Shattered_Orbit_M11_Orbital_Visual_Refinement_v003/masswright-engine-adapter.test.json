@@ -1,0 +1,770 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "source": {
+    "missionIdx": 10,
+    "phaseIdx": 1,
+    "phaseType": "boss",
+    "source": "M11.P01",
+    "proposal": "floating_rock_traversal_masswright_encounter"
+  },
+  "nodeTextureDecodeStubs": 14,
+  "runs": [
+    {
+      "fps": 30,
+      "stats": {
+        "landingRays": 20,
+        "centralAirClearanceSamples": 395,
+        "environment": {
+          "triangles": 9594,
+          "primitives": 85
+        },
+        "allVisible": {
+          "triangles": 78894,
+          "primitives": 184
+        },
+        "hiddenOriginalBridges": [
+          "Traverse_Bridge_0",
+          "Traverse_Bridge_1",
+          "Traverse_Bridge_2"
+        ],
+        "hiddenDecorCount": 0,
+        "relays": [
+          {
+            "index": 1,
+            "node": "Anchor_1",
+            "position": [
+              -1.5499999523162842,
+              0,
+              2.9000000953674316
+            ]
+          },
+          {
+            "index": 2,
+            "node": "Anchor_2",
+            "position": [
+              0.8500000238418579,
+              0,
+              -9.300000190734863
+            ]
+          }
+        ]
+      },
+      "stops": [
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 1,
+            "selected": 2,
+            "checkpoint": 1,
+            "position": {
+              "x": 1,
+              "z": 2,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [],
+            "score": 0,
+            "rewards": [],
+            "recoveries": 0,
+            "elapsed": 3.0999999999999917,
+            "fieldPhase": 0.5344827586206883,
+            "fieldIntensity": 0.37027839937573326,
+            "fieldTelegraph": false,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_02"
+          },
+          "actualHero": [
+            1,
+            0,
+            2
+          ],
+          "grounded": true,
+          "physicalContacts": 115,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        },
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 2,
+            "selected": 3,
+            "checkpoint": 2,
+            "position": {
+              "x": -1.7000000000000002,
+              "z": -10.2,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [
+              1
+            ],
+            "score": 100,
+            "rewards": [
+              "anchor:1"
+            ],
+            "recoveries": 0,
+            "elapsed": 6.200000000000098,
+            "fieldPhase": 0.06896551724139621,
+            "fieldIntensity": 0.4432872466794415,
+            "fieldTelegraph": true,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_03"
+          },
+          "actualHero": [
+            -1.7000000000000002,
+            0,
+            -10.2
+          ],
+          "grounded": true,
+          "physicalContacts": 220,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01",
+            "COL_Ledge_02"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle",
+              "FieldGesture",
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        },
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 3,
+            "selected": 2,
+            "checkpoint": 3,
+            "position": {
+              "x": 0.19999999999999996,
+              "z": -22.5,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [
+              1,
+              2
+            ],
+            "score": 200,
+            "rewards": [
+              "anchor:1",
+              "anchor:2"
+            ],
+            "recoveries": 0,
+            "elapsed": 9.300000000000113,
+            "fieldPhase": 0.6034482758620884,
+            "fieldIntensity": 0.3254049652527059,
+            "fieldTelegraph": false,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_02"
+          },
+          "actualHero": [
+            0.19999999999999996,
+            0,
+            -22.5
+          ],
+          "grounded": true,
+          "physicalContacts": 326,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01",
+            "COL_Ledge_02",
+            "COL_Ledge_03"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle",
+              "FieldGesture",
+              "Idle",
+              "FieldGesture",
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        }
+      ],
+      "final": {
+        "active": true,
+        "sourcePhase": "M11.P01",
+        "proposal": "floating_rock_traversal_masswright_encounter",
+        "core": {
+          "state": "resolved",
+          "completed": true,
+          "paused": false,
+          "current": 3,
+          "selected": 2,
+          "checkpoint": 3,
+          "position": {
+            "x": 0.19999999999999996,
+            "z": -22.5,
+            "y": 0
+          },
+          "drift": {
+            "x": 0,
+            "z": 0
+          },
+          "flight": null,
+          "activated": [
+            1,
+            2
+          ],
+          "score": 450,
+          "rewards": [
+            "anchor:1",
+            "anchor:2",
+            "resonance"
+          ],
+          "recoveries": 0,
+          "elapsed": 9.300000000000113,
+          "fieldPhase": 0.6034482758620884,
+          "fieldIntensity": 0.3254049652527059,
+          "fieldTelegraph": false,
+          "assist": true,
+          "reducedMotion": false,
+          "guardian": {
+            "x": 0.2,
+            "y": 0,
+            "z": -23.9
+          },
+          "stableSelection": "COL_Ledge_02"
+        },
+        "actualHero": [
+          0.19999999999999996,
+          0,
+          -22.5
+        ],
+        "grounded": true,
+        "physicalContacts": 326,
+        "contactNodes": [
+          "COL_Ledge_00",
+          "COL_Ledge_01",
+          "COL_Ledge_02",
+          "COL_Ledge_03"
+        ],
+        "animations": {
+          "verrin": "Idle",
+          "masswright": "Idle",
+          "verrinStarted": [
+            "Idle",
+            "LandContact",
+            "Idle",
+            "LandContact",
+            "Idle",
+            "LandContact",
+            "Idle"
+          ],
+          "masswrightStarted": [
+            "Idle",
+            "FieldGesture",
+            "Idle",
+            "FieldGesture",
+            "Idle"
+          ]
+        },
+        "noLegacyRewards": true
+      },
+      "lease": {
+        "claims": 1,
+        "releases": 1,
+        "legacyRewards": 0
+      }
+    },
+    {
+      "fps": 60,
+      "stats": {
+        "landingRays": 20,
+        "centralAirClearanceSamples": 395,
+        "environment": {
+          "triangles": 9594,
+          "primitives": 85
+        },
+        "allVisible": {
+          "triangles": 78894,
+          "primitives": 184
+        },
+        "hiddenOriginalBridges": [
+          "Traverse_Bridge_0",
+          "Traverse_Bridge_1",
+          "Traverse_Bridge_2"
+        ],
+        "hiddenDecorCount": 0,
+        "relays": [
+          {
+            "index": 1,
+            "node": "Anchor_1",
+            "position": [
+              -1.5499999523162842,
+              0,
+              2.9000000953674316
+            ]
+          },
+          {
+            "index": 2,
+            "node": "Anchor_2",
+            "position": [
+              0.8500000238418579,
+              0,
+              -9.300000190734863
+            ]
+          }
+        ]
+      },
+      "stops": [
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 1,
+            "selected": 2,
+            "checkpoint": 1,
+            "position": {
+              "x": 1,
+              "z": 2,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [],
+            "score": 0,
+            "rewards": [],
+            "recoveries": 0,
+            "elapsed": 3.0999999999999917,
+            "fieldPhase": 0.5344827586206883,
+            "fieldIntensity": 0.37027839937573326,
+            "fieldTelegraph": false,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_02"
+          },
+          "actualHero": [
+            1,
+            0,
+            2
+          ],
+          "grounded": true,
+          "physicalContacts": 115,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        },
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 2,
+            "selected": 3,
+            "checkpoint": 2,
+            "position": {
+              "x": -1.7000000000000002,
+              "z": -10.2,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [
+              1
+            ],
+            "score": 100,
+            "rewards": [
+              "anchor:1"
+            ],
+            "recoveries": 0,
+            "elapsed": 6.200000000000098,
+            "fieldPhase": 0.06896551724139621,
+            "fieldIntensity": 0.4432872466794415,
+            "fieldTelegraph": true,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_03"
+          },
+          "actualHero": [
+            -1.7000000000000002,
+            0,
+            -10.2
+          ],
+          "grounded": true,
+          "physicalContacts": 220,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01",
+            "COL_Ledge_02"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle",
+              "FieldGesture",
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        },
+        {
+          "active": true,
+          "sourcePhase": "M11.P01",
+          "proposal": "floating_rock_traversal_masswright_encounter",
+          "core": {
+            "state": "grounded",
+            "completed": false,
+            "paused": false,
+            "current": 3,
+            "selected": 2,
+            "checkpoint": 3,
+            "position": {
+              "x": 0.19999999999999996,
+              "z": -22.5,
+              "y": 0
+            },
+            "drift": {
+              "x": 0,
+              "z": 0
+            },
+            "flight": null,
+            "activated": [
+              1,
+              2
+            ],
+            "score": 200,
+            "rewards": [
+              "anchor:1",
+              "anchor:2"
+            ],
+            "recoveries": 0,
+            "elapsed": 9.300000000000113,
+            "fieldPhase": 0.6034482758620884,
+            "fieldIntensity": 0.3254049652527059,
+            "fieldTelegraph": false,
+            "assist": true,
+            "reducedMotion": false,
+            "guardian": {
+              "x": 0.2,
+              "y": 0,
+              "z": -23.9
+            },
+            "stableSelection": "COL_Ledge_02"
+          },
+          "actualHero": [
+            0.19999999999999996,
+            0,
+            -22.5
+          ],
+          "grounded": true,
+          "physicalContacts": 326,
+          "contactNodes": [
+            "COL_Ledge_00",
+            "COL_Ledge_01",
+            "COL_Ledge_02",
+            "COL_Ledge_03"
+          ],
+          "animations": {
+            "verrin": "LandContact",
+            "masswright": "Idle",
+            "verrinStarted": [
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact",
+              "Idle",
+              "LandContact"
+            ],
+            "masswrightStarted": [
+              "Idle",
+              "FieldGesture",
+              "Idle",
+              "FieldGesture",
+              "Idle"
+            ]
+          },
+          "noLegacyRewards": true
+        }
+      ],
+      "final": {
+        "active": true,
+        "sourcePhase": "M11.P01",
+        "proposal": "floating_rock_traversal_masswright_encounter",
+        "core": {
+          "state": "resolved",
+          "completed": true,
+          "paused": false,
+          "current": 3,
+          "selected": 2,
+          "checkpoint": 3,
+          "position": {
+            "x": 0.19999999999999996,
+            "z": -22.5,
+            "y": 0
+          },
+          "drift": {
+            "x": 0,
+            "z": 0
+          },
+          "flight": null,
+          "activated": [
+            1,
+            2
+          ],
+          "score": 450,
+          "rewards": [
+            "anchor:1",
+            "anchor:2",
+            "resonance"
+          ],
+          "recoveries": 0,
+          "elapsed": 9.300000000000113,
+          "fieldPhase": 0.6034482758620884,
+          "fieldIntensity": 0.3254049652527059,
+          "fieldTelegraph": false,
+          "assist": true,
+          "reducedMotion": false,
+          "guardian": {
+            "x": 0.2,
+            "y": 0,
+            "z": -23.9
+          },
+          "stableSelection": "COL_Ledge_02"
+        },
+        "actualHero": [
+          0.19999999999999996,
+          0,
+          -22.5
+        ],
+        "grounded": true,
+        "physicalContacts": 326,
+        "contactNodes": [
+          "COL_Ledge_00",
+          "COL_Ledge_01",
+          "COL_Ledge_02",
+          "COL_Ledge_03"
+        ],
+        "animations": {
+          "verrin": "Idle",
+          "masswright": "Idle",
+          "verrinStarted": [
+            "Idle",
+            "LandContact",
+            "Idle",
+            "LandContact",
+            "Idle",
+            "LandContact",
+            "Idle"
+          ],
+          "masswrightStarted": [
+            "Idle",
+            "FieldGesture",
+            "Idle",
+            "FieldGesture",
+            "Idle"
+          ]
+        },
+        "noLegacyRewards": true
+      },
+      "lease": {
+        "claims": 1,
+        "releases": 1,
+        "legacyRewards": 0
+      }
+    }
+  ],
+  "recovery": {
+    "active": true,
+    "sourcePhase": "M11.P01",
+    "proposal": "floating_rock_traversal_masswright_encounter",
+    "core": {
+      "state": "grounded",
+      "completed": false,
+      "paused": false,
+      "current": 1,
+      "selected": 2,
+      "checkpoint": 1,
+      "position": {
+        "x": 1.2954476934912402,
+        "z": 2,
+        "y": 0
+      },
+      "drift": {
+        "x": 0,
+        "z": 0
+      },
+      "flight": null,
+      "activated": [
+        1
+      ],
+      "score": 100,
+      "rewards": [
+        "anchor:1"
+      ],
+      "recoveries": 1,
+      "elapsed": 8.150000000000178,
+      "fieldPhase": 0.4051724137931342,
+      "fieldIntensity": 0.4595365125166556,
+      "fieldTelegraph": false,
+      "assist": false,
+      "reducedMotion": false,
+      "guardian": {
+        "x": 0.2,
+        "y": 0,
+        "z": -23.9
+      },
+      "stableSelection": "COL_Ledge_02"
+    },
+    "actualHero": [
+      1.2954476934912402,
+      0,
+      2
+    ],
+    "grounded": true,
+    "physicalContacts": 385,
+    "contactNodes": [
+      "COL_Ledge_00",
+      "COL_Ledge_01"
+    ],
+    "animations": {
+      "verrin": "Idle",
+      "masswright": "FieldGesture",
+      "verrinStarted": [
+        "Idle",
+        "LandContact",
+        "Idle"
+      ],
+      "masswrightStarted": [
+        "Idle",
+        "FieldGesture"
+      ]
+    },
+    "noLegacyRewards": true
+  },
+  "pause": "pass",
+  "stockShapedInput": "pass",
+  "fallback": {
+    "forcedSetup": "forced post-attach error",
+    "hash": "M11 asset hash mismatch Verrin_v002_PosePreview.glb",
+    "timeout": "M11 asset timeout",
+    "refused": "M11 exclusive lease declined",
+    "lateCanceled": "cancelled"
+  },
+  "scope": "Actual GLTFLoader scene hierarchy, landing/collision samples and animation bindings; Node texture decoding explicitly stubbed, host lease mocked, no production gameplay/stock movement or Android verification."
+}

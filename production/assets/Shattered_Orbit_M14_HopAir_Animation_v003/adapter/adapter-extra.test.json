@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "stockInputShape": "moveY/control sprint, neutral gate after pause, consumed pressed fire",
+  "runtimeSafeUpperFallback": "pass",
+  "lateCancelledLoad": "no claim or scene attach",
+  "scope": "Mock host input/event shape, actual loader assets. Production input polling and exclusive hook not integrated."
+}

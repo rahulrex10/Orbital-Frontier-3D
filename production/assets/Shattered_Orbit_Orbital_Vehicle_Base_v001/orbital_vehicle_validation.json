@@ -1,0 +1,187 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "results": [
+    {
+      "name": "Aethel Magrail Runner",
+      "mission": "M08",
+      "file": "AethelMagBike_base.glb",
+      "bytes": 272072,
+      "triangles": 6420,
+      "primitiveInstances": 20,
+      "vertices": 6922,
+      "materialCount": 10,
+      "dimensionsXYZ_glTF_m": [
+        0.9800000190734863,
+        1.2743992507457733,
+        2.8650000989437103
+      ],
+      "groundY": 0.04999998211860657,
+      "nominalLaneWidthM": 3.6,
+      "lateralLaneClearanceM": 2.6199999809265138,
+      "anchorsAndPivots": 8,
+      "maxAnchorDeltaM": 0,
+      "testedMovablePivots": [
+        {
+          "node": "BikeRearRotor",
+          "pointMovementM": 0.05772746699919913
+        },
+        {
+          "node": "BikeSteering",
+          "pointMovementM": 0.10725289305135421
+        },
+        {
+          "node": "BikeFrontRotor",
+          "pointMovementM": 0.05772746699919913
+        }
+      ],
+      "seatCount": 1,
+      "collision": {
+        "file": "AethelMagBike_collision.glb",
+        "bytes": 3596,
+        "triangles": 24,
+        "dimensionsXYZ_glTF_m": [
+          0.6200000047683716,
+          1.004999965429306,
+          2.6500000953674316
+        ]
+      }
+    },
+    {
+      "name": "Aethel Grav Car",
+      "mission": "M13",
+      "file": "AethelGravCar_base.glb",
+      "bytes": 825956,
+      "triangles": 19060,
+      "primitiveInstances": 30,
+      "vertices": 21906,
+      "materialCount": 11,
+      "dimensionsXYZ_glTF_m": [
+        2.352799952030182,
+        1.4085000157356262,
+        4.3475000858306885
+      ],
+      "groundY": -0.00850003957748413,
+      "nominalLaneWidthM": 3.6,
+      "lateralLaneClearanceM": 1.2472000479698182,
+      "anchorsAndPivots": 12,
+      "maxAnchorDeltaM": 0,
+      "testedMovablePivots": [
+        {
+          "node": "CarDoor_L",
+          "pointMovementM": 0.391969307519657
+        },
+        {
+          "node": "CarDoor_R",
+          "pointMovementM": 0.39129747683439986
+        },
+        {
+          "node": "CarFrontL_Steer",
+          "pointMovementM": 0.09114986587688788
+        },
+        {
+          "node": "CarFrontL_Spin",
+          "pointMovementM": 0.030992514160417775
+        },
+        {
+          "node": "CarFrontR_Steer",
+          "pointMovementM": 0.07079043755439898
+        },
+        {
+          "node": "CarFrontR_Spin",
+          "pointMovementM": 0.030992514160417775
+        },
+        {
+          "node": "CarRearL_Spin",
+          "pointMovementM": 0.030992514160417775
+        },
+        {
+          "node": "CarRearR_Spin",
+          "pointMovementM": 0.030992514160417775
+        }
+      ],
+      "seatCount": 2,
+      "collision": {
+        "file": "AethelGravCar_collision.glb",
+        "bytes": 3640,
+        "triangles": 24,
+        "dimensionsXYZ_glTF_m": [
+          1.7799999713897705,
+          1.1899999529123306,
+          4.150000095367432
+        ]
+      }
+    },
+    {
+      "name": "Basin Utility Rescue Rover",
+      "mission": "M10",
+      "file": "BasinRescueRover_base.glb",
+      "bytes": 856184,
+      "triangles": 20372,
+      "primitiveInstances": 33,
+      "vertices": 23110,
+      "materialCount": 12,
+      "dimensionsXYZ_glTF_m": [
+        2.6125999689102173,
+        2.203499972820282,
+        4.674999982118607
+      ],
+      "groundY": -0.00850003957748413,
+      "nominalLaneWidthM": 3.6,
+      "lateralLaneClearanceM": 0.9874000310897828,
+      "anchorsAndPivots": 19,
+      "maxAnchorDeltaM": 0,
+      "testedMovablePivots": [
+        {
+          "node": "RoverDoor_L",
+          "pointMovementM": 0.3813731087210635
+        },
+        {
+          "node": "RoverDoor_R",
+          "pointMovementM": 0.37955885672125356
+        },
+        {
+          "node": "RoverFrontL_Steer",
+          "pointMovementM": 0.11037883056904266
+        },
+        {
+          "node": "RoverFrontL_Spin",
+          "pointMovementM": 0.036658070103398985
+        },
+        {
+          "node": "RoverFrontR_Steer",
+          "pointMovementM": 0.08985767723989183
+        },
+        {
+          "node": "RoverFrontR_Spin",
+          "pointMovementM": 0.036658070103398985
+        },
+        {
+          "node": "RoverRearL_Spin",
+          "pointMovementM": 0.036658070103398985
+        },
+        {
+          "node": "RoverRearR_Spin",
+          "pointMovementM": 0.036658070103398985
+        },
+        {
+          "node": "RoverRearRampPivot",
+          "pointMovementM": 0.01361204365653974
+        }
+      ],
+      "seatCount": 6,
+      "collision": {
+        "file": "BasinRescueRover_collision.glb",
+        "bytes": 5108,
+        "triangles": 36,
+        "dimensionsXYZ_glTF_m": [
+          2,
+          1.7999999821186066,
+          4.5
+        ]
+      }
+    }
+  ],
+  "method": "real GLTFLoader parsing, geometry and anchor bounds, independent actual pivot world-point movement, seat count and collision checks",
+  "limitations": "Asset-only test; no game vehicle controllers, track suspension/traction, boarding, Android FPS or ramp motion tested in runtime."
+}

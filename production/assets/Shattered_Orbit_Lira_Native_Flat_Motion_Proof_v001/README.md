@@ -1,0 +1,19 @@
+# Lira v002 native motion on M02 flat route — v001
+
+Actual source character prototype, not game implementation. The original refined Lira model is preserved as-is: exact SHA256 57a76de76d15b24c63bff8555562e4fe158c97f63282c3ec0e908533c14a3828, original 23 custom joints, 25 actual skinned primitives, native Idle and Gesture clips (2.5416667s / 69 tracks each), unchanged geometry, rests, bind data, weights and prior clips. No Vanguard retarget. No actual new GLB animation clip. Native procedural stance/swing motion is evaluated against this exact skin on original compatible M02 collision and manifest.
+
+## Proven sequence
+6.36 seconds: neutral idle (original Idle clip retained but not blended into motion), six alternating 0.56-second forward steps, closed stance hold, four alternating step-turn foot placements for a 90-degree corner, neutral stop. Physical route starts [9.65,4.08,15.25], ends [9.65,4.08,13.50] with heading +90° in native yaw (-90° in shared +Z heading). Planted foot target position and yaw remain fixed while the opposite foot swings. Two-bone solver maps Lira's own articulated legs; no cross-character animation retargeting. The locomotion is deliberately restricted to exact M02 COL_Walkable_StartA. No stairs, run, jump, arbitrary ground movement, facial/finger acting, high-quality motion capture or whole campaign coverage.
+
+## Verification
+- Exact source SHA pins for model, collision GLB and manifest; actual Three GLTFLoader; 32 verified collision proxies.
+- 765 sampled poses, 24,480 actual skinned sole vertex samples; max penetration, stance drift and ankle error all below 0.000001 metres; max hip movement per 120Hz sample 0.001363 m.
+- 622,128 full skinned mesh vertex samples across representative frames: no barrier penetration, no floor penetration beyond numerical noise, max radial envelope 0.45683 m (<0.55m conservative check), max body height 1.89579m (<1.9m source check). No overhead collision boxes within 0.55m root radius across route.
+- Real 30/60 FPS calls and fixed 120Hz evaluation yield identical endpoint and heading. Pausing, NaN input rejection, missing-floor fault hold, idempotent scene removal tested.
+- Proposed reusable human capability profile and adapter tested separately on an exact original shared-controller copy. It requires pinned asset bytes. Rejects wrong hash, player authority, unsupported run/jump and manual turn, gates on neutral release after pause, owns no game save/reward. Only authored guided-corridor sequence is supported. Native caller still needs registry/scene integration and performance testing.
+- Actual selected Three evaluated skin vertices are rendered in Blender against original M02 visual GLB, displayed in the included preview. This is original visual geometry, not concept art. Four static frames are not a rendered game build.
+
+## Files/reproduction
+Run npm install (three 0.180.0), node test-motion.mjs and node test-shared-lira.mjs. Native source collision and exact source Lira actor included. Original shared module SHA256 f9cdcd199e951a3e937c36afd5ec5a07f244a28df68bb10a9d541514144faef3; proposed module copy adds only exact Lira profile. Original shared module preserved; separate patch supplied as review candidate. To rerender, recover the exact M02 visual GLB from source archive in private Drive https://drive.google.com/file/d/1vfo_tZKvIDMMn6dl7rnyhLE8f2Oku1yL/view, scene SHA256 6cd13ea84c01f7ccef638179485399fb37e40db5035aab29fdfe103f41a64f2f. Place it at ../human_locomotion_recovery/taro/source/m02_sunstone_scene_v003.glb or update the render script path. Run Blender -b -t 4 -P render_lira_motion.py then python make_preview.py. Existing Lira visual archive https://drive.google.com/file/d/1OHzeUV4i6xJgEAMUrw-N2Co87pn7mmy2/view remains untouched.
+
+No paid tools, no game source change, no browser/Android FPS validation. Not an official source mission or production release.

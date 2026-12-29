@@ -1,0 +1,85 @@
+{
+  "checked": 13,
+  "result": "PASS",
+  "records": [
+    {
+      "proxy": "COL_Walkable_StartA",
+      "geometry_contact": "RightLedge_StartA",
+      "error_metres": -0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Walkable_StartB",
+      "geometry_contact": "RightLedge_StartB",
+      "error_metres": -0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Walkable_PreStair",
+      "geometry_contact": "RightLedge_PreStairs",
+      "error_metres": -0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair1",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": -0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair2",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair3",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair4",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair5",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair6",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair7",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Stair8",
+      "geometry_contact": "RightStairs_01",
+      "error_metres": 0.0,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Walkable_UpperA",
+      "geometry_contact": "RightLedge_UpperA",
+      "error_metres": 0.01,
+      "clear_overhead_m": 1.65
+    },
+    {
+      "proxy": "COL_Walkable_UpperB",
+      "geometry_contact": "RightLedge_UpperB",
+      "error_metres": 0.01,
+      "clear_overhead_m": 1.65
+    }
+  ],
+  "limitation": "Point-sampled actual visible geometry, not a playable capsule test."
+}

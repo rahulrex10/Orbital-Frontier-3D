@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "scope": "5 actual native Idle evaluations; watertight connected hands with proximal wrist overlapping source cuff envelope (not full cloth simulation), exact source foot contact vertices unchanged",
+  "source_sole_vertex_samples": 600,
+  "source_candidate_sole_coordinates_exact_at_1e7": true,
+  "hands": [
+    {
+      "side": "R",
+      "connected_vertices": 501,
+      "manifold_edges": 1497,
+      "nonmanifold_edges": 0,
+      "proximal_wrist_vertices": 91,
+      "sampled_cuff_overlap": [
+        {
+          "frame": 1,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04791596531867981,
+            0.04352242313325405,
+            0.028289377689361572
+          ]
+        },
+        {
+          "frame": 15,
+          "wrist_cuff_aabb_overlap_m": [
+            0.047910332679748535,
+            0.04347080737352371,
+            0.0282859206199646
+          ]
+        },
+        {
+          "frame": 31,
+          "wrist_cuff_aabb_overlap_m": [
+            0.047902911901474,
+            0.04338925890624523,
+            0.02827209234237671
+          ]
+        },
+        {
+          "frame": 45,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04790908098220825,
+            0.0434575118124485,
+            0.02828425168991089
+          ]
+        },
+        {
+          "frame": 61,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04791596531867981,
+            0.04352242313325405,
+            0.028289377689361572
+          ]
+        }
+      ]
+    },
+    {
+      "side": "L",
+      "connected_vertices": 501,
+      "manifold_edges": 1497,
+      "nonmanifold_edges": 0,
+      "proximal_wrist_vertices": 94,
+      "sampled_cuff_overlap": [
+        {
+          "frame": 1,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04758840799331665,
+            0.04348488710820675,
+            0.028323054313659668
+          ]
+        },
+        {
+          "frame": 15,
+          "wrist_cuff_aabb_overlap_m": [
+            0.047555118799209595,
+            0.04351634904742241,
+            0.027871429920196533
+          ]
+        },
+        {
+          "frame": 31,
+          "wrist_cuff_aabb_overlap_m": [
+            0.047506183385849,
+            0.04353640414774418,
+            0.027378857135772705
+          ]
+        },
+        {
+          "frame": 45,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04754692316055298,
+            0.04352149926126003,
+            0.027769863605499268
+          ]
+        },
+        {
+          "frame": 61,
+          "wrist_cuff_aabb_overlap_m": [
+            0.04758840799331665,
+            0.04348488710820675,
+            0.028323054313659668
+          ]
+        }
+      ]
+    }
+  ]
+}

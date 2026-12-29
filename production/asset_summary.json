@@ -1,0 +1,27 @@
+{
+  "archive_count": 57,
+  "archive_members_included": 1407,
+  "archive_members_excluded": 140,
+  "archive_expanded_bytes_included": 670696909,
+  "unique_asset_content": 633,
+  "duplicate_content_paths": 347,
+  "formats": {
+    "md": 61,
+    "py": 130,
+    "mjs": 131,
+    "json": 241,
+    "jpg": 172,
+    "blend": 54,
+    "glb": 237,
+    "png": 292,
+    "js": 40,
+    "txt": 35,
+    "webp": 1,
+    "csv": 9,
+    "sh": 2,
+    "bin": 1,
+    "html": 1
+  },
+  "unique_new_blob_bytes": 410041653,
+  "source_snapshot": "v051 verified game commit 980e32de6f71e8d7e27e19a50d6c63ebd0110134; CI release guard changed only for production-assets branch"
+}

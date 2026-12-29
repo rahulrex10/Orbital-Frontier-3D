@@ -1,0 +1,11 @@
+{
+  "previewMedianSaturation": {
+    "before": 0.4285714285714286,
+    "after": 0.1111111111111111
+  },
+  "emissiveAtlasNonblackPixelsAbove20": {
+    "before": 15120,
+    "after": 5742
+  },
+  "scope": "matched offline evidence only; not runtime performance or absolute device colour"
+}

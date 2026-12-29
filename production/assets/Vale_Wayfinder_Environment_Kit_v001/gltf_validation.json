@@ -1,0 +1,138 @@
+{
+  "verified": true,
+  "exports": {
+    "m07_hollow_gate_batched_scene.glb": {
+      "bytes": 1046340,
+      "scene_count": 1,
+      "nodes": 45,
+      "mesh_definitions": 45,
+      "triangles": 19740,
+      "renderable_primitives": 45,
+      "materials": 16,
+      "sha256": "e8d8daafe6ee0f75b192c882d5e291b8cd363651d366c3133bbd832f3d08918e"
+    },
+    "m07_hollow_gate_collisions.glb": {
+      "bytes": 66960,
+      "scene_count": 1,
+      "nodes": 21,
+      "mesh_definitions": 21,
+      "triangles": 1080,
+      "renderable_primitives": 21,
+      "materials": 2,
+      "sha256": "40cbe480d196db25754e4d3aebba416489108eb49cc7f559bfaa17a6f36bc7ff"
+    },
+    "m07_hollow_gate_scene.glb": {
+      "bytes": 314400,
+      "scene_count": 1,
+      "nodes": 71,
+      "mesh_definitions": 10,
+      "triangles": 19740,
+      "renderable_primitives": 269,
+      "materials": 16,
+      "sha256": "34c26c1bccbddf92845943e628663abcac7e9112f24b8649125d4dd30c6622ef"
+    },
+    "m14_choir_below_batched_scene.glb": {
+      "bytes": 6883088,
+      "scene_count": 1,
+      "nodes": 37,
+      "mesh_definitions": 37,
+      "triangles": 134884,
+      "renderable_primitives": 37,
+      "materials": 12,
+      "sha256": "2c56a10eaa676b1ea7cdf09846c4dea1548ec296acfdee72602fed7dc6a6a265"
+    },
+    "m14_choir_below_collisions.glb": {
+      "bytes": 64344,
+      "scene_count": 1,
+      "nodes": 41,
+      "mesh_definitions": 41,
+      "triangles": 768,
+      "renderable_primitives": 41,
+      "materials": 2,
+      "sha256": "8d797eaddff3e0d324b0efe1cbb0b5d84c8ebc1a05ea9496936de63131746223"
+    },
+    "m14_choir_below_scene.glb": {
+      "bytes": 443832,
+      "scene_count": 1,
+      "nodes": 155,
+      "mesh_definitions": 14,
+      "triangles": 134884,
+      "renderable_primitives": 542,
+      "materials": 12,
+      "sha256": "06da99e7d4543cd2e859c1b7598eb402e7b19045b7e653d900e444c373f144ca"
+    },
+    "m17_vale_prime_batched_scene.glb": {
+      "bytes": 1406116,
+      "scene_count": 1,
+      "nodes": 48,
+      "mesh_definitions": 48,
+      "triangles": 24374,
+      "renderable_primitives": 48,
+      "materials": 11,
+      "sha256": "539c4d2e45b1d937a7899a03526d5b1682e7971013aeb18f7481c41aff5d7aec"
+    },
+    "m17_vale_prime_collisions.glb": {
+      "bytes": 108732,
+      "scene_count": 1,
+      "nodes": 45,
+      "mesh_definitions": 45,
+      "triangles": 1644,
+      "renderable_primitives": 45,
+      "materials": 2,
+      "sha256": "6013e235d76d5e9175760322590589e683f5531fb2230fb1790e6c17b21d64be"
+    },
+    "m17_vale_prime_scene.glb": {
+      "bytes": 347076,
+      "scene_count": 1,
+      "nodes": 106,
+      "mesh_definitions": 13,
+      "triangles": 24374,
+      "renderable_primitives": 341,
+      "materials": 11,
+      "sha256": "0968463c3cd06a566245beba38102543ea2cf8ecfc084e338212bb564fb50ccb"
+    },
+    "m18_wayfinder_batched_scene.glb": {
+      "bytes": 812008,
+      "scene_count": 1,
+      "nodes": 19,
+      "mesh_definitions": 19,
+      "triangles": 13364,
+      "renderable_primitives": 19,
+      "materials": 9,
+      "sha256": "0062b575e81387b99438f18aaa1080ce10710275eb1b31708b52cd14571cffba"
+    },
+    "m18_wayfinder_collisions.glb": {
+      "bytes": 25164,
+      "scene_count": 1,
+      "nodes": 8,
+      "mesh_definitions": 8,
+      "triangles": 372,
+      "renderable_primitives": 8,
+      "materials": 2,
+      "sha256": "1c8a3f0eb9de1de6dee2e2d956e8cf96f0bd237e7c2fccb3666a716c7d7857ab"
+    },
+    "m18_wayfinder_scene.glb": {
+      "bytes": 431896,
+      "scene_count": 1,
+      "nodes": 35,
+      "mesh_definitions": 6,
+      "triangles": 13364,
+      "renderable_primitives": 118,
+      "materials": 9,
+      "sha256": "3e2458a79cbfe44b20b16777a7275ecbb7aa258ddcfd8e6e481eb0b11d1c59e6"
+    },
+    "vale_wayfinder_modular_kit.glb": {
+      "bytes": 780528,
+      "scene_count": 1,
+      "nodes": 27,
+      "mesh_definitions": 27,
+      "triangles": 14430,
+      "renderable_primitives": 103,
+      "materials": 19,
+      "sha256": "fa6fcce9d4b2b7f81cebfc6ae5c70dc84a695f4d34fdc31e7c21024efd791a40"
+    }
+  },
+  "route_samples": 525,
+  "route_passes": 525,
+  "limitations": "Only structure, route geometry and clearance verified; no device performance, character/controller, escape physics, game integration or FPS claim."
+}

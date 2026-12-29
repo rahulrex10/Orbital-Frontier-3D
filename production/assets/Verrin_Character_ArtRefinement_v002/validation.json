@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "joints": 59,
+  "ordered_joint_names_equal": true,
+  "rest_trs_equal": true,
+  "inverse_bind_bytes_equal": true,
+  "source_mesh_nodes_preserved": [
+    "Crown",
+    "FlightSuit",
+    "Helmet",
+    "Mantle",
+    "Sabre",
+    "Sidearm",
+    "Sunbreak",
+    "Unmasked"
+  ],
+  "triangles": 57592,
+  "material_count": 26,
+  "face_hair_sample_checks": 32,
+  "all_finite": true,
+  "animations": [
+    "Idle",
+    "LandContact",
+    "Turn",
+    "Walk"
+  ]
+}

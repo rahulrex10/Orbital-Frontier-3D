@@ -1,0 +1,18 @@
+import {bindLira,planLiraFlat,walker,compileCollision,verifyCollisionScene} from './lira-motion.mjs';
+import {groundBox} from './m02Canyon.js';
+export const LIRA_ID='Lira-23-v002-flat-motion-v001';
+export const LIRA_PROFILE=Object.freeze({species:'human',rigBones:23,skinPrimitives:25,assetSha256:'57a76de76d15b24c63bff8555562e4fe158c97f63282c3ec0e908533c14a3828',drive:'guided-corridor',walkMps:null,runMps:null,backpedalMps:null,stairMps:null,turn:true,walk:true,run:false,backpedal:false,stairs:false,jump:false,hitReaction:false,ladder:false,freeSteering:false,bindings:Object.freeze({idle:'native neutral rest (original Idle clip retained)',walk:'native Lira planned flat stance/swing IK',turn:'native 90-degree step turn',stop:'native closed-stance rest'}),verifiedScope:'exact M02 StartA flat route only, 6.36s, 90-degree authored turn; no free heading or player control'});
+const EXPECT={actor:LIRA_PROFILE.assetSha256,manifest:'86df5866b9e2512adaf06aac2ea08884886665b8bcb7ece050e07e688a8da641',collision:'dacf106bfc39283b19da9735a096802003350af5cb29b141f3e8a0475e85eb36'};
+const bytes=b=>b instanceof ArrayBuffer?new Uint8Array(b):ArrayBuffer.isView(b)?new Uint8Array(b.buffer,b.byteOffset,b.byteLength):null;
+export async function instantiatePinnedLira({actor,manifest,collision,loader,subtle=globalThis.crypto?.subtle}){
+ if(!subtle||!loader?.parseAsync)throw Error('missing trusted loader/hash');
+ let all={};for(const [k,input]of Object.entries({actor,manifest,collision})){const b=bytes(input);if(!b)throw Error('missing asset '+k);const actual=Array.from(new Uint8Array(await subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(actual!==EXPECT[k])throw Error('wrong Lira fixture '+k);all[k]=b;}
+ const load=b=>loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');let ac=null,actorGltf=null,co=null,walking=null,disposed=false;
+ function disposeObject(scene){let seen=new Set(),once=x=>{if(x&&!seen.has(x)){seen.add(x);try{x.dispose?.()}catch{}}};scene?.removeFromParent();scene?.traverse(o=>{if(o.isMesh){once(o.geometry);once(o.skeleton);for(let m of [].concat(o.material)){for(let v of Object.values(m))if(v?.isTexture)once(v);once(m);}}})}
+ try{
+ co=await load(all.collision);let world=compileCollision(JSON.parse(new TextDecoder().decode(all.manifest)));if(verifyCollisionScene(world,co.scene)!==32)throw Error('wrong collision proxy count');
+ actorGltf=await load(all.actor);ac=bindLira(actorGltf);walking=walker(ac,world,planLiraFlat(world));let advancing=false;
+ let read=()=>{if(disposed)throw Error('detached');if(walking.fault)throw Error(walking.fault);let p=walking.pose,x=p.physical.toArray(),f=groundBox(world,x[0],x[2],x[1]);if(!f)throw Error('lost floor');return {position:x,heading:p.bodyYaw+Math.PI,grounded:true,contact:{node:f.name,y:f.top,edgeFallback:false},stair:null,mode:walking.done?'Stop':advancing?p.stage:'Hold',animation:'native Lira fixed-route procedural stance/swing',done:walking.done};};
+ return {scene:ac.scene,descriptor:{species:'human',rigBones:23,skinPrimitives:25,assetSha256:EXPECT.actor},driver:{read,advance(dt,i){let next=i.guide&&!walking.done;if(next!==advancing){advancing=next;walking.pause(!next)}if(next)walking.tick(dt);if(walking.fault)throw Error(walking.fault)},pause(){walking.pause(true);advancing=false},recover(){if(walking.fault)return false;walking.pause(true);advancing=false;return true},dispose(){if(disposed)return;disposed=true;walking.dispose();disposeObject(ac.scene);disposeObject(co.scene)}}};
+ }catch(e){walking?.dispose();disposeObject(ac?.scene??actorGltf?.scene);disposeObject(co?.scene);throw e;}
+}

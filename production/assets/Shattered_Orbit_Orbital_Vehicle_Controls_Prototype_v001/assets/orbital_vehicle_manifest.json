@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "pack": "VEH.ORBITAL_GROUND@v001",
+  "units": "meters; Blender +Y forward Z-up, glTF -Z forward Y-up",
+  "source": "Approved S05_0/1/2, TRACK_0/1/2 and M08_0 M10_0 M13_0. Original hand-modeled procedural meshes.",
+  "meridian_track_width_m": 7.2,
+  "track_segment_length_m": 8,
+  "vehicles": [
+    {
+      "mission": "M08",
+      "name": "Aethel Magrail Runner",
+      "seats": 1,
+      "notes": "Low magrail single rider bike. Rotors and skids visible; no actual hover/wheel/trail simulation.",
+      "id": "VEH.AETHELMAGBIKE@v001",
+      "root": "AethelMagBikeRoot",
+      "file": "AethelMagBike_base.glb",
+      "anchors_and_pivots": [
+        {
+          "node": "BikeBoard_Left",
+          "role": "boarding foot position left",
+          "xyz_m": [
+            -0.6899999976158142,
+            -0.27000001072883606,
+            0.0
+          ]
+        },
+        {
+          "node": "BikeBoard_Right",
+          "role": "boarding foot position right",
+          "xyz_m": [
+            0.6899999976158142,
+            -0.27000001072883606,
+            0.0
+          ]
+        },
+        {
+          "node": "BikeRearRotor",
+          "role": "mag rotor visual spin local X",
+          "xyz_m": [
+            0.0,
+            -0.9800000190734863,
+            0.4300000071525574
+          ]
+        },
+        {
+          "node": "BikeSeat_Rider",
+          "role": "rider hip attachment",
+          "xyz_m": [
+            0.0,
+            -0.3199999928474426,
+            1.0700000524520874
+          ]
+        },
+        {
+          "node": "BikeSteering",
+          "role": "steering local Z",
+          "xyz_m": [
+            0.0,
+            0.9399999976158142,
+            0.8700000047683716
+          ]
+        },
+        {
+          "node": "BikeFrontRotor",
+          "role": "mag rotor visual spin local X",
+          "xyz_m": [
+            0.0,
+            1.0299999713897705,
+            0.3799999952316284
+          ]
+        },
+        {
+          "node": "BikeGrip_Left",
+          "role": "hand IK target",
+          "xyz_m": [
+            -0.3100000023841858,
+            0.6299999952316284,
+            1.25
+          ]
+        },
+        {
+          "node": "BikeGrip_Right",
+          "role": "hand IK target",
+          "xyz_m": [
+            0.3100000023841858,
+            0.6299999952316284,
+            1.25
+          ]
+        }
+      ],
+      "bounds_min_xyz_m": [
+        -0.49000000953674316,
+        -1.505000114440918,
+        0.04999998211860657
+      ],
+      "bounds_max_xyz_m": [
+        0.49000000953674316,
+        1.3600000143051147,
+        1.3243992328643799
+      ],
+      "dimensions_xyz_m": [
+        0.9800000190734863,
+        2.8650001287460327,
+        1.2743992507457733
+      ],
+      "triangles": 6420,
+      "mesh_object_count": 4,
+      "material_slots": [
+        "amber",
+        "bronze",
+        "bronze_dark",
+        "ink",
+        "ivory",
+        "red",
+        "seat",
+        "signal",
+        "steel",
+        "tire"
+      ],
+      "collision": {
+        "root": "AethelMagBikeCollisionRoot",
+        "file": "AethelMagBike_collision.glb",
+        "bounds_min_xyz_m": [
+          -0.3100000023841858,
+          -1.3250000476837158,
+          0.02000001072883606
+        ],
+        "bounds_max_xyz_m": [
+          0.3100000023841858,
+          1.3250000476837158,
+          1.024999976158142
+        ],
+        "dimensions_xyz_m": [
+          0.6200000047683716,
+          2.6500000953674316,
+          1.004999965429306
+        ],
+        "triangles": 24,
+        "mesh_object_count": 2,
+        "material_slots": [
+          "proxy"
+        ],
+        "notes": "Simplified rigid-body AABB boxes, no runtime wheel/suspension or character physics."
+      }
+    },
+    {
+      "mission": "M13",
+      "name": "Aethel Grav Car",
+      "seats": 2,
+      "notes": "Four wheels with independent spin and separate front steer pivots; visual door shell hinge; cabin is exterior shell, no detailed interior.",
+      "id": "VEH.AETHELGRAVCAR@v001",
+      "root": "AethelGravCarRoot",
+      "file": "AethelGravCar_base.glb",
+      "anchors_and_pivots": [
+        {
+          "node": "CarBoard_Left",
+          "role": "left foot boarding",
+          "xyz_m": [
+            -1.5199999809265137,
+            0.05000000074505806,
+            0.0
+          ]
+        },
+        {
+          "node": "CarBoard_Right",
+          "role": "right foot boarding",
+          "xyz_m": [
+            1.5199999809265137,
+            0.05000000074505806,
+            0.0
+          ]
+        },
+        {
+          "node": "CarDoor_L",
+          "role": "door hinge local Z; visual panel",
+          "xyz_m": [
+            -0.7900000214576721,
+            0.699999988079071,
+            0.7799999713897705
+          ]
+        },
+        {
+          "node": "CarDoor_R",
+          "role": "door hinge local Z; visual panel",
+          "xyz_m": [
+            0.7900000214576721,
+            0.699999988079071,
+            0.7799999713897705
+          ]
+        },
+        {
+          "node": "CarFrontL_Steer",
+          "role": "steering pivot local Z",
+          "xyz_m": [
+            -0.9399999976158142,
+            1.3799999952316284,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarFrontL_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            -0.9399999976158142,
+            1.3799999952316284,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarFrontR_Steer",
+          "role": "steering pivot local Z",
+          "xyz_m": [
+            0.9399999976158142,
+            1.3799999952316284,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarFrontR_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            0.9399999976158142,
+            1.3799999952316284,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarRearL_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            -0.9399999976158142,
+            -1.3899999856948853,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarRearR_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            0.9399999976158142,
+            -1.3899999856948853,
+            0.41999998688697815
+          ]
+        },
+        {
+          "node": "CarSeat_Driver",
+          "role": "driver hip anchor",
+          "xyz_m": [
+            -0.3100000023841858,
+            0.07000000029802322,
+            1.0
+          ]
+        },
+        {
+          "node": "CarSeat_Passenger",
+          "role": "passenger hip anchor",
+          "xyz_m": [
+            0.3100000023841858,
+            0.07000000029802322,
+            1.0
+          ]
+        }
+      ],
+      "bounds_min_xyz_m": [
+        -1.1763999462127686,
+        -2.2225000858306885,
+        -0.00850003957748413
+      ],
+      "bounds_max_xyz_m": [
+        1.1763999462127686,
+        2.125,
+        1.399999976158142
+      ],
+      "dimensions_xyz_m": [
+        2.352799892425537,
+        4.3475000858306885,
+        1.4085000157356262
+      ],
+      "triangles": 19060,
+      "mesh_object_count": 7,
+      "material_slots": [
+        "amber",
+        "bronze",
+        "bronze_dark",
+        "glass",
+        "ink",
+        "ivory",
+        "ivory_shadow",
+        "red",
+        "signal",
+        "steel",
+        "tire"
+      ],
+      "collision": {
+        "root": "AethelGravCarCollisionRoot",
+        "file": "AethelGravCar_collision.glb",
+        "bounds_min_xyz_m": [
+          -0.8899999856948853,
+          -2.075000047683716,
+          0.20000001788139343
+        ],
+        "bounds_max_xyz_m": [
+          0.8899999856948853,
+          2.075000047683716,
+          1.3899999856948853
+        ],
+        "dimensions_xyz_m": [
+          1.7799999713897705,
+          4.150000095367432,
+          1.1899999678134918
+        ],
+        "triangles": 24,
+        "mesh_object_count": 2,
+        "material_slots": [
+          "proxy"
+        ],
+        "notes": "Simplified rigid-body AABB boxes, no runtime wheel/suspension or character physics."
+      }
+    },
+    {
+      "mission": "M10",
+      "name": "Basin Utility Rescue Rover",
+      "seats": 6,
+      "notes": "Four wheels, independently named spin/front steer, rear hinged ramp with cargo benches and six total nominal seat anchors. Closed rest pose; no boarding/ramp physics implemented.",
+      "id": "VEH.BASINRESCUEROVER@v001",
+      "root": "BasinRescueRoverRoot",
+      "file": "BasinRescueRover_base.glb",
+      "anchors_and_pivots": [
+        {
+          "node": "RampBoardEnd",
+          "role": "rear boarding foot anchor; illustrative ramp endpoint",
+          "xyz_m": [
+            0.0,
+            -2.7200000286102295,
+            0.03999999910593033
+          ]
+        },
+        {
+          "node": "RampCargoEntry",
+          "role": "cargo threshold anchor",
+          "xyz_m": [
+            0.0,
+            -1.8799999952316284,
+            1.100000023841858
+          ]
+        },
+        {
+          "node": "RoverBoard_Left",
+          "role": "left boarding ground",
+          "xyz_m": [
+            -1.6399999856948853,
+            0.28999999165534973,
+            0.0
+          ]
+        },
+        {
+          "node": "RoverBoard_Right",
+          "role": "right boarding ground",
+          "xyz_m": [
+            1.6399999856948853,
+            0.28999999165534973,
+            0.0
+          ]
+        },
+        {
+          "node": "RoverCopilotSeat",
+          "role": "copilot hip anchor",
+          "xyz_m": [
+            0.3700000047683716,
+            0.6299999952316284,
+            1.3799999952316284
+          ]
+        },
+        {
+          "node": "RoverDoor_L",
+          "role": "door hinge local Z; visual exterior",
+          "xyz_m": [
+            -0.9100000262260437,
+            0.8600000143051147,
+            1.2400000095367432
+          ]
+        },
+        {
+          "node": "RoverDoor_R",
+          "role": "door hinge local Z; visual exterior",
+          "xyz_m": [
+            0.9100000262260437,
+            0.8600000143051147,
+            1.2400000095367432
+          ]
+        },
+        {
+          "node": "RoverDriverSeat",
+          "role": "driver hip anchor",
+          "xyz_m": [
+            -0.3700000047683716,
+            0.6299999952316284,
+            1.3799999952316284
+          ]
+        },
+        {
+          "node": "RoverFrontL_Steer",
+          "role": "steering pivot local Z",
+          "xyz_m": [
+            -1.0149999856948853,
+            1.4900000095367432,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverFrontL_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            -1.0149999856948853,
+            1.4900000095367432,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverFrontR_Steer",
+          "role": "steering pivot local Z",
+          "xyz_m": [
+            1.0149999856948853,
+            1.4900000095367432,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverFrontR_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            1.0149999856948853,
+            1.4900000095367432,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverRearL_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            -1.0149999856948853,
+            -1.5,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverRearR_Spin",
+          "role": "wheel rotation local X",
+          "xyz_m": [
+            1.0149999856948853,
+            -1.5,
+            0.49000000953674316
+          ]
+        },
+        {
+          "node": "RoverRearRampPivot",
+          "role": "rear ramp hinge local X; +rotation lowers toward rear",
+          "xyz_m": [
+            0.0,
+            -2.180000066757202,
+            1.0399999618530273
+          ]
+        },
+        {
+          "node": "RoverRescueSeat_L1",
+          "role": "passenger hip attachment facing inward",
+          "xyz_m": [
+            -0.6200000047683716,
+            -1.0,
+            1.2999999523162842
+          ]
+        },
+        {
+          "node": "RoverRescueSeat_L2",
+          "role": "passenger hip attachment facing inward",
+          "xyz_m": [
+            -0.6200000047683716,
+            -1.559999942779541,
+            1.2999999523162842
+          ]
+        },
+        {
+          "node": "RoverRescueSeat_R1",
+          "role": "passenger hip attachment facing inward",
+          "xyz_m": [
+            0.6200000047683716,
+            -1.0,
+            1.2999999523162842
+          ]
+        },
+        {
+          "node": "RoverRescueSeat_R2",
+          "role": "passenger hip attachment facing inward",
+          "xyz_m": [
+            0.6200000047683716,
+            -1.559999942779541,
+            1.2999999523162842
+          ]
+        }
+      ],
+      "bounds_min_xyz_m": [
+        -1.3062999248504639,
+        -2.309999942779541,
+        -0.00850003957748413
+      ],
+      "bounds_max_xyz_m": [
+        1.3062999248504639,
+        2.365000009536743,
+        2.194999933242798
+      ],
+      "dimensions_xyz_m": [
+        2.6125998497009277,
+        4.674999952316284,
+        2.203499972820282
+      ],
+      "triangles": 20372,
+      "mesh_object_count": 8,
+      "material_slots": [
+        "amber",
+        "bronze",
+        "bronze_dark",
+        "glass",
+        "ink",
+        "red",
+        "seat",
+        "signal",
+        "slate",
+        "steel",
+        "teal",
+        "tire"
+      ],
+      "collision": {
+        "root": "BasinRescueRoverCollisionRoot",
+        "file": "BasinRescueRover_collision.glb",
+        "bounds_min_xyz_m": [
+          -1.0,
+          -2.25,
+          0.2499999701976776
+        ],
+        "bounds_max_xyz_m": [
+          1.0,
+          2.25,
+          2.049999952316284
+        ],
+        "dimensions_xyz_m": [
+          2.0,
+          4.5,
+          1.7999999821186066
+        ],
+        "triangles": 36,
+        "mesh_object_count": 3,
+        "material_slots": [
+          "proxy"
+        ],
+        "notes": "Simplified rigid-body AABB boxes, no runtime wheel/suspension or character physics."
+      }
+    }
+  ],
+  "status": "Asset bases with named hierarchy, not gameplay integration. No weapons, vehicle controls, suspension, wheel ground contact, ramp physics or animations."
+}

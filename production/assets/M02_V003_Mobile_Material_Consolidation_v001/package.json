@@ -1,0 +1,1 @@
+{"name":"shattered-orbit-m02-glider-integration-addon","version":"0.0.2","private":true,"type":"module","scripts":{"test":"node --test m02GliderMode.test.mjs"},"dependencies":{"three":"0.180.0"}}

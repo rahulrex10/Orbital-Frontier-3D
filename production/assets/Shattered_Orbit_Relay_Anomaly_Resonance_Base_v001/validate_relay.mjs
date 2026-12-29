@@ -1,0 +1,19 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
+const ROOT=path.dirname(fileURLToPath(import.meta.url)),pkg=process.env.THREE_PACKAGE||path.resolve(ROOT,'../m02_preview/vendor/package');
+const T=await import(pathToFileURL(path.join(pkg,'build/three.module.js')));const {GLTFLoader}=await import(pathToFileURL(path.join(pkg,'examples/jsm/loaders/GLTFLoader.js')));
+async function load(file){let b=await fs.readFile(path.join(ROOT,file));assert.equal(b.subarray(0,4).toString(),'glTF');assert.equal(b.readUInt32LE(8),b.length);const g=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');g.scene.updateMatrixWorld(true);return g}
+const [a,c,m,b]=await Promise.all(['relay_anomaly_visual.glb','resonance_crystal_assembly.glb','anomaly_safe_boundary_markers.glb','anomaly_forbidden_volume_proxy.glb'].map(load));
+function summarize(g){let triangles=0,primitives=0,nodes=0,materialNames=new Set();g.scene.traverse(o=>{nodes++;if(o.isMesh){primitives++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;materialNames.add(o.material.name);assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});return {triangles,primitives,nodes,materials:materialNames.size,animations:g.animations.map(x=>({name:x.name,lengthSeconds:x.duration,tracks:x.tracks.length}))}}
+function req(g,n){let o=g.scene.getObjectByName(n);assert.ok(o,n);return o}
+for(let n of ['P_RelayAnomaly_DarkCore','Accretion_Disc_Pivot','Occultation_Rim_Pivot','DustStream_Pivot','Relay_Debris_Orbit_Pivot'])req(a,n)
+for(let i=0;i<3;i++){req(c,'Resonance_Rotor_'+i+'_Tilt');req(c,'Resonance_Rotor_'+i+'_Spin');const ob=req(c,'Resonance_Ring_'+i);assert.ok(ob.userData.source_asset_id?.includes('PRISM_GATE_RING'));assert.equal(ob.parent.name,'Resonance_Rotor_'+i+'_Spin')}
+for(let i=0;i<2;i++){const ob=req(c,'Resonance_ReusedCrystal_'+i);assert.ok(ob.userData.source_asset_id?.includes('SPIRE'))}
+req(c,'P_Resonance_FacetedCore');
+for(let i=0;i<12;i++){const ob=req(a,'OrbitDebris_'+String(i).padStart(2,'0'));assert.ok(ob.userData.source_asset_id);const v=ob.getWorldPosition(new T.Vector3());assert.ok(v.length()>16)}
+function testMotion(g,clip,pivot){const a=T.AnimationClip.findByName(g.animations,clip);assert.ok(a,clip);const p=req(g,pivot);const mx=new T.AnimationMixer(g.scene);mx.clipAction(a).play();mx.setTime(0);g.scene.updateMatrixWorld(true);const before=p.getWorldQuaternion(new T.Quaternion());mx.setTime(1);g.scene.updateMatrixWorld(true);const angle=before.angleTo(p.getWorldQuaternion(new T.Quaternion()));assert.ok(angle>.7&&angle<2.2);return {clip,pivot,angleAtOneSecondRadians:angle,durationSeconds:a.duration}}
+let checked=[testMotion(a,'Anomaly_Disc_VisualLoop','Accretion_Disc_Pivot'),testMotion(a,'Debris_VisualLoop','Relay_Debris_Orbit_Pivot'),testMotion(c,'Resonance_Crystal_VisualLoop','Resonance_Crystal_Pivot')];
+for(let i=0;i<3;i++)checked.push(testMotion(c,'Resonance_Ring_'+i+'_VisualLoop','Resonance_Rotor_'+i+'_Spin'))
+const dims=new T.Box3().setFromObject(b.scene).getSize(new T.Vector3()).toArray();assert.ok(dims.every(x=>Math.abs(x-32)<.02));assert.equal(req(b,'COL_FictionalAnomaly_ForbiddenSphere_R16').userData.radius_m,16);
+for(const n of ['ForbiddenVolume','CautionBoundary'])for(let i=0;i<24;i++)req(m,n+'_Marker_'+String(i).padStart(2,'0'))
+let report={status:'PASS',revision:T.REVISION,scope:'Actual Three.js loader, mesh finiteness, original catalog dependency metadata, separate proxy and boundary nodes, visual animation transform tests ONLY; no physics or gameplay integration',anomaly:summarize(a),resonance:summarize(c),markers:summarize(m),proxy:summarize(b),proxyDimensionsMeters:dims,checked};
+await fs.writeFile(path.join(ROOT,'threejs_validation.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

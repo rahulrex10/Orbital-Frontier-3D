@@ -1,0 +1,183 @@
+{
+  "status": "PASS",
+  "engineRevision": "180",
+  "scope": "actual GLTFLoader geometry, finite attributes, source dimensions, centered pivot and anchor coordinates, separate coarse proxy checks; not a game, collision solver or performance benchmark",
+  "assets": [
+    {
+      "status": "PASS",
+      "name": "Freighter",
+      "triangles": 5768,
+      "renderablePrimitives": 11,
+      "verticesChecked": 10688,
+      "actualGLTFDimensionsMeters": [
+        8.8996000289917,
+        2.6080000400543213,
+        3.7799999713897705
+      ],
+      "stockErrorMeters": [
+        2.8991699707603402e-8,
+        4.005432119313923e-8,
+        2.8610229296788248e-8
+      ],
+      "collisionDimensionsMeters": [
+        8.8996000289917,
+        2.6080000400543213,
+        3.7799999713897705
+      ],
+      "sockets": [
+        {
+          "name": "Freighter_FX_AftL",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Freighter_FX_AftR",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Freighter_Socket_Dock",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Freighter_Socket_Cargo",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Freighter_Socket_RelayBeacon",
+          "restErrorMeters": 0
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "name": "Bulwark",
+      "triangles": 2124,
+      "renderablePrimitives": 11,
+      "verticesChecked": 3888,
+      "actualGLTFDimensionsMeters": [
+        7.159599781036377,
+        2.8299999237060547,
+        3.7799999713897705
+      ],
+      "stockErrorMeters": [
+        2.189636232330372e-7,
+        7.629394538355427e-8,
+        2.8610229296788248e-8
+      ],
+      "collisionDimensionsMeters": [
+        7.159599781036377,
+        2.8299999237060547,
+        3.7799999713897705
+      ],
+      "sockets": [
+        {
+          "name": "Bulwark_FX_AftL",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Bulwark_FX_AftR",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Bulwark_Socket_Dock",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Bulwark_FX_VisualBarrierOrigin",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Bulwark_Socket_RelayBeacon",
+          "restErrorMeters": 0
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "name": "Dreadnought",
+      "triangles": 4236,
+      "renderablePrimitives": 12,
+      "verticesChecked": 7760,
+      "actualGLTFDimensionsMeters": [
+        13.629599571228027,
+        3.3513998985290527,
+        5.460000038146973
+      ],
+      "stockErrorMeters": [
+        4.2877197259372224e-7,
+        1.0147094720025507e-7,
+        3.814697269177714e-8
+      ],
+      "collisionDimensionsMeters": [
+        13.629599571228027,
+        3.3513998985290527,
+        5.460000038146973
+      ],
+      "sockets": [
+        {
+          "name": "Dreadnought_FX_AftL",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Dreadnought_FX_AftR",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Dreadnought_Socket_Dock",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Dreadnought_Socket_Command",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Dreadnought_Socket_RelayBeacon",
+          "restErrorMeters": 0
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "name": "Shuttle",
+      "triangles": 1808,
+      "renderablePrimitives": 12,
+      "verticesChecked": 3296,
+      "actualGLTFDimensionsMeters": [
+        5.899600028991699,
+        2.569499969482422,
+        3.7799999713897705
+      ],
+      "stockErrorMeters": [
+        2.8991698819424983e-8,
+        3.051757824223955e-8,
+        2.8610229296788248e-8
+      ],
+      "collisionDimensionsMeters": [
+        5.899600028991699,
+        2.569499969482422,
+        3.7799999713897705
+      ],
+      "sockets": [
+        {
+          "name": "Shuttle_FX_AftL",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Shuttle_FX_AftR",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Shuttle_Socket_Dock",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Shuttle_Socket_PassengerDoor",
+          "restErrorMeters": 0
+        },
+        {
+          "name": "Shuttle_Socket_RescueMarker",
+          "restErrorMeters": 0
+        }
+      ]
+    }
+  ]
+}

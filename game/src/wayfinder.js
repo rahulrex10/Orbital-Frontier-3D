@@ -1,5 +1,7 @@
 import * as T from 'three';
-import { toCelMaterial, addInkOutline, addInkOutlines } from './toon.js';
+// Human actors retain their original glTF PBR maps and continuous lighting.
+// Per-actor material clones isolate camera fades from shared asset templates.
+function humanMaterial(mat){ return mat?.isMeshStandardMaterial ? mat.clone() : mat; }
 
 const {lerp,clamp,damp,smoothstep}=T.MathUtils;
 const pi=Math.PI;
@@ -29,24 +31,17 @@ export function equipPilot(model,root){
   rig.HandL.add(second);
   rig.Offhand=second;
   meshes.push(second);
-  // Apply cel-shading while preserving FlightSuit PBR maps (normalMap, roughnessMap, aoMap)
+  // Smooth PBR actor look: no comic ink, halftone, luminance stepping or artificial rim.
   const matCache=new Map();
   for(const m of meshes){
-    const preserve=m.name==='FlightSuit';
     const conv=mat=>{
       if(!mat)return mat;
       if(matCache.has(mat))return matCache.get(mat);
-      const next=toCelMaterial(mat,{
-        preservePbrMaps:preserve,
-        preservePbrMapsIfPresent:!preserve,
-        rimColor:0x7ce6ff,
-        rimStrength:.32,
-      });
+      const next=humanMaterial(mat);
       matCache.set(mat,next);
       return next;
     };
     m.material=Array.isArray(m.material)?m.material.map(conv):conv(m.material);
-    addInkOutline(m,m.name==='Sabre'||m.name==='Sidearm'||m.name==='Offhand'?.012:.018,0x0b0d14);
   }
   model.parts.leftMuzzle=socket(second,0,-.295,-.096);
   const bladeLight=new T.PointLight(0x35dfff,1.7,2.4,2);
@@ -373,8 +368,8 @@ export function equipPilot(model,root){
 }
 
 /**
- * Applies cel-shading, selective ink outlines, and silhouette upgrades to the
- * story cast (Jora's robe hem/collar & swept hair locks, plus cel + ink on all cast).
+ * Applies smooth PBR materials and silhouette upgrades to the
+ * story cast (Jora's robe hem/collar & swept hair locks).
  */
 export function styleCast(castMapOrActor, nameHint = '') {
   if (!castMapOrActor) return;
@@ -388,17 +383,17 @@ export function styleCast(castMapOrActor, nameHint = '') {
   actor.userData.celStyled = true;
 
   const who = (nameHint || actor.name || '').toUpperCase();
-  // Upgrade Jora's robe & hair silhouette with layered cel-shaded mantle hem and hair locks
+  // Upgrade Jora's robe & hair silhouette with layered matte mantle hem and hair locks
   if (who === 'JORA') {
-    const robeMat = toCelMaterial(new T.MeshStandardMaterial({
+    const robeMat = new T.MeshStandardMaterial({
       color: 0x3b275c, roughness: 0.78, metalness: 0.12, side: T.DoubleSide,
-    }), { rimColor: 0xc29cff, rimStrength: 0.4 });
-    const trimMat = toCelMaterial(new T.MeshStandardMaterial({
+    });
+    const trimMat = new T.MeshStandardMaterial({
       color: 0xe6a84c, roughness: 0.42, metalness: 0.45,
-    }), { rimColor: 0xffe4a0, rimStrength: 0.35 });
-    const hairMat = toCelMaterial(new T.MeshStandardMaterial({
+    });
+    const hairMat = new T.MeshStandardMaterial({
       color: 0x241936, roughness: 0.65, metalness: 0.1,
-    }), { rimColor: 0xb695ff, rimStrength: 0.32 });
+    });
 
     const hem = new T.Mesh(new T.CylinderGeometry(0.28, 0.56, 0.85, 10, 1, true), robeMat);
     hem.position.set(0, 0.48, -0.04);
@@ -426,15 +421,10 @@ export function styleCast(castMapOrActor, nameHint = '') {
     const conv = (m) => {
       if (!m) return m;
       if (matCache.has(m)) return matCache.get(m);
-      const next = toCelMaterial(m, {
-        preservePbrMapsIfPresent: true,
-        rimColor: who === 'JORA' ? 0xc29cff : who === 'CAEL' ? 0xff9a6a : 0x8fe8ff,
-        rimStrength: 0.34,
-      });
+      const next = humanMaterial(m);
       matCache.set(m, next);
       return next;
     };
     o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
   });
-  addInkOutlines(actor, 0.018, 0x0b0d14);
 }

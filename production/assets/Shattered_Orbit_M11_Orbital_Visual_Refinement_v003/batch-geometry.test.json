@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "sourcePrimitives": 305,
+  "optimizedPrimitives": 85,
+  "triangles": 9594,
+  "primitiveReduction": 0.7213114754098361,
+  "verticesCompared": 28782,
+  "maxPositionErrorM": 0.0000019052630264582149,
+  "maxNormalError": 3.1959412449822366e-8,
+  "materialsCompared": 18,
+  "scope": "Original source visible subset only, identical ordered triangles and world normals, unchanged materials and exact original collision/actors. Node only; not measured fps."
+}

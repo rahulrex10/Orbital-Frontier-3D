@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source_sha256": "e1847f8311f88521f58d7c518093ac295e67d8220cf5880ad0108a09272cc9fc",
+  "new_sha256": "cf5f2a05f9d28d4a6a02eb7155d5d9b85cbea388c8763d3fb5b51efe06f65b0f",
+  "unchanged_original_binary_bytes": 4755340,
+  "joint_count": 59,
+  "new_clip_channels": 177,
+  "new_clip_duration_s": 0.48,
+  "old_animations_unchanged": true,
+  "all_prior_non_animation_JSON_unchanged": true,
+  "inverse_bind_and_weights_unchanged": true,
+  "new_bytes": 5012860
+}

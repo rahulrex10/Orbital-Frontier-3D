@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "scope": "static GLB geometry; no rig, gameplay, runtime FPS or solver simulation",
+  "assets": [
+    {
+      "id": "PROP.STORY.COPPER_COMPASS@v001",
+      "file": "P_CopperCompass.glb",
+      "triangles": 1442,
+      "primitive_count": 6,
+      "materials": [
+        "Copper",
+        "Cream",
+        "Ink",
+        "CopperEdge",
+        "Patina",
+        "RustRed"
+      ],
+      "gltf_dimensions_xyz_m": [
+        0.09781,
+        0.021,
+        0.109
+      ],
+      "sha256": "87d9b613cd8a94eb1eb1416ebebf72fcfa7a0268cfb1965a66d06178ff8b2324",
+      "self_contained": true,
+      "actual_bezel_notches_degrees": [
+        60,
+        180,
+        300
+      ],
+      "notch_depth_m": 0.005
+    },
+    {
+      "id": "PROP.STORY.BROKEN_RING_HANDHELD@v001",
+      "file": "P_BrokenRingHandheld.glb",
+      "triangles": 140,
+      "primitive_count": 4,
+      "materials": [
+        "StoneFace",
+        "Stone",
+        "StoneEdge",
+        "Copper"
+      ],
+      "gltf_dimensions_xyz_m": [
+        0.11601,
+        0.02173,
+        0.11546
+      ],
+      "sha256": "7498e5892d2f046fe03cfeaf64ac2de0eb54253ddd452a8657700f57c6e70975",
+      "self_contained": true
+    },
+    {
+      "id": "PROP.STORY.THREE_ROADS_FLAG@v001",
+      "file": "P_ThreeRoadsFlag.glb",
+      "triangles": 268,
+      "primitive_count": 3,
+      "materials": [
+        "Canvas",
+        "StoneEdge",
+        "Thread"
+      ],
+      "gltf_dimensions_xyz_m": [
+        0.671,
+        0.03898,
+        0.365
+      ],
+      "sha256": "82468329a165da0f2e620a9c67d9035f493c3f3af268f7407d9a87ac5f0709d4",
+      "self_contained": true
+    },
+    {
+      "id": "PROP.STORY.ARCHIVE_DATA_SEAL@v001",
+      "file": "P_ArchiveDataSeal.glb",
+      "triangles": 124,
+      "primitive_count": 4,
+      "materials": [
+        "Steel",
+        "Patina",
+        "CopperEdge",
+        "Ink"
+      ],
+      "gltf_dimensions_xyz_m": [
+        0.076,
+        0.0155,
+        0.05
+      ],
+      "sha256": "26abf61606b4d8becfd82aa2d83b99ef46bfd7da4f77b0ad3567e87e906fe467",
+      "self_contained": true
+    }
+  ],
+  "total_triangles": 1974,
+  "total_material_primitives": 17,
+  "reuse": [
+    {
+      "id": "ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001",
+      "reason": "existing approved paper glider, no duplicate"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001",
+      "reason": "existing physical ledger; new data seal is separate"
+    }
+  ]
+}

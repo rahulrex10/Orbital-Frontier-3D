@@ -55,7 +55,11 @@ export class Shoulder {
     this.eye.copy(this.anchor).addScaledVector(this.right,this.x);
     this.eye.y+=this.y;
     const side=cover(chest,this.eye,world,null,false,.25).t;
-    this.pivot.lerp(this.eye,Math.min(1,side));
+    // Back off the side hit by the same clearance used for the boom. An
+    // exact padded-box boundary counts as inside on a parallel second sweep.
+    const sideLength=this.pivot.distanceTo(this.eye);
+    const sideFraction=side<=1&&sideLength>0?Math.max(0,side-.015/sideLength):1;
+    this.pivot.lerp(this.eye,sideFraction);
     this.eye.copy(this.pivot).addScaledVector(dir,-this.z);
     const fraction=cover(this.pivot,this.eye,world,null,false,.25).t;
     const allowed=Math.max(0,Math.min(this.z,fraction*this.z-.015));

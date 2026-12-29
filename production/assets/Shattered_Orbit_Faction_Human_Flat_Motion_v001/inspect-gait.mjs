@@ -1,0 +1,12 @@
+import * as T from '../human_locomotion_recovery/verrin/adapter/vendor/package/build/three.module.js';import {GLTFLoader} from '../human_locomotion_recovery/verrin/adapter/vendor/package/examples/jsm/loaders/GLTFLoader.js';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+const models='./models/',out={};
+for(const name of ['Basin_Civilian_Preview','Sky_Civilian_Preview','Order_Guard_Preview']){
+ const b=await readFile(models+name+'.glb'),loader=new GLTFLoader();loader.register(()=>({name:'NODE_TEXTURE_DECODE_STUB',loadTexture(){return Promise.resolve(new T.DataTexture(new Uint8Array([128,128,128,255]),1,1));}}));let g=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');g.scene.updateMatrixWorld(true);let bones={},skins=[];g.scene.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh){skins.push(o);o.skeleton.update();}});
+ let soles={L:[],R:[]},allBounds=new T.Box3(),v=new T.Vector3();for(let o of skins){for(let i=0;i<o.geometry.attributes.position.count;i++){o.localToWorld(o.getVertexPosition(i,v));allBounds.expandByPoint(v);if(v.y<.025&&Math.abs(v.x)<.35&&Math.abs(v.x)>.03)soles[v.x<0?'L':'R'].push([o,i]);}}
+ let walk=g.animations.find(a=>a.name==='Walk'),mixer=new T.AnimationMixer(g.scene),a=mixer.clipAction(walk);a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true;a.play();
+ let samples=[];for(let i=0;i<=24;i++){mixer.setTime(i/24*walk.duration);g.scene.updateMatrixWorld(true);for(let o of skins)o.skeleton.update();let d={t:i*walk.duration/24};
+ for(let side of ['L','R']){let p=bones['Foot'+side].getWorldPosition(new T.Vector3()),bb=new T.Box3();for(let [o,k] of soles[side])bb.expandByPoint(o.localToWorld(o.getVertexPosition(k,new T.Vector3())));d[side]={ankle:p.toArray(),min:bb.min.toArray(),max:bb.max.toArray(),center:bb.getCenter(new T.Vector3()).toArray()};}
+ samples.push(d);}
+ out[name]={hash:createHash('sha256').update(b).digest('hex'),bones:Object.keys(bones).length,skins:skins.length,soles:Object.fromEntries(Object.entries(soles).map(([n,v])=>[n,v.length])),bounds:[allBounds.min.toArray(),allBounds.max.toArray()],duration:walk.duration,samples};console.log(name,'bones',out[name].bones,'skins',skins.length,'soles',out[name].soles,'bounds',out[name].bounds);for(let s of samples)console.log(s.t.toFixed(3),...['L','R'].flatMap(side=>[side,s[side].ankle[1].toFixed(3),s[side].center[2].toFixed(3),s[side].min[1].toFixed(3)]));
+}
+await writeFile('native-gait-inspect.json',JSON.stringify(out,null,2));

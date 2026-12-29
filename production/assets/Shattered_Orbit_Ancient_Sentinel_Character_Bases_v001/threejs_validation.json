@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "revision": "180",
+  "scope": "Standalone actual Three.js GLTFLoader/AnimationMixer and skin transforms; no game integration or device performance claim.",
+  "reports": [
+    {
+      "file": "guardian_base.glb",
+      "pass": true,
+      "triangles": 3214,
+      "skinned_primitives": 8,
+      "bones": 16,
+      "vertices_checked": 4758,
+      "maxWeightError": 0,
+      "movedVertices": 2903,
+      "maxMoveMeters": 0.7358886630077385,
+      "collisionDimsMeters": [
+        1.4199999570846558,
+        3.299999952316284,
+        1.4199999570846558
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2,
+          "tracks": 48
+        },
+        {
+          "name": "Tell",
+          "seconds": 2,
+          "tracks": 48
+        }
+      ]
+    },
+    {
+      "file": "gate_sentinel_variant.glb",
+      "pass": true,
+      "triangles": 3214,
+      "skinned_primitives": 8,
+      "bones": 16,
+      "vertices_checked": 4758,
+      "maxWeightError": 0,
+      "movedVertices": 2903,
+      "maxMoveMeters": 0.7358886630077385,
+      "collisionDimsMeters": [
+        1.4199999570846558,
+        3.299999952316284,
+        1.4199999570846558
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2,
+          "tracks": 48
+        },
+        {
+          "name": "Tell",
+          "seconds": 2,
+          "tracks": 48
+        }
+      ]
+    },
+    {
+      "file": "choir_base.glb",
+      "pass": true,
+      "triangles": 808,
+      "skinned_primitives": 7,
+      "bones": 12,
+      "vertices_checked": 1544,
+      "maxWeightError": 0,
+      "movedVertices": 840,
+      "maxMoveMeters": 0.9738951413973408,
+      "collisionDimsMeters": [
+        1.5800000429153442,
+        3.299999952316284,
+        1.5800000429153442
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "seconds": 2,
+          "tracks": 36
+        },
+        {
+          "name": "Tell",
+          "seconds": 2,
+          "tracks": 36
+        }
+      ]
+    }
+  ]
+}

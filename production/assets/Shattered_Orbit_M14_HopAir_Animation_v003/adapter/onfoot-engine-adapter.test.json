@@ -1,0 +1,447 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "results": {
+    "M05": [
+      {
+        "fps": 30,
+        "result": {
+          "active": true,
+          "mode": "M05",
+          "sourcePhase": "M05.P00",
+          "core": {
+            "state": "complete",
+            "paused": false,
+            "score": 225,
+            "ledger": [
+              "witness_trace",
+              "timestamp_evidence",
+              "choice:ch05_timestamp"
+            ],
+            "flags": {
+              "sealed_vault": true
+            },
+            "completed": true,
+            "elapsed": 13.199999999999891,
+            "recoveries": 0,
+            "reducedMotion": false,
+            "visualFootY": 0.36,
+            "mission": "M05",
+            "phase": "M05.P00",
+            "routeChoice": "pursuit",
+            "progress": 11.5,
+            "pathLength": 11.5,
+            "position": {
+              "x": -8.7,
+              "y": 0.36,
+              "z": -2.5
+            },
+            "witness": "clue-collected",
+            "witnessPosition": {
+              "x": -8.7,
+              "y": 0.36,
+              "z": 9
+            },
+            "trace": true,
+            "evidence": true,
+            "choice": null,
+            "checkpoint": {
+              "state": "console-ready",
+              "progress": 11.5
+            }
+          },
+          "lower": null,
+          "actualHeroPosition": [
+            -8.7,
+            0.35999999195337296,
+            -2.5
+          ],
+          "hop": null,
+          "hopCount": 0,
+          "landingLock": 0,
+          "hopEnabled": false,
+          "actualAnimation": null,
+          "actualGrounded": true,
+          "contactStats": {
+            "minY": 0.35999999195337296,
+            "maxY": 0.4599999971687794,
+            "nodes": [
+              "C_MainDeck_1",
+              "C_ArchiveBridge",
+              "ADD_M05_ArchiveTrimEast_2",
+              "C_ArchiveDeck_2",
+              "C_ArchiveDeck_1",
+              "C_ArchiveDeck_0",
+              "C_ArchiveDeck_3"
+            ],
+            "edgeFallbacks": 0
+          },
+          "noLegacyRewards": true
+        },
+        "maxFoot": 0.4599999971687794,
+        "checks": [
+          {
+            "sampleCount": 112,
+            "maxStepOffsetM": 0.0854054589005745
+          },
+          {
+            "sampleCount": 71,
+            "maxStepOffsetM": 8.046627031355058e-9
+          }
+        ],
+        "lease": {
+          "claims": 1,
+          "releases": 1,
+          "legacyCounter": 0
+        }
+      },
+      {
+        "fps": 60,
+        "result": {
+          "active": true,
+          "mode": "M05",
+          "sourcePhase": "M05.P00",
+          "core": {
+            "state": "complete",
+            "paused": false,
+            "score": 225,
+            "ledger": [
+              "witness_trace",
+              "timestamp_evidence",
+              "choice:ch05_timestamp"
+            ],
+            "flags": {
+              "sealed_vault": true
+            },
+            "completed": true,
+            "elapsed": 13.199999999999891,
+            "recoveries": 0,
+            "reducedMotion": false,
+            "visualFootY": 0.36,
+            "mission": "M05",
+            "phase": "M05.P00",
+            "routeChoice": "pursuit",
+            "progress": 11.5,
+            "pathLength": 11.5,
+            "position": {
+              "x": -8.7,
+              "y": 0.36,
+              "z": -2.5
+            },
+            "witness": "clue-collected",
+            "witnessPosition": {
+              "x": -8.7,
+              "y": 0.36,
+              "z": 9
+            },
+            "trace": true,
+            "evidence": true,
+            "choice": null,
+            "checkpoint": {
+              "state": "console-ready",
+              "progress": 11.5
+            }
+          },
+          "lower": null,
+          "actualHeroPosition": [
+            -8.7,
+            0.35999999195337296,
+            -2.5
+          ],
+          "hop": null,
+          "hopCount": 0,
+          "landingLock": 0,
+          "hopEnabled": false,
+          "actualAnimation": null,
+          "actualGrounded": true,
+          "contactStats": {
+            "minY": 0.35999999195337296,
+            "maxY": 0.4599999971687794,
+            "nodes": [
+              "C_MainDeck_1",
+              "C_ArchiveBridge",
+              "ADD_M05_ArchiveTrimEast_2",
+              "C_ArchiveDeck_2",
+              "C_ArchiveDeck_1",
+              "C_ArchiveDeck_0",
+              "C_ArchiveDeck_3"
+            ],
+            "edgeFallbacks": 0
+          },
+          "noLegacyRewards": true
+        },
+        "maxFoot": 0.4599999971687794,
+        "checks": [
+          {
+            "sampleCount": 112,
+            "maxStepOffsetM": 0.0854054589005745
+          },
+          {
+            "sampleCount": 71,
+            "maxStepOffsetM": 8.046627031355058e-9
+          }
+        ],
+        "lease": {
+          "claims": 1,
+          "releases": 1,
+          "legacyCounter": 0
+        }
+      }
+    ],
+    "M14": [
+      {
+        "fps": 30,
+        "result": {
+          "active": true,
+          "mode": "M14",
+          "sourcePhase": "M14.P00",
+          "core": {
+            "state": "complete",
+            "paused": false,
+            "score": 360,
+            "ledger": [
+              "worker_assisted",
+              "sentinel_passage",
+              "choice:ch14_choir"
+            ],
+            "flags": {
+              "archived_choir": true
+            },
+            "completed": true,
+            "elapsed": 7.266666666666818,
+            "recoveries": 0,
+            "reducedMotion": false,
+            "mission": "M14",
+            "phase": "M14.P02",
+            "routeChoice": "upper",
+            "progress": 30,
+            "position": {
+              "x": 0,
+              "y": 2,
+              "z": -15
+            },
+            "visualArc": 0,
+            "workerHelped": true,
+            "gatePassed": true,
+            "timingOpen": true,
+            "assist": true,
+            "done": [
+              "worker",
+              "sentinel"
+            ],
+            "checkpoint": {
+              "s": 30,
+              "state": "choice",
+              "phase": "M14.P02"
+            },
+            "action": null,
+            "choice": null
+          },
+          "lower": null,
+          "actualHeroPosition": [
+            0,
+            2,
+            -15
+          ],
+          "hop": null,
+          "hopCount": 0,
+          "landingLock": 0,
+          "hopEnabled": false,
+          "actualAnimation": null,
+          "actualGrounded": true,
+          "contactStats": {
+            "minY": -2.000000089406967,
+            "maxY": 2.085000019520521,
+            "nodes": [
+              "COL_Choir_Walk_00",
+              "COL_ADD_M14_SourceTrim_Entry",
+              "COL_ADD_M14_UpperStairLanding",
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_StairSeamPlate",
+              "COL_ADD_M14_LowerCrossDeck",
+              "COL_ADD_M14_LowerUnderpass",
+              "COL_ADD_M14_WorkerSafePlatform",
+              "COL_Choir_Walk_01",
+              "COL_Choir_Walk_02",
+              "COL_Choir_Walk_03",
+              "COL_Choir_Walk_04",
+              "COL_Choir_Walk_05"
+            ],
+            "edgeFallbacks": 1
+          },
+          "noLegacyRewards": true
+        },
+        "minFoot": -2.000000089406967,
+        "checks": [
+          {
+            "sampleCount": 189,
+            "maxStepOffsetM": 0
+          },
+          {
+            "sampleCount": 120,
+            "maxStepOffsetM": 0.16049154759159823
+          }
+        ],
+        "lease": {
+          "claims": 1,
+          "releases": 1,
+          "legacyCounter": 0
+        }
+      },
+      {
+        "fps": 60,
+        "result": {
+          "active": true,
+          "mode": "M14",
+          "sourcePhase": "M14.P00",
+          "core": {
+            "state": "complete",
+            "paused": false,
+            "score": 360,
+            "ledger": [
+              "worker_assisted",
+              "sentinel_passage",
+              "choice:ch14_choir"
+            ],
+            "flags": {
+              "archived_choir": true
+            },
+            "completed": true,
+            "elapsed": 7.25000000000015,
+            "recoveries": 0,
+            "reducedMotion": false,
+            "mission": "M14",
+            "phase": "M14.P02",
+            "routeChoice": "upper",
+            "progress": 30,
+            "position": {
+              "x": 0,
+              "y": 2,
+              "z": -15
+            },
+            "visualArc": 0,
+            "workerHelped": true,
+            "gatePassed": true,
+            "timingOpen": true,
+            "assist": true,
+            "done": [
+              "worker",
+              "sentinel"
+            ],
+            "checkpoint": {
+              "s": 30,
+              "state": "choice",
+              "phase": "M14.P02"
+            },
+            "action": null,
+            "choice": null
+          },
+          "lower": null,
+          "actualHeroPosition": [
+            0,
+            2,
+            -15
+          ],
+          "hop": null,
+          "hopCount": 0,
+          "landingLock": 0,
+          "hopEnabled": false,
+          "actualAnimation": null,
+          "actualGrounded": true,
+          "contactStats": {
+            "minY": -2.000000089406967,
+            "maxY": 2.085000019520521,
+            "nodes": [
+              "COL_Choir_Walk_00",
+              "COL_ADD_M14_SourceTrim_Entry",
+              "COL_ADD_M14_UpperStairLanding",
+              "COL_ADD_M14_Stair_00",
+              "COL_ADD_M14_Stair_01",
+              "COL_ADD_M14_Stair_02",
+              "COL_ADD_M14_Stair_03",
+              "COL_ADD_M14_Stair_04",
+              "COL_ADD_M14_Stair_05",
+              "COL_ADD_M14_Stair_06",
+              "COL_ADD_M14_Stair_07",
+              "COL_ADD_M14_Stair_08",
+              "COL_ADD_M14_Stair_09",
+              "COL_ADD_M14_Stair_10",
+              "COL_ADD_M14_Stair_11",
+              "COL_ADD_M14_Stair_12",
+              "COL_ADD_M14_Stair_13",
+              "COL_ADD_M14_Stair_14",
+              "COL_ADD_M14_Stair_15",
+              "COL_ADD_M14_Stair_16",
+              "COL_ADD_M14_Stair_17",
+              "COL_ADD_M14_Stair_18",
+              "COL_ADD_M14_Stair_19",
+              "COL_ADD_M14_Stair_20",
+              "COL_ADD_M14_Stair_21",
+              "COL_ADD_M14_Stair_22",
+              "COL_ADD_M14_Stair_23",
+              "COL_ADD_M14_StairSeamPlate",
+              "COL_ADD_M14_LowerCrossDeck",
+              "COL_ADD_M14_LowerUnderpass",
+              "COL_ADD_M14_WorkerSafePlatform",
+              "COL_Choir_Walk_01",
+              "COL_Choir_Walk_02",
+              "COL_Choir_Walk_03",
+              "COL_Choir_Walk_04",
+              "COL_Choir_Walk_05"
+            ],
+            "edgeFallbacks": 1
+          },
+          "noLegacyRewards": true
+        },
+        "minFoot": -2.000000089406967,
+        "checks": [
+          {
+            "sampleCount": 189,
+            "maxStepOffsetM": 0
+          },
+          {
+            "sampleCount": 120,
+            "maxStepOffsetM": 0.16049154759159823
+          }
+        ],
+        "lease": {
+          "claims": 1,
+          "releases": 1,
+          "legacyCounter": 0
+        }
+      }
+    ]
+  },
+  "defaultOff": "no load/no lease",
+  "fallback": {
+    "forcedSetup": "forced setup failure after attach",
+    "corrupt": "asset hash mismatch meridian_asset_manifest.json",
+    "timeout": "on-foot asset timeout",
+    "exclusiveLeaseRefused": "exclusive host lease declined"
+  },
+  "pauseRestartRecovery": "pass",
+  "scope": "Actual Three.js loaded geometry, injected deterministic input and mocked exclusive engine host; no actual game.js/Android or browser runtime verification."
+}

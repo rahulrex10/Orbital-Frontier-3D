@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "vertices": 10091,
+  "triangles": 18570,
+  "rig_bones": 22,
+  "faces_preserved": true,
+  "vertex_weights_exact": true,
+  "rest_matrices_exact": true,
+  "material_slots": 20,
+  "height_m": 1.7340068980120122,
+  "bounds_blender": [
+    [
+      -0.34893426299095154,
+      0.34893426299095154
+    ],
+    [
+      -0.1570684015750885,
+      0.1747990846633911
+    ],
+    [
+      0.005993111524730921,
+      1.7400000095367432
+    ]
+  ],
+  "max_mid_idle_m": 0.019416810393567595,
+  "moved_vertices": 8931,
+  "loop_closure_m": 6.0326269266915795e-18,
+  "collision_sha256": "4cbf22f0387603f98eb9839ce993bc77a8c27b5f9dea0c7a014a6cd1f49f5177",
+  "file_sha256": "dd07246b780f366b8f4956f0b82b258747ea45f59106cb1f3aa3aab9cd3d8e7a",
+  "source": "Exact archived v002 blend; non-destructive per-vertex sculpt. No facial rig/new animation, user review pending."
+}

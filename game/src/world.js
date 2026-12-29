@@ -10,7 +10,7 @@ import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
 import { FastNoiseLite } from './noise.js';
 import { GridNav } from './nav.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { toCelMaterial, applyCelToTree, addInkOutline, addInkOutlines } from './toon.js';
+import { toCelMaterial, applyCelToTree, addInkOutline, addInkOutlines, toonGradient } from './toon.js';
 
 export const ARENA_R = 58;
 
@@ -21,11 +21,12 @@ const PALETTES = [
     ground: '#9c7a54', groundLine: '#6e5439', planet: 0xd97b4f, moon: false,
     motes: 0xffb36b, canopy: [0xff9a3c, 0xffc95e, 0xe07b2a, 0xffb35e],
   },
-  { // Nocturne — violet night, falling violet blossom-motes
-    skyTop: 0x050818, skyMid: 0x2a1d5e, horizon: 0x6b4a9e, fog: 0x14182e, fogNear: 40, fogFar: 190, fogDensity: 0.0102,
-    sun: 0x8ea8ff, sunI: 3.4, sunDir: [-31, 53, -52], hemiSky: 0x909cdc, hemiGnd: 0x523556, hemiI: 0.65, gradeHi: [1.02, 0.96, 1.12], gradeSh: [0.88, 0.90, 1.18],
-    ground: '#625b77', groundLine: '#16162a', planet: 0x7a5fc0, moon: true,
-    motes: 0xc0a8ff, canopy: [0xb565d8, 0xd8a0f0, 0x8a4adf, 0xe8b8ff],
+  { // Nocturne — moonlit slate, worn bronze, restrained archive garden
+    // Preserve the existing fog identity (source lighting uses it for the warm rim selector).
+    skyTop: 0x08131d, skyMid: 0x243645, horizon: 0x5b7680, fog: 0x14182e, fogNear: 40, fogFar: 190, fogDensity: 0.0094,
+    sun: 0xbfd4df, sunI: 2.65, sunDir: [-31, 53, -52], hemiSky: 0xaebdc7, hemiGnd: 0x676052, hemiI: 0.78, gradeHi: [1.02, 1.0, 0.97], gradeSh: [0.96, 1.01, 1.06],
+    ground: '#77766f', groundLine: '#484c4c', planet: 0x546f83, moon: true,
+    motes: 0x98afb1, canopy: [0x5d706a, 0x75706e, 0x596777, 0x8a8379],
   },
   { // Lumen Sky — teal crystal night, glowing motes, crystal trees
     skyTop: 0x02141f, skyMid: 0x0a3a4a, horizon: 0x1e7a6e, fog: 0x12455a, fogNear: 48, fogFar: 200, fogDensity: 0.0052,
@@ -258,7 +259,7 @@ function regionTex(base, ox, oy, rx, ry) {
   return t;
 }
 
-function buildingTextures(base, lit, rng) {
+function buildingTextures(base, lit, rng, archiveFacade = false) {
   const winLayout = [];
   for (let y = 14; y < 490; y += 34) for (let x = 12; x < 236; x += 30) winLayout.push([x, y, rng() > 0.45]);
   const heightC = makeCanvas(256, 512, (ctx, w, h) => {
@@ -296,7 +297,40 @@ function buildingTextures(base, lit, rng) {
     for (const [x, y] of winLayout) ctx.fillRect(x, y, 18, 22);
   });
   rough.colorSpace = T.NoColorSpace;
-  const normal = normalFromHeight(heightC, 1.6, null);
+  if (archiveFacade) {
+    // Same source texture slots/resolution and same consumed gameplay RNG. Paint a grouped
+    // architectural atlas after the original generation; no geometry or window instances.
+    const c = map.image.getContext('2d'), e = emis.image.getContext('2d'), h = heightC.getContext('2d'), r = rough.image.getContext('2d');
+    const fill = (ctx, color, x, y, w, z) => { ctx.globalAlpha = 1; ctx.fillStyle = color; ctx.fillRect(x,y,w,z); };
+    fill(c, '#535b60', 0,0,256,512); fill(e,'#000000',0,0,256,512); fill(h,'#939393',0,0,256,512); fill(r,'#c8c8c8',0,0,256,512);
+    for(let k=0;k<5;k++){
+      const x=k*64-4;
+      fill(c,'#414b52',x,0,12,512); fill(c,'#737676',x+3,0,2,512); fill(h,'#b1b1b1',x,0,12,512);
+    }
+    for(const y of [6,126,246,366,494]){
+      fill(c,'#3c464c',0,y,256,7); fill(c,'#777977',0,y+1,256,2); fill(h,'#bcbcbc',0,y,256,7);
+    }
+    const opening=(ctx,x,y,w,hh,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y+hh);ctx.lineTo(x,y+5);ctx.quadraticCurveTo(x+w/2,y-3,x+w,y+5);ctx.lineTo(x+w,y+hh);ctx.closePath();ctx.fill();};
+    for(const [x,y,on] of winLayout){
+      const xx=x+2, yy=y+1, ww=13, hh=26;
+      opening(c,xx-2,yy-2,ww+4,hh+3,'#79807c');
+      opening(c,xx,yy,ww,hh,'#28333a');
+      fill(c,'#6a6b63',xx-2,yy+hh,ww+4,2);
+      opening(h,xx,yy,ww,hh,'#626262');
+      opening(r,xx,yy,ww,hh,'#747474');
+      // Fewer illuminated bays give the silhouette room; human-scale warm interior light.
+      const litBay=on&&((x*7+y*13)%11)<7;
+      if(litBay){
+        opening(e,xx+2,yy+3,ww-4,hh-5,((x+y)%3===0)?'#ab855f':'#d0ae86');
+        fill(e,'#322a28',xx+5,yy+4,1,hh-6);
+        fill(e,'#322a28',xx+2,yy+12,ww-4,1);
+      }
+    }
+    // Narrow plinth/cornice rather than a glowing roof cap.
+    fill(c,'#343d43',0,0,256,7); fill(c,'#666c6c',0,505,256,7);
+    map.needsUpdate = emis.needsUpdate = rough.needsUpdate = true;
+  }
+  const normal = normalFromHeight(heightC, archiveFacade ? 1.05 : 1.6, null);
   return { map, emis, normal, rough };
 }
 
@@ -374,6 +408,7 @@ export function buildFighter(accent = 0xff9a3c, legs = false) {
 
 export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) {
   const pal = PALETTES[districtIdx % 3];
+  const nocturne = districtIdx % 3 === 1;
   const incursion = !!opts.incursion; // mission-17 chapter set dressing (Vale Prime collapse)
   const rng = mulberry(seed * 131 + districtIdx * 17 + 3);
   const group = new T.Group(); scene.add(group);
@@ -387,13 +422,23 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const disposables = [];
   const track = (res) => { disposables.push(res); return res; };
   const T2 = templates || {};
+  // GLB clones share source geometry and textures; those belong to the session.
+  const borrowed = new Set();
+  const collectMaterial=(m,set)=>{if(!m)return;set.add(m);for(const v of Object.values(m))if(v?.isTexture)set.add(v);};
+  const collectTree=(root,set)=>root?.traverse?.(o=>{
+    // Sprite geometry is shared by Three itself, not by this world.
+    if(o.geometry&&!o.isSprite)set.add(o.geometry);
+    if(o.isInstancedMesh)set.add(o); // instance GPU attributes are object-owned
+    for(const m of [o.material].flat())collectMaterial(m,set);
+  });
+  for(const template of Object.values(T2))collectTree(template,borrowed);
   const celCache = new Map();
   const cel = (mat, celOpts = {}) => {
-    const next = toCelMaterial(mat, { rimColor: pal.horizon, rimStrength: 0.28, halftoneStrength: 0.14, ...celOpts });
+    const next = toCelMaterial(mat, { rimColor: pal.horizon, rimStrength: nocturne ? 0.16 : 0.28, halftoneStrength: nocturne ? 0.035 : 0.14, ...celOpts });
     if (next !== mat && mat.dispose) mat.dispose();
     return track(next);
   };
-  const celTree = (obj, celOpts = {}) => applyCelToTree(obj, { cache: celCache, rimColor: pal.horizon, rimStrength: 0.28, halftoneStrength: 0.14, ...celOpts });
+  const celTree = (obj, celOpts = {}) => applyCelToTree(obj, { cache: celCache, rimColor: pal.horizon, rimStrength: nocturne ? 0.16 : 0.28, halftoneStrength: nocturne ? 0.035 : 0.14, ...celOpts });
   const staticBlobs = [];
   const addBlob = (x, z, size, opacity = .42, y = 0.04) => {
     staticBlobs.push({ x, y, z, sx: size, sy: size });
@@ -472,10 +517,10 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   }
   { // ringed planet + moon
     const planet = new T.Group();
-    const tex = canvasTex(256, 128, (ctx, w, h) => {
+    const tex = track(canvasTex(256, 128, (ctx, w, h) => {
       const c = new T.Color(pal.planet);
       for (let y = 0; y < h; y++) { const k = 0.75 + 0.35 * Math.sin(y * 0.35) * Math.sin(y * 0.07 + 2); ctx.fillStyle = `rgb(${Math.min(255, c.r * 255 * k) | 0},${Math.min(255, c.g * 255 * k) | 0},${Math.min(255, c.b * 255 * k) | 0})`; ctx.fillRect(0, y, w, 1); }
-    });
+    }));
     planet.add(new T.Mesh(track(new T.SphereGeometry(38, 28, 18)), track(new T.MeshStandardMaterial({ map: tex, roughness: 0.9, metalness: 0, emissive: new T.Color(pal.planet), emissiveIntensity: 0.25 }))));
     const ring = new T.Mesh(track(new T.RingGeometry(50, 68, 48)), track(new T.MeshBasicMaterial({ color: pal.horizon, transparent: true, opacity: 0.5, side: T.DoubleSide, fog: false })));
     ring.rotation.x = Math.PI / 2.25; planet.add(ring);
@@ -493,7 +538,22 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     const palace=T2.Citadel.clone();
     palace.position.set(6,22,-98);
     palace.scale.setScalar(2.45);
-    celTree(palace, { halftone: false, rimStrength: 0.22 });
+    if (nocturne) {
+      // Refinish only cloned Citadel materials. Source template remains untouched.
+      const table={arch:0x776f61,bronze:0x86694f,slate:0x45535b,ink:0x232e36,lamp:0xe5c49b,ruby:0x634b4d,trim:0x9c8061};
+      const copies=new Map();
+      const finish=(m)=>{if(!m||!Object.hasOwn(table,m.name))return m;
+        if(!copies.has(m)){const c=track(m.clone());c.color.setHex(table[m.name]);if(m.name==='lamp'){c.emissive?.setHex(0xc6a27b);c.emissiveIntensity=0.75;}copies.set(m,c);}
+        return copies.get(m);
+      };
+      palace.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(finish):finish(o.material);});
+    }
+    celTree(palace, { halftone: false, rimStrength: nocturne ? 0.10 : 0.22 });
+    if (nocturne) { // release the newly converted, locally owned palace finishes on world disposal
+      const owned = new Set();
+      palace.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)owned.add(m);});
+      for(const m of owned)if(!disposables.includes(m))track(m);
+    }
     group.add(palace);
     const heart=new T.Group();
     heart.position.set(-13,12,-46);
@@ -514,7 +574,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   const gt = groundTextures(pal);
   track(gt.map); track(gt.normalMap); track(gt.roughnessMap);
   const ground = new T.Mesh(track(new T.CircleGeometry(95, 48)),
-    cel(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(0.7, 0.7), roughness: 1.0, metalness: 0.04 }), { rim: false }));
+    cel(new T.MeshStandardMaterial({ map: gt.map, normalMap: gt.normalMap, normalScale: new T.Vector2(nocturne ? .48 : .7, nocturne ? .48 : .7), roughness: 1.0, metalness: 0.04 }), { rim: false }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; group.add(ground);
   // Keep plazaMat on MeshStandardMaterial so Reflector's #include <opaque_fragment>
   // (roughnessFactor) shader patch stays intact. Disable Reflector on mobile.
@@ -526,7 +586,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   };
   const plazaMat=track(new T.MeshStandardMaterial({
     map:tile(gt.map),roughnessMap:tile(gt.roughnessMap),normalMap:tile(gt.normalMap),
-    normalScale:new T.Vector2(.44,.44),roughness:1,metalness:.035,envMapIntensity:.48
+    normalScale:new T.Vector2(nocturne ? .28 : .44,nocturne ? .28 : .44),roughness:1,metalness:.035,envMapIntensity:.48
   }));
   const plazaGeo = track(new T.CircleGeometry(13, 64));
   const plaza=new T.Mesh(plazaGeo,plazaMat);
@@ -940,12 +1000,12 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   }
 
   // ---------- buildings (instanced for <=100 draw calls) ----------
-  const bases = ['#6b4a38', '#3d3468', '#2c5a58'];
-  const lits = ['#ffb36b', '#ffb454', '#7df9e0'];
-  const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng);
+  const bases = ['#6b4a38', '#535b60', '#2c5a58'];
+  const lits = ['#ffb36b', '#d0ae86', '#7df9e0'];
+  const bt = buildingTextures(bases[districtIdx % 3], lits[districtIdx % 3], rng, nocturne);
   track(bt.map); track(bt.emis); track(bt.normal); track(bt.rough);
-  const wallMat = cel(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(0.55, 0.55), emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: 1.5, roughness: 1.0, metalness: 0.08 }), { rimStrength: 0.24 });
-  const trimMat = cel(new T.MeshStandardMaterial({ color: new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: new T.Color(pal.horizon), emissiveIntensity: 0.35 }), { rimStrength: 0.3 });
+  const wallMat = cel(new T.MeshStandardMaterial({ map: bt.map, normalMap: bt.normal, normalScale: new T.Vector2(nocturne ? .32 : .55, nocturne ? .32 : .55), emissiveMap: bt.emis, emissive: 0xffffff, emissiveIntensity: nocturne ? .78 : 1.5, roughness: 1.0, metalness: 0.08 }), { rimStrength: nocturne ? .12 : .24, ...(nocturne ? {halftone:false} : {}) });
+  const trimMat = cel(new T.MeshStandardMaterial({ color: nocturne ? 0x716b60 : new T.Color(pal.horizon).multiplyScalar(0.85), roughness: 0.35, metalness: 0.55, emissive: nocturne ? 0x5b5750 : new T.Color(pal.horizon), emissiveIntensity: nocturne ? .09 : .35 }), { rimStrength: 0.3 });
   const towerSpecs = [];
   function tower(x, z, w, d, h, collide = true) {
     const ry = rng() * 0.6;
@@ -971,6 +1031,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       td.scale.set(sp.w, sp.h, sp.d);
       td.updateMatrix();
       tBodies.setMatrixAt(i, td.matrix);
+      if(nocturne){const tone=new T.Color().setRGB(.87+.13*((i*13)%9)/8,.88+.12*((i*7)%9)/8,.9+.10*((i*5)%9)/8); tBodies.setColorAt(i,tone);}
       td.position.set(sp.x, sp.h + 0.25, sp.z);
       td.scale.set(sp.w * 1.08, 0.5, sp.d * 1.08);
       td.updateMatrix();
@@ -978,6 +1039,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     });
     tBodies.castShadow = tBodies.receiveShadow = true;
     tBodies.instanceMatrix.needsUpdate = true;
+    if(tBodies.instanceColor)tBodies.instanceColor.needsUpdate=true;
     tCaps.instanceMatrix.needsUpdate = true;
     group.add(tBodies, tCaps);
   }
@@ -1261,7 +1323,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
       if(!o.isMesh||!/^Blossom (Deep|Soft)$/.test(o.material.name))return;
       const deep=o.material.name.endsWith('Deep');
       if(!shades.has(o.material))shades.set(o.material,cel(new T.MeshStandardMaterial({
-        color:deep?0x392a5e:0x5f3975,roughness:.88
+        color:deep?0x405653:0x746d67,roughness:.88
       }), { rimStrength: 0.22 }));
       o.material=shades.get(o.material);
       const surface=new MeshSurfaceSampler(o).setRandomGenerator(foliage).build();
@@ -1274,7 +1336,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
         dummy.scale.setScalar(tree.scale.x*(.46+.68*foliage()));
         dummy.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),normal);
         dummy.rotateY(foliage()*6.28);dummy.updateMatrix();
-        const tint=new T.Color(deep?0x8057aa:0xc17acb);
+        const tint=new T.Color(deep?0x647a70:0x9e9584);
         tint.multiplyScalar((.6+.65*foliage())*(.73+normal.y*.39));
         leaves.push([dummy.matrix.clone(),tint]);
       }
@@ -1485,7 +1547,7 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     const spireLower = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), wallMat, 8);
     const spireMid = new T.InstancedMesh(track(new T.BoxGeometry(1, 1, 1)), wallMat, 8);
     const spireTip = new T.InstancedMesh(track(new T.ConeGeometry(0.45, 2.4, 4)), trimMat, 8);
-    const holoMat = track(new T.MeshBasicMaterial({ color: 0x9b72ff, transparent: true, opacity: 0.72, side: T.DoubleSide }));
+    const holoMat = track(new T.MeshBasicMaterial({ color: 0x8da9af, transparent: true, opacity: 0.40, side: T.DoubleSide }));
     const holoGeo = track(new T.TorusGeometry(1.7, 0.08, 6, 28));
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2 + 0.85;
@@ -1517,8 +1579,8 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
 
     // Sunken neon cistern pools (4 recessed basins with stepped curbs & glowing pools)
     const cisternSpots = [[-16, -16], [16, 16], [-18, 16], [18, -16]];
-    const curbMat = cel(new T.MeshStandardMaterial({ color: 0x2a2644, roughness: 0.7, metalness: 0.3 }), { rimColor: 0x9b72ff, rimStrength: 0.3 });
-    const poolMat = track(new T.MeshBasicMaterial({ color: 0x38d8ff, transparent: true, opacity: 0.78 }));
+    const curbMat = cel(new T.MeshStandardMaterial({ color: 0x46575a, roughness: 0.7, metalness: 0.3 }), { rimColor: 0x77989c, rimStrength: 0.13 });
+    const poolMat = track(new T.MeshBasicMaterial({ color: 0x609daf, transparent: true, opacity: 0.56 }));
     const curbInst = new T.InstancedMesh(track(new T.TorusGeometry(2.6, 0.28, 6, 8)), curbMat, cisternSpots.length);
     const poolInst = new T.InstancedMesh(track(new T.CircleGeometry(2.4, 16)), poolMat, cisternSpots.length);
     cisternSpots.forEach(([cx, cz], i) => {
@@ -2029,11 +2091,20 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
     if (plazaMirror) plazaMirror.visible = on;
     mirrorWeight.value = (on && plazaMirror) ? 1 : 0;
   }
+  let disposed=false;
   function dispose() {
-    if (plazaMirror) { plazaMirror.getRenderTarget().dispose(); plazaMirror.material.dispose(); }
+    if(disposed)return;disposed=true;
+    const owned=new Set(disposables);
+    collectTree(group,owned);
+    for(const [source,converted] of celCache){collectMaterial(source,owned);collectMaterial(converted,owned);}
+    // Module/session caches must remain live across all mission loads.
+    for(const cache of [_blobTex,_blobGeo,_blobMat,toonGradient()])borrowed.add(cache);
     scene.remove(group);
-    for (const d of disposables) { if (d.dispose) d.dispose(); }
-    group.traverse((o) => { if (o.isMesh && o.geometry && !disposables.includes(o.geometry)) o.geometry.dispose(); });
+    const safe=r=>{try{r?.dispose?.();}catch(err){console.warn('World resource disposal',err);}};
+    // Render target owns its attachment; the mirror's shader material is in owned.
+    if(plazaMirror)safe(plazaMirror.getRenderTarget());
+    for(const d of owned)if(!borrowed.has(d)&&!d?.userData?.isOutline)safe(d);
+    disposables.length=0;celCache.clear();
   }
   return {
     group, pal, circles, boxes, platforms, breakables, barrels, boostPads, gravPads, setGravPads, animRings, spawnPoints, nav, setReflections, rumbleStrips,

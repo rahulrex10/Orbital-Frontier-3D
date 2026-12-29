@@ -1,0 +1,50 @@
+{
+  "tests": 8,
+  "scope": "isolated Three.js Node scene graph, not live gameplay",
+  "files": {
+    "README.md": {
+      "bytes": 2517,
+      "sha256": "7c73b039874ef320dc40f5decb2453b0c9bf88d591e6672ad6a0726c3b532afd"
+    },
+    "finale_adapter.mjs": {
+      "bytes": 8274,
+      "sha256": "cf8c5e030652aa510c8deaa6e1041a926bea7e92bd82816892d443375f6b8140"
+    },
+    "story_state.mjs": {
+      "bytes": 14741,
+      "sha256": "4f4d08baa5a1332d5f6bc85b7c1b69de6158c3542da6829c2969bf3c6a43d5c3"
+    },
+    "story_asset_anchors.json": {
+      "bytes": 22318,
+      "sha256": "a5a574d3e3d4dd18e899cb8e6b4c06ab567b296adab69cce4b5a9fe1cb3bd9b4"
+    },
+    "test_finale.mjs": {
+      "bytes": 6126,
+      "sha256": "5a002b42d1bb9f444cb8e07dc2a4d775cff0eb3296b2301ef8cb674d74285681"
+    },
+    "test_results.txt": {
+      "bytes": 856,
+      "sha256": "619e0e41b09f85bd6925d57a2a7ce85a758cec723a10d273cfb0c7c9021216f0"
+    },
+    "assets/GliderChild_base_v001.glb": {
+      "bytes": 316940,
+      "sha256": "bcd0f0c8b079b2c55f82e2961f3cdf184dc1a491a404ae01b904910042256d12"
+    },
+    "assets/Harmonic_Sovereign_Base.glb": {
+      "bytes": 603684,
+      "sha256": "2f964b56f9b08cffcd88f213f5e20bc9333c9f7d4f9a09a615385ae3ece741bc"
+    },
+    "assets/m02_sunstone_modular_kit.glb": {
+      "bytes": 281216,
+      "sha256": "ae56a8e02547b658b80f5482a1ccc6ad33b757cf09e114c9ab2e1407cc2e5274"
+    },
+    "assets/m18_wayfinder_collisions.glb": {
+      "bytes": 25164,
+      "sha256": "1c8a3f0eb9de1de6dee2e2d956e8cf96f0bd237e7c2fccb3666a716c7d7857ab"
+    },
+    "assets/m18_wayfinder_scene.glb": {
+      "bytes": 431896,
+      "sha256": "3e2458a79cbfe44b20b16777a7275ecbb7aa258ddcfd8e6e481eb0b11d1c59e6"
+    }
+  }
+}

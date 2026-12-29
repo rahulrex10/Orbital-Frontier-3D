@@ -1,0 +1,220 @@
+{
+  "mode": "choir",
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "source_path": "game/src/story.js",
+  "source_names": [
+    "M14 CHOIR WARDEN (brute)"
+  ],
+  "proposed_visual_id": "Choir Sentinel (artbook label: new obelisk visual, not current source model)",
+  "reference_panels": [
+    "S02_4.jpg",
+    "M14_0.jpg"
+  ],
+  "coordinate": "Blender metres Z-up +Y forward; GLTF Y-up -Z forward; ground at 0m",
+  "height_m": 3.259999990463257,
+  "joint_map": [
+    {
+      "name": "Foundation",
+      "parent": null,
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "name": "Riser",
+      "parent": "Foundation",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        0.7799999713897705
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        0.7799999713897705,
+        -0.0
+      ]
+    },
+    {
+      "name": "Core",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        1.3700000047683716
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        1.3700000047683716,
+        -0.0
+      ]
+    },
+    {
+      "name": "Crown",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        2.4800000190734863
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        2.4800000190734863,
+        -0.0
+      ]
+    },
+    {
+      "name": "Shutter0",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        0.41999998688697815,
+        0.0,
+        1.0499999523162842
+      ],
+      "rest_xyz_gltf": [
+        0.41999998688697815,
+        1.0499999523162842,
+        -0.0
+      ]
+    },
+    {
+      "name": "CrownFin0",
+      "parent": "Crown",
+      "rest_xyz_blender": [
+        0.28999999165534973,
+        0.0,
+        2.6500000953674316
+      ],
+      "rest_xyz_gltf": [
+        0.28999999165534973,
+        2.6500000953674316,
+        -0.0
+      ]
+    },
+    {
+      "name": "Shutter1",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        2.571758291167179e-17,
+        0.41999998688697815,
+        1.0499999523162842
+      ],
+      "rest_xyz_gltf": [
+        2.571758291167179e-17,
+        1.0499999523162842,
+        -0.41999998688697815
+      ]
+    },
+    {
+      "name": "CrownFin1",
+      "parent": "Crown",
+      "rest_xyz_blender": [
+        1.775737903161269e-17,
+        0.28999999165534973,
+        2.6500000953674316
+      ],
+      "rest_xyz_gltf": [
+        1.775737903161269e-17,
+        2.6500000953674316,
+        -0.28999999165534973
+      ]
+    },
+    {
+      "name": "Shutter2",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        -0.41999998688697815,
+        5.143516582334358e-17,
+        1.0499999523162842
+      ],
+      "rest_xyz_gltf": [
+        -0.41999998688697815,
+        1.0499999523162842,
+        -5.143516582334358e-17
+      ]
+    },
+    {
+      "name": "CrownFin2",
+      "parent": "Crown",
+      "rest_xyz_blender": [
+        -0.28999999165534973,
+        3.551475806322538e-17,
+        2.6500000953674316
+      ],
+      "rest_xyz_gltf": [
+        -0.28999999165534973,
+        2.6500000953674316,
+        -3.551475806322538e-17
+      ]
+    },
+    {
+      "name": "Shutter3",
+      "parent": "Riser",
+      "rest_xyz_blender": [
+        -7.71527503893766e-17,
+        -0.41999998688697815,
+        1.0499999523162842
+      ],
+      "rest_xyz_gltf": [
+        -7.71527503893766e-17,
+        1.0499999523162842,
+        0.41999998688697815
+      ]
+    },
+    {
+      "name": "CrownFin3",
+      "parent": "Crown",
+      "rest_xyz_blender": [
+        -5.327213544047684e-17,
+        -0.28999999165534973,
+        2.6500000953674316
+      ],
+      "rest_xyz_gltf": [
+        -5.327213544047684e-17,
+        2.6500000953674316,
+        0.28999999165534973
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "Idle",
+      "frames": [
+        1,
+        60
+      ],
+      "fps": 30
+    },
+    {
+      "name": "Tell",
+      "frames": [
+        1,
+        60
+      ],
+      "fps": 30
+    }
+  ],
+  "collision": "separate coarse bounding proxy; approximates only rest body, controller/hitbox not integrated",
+  "rig": "Custom rigid skin mechanical joints (not Vanguard animation drop-in)",
+  "qa": {
+    "status": "PASS",
+    "moved_vertices_gt_5mm": 276,
+    "max_move_m": 0.976270566220282,
+    "static_group": "Foundation",
+    "static_group_max_m": 0.0,
+    "vertices": 476,
+    "triangles": 808,
+    "bone_count": 12,
+    "material_count": 7,
+    "weights_range": [
+      1.0,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "pass": true,
+  "items": [
+    {
+      "asset": "FinKit",
+      "source_triangles": 624,
+      "render_triangles": 624,
+      "meshes": 1,
+      "primitives": 2,
+      "material_count": 2,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "Plating",
+      "source_triangles": 624,
+      "render_triangles": 712,
+      "meshes": 3,
+      "primitives": 4,
+      "material_count": 3,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "TwinBoost",
+      "source_triangles": 9432,
+      "render_triangles": 9432,
+      "meshes": 1,
+      "primitives": 5,
+      "material_count": 5,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "FluxCell",
+      "source_triangles": 4716,
+      "render_triangles": 4716,
+      "meshes": 1,
+      "primitives": 5,
+      "material_count": 5,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "VXShip",
+      "source_triangles": 8192,
+      "render_triangles": 8204,
+      "meshes": 5,
+      "primitives": 10,
+      "material_count": 8,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "RiftShip",
+      "source_triangles": 2144,
+      "render_triangles": 2184,
+      "meshes": 6,
+      "primitives": 13,
+      "material_count": 5,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "Railguns_SocketCover",
+      "source_triangles": 0,
+      "render_triangles": 132,
+      "meshes": 3,
+      "primitives": 3,
+      "material_count": 3,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    },
+    {
+      "asset": "MissileRack_SocketCover",
+      "source_triangles": 0,
+      "render_triangles": 132,
+      "meshes": 3,
+      "primitives": 3,
+      "material_count": 3,
+      "collider_triangles": 12,
+      "named_visual_pivots_present": true,
+      "source_weapon_meshes_absent": true
+    }
+  ],
+  "blender_glb_reimport_pass": 16,
+  "all_reimported_mesh_vertex_positions_finite": true
+}

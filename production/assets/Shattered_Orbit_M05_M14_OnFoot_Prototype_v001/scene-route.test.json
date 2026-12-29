@@ -1,0 +1,129 @@
+{
+  "status": "pass_with_known_low_trim",
+  "threeRevision": "180",
+  "results": [
+    {
+      "label": "M05 witness chase branch",
+      "points": 72,
+      "maxFloorDelta": 0.10000001639127731,
+      "maxExpectedDelta": 8.046627031355058e-9,
+      "lowTrim": [
+        {
+          "s": 7.47887323943662,
+          "p": {
+            "x": -7.47887323943662,
+            "y": 0.36,
+            "z": 0
+          },
+          "visual": 0.46000000834465027,
+          "collision": 0.35999999195337296,
+          "raisedDifference": 0.10000001639127731,
+          "node": "B_ArchiveMarket_bronze"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "label": "M05 quiet evidence/relay",
+      "points": 46,
+      "maxFloorDelta": 0.10000001639127731,
+      "maxExpectedDelta": 8.046627031355058e-9,
+      "lowTrim": [
+        {
+          "s": 7.466666666666667,
+          "p": {
+            "x": -7.466666666666668,
+            "y": 0.36,
+            "z": 0
+          },
+          "visual": 0.46000000834465027,
+          "collision": 0.35999999195337296,
+          "raisedDifference": 0.10000001639127731,
+          "node": "B_ArchiveMarket_bronze"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "label": "M14 safe higher catwalk",
+      "points": 121,
+      "maxFloorDelta": 0.006000041961669922,
+      "maxExpectedDelta": 0,
+      "lowTrim": [],
+      "failures": []
+    }
+  ],
+  "endpoints": [
+    {
+      "name": "vaultStart",
+      "s": 6,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 9
+      }
+    },
+    {
+      "name": "vaultEnd",
+      "s": 9,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 6
+      }
+    },
+    {
+      "name": "climbStart",
+      "s": 12,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 3
+      }
+    },
+    {
+      "name": "climbEnd",
+      "s": 15,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "name": "worker",
+      "s": 18,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": -3
+      }
+    },
+    {
+      "name": "sentinel",
+      "s": 24,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": -9
+      }
+    },
+    {
+      "name": "exit",
+      "s": 30,
+      "actualFloorY": 2,
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": -15
+      }
+    }
+  ],
+  "scope": "Actual GLTFLoader visual/proxy downward contact rays and vertical centerline clearance only. M05 known 0.10m visual trim is absent from proxy and explicitly noted; candidate visual foot step is nonphysical. No capsule navigation or new physical climb route validation."
+}

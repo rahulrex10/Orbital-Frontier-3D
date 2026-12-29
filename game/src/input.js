@@ -1,3 +1,4 @@
+import {touchOrbitDelta} from './groundOrbit.js';
 // Unified input: keyboard + pointer-lock mouse + gamepad + touch.
 const fin = (v, fb = 0) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
 // Game polls each frame: input.poll(dt) -> reads axes/flags -> input.postUpdate() clears edges.
@@ -15,6 +16,7 @@ export class Input {
     this.pressed = new Set();
     this.lookDX = 0; this.lookDY = 0;
     this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
+    this._heavyKeyHeld = false; this._heavyTouchIds = new Set();
     this.moveX = 0; this.moveY = 0; // strafe right+, forward+
     this.sensitivity = 1; this.invertY = false;
     this.locked = false;
@@ -38,7 +40,7 @@ export class Input {
         if (e.code === 'Space') { this.pressed.add('jump'); e.preventDefault(); }
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') this.pressed.add('dash');
         if (e.code === 'KeyE') this.pressed.add('melee');
-        if (e.code === 'KeyF') this.heavyHeld = true;
+        if (e.code === 'KeyF') { this._heavyKeyHeld = true; this.heavyHeld = true; }
         if (e.code === 'KeyQ' || e.code === 'Tab') this.pressed.add('lock');
         if (e.code === 'Escape' || e.code === 'KeyP') this.pressed.add('pause');
         if (e.code === 'KeyM') this.pressed.add('mute');
@@ -47,12 +49,19 @@ export class Input {
     });
     window.addEventListener('keyup', (e) => {
       this.keys.delete(e.code);
-      if (e.code === 'KeyF') this.heavyHeld = false;
+      if (e.code === 'KeyF') { this._heavyKeyHeld = false; this.heavyHeld = this._heavyTouchIds.size > 0; }
     });
-    window.addEventListener('blur', () => {
-      this.clearHeld();this.keys.clear(); this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
-      this._dragLook = false; this._stick.id = null; this._stick.x = 0; this._stick.y = 0;
-      this._touchBtns = {}; this.padFire = false; this.padAim = false; this.padHeavy = false;
+    // A suspended tab may never deliver pointerup/pointercancel. Drop pending
+    // edges as well as held controls only at a real focus-loss boundary.
+    const cancelFocusInput = () => {
+      this.clearHeld();
+      this.keys.clear(); this.pressed.clear();
+      this.moveX = this.moveY = 0;
+      this.padFire = this.padAim = this.padHeavy = this.padSprint = this.stickFlick = false;
+    };
+    window.addEventListener('blur', cancelFocusInput);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelFocusInput();
     });
   }
   _bindMouse() {
@@ -142,28 +151,45 @@ export class Input {
     });
     const fireIds=new Set();
     this.fireIds=fireIds;
+    const actionPointers=new Map();
+    this.resetTouchActions=()=>{
+      // Invalidate ownership before releasing: lostpointercapture may dispatch synchronously.
+      const captures=[];
+      for(const [el,ids] of actionPointers){for(const id of ids)captures.push([el,id]);ids.clear();el.classList.remove('active');}
+      fireIds.clear();this._heavyTouchIds.clear();
+      for(const [el,id] of captures)try{if(el.hasPointerCapture?.(id))el.releasePointerCapture(id);}catch(_){/* already revoked */}
+    };
     for(const el of document.querySelectorAll('#touchUI [data-btn]')){
-      const name=el.dataset.btn;
+      const name=el.dataset.btn,ids=new Set();actionPointers.set(el,ids);
       el.addEventListener('pointerdown',e=>{
+        if(ids.has(e.pointerId))return;
         this.setDevice('touch');e.preventDefault();
-        el.setPointerCapture(e.pointerId);el.classList.add('active');
+        el.setPointerCapture(e.pointerId);ids.add(e.pointerId);el.classList.add('active');
         if(name==='fire'){fireIds.add(e.pointerId);this.pressed.add('fire');}
         else if(name==='aim'){
           this._touchBtns.aim=!this._touchBtns.aim;
           el.classList.toggle('toggled',this._touchBtns.aim);
-        }else if(name==='heavy')this.heavyHeld=true;
+        }else if(name==='heavy'){this._heavyTouchIds.add(e.pointerId);this.heavyHeld=true;}
         else {
           this.pressed.add(name);
         }
       });
       const up=e=>{
-        el.classList.remove('active');
+        if(!ids.delete(e.pointerId))return; // stale release must not clear a newer pointer
+        el.classList.toggle('active',ids.size>0);
         if(name==='fire')fireIds.delete(e.pointerId);
-        if(name==='heavy')this.heavyHeld=false;
+        if(name==='heavy'){this._heavyTouchIds.delete(e.pointerId);this.heavyHeld=this._heavyKeyHeld||this._heavyTouchIds.size>0;}
       };
       for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,up);
     }
     let drag=null;
+    this.resetTouchLook=()=>{
+      const id=drag?.id;
+      drag=null; // clear before release: lostpointercapture can arrive immediately
+      if(id!=null)try{
+        if(this.canvas.hasPointerCapture?.(id))this.canvas.releasePointerCapture(id);
+      }catch(_){/* pointer already ended or browser revoked its capture */}
+    };
     this.canvas.addEventListener('pointerdown',e=>{
       if(e.pointerType!=='touch'||drag||field.offsetParent===null)return;
       this.setDevice('touch');
@@ -175,13 +201,19 @@ export class Input {
       const dx=fin(e.clientX-drag.x),dy=fin(e.clientY-drag.y);
       const dtMs=Math.max(8,e.timeStamp-drag.time);
       const speed=Math.hypot(dx,dy)/dtMs;
-      // Smooth velocity ramp so mobile camera swipes never spike or snap
-      const gain=(.0032+.0036*Math.min(1,speed/2.2))*this.sensitivity;
-      const smooth=0.65;
-      drag.vx=(drag.vx||0)*(1-smooth)+dx*gain*smooth;
-      drag.vy=(drag.vy||0)*(1-smooth)+dy*gain*smooth;
-      this.lookDX+=Math.max(-0.22,Math.min(0.22,drag.vx));
-      this.lookDY+=Math.max(-0.18,Math.min(0.18,drag.vy))*(this.invertY?-1:1);
+      // For ground look, integrate displacement, independent of event batching.
+      // Preserve the original swipe acceleration for flight and unrelated modes.
+      if(this.groundOrbit){
+        const [rx,ry]=touchOrbitDelta(dx,dy,this.sensitivity,this.invertY);
+        this.lookDX+=rx;this.lookDY+=ry;
+      }else{
+        const gain=(.0032+.0036*Math.min(1,speed/2.2))*this.sensitivity;
+        const smooth=.65;
+        drag.vx=(drag.vx||0)*(1-smooth)+dx*gain*smooth;
+        drag.vy=(drag.vy||0)*(1-smooth)+dy*gain*smooth;
+        this.lookDX+=Math.max(-.22,Math.min(.22,drag.vx));
+        this.lookDY+=Math.max(-.18,Math.min(.18,drag.vy))*(this.invertY?-1:1);
+      }
       if(!drag.flicked&&Math.abs(e.clientX-drag.start)>46&&Math.abs(dx)>Math.abs(dy)*1.3&&speed>.9){
         this.flick=Math.sign(dx);drag.flicked=true;
       }
@@ -215,9 +247,10 @@ export class Input {
     return true;
   }
   clearHeld(){
-    this.resetStick();this.cruise=this.sprint=false;
+    this.resetStick();this.resetTouchLook();this._dragLook=false;this.cruise=this.sprint=false;
+    this.resetTouchActions();this._heavyKeyHeld=false;
     this.fireHeld=this.heavyHeld=this.aimHeld=false;
-    this.fireIds.clear();this._touchBtns={};
+    this._touchBtns={};
     document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('toggled','active'));
     this.lookDX=this.lookDY=this.flick=0;
   }

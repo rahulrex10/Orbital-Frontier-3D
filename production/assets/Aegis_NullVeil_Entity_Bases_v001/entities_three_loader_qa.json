@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "models": {
+    "Aegis_One": {
+      "status": "pass",
+      "triangles": 1644,
+      "skinnedPrimitives": 10,
+      "joints": 17,
+      "clip": "Aegis_Guard_Idle_2s",
+      "seconds": 2,
+      "stats": {
+        "body": {
+          "vertices": 2816,
+          "maxMidDisplacementM": 0.22859606216179623,
+          "loopErrorM": 0
+        },
+        "optional": {
+          "vertices": 312,
+          "maxMidDisplacementM": 0.4046547365989937,
+          "loopErrorM": 0
+        }
+      },
+      "colliderBoundsM": [
+        2,
+        3.0999999046325684,
+        2
+      ],
+      "colliderMinY": 0
+    },
+    "Null_Veil_Carrier": {
+      "status": "pass",
+      "triangles": 1230,
+      "skinnedPrimitives": 9,
+      "joints": 17,
+      "clip": "NullVeil_Suspend_Tell_2s",
+      "seconds": 2,
+      "stats": {
+        "body": {
+          "vertices": 2016,
+          "maxMidDisplacementM": 0.30498961107539324,
+          "loopErrorM": 0
+        },
+        "optional": {
+          "vertices": 468,
+          "maxMidDisplacementM": 0.26737187867494944,
+          "loopErrorM": 0
+        }
+      },
+      "colliderBoundsM": [
+        1.5199999809265137,
+        2.959999918937683,
+        1.5199999809265137
+      ],
+      "colliderMinY": 0.38999998569488525
+    }
+  },
+  "scope": "Actual GLTFLoader and AnimationMixer, not game integration, physics, or Android FPS."
+}

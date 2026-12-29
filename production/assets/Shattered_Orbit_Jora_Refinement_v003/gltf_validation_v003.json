@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "triangles": 18570,
+  "primitives": 20,
+  "bones": 22,
+  "restMatrixMaxDelta": 0,
+  "inverseBindMaxDelta": 0,
+  "idleTrackMaxDelta": 0,
+  "idleDuration": 2.0333333015441895,
+  "idleTracks": 66,
+  "weightSumMaxError": 2.9802322387695312e-8,
+  "animatedVertices": 9867,
+  "maxMidIdleM": 0.01938520136893945,
+  "loopClosureM": 6.938893903907228e-18,
+  "height": 1.7340068798911767,
+  "symmetricX": true,
+  "stockOverlayScale": 1.1418639816032687,
+  "bounds": {
+    "min": [
+      -0.34893419525756864,
+      0.005993129645566468,
+      -0.1747990846633911
+    ],
+    "max": [
+      0.34893419525756864,
+      1.7400000095367432,
+      0.1570684015750885
+    ]
+  },
+  "collisionBytesIdentical": true,
+  "v003Sha": "dd07246b780f366b8f4956f0b82b258747ea45f59106cb1f3aa3aab9cd3d8e7a",
+  "v003Bytes": 668616,
+  "scope": "Exact original custom 22-bone overlay rig contract, actual GLTFLoader and AnimationMixer, no game.js edits, no facial rig/new locomotion or Android/browser claims."
+}

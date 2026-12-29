@@ -11,7 +11,18 @@ android {
         targetSdk = 35
         versionCode = 7
         versionName = "0.7.0"
+        buildConfigField("boolean", "QA_SESSION", "false")
     }
+    buildTypes {
+        create("qa") {
+            initWith(getByName("debug"))
+            matchingFallbacks += listOf("debug")
+            applicationIdSuffix = ".qa"
+            versionNameSuffix = "-qa"
+            buildConfigField("boolean", "QA_SESSION", "true")
+        }
+    }
+    buildFeatures { buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

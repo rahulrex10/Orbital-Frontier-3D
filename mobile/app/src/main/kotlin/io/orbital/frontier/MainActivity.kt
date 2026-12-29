@@ -15,6 +15,8 @@ class MainActivity : Activity() {
     private var picker: ValueCallback<Array<Uri>>? = null
     private val host = "appassets.androidplatform.net"
 
+    private val entry = "https://$host/index.html" + if (BuildConfig.QA_SESSION) "?qaMissionSelect=1" else ""
+
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         game = WebView(this)
@@ -29,7 +31,7 @@ class MainActivity : Activity() {
         game.webChromeClient = object : WebChromeClient() {
             override fun onShowFileChooser(view: WebView, result: ValueCallback<Array<Uri>>,
                                            params: FileChooserParams): Boolean {
-                if (picker != null || view.url != "https://$host/index.html") return false
+                if (picker != null || view.url != entry) return false
                 picker = result
                 val pick = Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
@@ -67,7 +69,7 @@ class MainActivity : Activity() {
                     emptyMap(), ByteArrayInputStream(ByteArray(0)))
             }
         }
-        game.loadUrl("https://$host/index.html")
+        game.loadUrl(entry)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

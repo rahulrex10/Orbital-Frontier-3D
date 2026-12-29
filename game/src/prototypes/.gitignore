@@ -1,0 +1,18 @@
+# Test-derived files; candidate evidence copied to the archive's logs/ directory.
+vehicle/vehicle-controls.test.json
+vehicle/visual-pivots.test.json
+anomaly/flight_validation.json
+anomaly/qa/*.json
+masswright/masswright-traversal.test.json
+masswright/scene-assets.test.json
+convoy/mission_variants_validation.json
+
+loyalty/validation.json
+
+gravcar/validation.json
+
+mission-variant/validation.json
+
+masswright/mobile/*.test.json
+
+onfoot/runtime/*.test.json

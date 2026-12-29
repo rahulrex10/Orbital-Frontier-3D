@@ -1,0 +1,48 @@
+{
+  "source": "exact archived M02 v002 blend from original v001 plus glider addendum",
+  "geometry_unchanged_objects": 426,
+  "uv_meshes_added": 184,
+  "new_triangles": 0,
+  "new_nodes": 0,
+  "painted_textures": [
+    "ochre",
+    "russet",
+    "buff",
+    "sienna",
+    "pale",
+    "shade",
+    "strata",
+    "distant"
+  ],
+  "texture_size_px": 256,
+  "estimated_uncompressed_RGBA_mip_MiB": 2.67,
+  "base_collision_unchanged": "v001 raw; not re-exported",
+  "extension_collision_unchanged": "v002 raw; not re-exported",
+  "source_archive_sha256": {
+    "M02_Glider_Interaction_Integration_Adapter_v002.zip": "ee769e0b2fbfda0e989772cdfa7ff9944dd76767debe7fdf1b1bff17f7461edd",
+    "M02_Paper_Glider_Route_Addendum_v002.zip": "9ac4f8e4c62464d56ff4924897fe95ddd7d3088a0e3f77c3aa99fde599a523f0",
+    "M02_Sunstone_Environment_Kit_v001.zip": "236d07ed0e1326f12965701ae15e32b02b3882af9a92fdcb837c29b642cc98d0",
+    "Shattered_Orbit_Artwork_Archive_v3.zip": "3a1630b4515013f7682061584de0956e3c67d3793ea85f04d564d50493d0aaa8"
+  },
+  "visual_exports": {
+    "m02_glider_extension_visual_v003.glb": {
+      "sha256": "0ffd6b9c51aa2112fceeaa6ab3e5831e188ab96116ad11c34be2970c7d55d069",
+      "bytes": 1042820
+    },
+    "m02_sunstone_modular_kit_v003.glb": {
+      "sha256": "2360ca0cf673fb1bca9d82b2c126449724a9034c8912b31abdfb71cc1d4b457b",
+      "bytes": 892020
+    },
+    "m02_sunstone_scene_v003.glb": {
+      "sha256": "6cd13ea84c01f7ccef638179485399fb37e40db5035aab29fdfe103f41a64f2f",
+      "bytes": 3292436
+    }
+  },
+  "baseline_collision_hashes": {
+    "m02_asset_manifest.json": "86df5866b9e2512adaf06aac2ea08884886665b8bcb7ece050e07e688a8da641",
+    "m02_glider_extension_collision_v002.glb": "b29a1423a68bedca7019ae20f3434e4b49fb8a1f48c7d8e054289e5c444cf396",
+    "glider_route_addendum.json": "5cf1f31cd87ebd9598a24795492176addad671ab48793e3f754886a766718a54",
+    "m02_sunstone_collisions.glb": "dacf106bfc39283b19da9735a096802003350af5cb29b141f3e8a0475e85eb36"
+  },
+  "verification": "actual Three GLTFLoader before/after exact world triangle digest, original glider prepare adapter and unchanged colliders"
+}

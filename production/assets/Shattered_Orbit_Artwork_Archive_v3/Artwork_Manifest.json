@@ -1,0 +1,1073 @@
+{
+  "project": "Shattered Orbit",
+  "revision": "v3.0",
+  "status": "concept artwork, not game-ready 3D assets",
+  "expected_stitch_panels": 133,
+  "stored_stitch_panels": 112,
+  "entries": [
+    {
+      "board": "M01",
+      "panel": 1,
+      "caption": "Kestrel aligns with rotating station collar",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_0.jpg",
+      "sha256": "f603ea6ba75f3267c917783521efd63e2c799e363754a139767d0bd22a23542f"
+    },
+    {
+      "board": "M01",
+      "panel": 2,
+      "caption": "Parkour escape from stormy Meridian skyway",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_1.jpg",
+      "sha256": "8d5a4f2514b011760ed577fcc20da19f4e1b77e998a764b7e8dd5dfb392a83fd"
+    },
+    {
+      "board": "M01",
+      "panel": 3,
+      "caption": "Enter Kestrel cockpit from ledge",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_2.jpg",
+      "sha256": "3732ca09ea4a6643d46d305730bb643a0be20b0dcbfbbc28fc17c33a4e405ce3"
+    },
+    {
+      "board": "M01",
+      "panel": 4,
+      "caption": "Earlier archival memory: Jora welcomes Verrin",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_3.jpg",
+      "sha256": "ff55ecd06d5f4304a0f297677698cb496578b7ec9c9bd3c82251a37f0009e51f"
+    },
+    {
+      "board": "M02",
+      "panel": 1,
+      "caption": "Verrin climbs terraces over water channels",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M02_0.jpg",
+      "sha256": "654589de49b8f7dfec264bacdf2700667866e45ffc734294f4ccb5d93009300a"
+    },
+    {
+      "board": "M02",
+      "panel": 2,
+      "caption": "Warm dawn arrival over canyon",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M02_1.jpg",
+      "sha256": "07f3044d6204ac90b9b4f8eb92c4ac5b9ca5ba2f8e53f0617eae2a454b779f1a"
+    },
+    {
+      "board": "M02",
+      "panel": 3,
+      "caption": "Retrieve and return the child's glider",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M02_2.jpg",
+      "sha256": "bf9077fefaf393f73a8bab2c3216192f948745bd11a2038252c461e6edd893d0"
+    },
+    {
+      "board": "M02",
+      "panel": 4,
+      "caption": "Discover notched compass and thermal view",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M02_3.jpg",
+      "sha256": "86c98cff26b9d879e2b437796fce245407a4269b2f0fae376d53afa2577832ac"
+    },
+    {
+      "board": "M03",
+      "panel": 1,
+      "caption": "Kestrel banks through canyon with stranded civilian shuttle",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M03_0.jpg",
+      "sha256": "2f2d64a1cf2e4e5b8731684b8392bbed053142dc37b60e61e3b92e1254058468"
+    },
+    {
+      "board": "M03",
+      "panel": 2,
+      "caption": "Armored convoy interception",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M03_1.jpg",
+      "sha256": "16b3b9d839da445fbfff2f65c465a45fb7577c24b41da4a2210750e4795174b5"
+    },
+    {
+      "board": "M03",
+      "panel": 3,
+      "caption": "Rescue decision and lower canyon route",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M03_2.jpg",
+      "sha256": "747353ca51665b4c9e046b90e4da47d80a8e68549c428a03c69db7c76d4dda09"
+    },
+    {
+      "board": "M03",
+      "panel": 4,
+      "caption": "Gravity assist and Taro's manifest",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M03_3.jpg",
+      "sha256": "aa59ab72bf649f7ae96182c43bef3b103678127367311f1cdf3a647b3e2fd8c4"
+    },
+    {
+      "board": "M04",
+      "panel": 1,
+      "caption": "Suspended portal and guardian over canyon mist",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M04_0.jpg",
+      "sha256": "97b096ff982bfc42c3b881533d88a760698eb6c95aa8a422dd142d6045e267c6"
+    },
+    {
+      "board": "M04",
+      "panel": 2,
+      "caption": "Arrival at the offset ring lanes",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M04_1.jpg",
+      "sha256": "81b171914a0ba65ae05e6afefb7077bba308f73142d342becaa4fc5b54fa522d"
+    },
+    {
+      "board": "M04",
+      "panel": 3,
+      "caption": "Gate passage as barrier shifts",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M04_2.jpg",
+      "sha256": "7909a698ea042d6c43833321270aa2acd033b98769d9fa8645a5c9b00f1ad750"
+    },
+    {
+      "board": "M04",
+      "panel": 4,
+      "caption": "Crew transmission changes the perspective",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M04_3.jpg",
+      "sha256": "63c4360a4080346b8ad57689aa089947996d12236d368b1156459f0fca5b7946"
+    },
+    {
+      "board": "M05",
+      "panel": 1,
+      "caption": "Rotating relay wheel, Kestrel protecting civilian shuttle",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M05_0.jpg",
+      "sha256": "eafea3f70117531959d467a118e74eb696d7311430322cc749c1df09d54388e8"
+    },
+    {
+      "board": "M05",
+      "panel": 2,
+      "caption": "Arrival at damaged relay",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M05_1.jpg",
+      "sha256": "2b2d4ae2bb51e005f50b98daa9b6e365508beb850f32c570c30c72d6d6946f07"
+    },
+    {
+      "board": "M05",
+      "panel": 3,
+      "caption": "Investigate distress signal on gantry",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M05_2.jpg",
+      "sha256": "ef98897255c0c345e031b9d8ebe18d22601101e7336e43105c57401af6025b87"
+    },
+    {
+      "board": "M05",
+      "panel": 4,
+      "caption": "Jora sides with Cael in council",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M05_3.jpg",
+      "sha256": "772d7eb608c2a7f03c5c4b55fc756abe09ec7cb80dbc40fb455b0a295b53a331"
+    },
+    {
+      "board": "M06",
+      "panel": 1,
+      "caption": "Rain-dark underbelly gantries with injured pilot",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M06_0.jpg",
+      "sha256": "94f0db0a8527b106fa2ec0a3936591071ed85f0f6b8dc97a1d76ece684bad0f1"
+    },
+    {
+      "board": "M06",
+      "panel": 2,
+      "caption": "Descend rusted gantries",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M06_1.jpg",
+      "sha256": "75b8b574ad701facf3a6e97b388c4176eb313bf755cd227e76ee98735bcbc3d9"
+    },
+    {
+      "board": "M06",
+      "panel": 3,
+      "caption": "Injured pilot carrying a glider",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M06_2.jpg",
+      "sha256": "8cb87bcccf558a51d89a3560d53b6b9cffb70a976e1cef1e49d3ac6d1d0e7919"
+    },
+    {
+      "board": "M06",
+      "panel": 4,
+      "caption": "Compass reveals extraction chains",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M06_3.jpg",
+      "sha256": "2876e65a5b37322f70a0884b9eb3a25f1ba86af60f7687307b85affb0afd86eb"
+    },
+    {
+      "board": "M07",
+      "panel": 1,
+      "caption": "Three ancient rings surrounding gold vortex",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M07_0.jpg",
+      "sha256": "3efa3611feb4405bcca685d25c7551acf42ed7f3bd62f2e7aeb020b7e79a581d"
+    },
+    {
+      "board": "M07",
+      "panel": 2,
+      "caption": "Confrontation with Jora in nave",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M07_1.jpg",
+      "sha256": "3f4bc68788cdd1a197ac6fdc264886256a6e321db4b5744a7bc8612263109c4f"
+    },
+    {
+      "board": "M07",
+      "panel": 3,
+      "caption": "Ground-to-flight switch into interlocking rings",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M07_2.jpg",
+      "sha256": "7c471f87b93cb4909a13ca8a8677fe0322a9dd394ef3ee45adb88122dcd08d9a"
+    },
+    {
+      "board": "M07",
+      "panel": 4,
+      "caption": "Silent pulse and released burden",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M07_3.jpg",
+      "sha256": "a994cc6b750ca339f8d3c7dde542054ca4b1ea7360405290c53db2c9cfe2dfdf"
+    },
+    {
+      "board": "M08",
+      "panel": 1,
+      "caption": "Original orbital mag-rail hoverbike chase",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M08_0.jpg",
+      "sha256": "a1bc58c7d357d5dfef4e41e2c7916b60ac9c011d757c258fbd918ea813deebfb"
+    },
+    {
+      "board": "M08",
+      "panel": 2,
+      "caption": "Verrin refuses Jora's offer",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M08_1.jpg",
+      "sha256": "44d6916b943ca9ffc9410f47106ba54edca59f9b21dcaf4ed78c17384b6b7fac"
+    },
+    {
+      "board": "M08",
+      "panel": 3,
+      "caption": "Bike chase through orbital skyway",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M08_2.jpg",
+      "sha256": "7ace36c24e4fd18425e1572a270128e4101c77e5b53597884831e3e4954bbae2"
+    },
+    {
+      "board": "M08",
+      "panel": 4,
+      "caption": "Board Kestrel and leave with Lira",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M08_3.jpg",
+      "sha256": "a04a0a087a3938eb11f56f3ba2ed423a5c2ddfd2c5f86d7f870ef4b1661d1f01"
+    },
+    {
+      "board": "M09",
+      "panel": 1,
+      "caption": "Verrin descends crystal terraces to observatory",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M09_0.jpg",
+      "sha256": "07b9c4cce34bbd834a113d9925dcd665638657f1b4b1d0254aa54ecdb1e885de"
+    },
+    {
+      "board": "M09",
+      "panel": 2,
+      "caption": "Peaceful flight over living crystal moon",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M09_1.jpg",
+      "sha256": "ffb9ff67a28a9909912a1d25e562a1a26cc68d7f9ce3d2e4e1346ba9f2852fa4"
+    },
+    {
+      "board": "M09",
+      "panel": 3,
+      "caption": "Walk crystal terraces",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M09_2.jpg",
+      "sha256": "526b9f6d7da5266cc5f51f997b9b6a1d1037bb6291a5850045e69e13dac7cb1a"
+    },
+    {
+      "board": "M09",
+      "panel": 4,
+      "caption": "Meet Astronomer at the star-map fissure",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M09_3.jpg",
+      "sha256": "3cd887f53caa17b2019074a786a7bcf8de8c83e504869377e06f38b136f56b86"
+    },
+    {
+      "board": "M10",
+      "panel": 1,
+      "caption": "Utility rescue rover near fracturing bridges",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M10_0.jpg",
+      "sha256": "bf6143efbdb793525ef299103db882f99f33916ea12c19280b904290e7866d44"
+    },
+    {
+      "board": "M10",
+      "panel": 2,
+      "caption": "Civilians gather as sky bridges fracture",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M10_1.jpg",
+      "sha256": "f2066209c66f3c3d0c8f2720b9ce96ba4d4be46c87fecfcb204113e26ea918b4"
+    },
+    {
+      "board": "M10",
+      "panel": 3,
+      "caption": "Rover slows for passenger rescue",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M10_2.jpg",
+      "sha256": "61750fc16f056cc0cf4e2fac9417222c9cf852ae14b7e1e206b77a60b2aeb3ec"
+    },
+    {
+      "board": "M10",
+      "panel": 4,
+      "caption": "Escort freighters to Sunstone",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M10_3.jpg",
+      "sha256": "5c5e198d3ba26ae6a4c11f37b54185584ea749d3aa0c2a36072a79d3553df4e0"
+    },
+    {
+      "board": "M11",
+      "panel": 1,
+      "caption": "Kestrel in shattered ring debris with rival VXShip",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_0.jpg",
+      "sha256": "40309bbc47905cc0bb5b8fc974fc3c7a9ca0bbb4c78a1d8fd9b89173d39d3ffb"
+    },
+    {
+      "board": "M11",
+      "panel": 2,
+      "caption": "Three drifting relay nodes",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_1.jpg",
+      "sha256": "be016e8df550faff8dd7f210bb68348d25bc87e2aa1b14e526c1d75487014907"
+    },
+    {
+      "board": "M11",
+      "panel": 3,
+      "caption": "Rival mirror ship and relay alignment",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_2.jpg",
+      "sha256": "b64a052c4f6aead860fdb59fe46e782f4891d44f7542eab3e326ab33d6614475"
+    },
+    {
+      "board": "M11",
+      "panel": 4,
+      "caption": "Truth broadcast inspires defections",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_3.jpg",
+      "sha256": "0f2614cd0d97a8f102eb72b1a0adf844048b81260f291783a3177ba436dd429f"
+    },
+    {
+      "board": "M12",
+      "panel": 1,
+      "caption": "Dawn ring dam, three channels, water restored",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M12_0.jpg",
+      "sha256": "09ae107e55c208b138c1392281a9166e757786119334f817b566542b444cb5b0"
+    },
+    {
+      "board": "M12",
+      "panel": 2,
+      "caption": "Broken dam and dry terraces",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M12_1.jpg",
+      "sha256": "18b2dc07ab0d49fcd8cb1aee95fe19328a16b9d050b0b628df9927fffd3f36e6"
+    },
+    {
+      "board": "M12",
+      "panel": 3,
+      "caption": "Synchronize channels and return water",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M12_2.jpg",
+      "sha256": "d8414b1f779a32acc1c1b54467d2486415043a6a01542d804f00a2b455c4cc34"
+    },
+    {
+      "board": "M12",
+      "panel": 4,
+      "caption": "Farewell and violet fracture",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M12_3.jpg",
+      "sha256": "109615563c1eb5d60dca5c98a928035c1f46ae64431f6b2448699d291216ce8b"
+    },
+    {
+      "board": "M13",
+      "panel": 1,
+      "caption": "Orbital four-wheel grav-car race",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M13_0.jpg",
+      "sha256": "06644933c082ce4e9caa7162ab43b81f0a2cd8fdb947d4db8e3bd138e3c12c9b"
+    },
+    {
+      "board": "M13",
+      "panel": 2,
+      "caption": "Curved physical asteroid track in binary moon orbit",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M13_1.jpg",
+      "sha256": "d4c0e164430b8f3abd62ef2362e808e10216dc77cbc188d168bc3a6674da1bc6"
+    },
+    {
+      "board": "M13",
+      "panel": 3,
+      "caption": "Branch to false-signal beacon",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M13_2.jpg",
+      "sha256": "fb10e22bc500317f4af92ea11f1e4493114ed7ee4a00736d00c4a49259239b9c"
+    },
+    {
+      "board": "M13",
+      "panel": 4,
+      "caption": "Kestrel chains binary-moon gravity curves",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M13_3.jpg",
+      "sha256": "b1a3cdf0905e332537f6b792549eae6bce66fc4451915fc29d2f4972d89c194a"
+    },
+    {
+      "board": "M14",
+      "panel": 1,
+      "caption": "Verrin traverses inverted cathedral",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M14_0.jpg",
+      "sha256": "ac823af667e6c03aa315a750e56f803b8f73e82a3250536f2c5d8655beb0df9e"
+    },
+    {
+      "board": "M14",
+      "panel": 2,
+      "caption": "Trapped worker on broken scaffolding",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M14",
+      "panel": 3,
+      "caption": "Vault between rhythmic tuning pillars",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M14",
+      "panel": 4,
+      "caption": "Sentinel projects Vale scar warning",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M15",
+      "panel": 1,
+      "caption": "Rebuilt community bridge and workshop with distant fracture",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M15",
+      "panel": 2,
+      "caption": "Market, terraces, and Jora and Taro working separately",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M15",
+      "panel": 3,
+      "caption": "Verrin and Lira repair rover and refit Kestrel",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M15",
+      "panel": 4,
+      "caption": "Glider above distant violet fracture",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M16",
+      "panel": 1,
+      "caption": "Kestrel threads mirror maze while Lira protects shuttle",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M16_0.jpg",
+      "sha256": "889c50b4d7a847ef9d8eafc06738fbd0174fb3a0ca8f63398ad6e3c7842418cb"
+    },
+    {
+      "board": "M16",
+      "panel": 2,
+      "caption": "Enter fractured crystal labyrinth",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M16_1.jpg",
+      "sha256": "f637132c0577b9b9a111ba203fca158f0710ffdbddbe0dd02ca9fee00ae2dbeb"
+    },
+    {
+      "board": "M16",
+      "panel": 3,
+      "caption": "VXShip mimics route; Lira shelters civilians",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M16_2.jpg",
+      "sha256": "5e69fc6c732cd3634bab10b3be0443e55ed599b9fd429dde293af2959afd6ab1"
+    },
+    {
+      "board": "M16",
+      "panel": 4,
+      "caption": "Open path to orbital breach",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M16_3.jpg",
+      "sha256": "efec6f35bab32e42f515deee11ad13175a0816c00ef9118f374ce48152fe1778"
+    },
+    {
+      "board": "M17",
+      "panel": 1,
+      "caption": "Kestrel escapes collapsing Vale shaft",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_0.jpg",
+      "sha256": "6fcc8c0fa8527c821744024d7a92f4cf3ca72dd67bd848fb47c15b74ef8ff403"
+    },
+    {
+      "board": "M17",
+      "panel": 2,
+      "caption": "Vale Prime entrance and blackstone gravity core",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_1.jpg",
+      "sha256": "086b361e04c6186d185a8cae49c1a69b437329e4ed98868b07b6d720c5656fd2"
+    },
+    {
+      "board": "M17",
+      "panel": 3,
+      "caption": "Rescue crew and stabilize core ring",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_2.jpg",
+      "sha256": "2fadbf7b0866df6010ea3f34e8ae84a940820a39c9325857377efdef934448e8"
+    },
+    {
+      "board": "M17",
+      "panel": 4,
+      "caption": "Silence above planet after escape",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_3.jpg",
+      "sha256": "bc9c8097aa690c8f58d9d8678172096bf7b9b341949620e4ec0b0d40d17eff1e"
+    },
+    {
+      "board": "M18",
+      "panel": 1,
+      "caption": "Ancient Wayfinder gate, proposed Harmonic Sovereign",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M18_0.jpg",
+      "sha256": "c8a41b378713198f3633f658b413c4c5178995d2c8e50e3c16fe32394a98a633"
+    },
+    {
+      "board": "M18",
+      "panel": 2,
+      "caption": "Kestrel approaches final guardian",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M18_1.jpg",
+      "sha256": "9d9c7a9544d8dc6388f36826339b0913bc7db74bc03b5830b093a16afbca2b3b"
+    },
+    {
+      "board": "M18",
+      "panel": 3,
+      "caption": "Nonlethal resonance releases stored voices",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M18_2.jpg",
+      "sha256": "6323814cef47479afb1e7927158d3d909a928a0e64390121a82572a59e311d66"
+    },
+    {
+      "board": "M18",
+      "panel": 4,
+      "caption": "Epilogue and open-sky departure",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M18_3.jpg",
+      "sha256": "3e291283adc385692374466c7c590a4c7876d4ce019a1f8b3544afbeffd2c438"
+    },
+    {
+      "board": "S01",
+      "panel": 1,
+      "caption": "Meridian floating city",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_0.jpg",
+      "sha256": "115c2f78c477ff3e611f7929f94049e77d1c079c8e9103f88f4ac404dad405b7"
+    },
+    {
+      "board": "S01",
+      "panel": 2,
+      "caption": "Sunstone canyon terraces and aqueducts",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_1.jpg",
+      "sha256": "f3114661723fa6b2882eb111e32eb264b65acc390694661fbc503c8a6cfdc03f"
+    },
+    {
+      "board": "S01",
+      "panel": 3,
+      "caption": "Nebula Relay Wheel",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_2.jpg",
+      "sha256": "d9048c4b1b6ffd4cbada7c76e000b20c8129ddd70ad9e8dda1c2640cd43625a8"
+    },
+    {
+      "board": "S01",
+      "panel": 4,
+      "caption": "Hollow Gate tri-ring vortex",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_3.jpg",
+      "sha256": "9d90a2f66bcd2adfd5ed8d3ddd43aa3cf5eb25df4816ffaf4b92ebff77615e0e"
+    },
+    {
+      "board": "S01",
+      "panel": 5,
+      "caption": "Living Crystal Moon",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_4.jpg",
+      "sha256": "eede2b45aa995d424700337981e1a3d1f7af092bc7d65c230418c059ab5e9b93"
+    },
+    {
+      "board": "S01",
+      "panel": 6,
+      "caption": "Orbital debris field",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_5.jpg",
+      "sha256": "c69073a3928c684c88ae83469cd77b560e812fb003ba0abb03c00d3a5e05daa9"
+    },
+    {
+      "board": "S01",
+      "panel": 7,
+      "caption": "Binary moons",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_6.jpg",
+      "sha256": "f66e9d9b3e7e4135d0271ade606d3b0e7706546af5c68209798cbf8f526f376c"
+    },
+    {
+      "board": "S01",
+      "panel": 8,
+      "caption": "Subterranean Choir vault",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_7.jpg",
+      "sha256": "1a7fa8951d36a5a7fddda805227aa53c415c624200cb1d3520ac7a84a386cd1f"
+    },
+    {
+      "board": "S01",
+      "panel": 9,
+      "caption": "Vale Prime rift",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_8.jpg",
+      "sha256": "5605ca07854bcba0dec0dffeeb0ea5d196fff35eb914ae89401d5b19deec59ec"
+    },
+    {
+      "board": "S01",
+      "panel": 10,
+      "caption": "Wayfinder Gate",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_9.jpg",
+      "sha256": "235f0d8f7dcefcf378682f21505410b591d0be009cffe8b339966d1b26d95b53"
+    },
+    {
+      "board": "S01",
+      "panel": 11,
+      "caption": "Restored valley",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_10.jpg",
+      "sha256": "235057b9bc5182bd0b4755b0ed831a55d2af323f7c6e6d50e10fdcf88078f35b"
+    },
+    {
+      "board": "S01",
+      "panel": 12,
+      "caption": "Playable layouts and modular landmarks",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S01_11.jpg",
+      "sha256": "00b6818ba824fc32e6a622265bb12699c2637b2cb15857149de3532f81227169"
+    },
+    {
+      "board": "S02",
+      "panel": 1,
+      "caption": "Verrin, Jora, Cael",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S02_0.jpg",
+      "sha256": "9114c9a595ef08f2993376e308e3e742e9c9086f683a88fc2fe37041f1d9bdac"
+    },
+    {
+      "board": "S02",
+      "panel": 2,
+      "caption": "Lira, Alien Astronomer, Taro Vance, Glider Child",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S02_1.jpg",
+      "sha256": "f3e55f78f46ed1a7a1222b029279935ac257e9c806e743f140b09688a8679184"
+    },
+    {
+      "board": "S02",
+      "panel": 3,
+      "caption": "Sky civilians, Basin civilians, Order guard, Red-Wing pilot",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S02_2.jpg",
+      "sha256": "f91b8c0397e4c7adc2fd6ba0aa7dab57e1b4c375b2be909983ad0a6b01b16c3a"
+    },
+    {
+      "board": "S02",
+      "panel": 4,
+      "caption": "Gate Guardian, Thorn, Aegis-One, Null-Veil Carrier",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S02_3.jpg",
+      "sha256": "26ebbf42037a0519c84dd82e4d39968dc45b0cdd8fc52537a5fc0d27b5d4a957"
+    },
+    {
+      "board": "S02",
+      "panel": 5,
+      "caption": "Choir Sentinel, Mirror Ace, Vale Anomaly, Harmonic Sovereign",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S02_4.jpg",
+      "sha256": "a9f3b5d1691d3cb5231a442f5e1a01f4f418245eff83c5e09fdd890e61555788"
+    },
+    {
+      "board": "S03",
+      "panel": 1,
+      "caption": "Kestrel, Firewing, Nightjar, Wisp",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S03_0.jpg",
+      "sha256": "fcfd69ed4383506931937adc76d789e28ab4499c7ba6601c7b4e358464abd845"
+    },
+    {
+      "board": "S03",
+      "panel": 2,
+      "caption": "Shuttle, Freighter, Bulwark",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S03_1.jpg",
+      "sha256": "ad256308da27d411b7578baa82003e5a1467bec7dc930a9611249f60b7a5011c"
+    },
+    {
+      "board": "S03",
+      "panel": 3,
+      "caption": "Dreadnought, VXShip, RiftShip",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S03_2.jpg",
+      "sha256": "8d7802f8562c15ff24f282c414025824917be988e57825dfbcba3492b27e6a26"
+    },
+    {
+      "board": "S03",
+      "panel": 4,
+      "caption": "FinKit, Plating, Railguns",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S03_3.jpg",
+      "sha256": "8386ce932e9149642a0ad88a6b65464ea15663d64c48eb7cba1c1d0634fff433"
+    },
+    {
+      "board": "S03",
+      "panel": 5,
+      "caption": "TwinBoost, MissileRack, FluxCell",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S03_4.jpg",
+      "sha256": "58237baf42a52d1e7ff26f2cc7aeacc276d7f995c2a0d773060d4b7d67d947a5"
+    },
+    {
+      "board": "S04",
+      "panel": 1,
+      "caption": "Heart, MeridianRing, EquatorRing, PolarRing, Citadel, OrbitalGate, SkyTower",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S04_0.jpg",
+      "sha256": "760ad6446016731bbd705f589ae02e8cab48172d5b86d46ef690a66d39a98b27"
+    },
+    {
+      "board": "S04",
+      "panel": 2,
+      "caption": "Compass, ring, glider, Lockbox, valve, beacon, rescue pack, tools",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S04_1.jpg",
+      "sha256": "f037155cc8b703141ffd65897866a8609ad22b517a217e8f14f0e1b67d1aa855"
+    },
+    {
+      "board": "S04",
+      "panel": 3,
+      "caption": "BlossomTree, LanternPylon, crates, salvage, lanterns, signposts, flooring and rock tiles",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S04_2.jpg",
+      "sha256": "98284c0a0a960129d4bfda3006eccf75f8ea4b82ae759c8d8bd638296bbb63fb"
+    },
+    {
+      "board": "S04",
+      "panel": 4,
+      "caption": "Modular arches, catwalks, stairs, railings and doors",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S04_3.jpg",
+      "sha256": "30daab2b6efcabd874c9f0821ea80488f11a046da1fe83a106c222164b8e35a8"
+    },
+    {
+      "board": "S05",
+      "panel": 1,
+      "caption": "Original mag-rail hoverbike turnaround",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S05_0.jpg",
+      "sha256": "4a1ce8bdbd3dbe100b71ab5d61742aa2e8b9a08647439494a7037ca1f46ae697"
+    },
+    {
+      "board": "S05",
+      "panel": 2,
+      "caption": "Four-wheel orbital grav-car turnaround",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S05_1.jpg",
+      "sha256": "bdd04f725bf87fdc81f9dbdca471c54e8302b82b61691dc7b345cbf012dfe418"
+    },
+    {
+      "board": "S05",
+      "panel": 3,
+      "caption": "Four-wheel rescue utility rover turnaround",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S05_2.jpg",
+      "sha256": "923d40c650907197394b1e2e75c7e5d6e88a7eaf0be6de98c0ef82950b497c8c"
+    },
+    {
+      "board": "S06",
+      "panel": 1,
+      "caption": "Masswright original asymmetrical armor turnaround",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S06_0.jpg",
+      "sha256": "83ac26eaa1929419f8d6dd48c51a3006bad9204a2c06a67fe42f97f35566dde2"
+    },
+    {
+      "board": "S06",
+      "panel": 2,
+      "caption": "Gravity field visual cue and floating fragments",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "S06_1.jpg",
+      "sha256": "1eb60ebdaebe79ef7cbff86c1622fe75004f56a854f307b40342878e3c2f04e9"
+    },
+    {
+      "board": "S07",
+      "panel": 1,
+      "caption": "Verrin suit and Kestrel refit progression",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S07",
+      "panel": 2,
+      "caption": "Six named equipment module sheet",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S07",
+      "panel": 3,
+      "caption": "M15 workshop refit interaction",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S08",
+      "panel": 1,
+      "caption": "Factions and character lineup",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S08",
+      "panel": 2,
+      "caption": "Copper compass, broken ring, glider and faction flag",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S08",
+      "panel": 3,
+      "caption": "Motif foreshadowing sequence M02 / M06 / M18",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S09",
+      "panel": 1,
+      "caption": "Encounter silhouettes; S-9 Vayan belongs to M17",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "S09",
+      "panel": 2,
+      "caption": "Modular world kit: canyon, bridge, crystal, rocks, collar and shaft",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "TRACK",
+      "panel": 1,
+      "caption": "Physical banked orbital track with forks",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "TRACK_0.jpg",
+      "sha256": "71f8defc7f989ca89cb22c91c30833e24120e20f62cf78d9af326769240f6775"
+    },
+    {
+      "board": "TRACK",
+      "panel": 2,
+      "caption": "M08 bike banks into branching lane",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "TRACK_1.jpg",
+      "sha256": "96e369a0f02e96d51733545260480584c9c99d775a7de9ebd88ef00a7a14c5ba"
+    },
+    {
+      "board": "TRACK",
+      "panel": 3,
+      "caption": "M13 grav-car drifts through checkpoint",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "TRACK_2.jpg",
+      "sha256": "09fdb2a509aeba1ac937e23cae600da7f850c8583a3447905a8618514b40ce08"
+    },
+    {
+      "board": "TRACK",
+      "panel": 4,
+      "caption": "Track-to-hangar and cockpit transition",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "TRACK_3.jpg",
+      "sha256": "cca0b41f85b6127dde5938d205c22303020f65998e1d7ccdff905920985088f9"
+    },
+    {
+      "board": "M11_MASSWRIGHT",
+      "panel": 1,
+      "caption": "Jet-hop across rocks toward original midgame guardian",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_MASSWRIGHT_0.jpg",
+      "sha256": "614bb1545b00f71684c7419b491ba32137b4a6df93bc574881f61b3d25116ab7"
+    },
+    {
+      "board": "M11_MASSWRIGHT",
+      "panel": 2,
+      "caption": "Exit Kestrel onto stable floating ledge",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_MASSWRIGHT_1.jpg",
+      "sha256": "38c6292db5d11499bf12492d3ea0c6e7d892b1e4e02229e51c20249608e549aa"
+    },
+    {
+      "board": "M11_MASSWRIGHT",
+      "panel": 3,
+      "caption": "Cross drift fields and anchors",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_MASSWRIGHT_2.jpg",
+      "sha256": "c14ceaff1a5214c63f39f5f6a00d01e50742374db286e9954ddb6addf1558edf"
+    },
+    {
+      "board": "M11_MASSWRIGHT",
+      "panel": 4,
+      "caption": "Face Masswright",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_MASSWRIGHT_3.jpg",
+      "sha256": "06485f930c2869f91690662652c48ff81e0412214649922f67130a70a39dec55"
+    },
+    {
+      "board": "M11_MASSWRIGHT",
+      "panel": 5,
+      "caption": "Restraint and open relay path",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M11_MASSWRIGHT_4.jpg",
+      "sha256": "6c8a02b6004a9987d21cd9d1597d782b48ab1437ddb8df2581b7bf66a20c7969"
+    },
+    {
+      "board": "M01_DOCKING",
+      "panel": 1,
+      "caption": "Kestrel aligns with station collar",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_DOCKING_0.jpg",
+      "sha256": "98cf040ab2f07b197dba11b5c0d1d1be312ca91f5e47398f8ae79aa9284bb154"
+    },
+    {
+      "board": "M01_DOCKING",
+      "panel": 2,
+      "caption": "Stage 1: align roll",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_DOCKING_1.jpg",
+      "sha256": "f288074ec80ba4a952d354bcfead00deb59342e0672682ad95242b2a8c007c3f"
+    },
+    {
+      "board": "M01_DOCKING",
+      "panel": 3,
+      "caption": "Stage 2: match relative motion and safe overshoot retry",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_DOCKING_2.jpg",
+      "sha256": "bcf9f828d0cf80a5fe7a939e0c96f253d3f8cb676b88c845f56cfb2ba69da5bd"
+    },
+    {
+      "board": "M01_DOCKING",
+      "panel": 4,
+      "caption": "Stage 3: capture and latch",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M01_DOCKING_3.jpg",
+      "sha256": "970798e8d9b6217c0d24ea6fb21591c70f1a533691c5f250f5157bc35cbf315a"
+    },
+    {
+      "board": "M17_INCURSION",
+      "panel": 1,
+      "caption": "Kestrel escapes blackstone extraction shaft",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_INCURSION_0.jpg",
+      "sha256": "03dd2f98ec7a808bb07972d410099c41a2a6aa9795ad768e51d9206be48d80d9"
+    },
+    {
+      "board": "M17_INCURSION",
+      "panel": 2,
+      "caption": "Land, traverse core ledges, rescue crew",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_INCURSION_1.jpg",
+      "sha256": "eb07c55edbe1a329197b657006ec61c3bead970e6b0bb791a11c98c10eb4d4b4"
+    },
+    {
+      "board": "M17_INCURSION",
+      "panel": 3,
+      "caption": "S-9 Vayan encounter and stabilization",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": "M17_INCURSION_2.jpg",
+      "sha256": "ce16bd85918fdc2f81d64881d294391a17288bdaafa4a8fd15de4c4315665fd4"
+    },
+    {
+      "board": "M17_INCURSION",
+      "panel": 4,
+      "caption": "Timed shaft escape and checkpoints",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "M17_INCURSION",
+      "panel": 5,
+      "caption": "Silence above scarred planet",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "ONFOOT",
+      "panel": 1,
+      "caption": "Sprint through Meridian market",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "ONFOOT",
+      "panel": 2,
+      "caption": "Vault and wall-climb while following witness",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "ONFOOT",
+      "panel": 3,
+      "caption": "Crouch and recover evidence",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    },
+    {
+      "board": "ONFOOT",
+      "panel": 4,
+      "caption": "Rescue worker via alternate high catwalk",
+      "source": "https://stitch.google.com/projects/9630559100726524804",
+      "offline_file": null,
+      "sha256": null
+    }
+  ]
+}

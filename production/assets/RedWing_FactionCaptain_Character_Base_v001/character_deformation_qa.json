@@ -1,0 +1,26 @@
+{
+  "RedWingPilot": {
+    "vertex_weight_count": 5480,
+    "fully_weighted": true,
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "bind_deformation_max_m": 1.6895741925311934e-07,
+    "pose_displaced_vertices": 3448,
+    "max_pose_displacement_m": 0.14597225054316496,
+    "rest_return_max_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23,
+    "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+  },
+  "FactionCaptain": {
+    "vertex_weight_count": 5202,
+    "fully_weighted": true,
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "bind_deformation_max_m": 1.6895741925311934e-07,
+    "pose_displaced_vertices": 2946,
+    "max_pose_displacement_m": 0.14597225054316496,
+    "rest_return_max_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23,
+    "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+  }
+}

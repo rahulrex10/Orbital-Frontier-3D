@@ -1,0 +1,98 @@
+{
+  "kit": {
+    "bytes": 281216,
+    "nodes": 17,
+    "mesh_definitions": 17,
+    "triangles": 4603,
+    "materials": 19
+  },
+  "scene": {
+    "bytes": 2113700,
+    "nodes": 378,
+    "mesh_definitions": 158,
+    "triangles": 119771,
+    "materials": 21
+  },
+  "collisions": {
+    "bytes": 58116,
+    "nodes": 32,
+    "mesh_definitions": 32,
+    "triangles": 896,
+    "materials": 1
+  },
+  "walkway_contact_checks": [
+    {
+      "from_phase": "COL_Walkable_StartA",
+      "to_phase": "COL_Walkable_StartB",
+      "overlap_m": 0.025,
+      "step_rise_m": 0.0
+    },
+    {
+      "from_phase": "COL_Walkable_StartB",
+      "to_phase": "COL_Walkable_PreStair",
+      "overlap_m": 0.51,
+      "step_rise_m": 0.0
+    },
+    {
+      "from_phase": "COL_Walkable_PreStair",
+      "to_phase": "COL_Stair1",
+      "overlap_m": 0.036,
+      "step_rise_m": 0.14
+    },
+    {
+      "from_phase": "COL_Stair1",
+      "to_phase": "COL_Stair2",
+      "overlap_m": -0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair2",
+      "to_phase": "COL_Stair3",
+      "overlap_m": -0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair3",
+      "to_phase": "COL_Stair4",
+      "overlap_m": -0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair4",
+      "to_phase": "COL_Stair5",
+      "overlap_m": -0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair5",
+      "to_phase": "COL_Stair6",
+      "overlap_m": 0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair6",
+      "to_phase": "COL_Stair7",
+      "overlap_m": 0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair7",
+      "to_phase": "COL_Stair8",
+      "overlap_m": 0.0,
+      "step_rise_m": 0.25
+    },
+    {
+      "from_phase": "COL_Stair8",
+      "to_phase": "COL_Walkable_UpperA",
+      "overlap_m": 0.186,
+      "step_rise_m": 0.1
+    },
+    {
+      "from_phase": "COL_Walkable_UpperA",
+      "to_phase": "COL_Walkable_UpperB",
+      "overlap_m": 0.035,
+      "step_rise_m": 0.0
+    }
+  ],
+  "limitations": "Structural GLB/index/data/asset parity and authored walking contacts validated; not actual Android movement, route, 5-minute playtest or gameplay/quality approval."
+}
