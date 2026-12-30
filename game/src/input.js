@@ -36,6 +36,8 @@ export class Input {
         this.setDevice('keyboard');this.cruise=false;
         this.keys.add(e.code);
         if(e.code==='KeyR')this.pressed.add('swap');
+        if(e.code==='KeyV')this.pressed.add('castSkill');
+        if(e.code==='KeyG')this.pressed.add('cycleSkill');
         if(/^Digit[123]$/.test(e.code))this.pressed.add(e.code);
         if (e.code === 'Space') { this.pressed.add('jump'); e.preventDefault(); }
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') this.pressed.add('dash');

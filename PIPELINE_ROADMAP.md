@@ -1,5 +1,17 @@
 # Shattered Orbit — living production roadmap
-**Current repository checkpoint · [PR #10 integration](production/checkpoints/v063-pr10-sync-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json)**
+**Local combat candidate · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+| Combat work | State | Acceptance still needed |
+|---|---|---|
+| Verrin's arm swing, sight alignment, drawn sabre and shield stance | Implemented. GLB transform tests cover walk, reverse, run, strafe, pistols and sword. | Check the optional animated skin and real device input. |
+| Ember Ward, parry, charging dome, Cyclone and Overdrive | Playable in ordinary wave, defend and boss combat. | Balance energy costs and crowd control against late waves. |
+| Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Review clipping on stairs, near walls and in tight interiors. |
+| Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
+| S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
+
+This local candidate keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
+
+## Previous integration
 
 The production-assets branch incorporates main through PR #14. Arena Explore, shards, NPCs, district gates and the exploration pack coexist with the v063 mission selector and native geography. Local verification covers the web build, game and exploration tests, 69 targeted tests and seven shipping checks. Deployment and device acceptance remain separate. The private preview and original regression counts below refer to the published v063 baseline.
 

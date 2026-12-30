@@ -616,6 +616,13 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
   #hud #radioBox {position:absolute;top:auto;bottom:var(--sa-bottom);left:50%;transform:translateX(-50%);
     width:34vw;padding:4px 6px}
   #hud #radioPortrait {display:none}
+  body:has(#resonance:not([hidden])) #hud #radioBox {
+    position:static;transform:none;width:clamp(162px,29vw,240px);max-width:32vw;
+    margin-top:1px;pointer-events:none;
+  }
+  body:has(#resonance:not([hidden])) #hud #radioText {-webkit-line-clamp:3}
+  body:has(#resonance:not([hidden])) #bossWrap {width:32vw}
+  body:has(#resonance:not([hidden])) #bossName {font-size:clamp(11px,2vw,17px);letter-spacing:1px}
   #hud #radioText {font-size:10px}
   #hud .choiceOpt {padding:2px 4px;font-size:10px;gap:3px}
   #hud #topRight {transform:scale(.63);transform-origin:top right}
@@ -744,6 +751,37 @@ body.inDockTrial #dockTrialHUD {
   width:auto;max-width:670px;margin-inline:auto;transform:none;
 }
 body.inDockTrial.inM05Pursuit #dockTrialHUD {max-width:600px}
+#resonance:not([hidden]) {
+  position:absolute;z-index:24;display:flex;align-items:stretch;gap:4px;
+  bottom:calc(var(--sa-bottom) + 2px);left:47%;transform:translateX(-50%);
+  font-family:Barlow,sans-serif;pointer-events:none;
+}
+#resonance button {
+  --fill:100%;display:grid;align-content:center;justify-items:center;
+  background:linear-gradient(90deg,currentColor var(--fill),#374c62 var(--fill)) bottom/100% 3px no-repeat,
+    linear-gradient(135deg,#112c42ee,#0b1628ec);
+  border:1px solid #79cdda8a;border-radius:9px;color:#99f6ff;
+  padding:4px 7px;height:46px;min-width:64px;touch-action:none;pointer-events:auto;
+  font:700 13px/1.12 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.045em;
+}
+#resonance small {font-size:10px;color:#e3ecf6;letter-spacing:.06em}
+#resonance #castSkill {min-width:86px;color:#ffcf80;border-color:#efad646d}
+#resonance #nextSkill {min-width:44px}
+#resonance #nextSkill b {font:700 23px/.72 sans-serif}
+#resonance button:active,#resonance #ward.charged {box-shadow:inset 0 0 20px #40dcfc85;border-color:white}
+#resonance #ward.broken {color:#ff9267}
+#eyeWarn {position:absolute;bottom:110%;left:50%;transform:translateX(-50%);white-space:nowrap;
+  color:#ffd0e7;background:#361735e8;padding:4px 9px;border-left:3px solid #ff62ae;font-weight:700}
+body.inDockTrial #resonance,body.inFlight #resonance {display:none!important}
+@media(max-aspect-ratio:1/1) {
+  #resonance:not([hidden]) {flex-direction:column;left:var(--sa-left);transform:none;bottom:calc(max(3vh,var(--sa-bottom)) + min(26vw,112px) + 13px)}
+  #eyeWarn {left:0;transform:none}
+}
+@media(orientation:landscape) and (max-width:590px) {
+  #resonance:not([hidden]){left:43%;gap:2px}
+  #resonance button {min-width:46px;padding:3px;font-size:11px}
+  #resonance #castSkill {min-width:68px}
+}
 body.inDockTrial #hud #btnPauseTouch {
   top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
   pointer-events:auto;

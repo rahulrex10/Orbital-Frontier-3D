@@ -1,5 +1,7 @@
 import {loadM11ChapterAssets,createM11FractureWorld} from './m11ChapterWorld.js';
 let m11FractureAssets=null;
+import {Resonance,skills,clearance} from './resonance.js';
+import {makeResonanceView} from './resonanceView.js';
 import {m05PursuitReceipt,m05PursuitGate,m05PursuitInput,makeM05PursuitView,mountM05Pursuit,claimM05Pursuit} from './m05Pursuit.js';
 import {m12SurveyGate,mountM12TerraceSurvey} from './m12TerraceSurvey.js';
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
@@ -382,13 +384,113 @@ const hero = {
   charge: 0, deadT: -1, stats: playerStats(save),
 };
 const SPAWN = V(0, 0, 11);
+const resonance=hero.resonance=new Resonance();
+const combatFx=makeResonanceView(scene);
+const skillBar=$('resonance');
+let wardPointer=null,skillPhase=null,skillShake=0;
+function releaseSkillInput(){
+  wardPointer=null;resonance.cancelInput();
+}
+function clearSkills(){
+  releaseSkillInput();resonance.reset();combatFx.clear();skillBar.hidden=true;skillPhase=null;skillShake=0;
+}
+function bindSkills(){
+  for(const id of ['ward','castSkill','nextSkill']){
+    const b=$(id);
+    b.addEventListener('pointerdown',event=>{
+      if(state!=='playing'||skillBar.hidden)return;
+      event.preventDefault();event.stopPropagation();
+      if(id==='ward'){
+        if(wardPointer!==null)return;
+        b.setPointerCapture(event.pointerId);wardPointer=event.pointerId;
+      }else if(id==='nextSkill')resonance.cycle();
+      else resonance.request=true;
+    });
+  }
+  $('ward').addEventListener('pointerup',e=>{if(e.pointerId===wardPointer)wardPointer=null;});
+  for(const name of ['pointercancel','lostpointercapture'])$('ward').addEventListener(name,e=>{
+    if(e.pointerId===wardPointer)releaseSkillInput();
+  });
+  window.addEventListener('blur',releaseSkillInput);
+  window.addEventListener('pagehide',e=>{if(!e.persisted)combatFx.dispose();});
+}
+function updateSkills(dt){
+  const phase=MISSIONS[missionIdx]?.phases[run.phaseIdx];
+  if(skillPhase&&skillPhase!==phase)clearSkills();
+  if(exploring||run.finished||hero.deadT>=0||!['wave','boss','defend'].includes(phase?.type)||
+    run.m04Gate||run.m08Access||world?.m14WorkerRescue||world?.m12TerraceSurvey||world?.m14RelayPulse){
+    if(skillPhase)clearSkills();return;
+  }
+  skillPhase=phase;skillBar.hidden=false;
+  resonance.pressed=wardPointer!==null||input.keys.has('KeyB');
+  if(input.pressed.has('cycleSkill'))resonance.cycle();
+  if(input.pressed.has('castSkill'))resonance.request=true;
+  resonance.step(dt,combatContext());
+  const i=resonance.selected,selected=skills[i],cool=resonance.cool[i];
+  const ward=$('ward'),cast=$('castSkill');
+  const meter=Math.min(1,resonance.held/.95);
+  ward.classList.toggle('charged',meter===1);
+  ward.classList.toggle('broken',resonance.lockout>0);
+  ward.style.setProperty('--fill',100*(resonance.guarding?meter:resonance.ward/resonance.capacity)+'%');
+  ward.firstChild.textContent=meter===1?'Cyclone':'⬡ Ward';
+  ward.lastChild.textContent=resonance.lockout?resonance.lockout.toFixed(1)+'s':meter===1?'Release 45':
+    (input.isTouch?'':'B · ')+(resonance.guarding?Math.floor(meter*100)+'%':Math.ceil(resonance.ward)+' HP');
+  cast.firstChild.textContent=selected.name;
+  cast.lastChild.textContent=cool?cool.toFixed(1)+'s':(input.isTouch?'':'V · ')+selected.cost+' EN';
+  cast.style.setProperty('--fill',100*(1-cool/selected.cd)+'%');
+  $('nextSkill').lastChild.textContent=input.isTouch?'Next':'G';
+}
+function skillImpact(point,dir,big){
+  effects.sparks(point,dir,big?18:9);audio.sfx(big?'slam':'hit');
+  if(!motionReduced()){
+    triggerHitStop((big?5:3)/60,.025);
+    if(save.settings.shake)skillShake=(big?3:2)/60;
+  }
+}
+function combatContext(){
+  return {h:hero,world,enemies,focus:lockedTarget||autoLockTarget,yaw:camYaw,level:save.upgrades,
+    emit(type,data){
+      if(type==='denied'){toast(data,850);return;}
+      if(type==='cast'){audio.sfx('heavy');return;}
+      if(type==='eclipse'){
+        effects.burst(data,{count:24,colors:[0xf45bba,0x472050,0x1a0b28],speed:5,life:.5,size:5,grav:-4});
+        audio.sfx('slam');return;
+      }
+      combatFx.beat(data,resonance.time,resonance.action.yaw);
+      const ignition=data.id==='storm'&&data.i>=2;
+      if(ignition){
+        const muzzle=heroModel.parts.muzzle.getWorldPosition(V());
+        effects.burst(muzzle,{count:16,colors:[0xffb238,0xff5224,0xffe09a],speed:5,life:.34,size:4,grav:-2});
+      }
+      if(data.id!=='staff'||data.i===5)effects.shockwave(data.point.clone().add(V(0,.12,0)),data.radius,
+        ignition||['solar','ash','cleave'].includes(data.id)?0xff8638:0x6dfaff);
+      audio.sfx('dash');
+    },
+    hit(e,power,point,dir,big,shoot){
+      if(shoot)combatFx.ray(heroModel.parts.muzzle.getWorldPosition(V()),point);
+      damageEnemy(e,power,point,dir,{blade:true,knock:big?10:2});
+      skillImpact(point,dir,big);
+    },
+    beam(dmg,boss){damageHero(dmg,boss.pos,boss);}
+  };
+}
+function resolveSkills(dt){
+  if(!skillPhase||hero.deadT>=0)return;
+  const ctx=combatContext(),boss=run.bossRef;
+  resonance.resolve(ctx,dt);
+  resonance.triEye(dt,boss?.skyshackle||skillPhase.name?.includes('WARDEN PRIME')?boss:null,ctx);
+  const eye=resonance.eye;
+  $('eyeWarn').hidden=!eye||eye.t<0||eye.t>=1.4;
+  if(!$('eyeWarn').hidden)$('eyeWarn').textContent=eye.t>=1.02?'LOCKED · DASH':'TRI-EYE · TAKE COVER';
+  combatFx.draw(resonance,hero,heroModel,camera,world,dt,motionReduced());
+}
 const heroBlob = makeBlobShadow(2.7, 0.55);
 const footprints=[makeBlobShadow(.64,.55),makeBlobShadow(.64,.55)];
 scene.add(heroBlob,...footprints);
 function contactShadows(){
   { // contact blob shadow tracks the ground under the hero
     const bgy = world.groundHeight(hero.pos.x, hero.pos.z, hero.pos.y);
-    const hover = Math.max(0, hero.pos.y - bgy);
+    const hover = Math.max(0, hero.pos.y - bgy)+(hero.resonance?.pose?.rise||0);
     heroBlob.position.set(hero.pos.x, bgy + 0.02, hero.pos.z);
     const bs = 1.8 * (1 + hover * 0.14);
     heroBlob.scale.set(bs, bs*.75, 1);
@@ -2002,7 +2104,7 @@ function enemyCorePos(e, out) {
   if (e.model.parts.core) e.model.parts.core.getWorldPosition(out); else out.set(e.pos.x, e.pos.y + e.centerY, e.pos.z);
   return out;
 }
-function enemyCenter(e, out) { return out.set(e.pos.x, e.pos.y + e.centerY, e.pos.z); }
+function enemyCenter(e, out) { return out.set(e.pos.x, e.pos.y + e.centerY+(e.vortexLift||0), e.pos.z); }
 
 function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   if (e.dead || state !== 'playing') return;
@@ -3567,8 +3669,21 @@ function renderSceneWithVisualRecoil(dt,draw){
   return visualRecoilPose.draw(sample,draw);
 }
 // ---------------- hero damage ----------------
-function damageHero(dmg, fromPos) {
+function damageHero(dmg, fromPos,attacker=null) {
   if (hero.deadT >= 0 || hero.iframesT > 0 || state !== 'playing') return;
+  const blocked=hero.resonance?.block(fromPos,hero,dmg);
+  if(blocked){
+    const point=hero.pos.clone().add(V(0,1.1+(hero.resonance.pose?.rise||0),0));
+    skillImpact(point,null,false);
+    if(blocked==='parry'&&attacker&&!attacker.dead){
+      const target=enemyCenter(attacker,V());
+      if(cover(point,target,world).t>1){
+        combatFx.ray(point,target);
+        damageEnemy(attacker,dmg,target,target.clone().sub(point).normalize(),{blade:true});
+      }
+    }
+    return;
+  }
   const hpBefore=hero.hp;hero.hp -= dmg; run.damageTaken += dmg;
   hero.hitSide=fromPos?Math.sign((hero.pos.x-fromPos.x)*Math.cos(hero.yaw)-(hero.pos.z-fromPos.z)*Math.sin(hero.yaw)):0;
   hero.hurtT = 1; hero.iframesT = Math.max(hero.iframesT, 0.45);
@@ -3625,7 +3740,10 @@ function onBoltMove(bolt,prev,pos){
   }else{
     const parry=hero.meleeT>=.14&&hero.meleeT<=.59 &&
       (hero.combo===2||bolt.vel.x*Math.sin(hero.yaw)+bolt.vel.z*Math.cos(hero.yaw)<0);
-    const t=cylinder(prev,pos,hero.pos,parry?1.45:.47,hero.pos.y+1.87,hero.pos.y+.03);
+    const feet=hero.pos.y+(hero.resonance?.pose?.rise||0);
+    const protectedSide=hero.resonance?.protects(prev,hero);
+    const radius=parry?1.45:protectedSide?(hero.resonance.dome?1.32:.94):.47;
+    const t=cylinder(prev,pos,hero.pos,radius,feet+1.87,feet+.03);
     if(t<first){first=t;victim=parry?'parry':'pilot';}
   }
   if(first>1){
@@ -3636,7 +3754,7 @@ function onBoltMove(bolt,prev,pos){
   if(victim==='parry'){
     effects.sparks(hit,null,18);audio.sfx('hit');hero.energy=Math.min(hero.stats.maxEnergy,hero.energy+4);
   }else if(victim==='pilot'){
-    if(hero.deadT<0)damageHero(bolt.dmg,prev);
+    if(hero.deadT<0)damageHero(bolt.dmg,prev,bolt.owner);
     effects.sparks(hit,null,8);
   }else if(!bolt.fromPlayer){
     if(wall.object?.relay){
@@ -3870,7 +3988,8 @@ function updateHero(dt) {
     if (hero.chargeT >= st.dashRecharge) { hero.chargeT = 0; hero.charges++; }
   } else hero.chargeT = 0;
   // heat
-  selectWeapon();
+  const special=hero.resonance?.action,blocking=hero.resonance?.guarding;
+  if(!special&&!blocking)selectWeapon();
   if(input.pressed.has('fire'))hero.fireBuffer=.12;
   else hero.fireBuffer=Math.max(0,hero.fireBuffer-dt);
   let trigger=input.firing||hero.fireBuffer>0;
@@ -3890,7 +4009,7 @@ function updateHero(dt) {
   const speedMul=(hero.sprinting?1.42:1)*st.speedMul*(input.keys.has("KeyC")?.32:(aiming&&!hero.flight)?.55:1);
 
 
-  if (input.pressed.has('jump') && !hero.duel) {
+  if (input.pressed.has('jump') && !hero.duel&&!special) {
     toggleJet(hero);
     if (hero.takeoff || hero.flight) audio.sfx(hero.takeoff ? 'jump' : 'jet');
   }
@@ -3917,9 +4036,10 @@ function updateHero(dt) {
 
 
   // --- melee
-  if(input.pressed.has('melee')||(hero.weapon===2&&trigger)){
+  if(!special&&!blocking&&(input.pressed.has('melee')||(hero.weapon===2&&trigger))){
     hero.buffer=.145;hero.fireBuffer=0;
   }
+  if(special||blocking)hero.buffer=0;
   if(hero.buffer>0&&!hero.duel&&hero.dashT<=0&&(hero.meleeCd<=0||hero.meleeT>.73))tryMelee();
 
   // --- horizontal velocity
@@ -3973,6 +4093,12 @@ function updateHero(dt) {
         hero.pos.x+=Math.sin(hero.slashYaw)*advance;
         hero.pos.z+=Math.cos(hero.slashYaw)*advance;
       }
+    }
+    if(special&&hero.dashT<=0){
+      hero.vel.x=hero.vel.z=0;
+      const sn=Math.sin(special.yaw),cs=Math.cos(special.yaw);
+      hero.pos.x+=(sn*resonance.travel+cs*resonance.strafe)/slices;
+      hero.pos.z+=(cs*resonance.travel-sn*resonance.strafe)/slices;
     }
     const launching = hero.takeoff > 0;
     const floor = hero.flight || launching ? (world.heroGroundHeight?.(hero.pos.x,hero.pos.z,hero.pos.y)??world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y)) : 0;
@@ -4075,7 +4201,9 @@ function updateHero(dt) {
   hero.yaw = angleLerp(hero.yaw, desiredYaw, 1 - Math.exp(-(hero.meleeT>=0?29:12)*dt));
 
   // --- fire blaster
-  const firing = hero.weapon!==2 && trigger && hero.deadT < 0 && hero.meleeT < 0;
+  if(special)hero.yaw=special.yaw;
+  if(blocking)hero.yaw=angleLerp(hero.yaw,camYaw,1-Math.exp(-18*dt));
+  const firing = !special&&(!blocking||hero.weapon===0)&&hero.weapon!==2 && trigger && hero.deadT < 0 && hero.meleeT < 0;
   const shoot=firing&&hero.fireCd<=0&&!hero.overheated&&!input.heavyHeld&&!input.padHeavy&&!hero.charge;
   let pulse=0;
   if(shoot){
@@ -4091,7 +4219,7 @@ function updateHero(dt) {
 
   }
   // --- heavy pulse charge
-  const heavyHeld = input.heavyHeld || input.padHeavy;
+  const heavyHeld = !special&&!blocking&&(input.heavyHeld || input.padHeavy);
   if (heavyHeld && hero.deadT < 0 && hero.meleeT < 0) {
     if (hero.charge === 0) audio.sfx('heavy');
     hero.charge = clamp(hero.charge + dt / 0.6, 0, 1);
@@ -4150,9 +4278,14 @@ function updateHero(dt) {
       }
     }
   }
+  if(special&&resonance.pose.rise>0){
+    const limit=clearance(world,hero.pos,.55,2);
+    resonance.pose.rise=Math.min(resonance.pose.rise,limit);
+    if(limit<1)resonance.pose.flip=0;
+  }
   heroModel.animate(dt, {
     footfall:()=>audio.sfx('step'),floor:world.groundHeight,ads:aiming,lookYaw:ready?angleDelta(hero.yaw,sightYaw):0,aimPoint:ready?aimPoint:null,
-    finish:hero.duel?.t,hitSide:hero.hitSide,
+    finish:hero.duel?.t,hitSide:hero.hitSide,special:hero.resonance?.pose,blocking,
     speed:hSpeed,grounded:hero.grounded,vy:hero.vel.y,distance,kick:recoil.kick,fireNow:shoot||pulse>0,
     forward:distance?(dx*Math.sin(hero.yaw)+dz*Math.cos(hero.yaw))/distance:1,
     sideways:distance?(dx*Math.cos(hero.yaw)-dz*Math.sin(hero.yaw))/distance:0,
@@ -4247,6 +4380,7 @@ function navSteerDir(e, tx, tz, dt) {
   return d < 0.05 ? null : { x: dx / d, z: dz / d };
 }
 function updateEnemy(e, dt) {
+  if(e.vortexLift)e.vortexLift=Math.max(0,e.vortexLift-dt*3.6);
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
   e.flashT = Math.max(0, e.flashT - dt * 6);
   for (const m of e.mats) {
@@ -4585,7 +4719,7 @@ function updateEnemy(e, dt) {
     }
   }
   // --- pose model
-  e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0), e.pos.z);
+  e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0)+(e.vortexLift||0), e.pos.z);
   e.model.group.rotation.y = e.yaw;
   { // body rolls into turns, linked to yaw rate (vehicle-style steering rig)
     const dyA = ((e.yaw - (e.prevYaw ?? e.yaw) + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
@@ -4756,13 +4890,36 @@ function updateCamera(dt){
     camera.position.lerpVectors(pivot,camera.position,Math.min(1,cover(pivot,camera.position,world,null,false,.25).t));
     target.lerp(pivot,close);
   }
+  const move=hero.resonance?.pose;
+  if(move&&!motionReduced()){
+    const t=move.t,staff=move.id==='staff';
+    const blend=T.MathUtils.smoothstep(t,0,.23)*T.MathUtils.smoothstep(resonance.action.skill.duration-t,0,.36);
+    const lift=staff?T.MathUtils.smoothstep(t,1.49,1.98)*(1-T.MathUtils.smoothstep(t,2.96,3.45)):0;
+    const angle=resonance.action.yaw+(staff?-.68+1.54*T.MathUtils.smoothstep(t,.75,1.55):.43);
+    const storm=move.id==='storm',orbital=move.id==='ash'||move.id==='solar';
+    const pivot=hero.pos.clone().add(V(0,1.16+move.rise*.82+(storm?.6:0),0));
+    if(orbital)pivot.lerp(resonance.action.marks[0].clone().add(V(0,1.8,0)),.52);
+    const range=(camera.aspect<1?7.7:staff?4.85:6.2)-lift*2.45+(storm?2.9:orbital?Math.min(7,pivot.distanceTo(hero.pos)*.85):0);
+    const side=pivot.clone().add(V(-Math.sin(angle)*range,staff?-.32+lift*6.8:orbital?5.1:2.2,-Math.cos(angle)*range));
+    camera.position.lerp(side,blend);
+    camera.position.lerpVectors(pivot,camera.position,Math.min(1,cover(pivot,camera.position,world,null,false,.22).t));
+    target.lerp(pivot,blend);
+  }
+  if(skillShake>0){
+    if(save.settings.shake&&!motionReduced()){
+      const n=skillShake*60;
+      target.addScaledVector(boom.right,Math.cos(n*Math.PI)*n*.018);
+      target.y+=Math.sin(2.4*n)*n*.013;
+    }
+    skillShake=Math.max(0,skillShake-frameRealDt);
+  }
   camera.lookAt(target);
   heroModel.fadeNearCamera(boom.length,dt);
   const fov=lerp(boom.fov+(motionReduced()?0:boom.punch),52,close);
   if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
   // crosshair spread states
   const ch = $('crosshair');
-  ch.style.opacity=hero.duel?'0':'1';
+  ch.style.opacity=hero.duel||move?'0':'1';
   ch.classList.toggle('aiming', aiming);
   ch.style.transform='translate(-50%,-50%) scale('+((aiming?.68:1)+recoil.bloom*.52)+')';
   ch.classList.toggle('tracking',!!(assisted&&!assisted.dead&&elapsed-hero.lastFireT<.19));
@@ -5617,6 +5774,11 @@ function frame(timestamp) {
   }
 
   if(state!=='playing')input.menu(state==='cutscene');
+  const suspended=state!=='playing'||course||finalEncounter||document.body.classList.contains('inDockTrial');
+  if(suspended){
+    if(state==='paused'){releaseSkillInput();skillBar.hidden=true;}
+    else if(skillPhase)clearSkills();
+  }
   if(moonTrial){input.groundOrbit=false;tickMoonTrial(dt);input.postUpdate();return;}
   input.groundOrbit=state==='playing'&&!course&&!dockTrial&&!anomalyTrial&&(!finalEncounter||!!finalEncounter.escapeMode||!!finalEncounter.physicalFinale)&&!bikeTrial&&!carTrial&&!variantTrial&&!masswrightTrial&&(!shelterTrial||shelterTrial.physical)&&(!workshopTrial||workshopTrial.physical&&!workshopTrial.roverFlight)&&(!!finalEncounter?.escapeMode||!!finalEncounter?.physicalFinale||!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!m07DistributionTrial||!!onfootTrial||!!m04Trial||!!m09QuietTrial||!!m17CoreTrial||!!hero.grounded&&!hero.flight);
   if(finalEncounter){tickFinalEncounter(dt);input.postUpdate();return;}
@@ -5662,7 +5824,11 @@ function frame(timestamp) {
       if(world?.m12TerraceSurvey)world.m12TerraceSurvey.capture(input,!!document.querySelector('.tbtn.lock')?.classList.contains('active'));
       if (input.pressed.has('lock')) toggleLock();
       if (input.pressed.has('mute')) { const m = !audio.muted; audio.setMuted(m); toast(m ? '🔇 MUTED (M)' : '🔊 SOUND ON'); }
+      if(skillPhase&&resonance.token!==runToken)clearSkills();
+      resonance.token=runToken;
+      updateSkills(gdt);
       safeStep('hero', () => updateHero(gdt));
+      resolveSkills(gdt);
       recoverM02Trial();
       if(world?.isM09Observatory)stepM09AfterHero(world,gdt,hero,{marker,setSub:text=>setText('objSub',text),radio,toast,onFailure:err=>console.warn('Optional M09 update fallback',err)});
       if(world?.isM13Chart)stepM13AfterHero(world,gdt,hero,{marker,setSub:text=>setText('objSub',text),toast,onFailure:err=>console.warn('Optional M13 update fallback',err)});
@@ -5796,15 +5962,17 @@ async function boot() {
   }
   if(new URLSearchParams(location.search).has('debug')){
     window.combatStatus=()=>({
+      refit:skills[resonance.selected].id,active:resonance.pose?.id,skillTime:resonance.pose?.t,
+      guarding:resonance.guarding,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
       flight:hero.flight,altitude:hero.pos.y-world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y),
       energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
-        kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger
+        kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
       }))
     });
   }
-  bindUI(); bindSettings(); applySettings(); applyPixelRatio(); resize();
+  bindSkills(); bindUI(); bindSettings(); applySettings(); applyPixelRatio(); resize();
   $('loadText').textContent = 'LOADING DISTRICTS…';
   $('loadFill').style.width = '35%';
   templates = {};

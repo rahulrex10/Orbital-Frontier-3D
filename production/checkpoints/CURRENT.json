@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-pr10-sync-01",
-  "checkpointPath": "production/checkpoints/v063-pr10-sync-01.md",
+  "checkpointId": "v063-resonance-01",
+  "checkpointPath": "production/checkpoints/v063-resonance-01.md",
   "recordedDate": "2026-12-29",
   "transportParent": {
-    "commit": "d0d049877616da4f543c8d781acc93c42db733d0",
-    "tree": "8e1309908e9f36979f11854da1da588d6bf6df69"
+    "commit": "5cf68602a50f90221dcc321ef72beb32496f9fa4",
+    "tree": "4b2110f3398f16d442b29c3bac23231445d860c1"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,44 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-resonance-01",
+    "gameTree": "9f1885cdc2480f02c5cbd12ebed7ce529ca9a8c7",
+    "scope": [
+      "Guard, deflection, charged Cyclone and offensive skills",
+      "Verrin walking, grips, skill poses and camera",
+      "Tri-Eye attacks, touch controls and combat refits"
+    ],
+    "status": "local review",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "resonance": 15,
+      "focused": 68,
+      "shipping": 7,
+      "compiledAndroid": 1,
+      "developmentRun": {
+        "passed": 1042,
+        "total": 1046,
+        "failuresReproducedOnParent": 4
+      },
+      "affectedFilesRerun": {
+        "passed": 20,
+        "total": 20,
+        "files": 3
+      },
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156 SwiftShader with synthetic QA touch at 720x405 and 390x844",
+    "device": "untested",
+    "qaApk": {
+      "sha256": "763fc23f9b2e6b47fcd89f86e4e87e97bec96f0c8634005cca99127bd73172a5",
+      "bytes": 64707080,
+      "assetMatches": 124,
+      "package": "io.orbital.frontier.qa",
+      "signing": "verified Android Debug v2"
+    }
+  },
+  "previousCandidate": {
     "version": "v063-pr10-sync-01",
     "mainParent": "03ae6888d2461c644d28348369e5a489dee70682",
     "gameTree": "5d0b4fe6e200239547ecb6630822ff8f5ca55dff",
@@ -82,9 +120,8 @@
   "remaining": [
     {
       "owner": "Codex",
-      "scope": "actual v063 browser retest and signed APK build",
-      "status": "blocked",
-      "blocker": "Codex quota; CUA WebGL and local Android SDK unavailable"
+      "scope": "full boss fights, alternate pilot rigs, tight-space camera and balance on physical Android",
+      "status": "pending"
     },
     {
       "owner": "native gameplay implementation",
