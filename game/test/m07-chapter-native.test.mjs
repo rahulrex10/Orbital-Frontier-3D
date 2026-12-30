@@ -41,7 +41,26 @@ test('Actual native loadMissionWorld installs M07; missing/corrupt/disabled fall
  const buildWorld=()=>({group:new T.Group(),setReflections(){},dispose(){}});
  ${section('loadMissionWorld','resetHero')}
  return {scene,load:()=>loadMissionWorld(6),get world(){return world},get failure(){return chapterGeographyFailure},assets:x=>m07ChannelAssets=x,query:x=>previewSearch=x};`)(T,MISSIONS,PALETTES,createM07ChannelWorld,chapterWorldReview,preload[6].asset);
- host.load();const w=host.world;assert.equal(w.chapterId,'M07.copperChannels');assert.equal(w.gravPads.length,3);assert.equal(chapterGeographyReport(q,6,w,preload[6]).status,'active');host.assets(null);host.load();assert.equal(w.group.parent,null);assert.equal(chapterGeographyReport(q,6,host.world,{reason:'unavailable'}).status,'fallback');host.assets({nodes:{}});host.load();assert.equal(host.failure,'native world construction failed');host.query('');host.load();assert.equal(host.failure,null);assert.equal(chapterGeographyReport('',6,host.world,preload[6]).status,'disabled');preload[6].asset.dispose();
+ host.load();const w=host.world;assert.equal(w.chapterId,'M07.copperChannels');assert.equal(w.gravPads.length,3);assert.equal(chapterGeographyReport(q,6,w,preload[6]).status,'active');host.assets(null);host.load();assert.equal(w.group.parent,null);assert.equal(chapterGeographyReport(q,6,host.world,{reason:'unavailable'}).status,'fallback');host.assets({nodes:{}});host.load();assert.equal(host.failure,'native world construction failed');
+ // An ordinary campaign now requests native terrain. Corrupt input must
+ // fall back visibly, a restored asset must recover, and opt-out must unload.
+ host.query('');
+ host.load();
+ assert.equal(host.failure,'native world construction failed');
+ assert.equal(chapterGeographyReport('',6,host.world,preload[6],true,host.failure,true).status,'fallback');
+ host.assets(preload[6].asset);
+ host.load();
+ assert.equal(host.failure,null);
+ const ordinary=host.world;
+ assert.equal(chapterGeographyReport('',6,ordinary,preload[6],true,null,true).status,'active');
+ const optOut='?chapterWorlds=0';
+ host.query(optOut);
+ host.load();
+ assert.equal(ordinary.group.parent,null);
+ assert.equal(host.failure,null);
+ assert.equal(host.world.chapterId,undefined);
+ assert.equal(chapterGeographyReport(optOut,6,host.world,preload[6],true,null,true).status,'disabled');
+ preload[6].asset.dispose();
  assert.match(src,/6:signal=>loadM07ChapterAssets/);assert.match(src,/m07ChannelAssets=chapterGeographyPreload\[6\]/);
 });
 test('Actual native C01 wave groups, retry, exact receipt and C02 handoff preserve source authority',async()=>{

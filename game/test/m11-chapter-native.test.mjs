@@ -37,7 +37,26 @@ test('pinned asset fault, late decoded ownership, robust repeated entry and sour
  ${section('loadMissionWorld','resetHero')} return {scene,load:()=>loadMissionWorld(10),get world(){return world},get failure(){return chapterGeographyFailure},asset:x=>m11FractureAssets=x,query:x=>previewSearch=x};`)(T,MISSIONS,PALETTES,createM11FractureWorld,chapterWorldReview,pre[10].asset);
  h.load();const old=h.world;assert.equal(chapterGeographyReport(q,10,old,pre[10]).status,'active');assert.equal(chapterGeographyReport(q,10,old,pre[10],false).displayed,false);assert.equal(old.gravPads.length,3);
  h.load();assert.equal(old.group.parent,null);assert.equal(h.scene.children.length,1);
- h.asset(null);h.load();assert.equal(chapterGeographyReport(q,10,h.world,{reason:'unavailable'}).status,'fallback');h.asset({nodes:{}});h.load();assert.equal(h.failure,'native world construction failed');h.query('');h.load();assert.equal(h.failure,null);pre[10].asset.dispose();
+ h.asset(null);h.load();assert.equal(chapterGeographyReport(q,10,h.world,{reason:'unavailable'}).status,'fallback');h.asset({nodes:{}});h.load();assert.equal(h.failure,'native world construction failed');
+ // An ordinary campaign now requests native terrain. Corrupt input must
+ // fall back visibly, a restored asset must recover, and opt-out must unload.
+ h.query('');
+ h.load();
+ assert.equal(h.failure,'native world construction failed');
+ assert.equal(chapterGeographyReport('',10,h.world,pre[10],true,h.failure,true).status,'fallback');
+ h.asset(pre[10].asset);
+ h.load();
+ assert.equal(h.failure,null);
+ const ordinary=h.world;
+ assert.equal(chapterGeographyReport('',10,ordinary,pre[10],true,null,true).status,'active');
+ const optOut='?chapterWorlds=0';
+ h.query(optOut);
+ h.load();
+ assert.equal(ordinary.group.parent,null);
+ assert.equal(h.failure,null);
+ assert.equal(h.world.chapterId,undefined);
+ assert.equal(chapterGeographyReport(optOut,10,h.world,pre[10],true,null,true).status,'disabled');
+ pre[10].asset.dispose();
 });
 test('actual native C01 receipt and C02 Warden on this world; source retry and exact one completion payout',()=>{
  const h=new Function('world','MISSIONS','T','m11Receipt','m11Gate',`
