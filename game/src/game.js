@@ -1815,7 +1815,7 @@ function fly(dt){
       if(flightInputGuard&&!flightInputGuard.active)flightInputGuard=null;
       const c=safe.controls;if(safe.advance){
         if(sim.escortRelay&&!flightInputGuard?.active&&(input.pressed.has('confirm')||input.pressed.has('jump')))sim.escortRelay.toggleAssist();
-        sim.advance(dt,c.x,c.y,c.fire&&!sim.sector?.quiet,c.dash,c.heavy&&!sim.sector?.quiet);
+        sim.advance(dt,c.x,c.y,c.fire,c.dash,c.heavy);
       }
       for(const e of sim.events){
         if(e==='slingshot'){shakeMag=Math.min(0.45,shakeMag+0.12);run.slingshots++;audio.sfx('slingshot');}

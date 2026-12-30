@@ -413,7 +413,7 @@ export class Crossing {
         }
       }
     }
-    if (missile) this.fireSalvo();
+    if (missile && !this.sector?.quiet) this.fireSalvo();
     this.lag += dt;
     while (this.lag >= this.step && !this.done) {
       this.tick(x, y, fire);
@@ -633,7 +633,7 @@ export class Crossing {
     }
 
     // Primary blaster fire (auto-leads primary lock)
-    if (fire && this.fire <= 0) {
+    if (fire && !this.sector?.quiet && this.fire <= 0) {
       this.fire = this.mode === 'dogfight' ? 0.095 : 0.116;
       const aim = target && target.s > this.s ? target : null;
       const travel = aim ? Math.max(0.05, (aim.s - this.s) / 127) : 1;

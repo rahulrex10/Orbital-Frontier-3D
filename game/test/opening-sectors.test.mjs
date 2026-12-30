@@ -113,3 +113,19 @@ for (const i of [0,1,2,3,4,5,6,8,10,11,12,13,16]){
     if(i===2)assert.equal(sim.escortRelay?.status,'secured');
   });
 }
+
+test('only the campaign lunar passage suppresses held weapons, while boost remains usable',()=>{
+  const ph=MISSIONS[8].phases.find(p=>p.type==='crossing');
+  const lunar=new Crossing(8,{...ph,campaign:true});
+  const training=new Crossing(8,ph);
+  const transit=new Crossing(0,{...ph,campaign:true});
+  for(const sim of [lunar,training,transit]){
+    sim.advance(1/30,0,0,true,true,true);
+    assert.ok(sim.boost>0 && sim.s>0);
+    if(sim===lunar){
+      assert.equal(sim.bolts.length,0);
+      assert.ok(sim.missileCd<=0 && sim.fire<=0);
+      assert.ok(!sim.events.includes("missile"));
+    }else assert.ok(sim.bolts.length>0);
+  }
+});
