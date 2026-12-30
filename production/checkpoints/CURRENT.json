@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-main-integration-01",
-  "checkpointPath": "production/checkpoints/v063-main-integration-01.md",
+  "checkpointId": "v063-qa-actions-01",
+  "checkpointPath": "production/checkpoints/v063-qa-actions-01.md",
   "recordedDate": "2026-12-30",
   "transportParent": {
-    "commit": "ebce0211df6c845d0903d9abd5e425224e64f013",
-    "tree": "9c73d41ef77c9679070537d5ddbe0c382129f3cd"
+    "commit": "0538c0e929e5964e9984b161ca022a57b25465e9",
+    "tree": "49162ad60b91f7ca6a9663b0b755cf7c63a28e6b"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,24 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-qa-actions-01",
+    "gameTree": "920a0c6c50dd84ef544980006a65bfacd8221b33",
+    "scope": [
+      "QA-only GitHub Actions workflow",
+      "Compact escort readouts and Steering Assist target"
+    ],
+    "status": "source integration",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 33,
+      "shippingGeography": 7,
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156 SwiftShader M03.C01 direct escort entry with relay at 480x270 and 720x405",
+    "device": "untested"
+  },
+  "previousCandidate": {
     "version": "v063-main-integration-01",
     "gameTree": "34e9b2df43627aceb0f8e120b0c82ab9c9861eed",
     "scope": [
@@ -90,40 +108,11 @@
       "webFilesMatchedPerPackage": 124
     }
   },
-  "previousCandidate": {
-    "version": "v063-opening-sectors-01",
-    "gameTree": "50d8fc8996121df9fe48268b7ab2b4fd8314e1c3",
-    "scope": [
-      "Six native campaign starts and retry bearings",
-      "Four distinct standard flight routes using chapter meshes",
-      "Resonance combat carried forward"
-    ],
-    "status": "source review",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "openingSectors": 15,
-      "focused": 65,
-      "shippingGeography": 7,
-      "hostAndSectors": 37,
-      "entryRerun": 16,
-      "fullFinalRerun": false
-    },
-    "browser": "Chromium 156 SwiftShader 720x405 QA direct entry, six ground and four standard flight views before and after",
-    "device": "untested",
-    "qaApk": {
-      "sha256": "693f26bc5fac0e02150322e51060a9f9c1b5fc2dbd278b5c2518db74a4dd9f6a",
-      "bytes": 64709396,
-      "assetMatches": 124,
-      "package": "io.orbital.frontier.qa",
-      "signing": "verified Android Debug v2"
-    }
-  },
   "remaining": [
     {
       "owner": "HUD",
-      "scope": "At 480×270 on M03.C01 the TGT marker crosses the rings readout above the convoy bar. Check safe offsets at small landscape sizes.",
-      "status": "open"
+      "scope": "Escort layout cleared the initial target at 480×270 and 720×405. Verify edge cases during sustained play on a physical phone.",
+      "status": "device review"
     },
     {
       "owner": "campaign QA",

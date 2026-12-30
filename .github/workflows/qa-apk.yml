@@ -1,0 +1,70 @@
+name: Android QA APK
+run-name: Shattered Orbit QA · ${{ github.ref_name }} · build ${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    name: Build and verify Android QA
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check game and temporary save profile
+        run: |
+          npm ci --ignore-scripts
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-pil
+          npm run build:game
+          npm run test:game
+          npm run test:shipping-geography
+          node --test game/test/android-launch-profile.test.mjs game/test/android-launch-built.test.mjs game/test/qa-console-owner.test.mjs
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+      - name: Assemble QA only
+        working-directory: mobile
+        run: ./gradlew :app:assembleStockQa --no-daemon
+      - name: Verify signature, package and web payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=mobile/app/build/outputs/apk/stock/qa/app-stock-qa.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/zipalign" -c 4 "$apk"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/qa-badging.txt"
+          grep -F "package: name='io.orbital.frontier.qa'" "$RUNNER_TEMP/qa-badging.txt"
+          python3 tools/ci/verify-qa.py "$apk"
+          cp "$apk" Shattered-Orbit-QA.apk
+          echo "### QA build from \`$GITHUB_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "SHA-256 \`$(sha256sum Shattered-Orbit-QA.apk | cut -d' ' -f1)\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload installable QA APK
+        uses: actions/upload-artifact@v7
+        id: package
+        with:
+          path: Shattered-Orbit-QA.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+      - name: Link to build
+        env:
+          APK_URL: ${{ steps.package.outputs.artifact-url }}
+        run: echo "[Download Shattered Orbit QA APK]($APK_URL)" >> "$GITHUB_STEP_SUMMARY"

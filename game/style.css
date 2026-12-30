@@ -673,6 +673,50 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
 
 #escortRelayWrap.hidden{display:none}
 
+/* Give the convoy's projected locks the centre lane. Keep the assist touch
+   target above the joystick and leave the reticle at its projected position. */
+#routeTop:has(#routeEscortWrap:not(.hidden)) {
+  z-index:1;
+  width:min(32vw,230px);
+  gap:3px;
+  font-variant-numeric:tabular-nums;
+}
+#routeTop:has(#routeEscortWrap:not(.hidden)) #routeBadge {
+  width:max-content;
+  max-width:54vw;
+  font-size:11px;
+  letter-spacing:1px;
+}
+#routeTop:has(#routeEscortWrap:not(.hidden)) #routeMeter {
+  white-space:pre-line;
+  line-height:1.15;
+}
+#routeEscortWrap {width:100%}
+#escortRelayWrap {max-width:100%}
+#escortRelayAssist {width:100%}
+@media (orientation:portrait) {
+  #routeTop:has(#routeEscortWrap:not(.hidden)) {width:min(59vw,230px)}
+  #routeTop:has(#routeEscortWrap:not(.hidden)) #routeBadge {max-width:100%}
+}
+@media (orientation:landscape) and (max-height:480px) {
+  #routeTop:has(#routeEscortWrap:not(.hidden)) {gap:2px;letter-spacing:.045em}
+  #routeTop:has(#routeEscortWrap:not(.hidden)) #routeCount {font-size:14px}
+  #routeTop:has(#routeEscortWrap:not(.hidden)) #routeMeter {font-size:11px}
+  #routeEscortWrap {font-size:10px;gap:5px}
+  #escortRelayWrap {position:relative;display:block;padding:0;border:0;background:none}
+  #escortRelayStatus {
+    position:absolute;top:5px;left:0;width:100%;text-align:center;
+    pointer-events:none;white-space:nowrap;font-size:10px;color:#8feaf5;
+  }
+  #escortRelayAssist {padding:19px 2px 3px;font-size:11px}
+  #routeHUD #escortRelayWrap small {
+    position:fixed;left:50%;bottom:var(--sa-bottom);transform:translateX(-50%);
+    width:42vw;text-align:center;font-size:10px;line-height:1.15;
+    background:rgba(6,12,28,.78);border-radius:4px;padding:3px 6px;
+  }
+  #routeHUD:has(#escortRelayWrap:not(.hidden)) #routeHint {display:none}
+}
+
 /* Lock is stateful only in the native ground mode. Optional trials keep their own labels. */
 body:not(.inDockTrial) .tbtn.lock[data-lock-state="locked"]{background:#594326;color:#fff0c6;border-color:#ffd27a;opacity:1}
 body:not(.inDockTrial) .tbtn.lock[data-lock-state="blocked"]{background:#384250;color:#fff;border-color:#e3d5bd;border-style:dashed;opacity:1}

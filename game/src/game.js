@@ -1766,7 +1766,7 @@ function fly(dt){
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + '   /   LOCKS ' + sim.lockedTargets.length;
   } else if (sim.mode === 'escort') {
     $('routeCount').textContent = 'ESCORT ' + progress + '%   ·   KILLS ' + sim.kills;
-    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   RINGS ' + sim.captured + '   /   MSL ' + mslReady;
+    $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '\nRINGS ' + sim.captured + '   /   MSL ' + mslReady;
     $('routeEscortFill').style.width = clamp((sim.escortHp / sim.escortMaxHp) * 100, 0, 100) + '%';
   } else {
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   KILLS ' + sim.kills + '   /   MSL ' + mslReady;

@@ -1,9 +1,15 @@
 # Shattered Orbit — living production roadmap
-**[Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### Android QA download
+
+Open [Android QA APK in GitHub Actions](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/qa-apk.yml), select a successful run and download **Shattered-Orbit-QA.apk** from Artifacts. Sign in to GitHub to download. Each build is retained for 30 days.
+
+The compact M03 escort HUD puts Steering Assist above the joystick and separates the ring count from target labels at entry. Chromium checks passed at 480×270 and 720×405. Physical phone testing remains open.
 
 ### Main integration
 
-Main now combines the sector palettes and exploration work with the native campaign, combat skills and early mission routes. The local checks cover the web build, selected Chromium scenes and three signed Android test variants. At 480×270 the M03 flight target marker overlaps the rings readout. A HUD spacing fix, device playthroughs and performance checks remain open. See the integration checkpoint for exact coverage.
+Main now combines the sector palettes and exploration work with the native campaign, combat skills and early mission routes. The local checks cover the web build, selected Chromium scenes and three signed Android test variants. Device playthroughs and performance checks remain open. See the integration checkpoint for exact coverage.
 
 ### Missions 1–6
 
