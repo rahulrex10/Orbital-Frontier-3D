@@ -100,9 +100,9 @@
 
   <!-- touch controls -->
   <aside id="resonance" hidden aria-label="Combat skills">
-    <button id="ward" aria-label="Hold to block, fully charge and release for Cyclone"><b>⬡ Ward</b><small></small></button>
-    <button id="castSkill"><b>Polearm</b><small></small></button>
-    <button id="nextSkill" aria-label="Cycle refit"><b>›</b><small>Next</small></button>
+    <button id="ward" aria-label="Tap to block, hold for dome, release full charge for Cyclone"><b>Block</b><small>Hold</small></button>
+    <button id="castSkill" aria-label="Cast selected skill"><b>Polearm</b><small>Cast</small></button>
+    <button id="nextSkill" aria-label="Open combat skills" aria-haspopup="dialog"><b>Skills</b><small>Choose</small></button>
     <output id="eyeWarn" hidden>Tri-Eye</output>
   </aside>
   <div id="touchUI" class="hidden">
@@ -262,8 +262,8 @@
     <div class="panelHead"><h2>HOW TO PLAY</h2><button class="backBtn" id="btnHelpBack">◂ BACK</button></div>
     <div class="helpGrid">
       <section class="helpCol"><h4>RESONANCE · EMBER WARD</h4>
-      <div>Hold Ward (B) to brace. Catch a shot in the first 0.18 seconds to return fire. Hold for the dome, then release at full charge for Cyclone (45 energy).</div>
-      <div>Next (G) cycles tools. Tap the skill (V) to cast. Polearm sweeps, Cinder cuts forward, Solar Lance and Ashfall target enemies, and Overdrive chains a shield rebound into a blast.</div>
+      <div>Tap Block (B) to parry or hold to brace. Catch a shot in the first 0.18 seconds to return fire. Hold for the dome, then release at full charge for Cyclone (45 energy).</div>
+      <div>Skills (K) pauses combat to choose a move. Tap the named move to cast again. G cycles and V casts. On a gamepad, X / Square blocks, D-pad up cycles and down casts. Polearm sweeps, Cinder cuts forward, Solar Lance and Ashfall target enemies, and Overdrive chains a shield rebound into a blast.</div>
       <div>Plating adds 8 Ward per level. Pulse Cannon adds 9% skill damage per level. When Tri-Eye locks, move off the mark, dash, guard or get behind cover.</div></section>
       <div class="helpCol"><h4>KEYBOARD + MOUSE</h4>
         <div><b>W A S D</b> Move · <b>C</b> Walk</div><div><b>MOUSE</b> Camera (click to lock)</div>
@@ -285,6 +285,14 @@
   </div>
 
   <!-- ================= pause ================= -->
+  <div id="skillMenu" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="skillTitle">
+    <section>
+      <header><div><small>FIGHT PAUSED</small><h2 id="skillTitle">Combat skills</h2></div>
+        <strong id="skillEnergy"></strong><button id="skillBack">Back</button></header>
+      <div id="skillChoices"></div>
+      <p><b>Block</b> · Tap to parry or hold for the dome. <b>Cast</b> fires now. <b>Equip</b> selects for later.</p>
+    </section>
+  </div>
   <div id="pauseMenu" class="screen hidden">
     <div class="pauseCard">
       <h2>PAUSED</h2>

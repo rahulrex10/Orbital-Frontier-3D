@@ -37,13 +37,24 @@ function ribbon(p,c){
 }
 function lattice(p,full){
   const geo=full?new T.SphereGeometry(1,36,24):new T.SphereGeometry(1,24,16,.79,1.56,.72,1.7);
+  // The forward panel uses the entire UV range over only a quarter sphere.
+  // Keep its cells legible at phone resolution and light its actual perimeter.
   const material=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,
-    uniforms:{tone:{value:new T.Color(cyan)},brightness:{value:0},grid:{value:new T.Vector2(full?24:34,full?12:17)}},
-    vertexShader:'varying vec2 cell; varying float edge; uniform vec2 grid; void main(){cell=uv*grid;vec4 p=modelViewMatrix*vec4(position,1.);edge=1.-abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz)));gl_Position=projectionMatrix*p;}',
-    fragmentShader:`varying vec2 cell; varying float edge; uniform vec3 tone; uniform float brightness;
+    defines:{FRONT_WARD:full?0:1},
+    uniforms:{tone:{value:new T.Color(cyan)},brightness:{value:0},grid:{value:new T.Vector2(full?22:7,full?12:8)}},
+    vertexShader:'varying vec2 cell; varying vec2 panel; varying float edge; uniform vec2 grid; void main(){panel=uv;cell=uv*grid;vec4 p=modelViewMatrix*vec4(position,1.);edge=1.-abs(dot(normalize(normalMatrix*normal),normalize(-p.xyz)));gl_Position=projectionMatrix*p;}',
+    fragmentShader:`varying vec2 cell; varying vec2 panel; varying float edge; uniform vec3 tone; uniform float brightness;
     void main(){vec2 s=vec2(1.,1.73205);vec2 a=mod(cell,s)-.5*s,b=mod(cell+.5*s,s)-.5*s;
       vec2 q=abs(dot(a,a)<dot(b,b)?a:b);float d=max(q.x,dot(q,vec2(.5,.866025)));
-      float line=smoothstep(.43,.49,d);gl_FragColor=vec4(tone*(.85+.7*line+brightness),min(.85,.05+.39*line+.43*pow(edge,3.)+brightness*.35));
+      float line=smoothstep(.405,.49,d);
+      #if FRONT_WARD
+        vec2 border=min(panel,1.-panel);
+        float rim=1.-smoothstep(.012,.043,min(border.x,border.y));
+        vec3 tint=mix(tone,vec3(.76,1.,1.),rim);
+        gl_FragColor=vec4(tint*(1.+.7*line+brightness),min(.98,.13+.52*line+.85*rim+brightness*.35));
+      #else
+        gl_FragColor=vec4(tone*(.85+.7*line+brightness),min(.85,.05+.39*line+.43*pow(max(edge,0.),3.)+brightness*.35));
+      #endif
       #include <colorspace_fragment>
     }`});
   const m=new T.Mesh(geo,material);p.add(m);return m;

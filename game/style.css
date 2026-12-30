@@ -810,8 +810,10 @@ body.inDockTrial.inM05Pursuit #dockTrialHUD {max-width:600px}
 }
 #resonance small {font-size:10px;color:#e3ecf6;letter-spacing:.06em}
 #resonance #castSkill {min-width:86px;color:#ffcf80;border-color:#efad646d}
-#resonance #nextSkill {min-width:44px}
-#resonance #nextSkill b {font:700 23px/.72 sans-serif}
+#resonance #nextSkill {min-width:62px;color:#f1edff;border-color:#ada1ff;background:linear-gradient(140deg,#38305a,#1e2441)}
+#resonance #ward {border-color:#68e3ff}
+#resonance button {gap:3px;white-space:nowrap}
+#resonance #ward[aria-pressed=true] {background-color:#1d6887;box-shadow:0 0 12px #53e3ff91;border-color:white}
 #resonance button:active,#resonance #ward.charged {box-shadow:inset 0 0 20px #40dcfc85;border-color:white}
 #resonance #ward.broken {color:#ff9267}
 #eyeWarn {position:absolute;bottom:110%;left:50%;transform:translateX(-50%);white-space:nowrap;
@@ -825,6 +827,8 @@ body.inDockTrial #resonance,body.inFlight #resonance {display:none!important}
   #resonance:not([hidden]){left:43%;gap:2px}
   #resonance button {min-width:46px;padding:3px;font-size:11px}
   #resonance #castSkill {min-width:68px}
+  #resonance #ward,#resonance #nextSkill {min-width:54px}
+  #resonance small {letter-spacing:0}
 }
 body.inDockTrial #hud #btnPauseTouch {
   top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
@@ -867,3 +871,51 @@ body.inDockThree #dockTrialHUD {
 }
 .inDockThree #touchBtns .active {background:#266384;border-color:#88eaff}
 .inDockThree:not([data-dock-step="approach"],[data-dock-step="match"]) #stickBase {visibility:hidden}
+
+
+/* Skills use the normal pause lifecycle. Leave the live combat HUD compact. */
+#skillMenu {
+  display:flex;overflow:auto;overscroll-behavior:contain;background:#030919b8;
+  padding:max(20px,var(--sa-top)) var(--sa-right) var(--sa-bottom) var(--sa-left);
+}
+#skillMenu section {
+  margin:auto;width:min(100%,570px);padding:14px;border:1px solid #517494;border-radius:12px;
+  background:linear-gradient(125deg,#142942f7,#0b1628f7);box-shadow:0 12px 48px #0008;
+}
+#skillMenu header {display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#skillMenu h2 {font:800 italic clamp(19px,4vw,26px)/1 Barlow,sans-serif;text-transform:uppercase}
+#skillMenu header small {font-size:11px;letter-spacing:.16em;color:#9fbedc}
+#skillEnergy {margin-left:auto;color:#95f2ff;white-space:nowrap}
+#skillMenu button {
+  background:#0b182c;color:#fff;border:1px solid #527491;border-radius:7px;
+  min-height:44px;padding:7px 12px;touch-action:manipulation;
+}
+#skillBack {font-weight:700;text-transform:uppercase}
+#skillChoices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#skillChoices :is(button,.chargeGuide) {display:grid;text-align:left;gap:4px;align-content:space-between}
+#skillChoices strong {font:800 italic 17px/1 Barlow,sans-serif;text-transform:uppercase}
+#skillChoices span {font-size:13px;line-height:1.12;color:#c6d9f1}
+#skillChoices small {font-size:12px;letter-spacing:.07em;color:#ffcb76;font-weight:700}
+#skillChoices .chargeGuide {
+  padding:7px 12px;border:1px dashed #6bbaca;border-radius:7px;background:#123147;
+}
+#skillChoices .chargeGuide :is(strong,small) {color:#8bf1ff}
+#skillChoices .equipped {background:linear-gradient(115deg,#18465a,#11283d);border-color:#72e4fe}
+#skillMenu button:is(:focus-visible,:active) {outline:2px solid #ffbd63;outline-offset:1px}
+#skillMenu p {margin-top:12px;font-size:14px;color:#d9edff;line-height:1.2}
+#skillMenu p b {color:#8bf1ff}
+@media(orientation:portrait){
+  #skillChoices {grid-template-columns:1fr 1fr}
+  #skillChoices :is(button,.chargeGuide) {min-height:96px}
+  #skillMenu section {padding:10px}
+  #skillMenu header {gap:6px}
+}
+@media(orientation:landscape) and (max-height:350px){
+  #skillMenu section {padding:7px}
+  #skillMenu header {margin-bottom:5px}
+  #skillChoices {gap:4px}
+  #skillChoices :is(button,.chargeGuide) {gap:2px;padding:4px 6px}
+  #skillChoices strong {font-size:14px}
+  #skillChoices span,#skillChoices small {font-size:11px}
+  #skillMenu p {font-size:12px;margin-top:6px}
+}

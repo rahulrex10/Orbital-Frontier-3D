@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-dock-three-01",
-  "checkpointPath": "production/checkpoints/v063-dock-three-01.md",
+  "checkpointId": "v063-block-skills-01",
+  "checkpointPath": "production/checkpoints/v063-block-skills-01.md",
   "recordedDate": "2026-12-30",
   "transportParent": {
-    "commit": "e1c82095a52bca4182a3818779bf01fce3c5c967",
-    "tree": "d8bfe0a539d6d7dffeb96e26a811d2f6bf1e3986"
+    "commit": "7f082d8f1e9b9ae84704763c547bdf7ea1ad2154",
+    "tree": "f3ed191c825e5ba4177040aa5c090f802aebf97a"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,29 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-block-skills-01",
+    "gameTree": "6bf116ed271f97a0509c91c679f04ca41d926974",
+    "scope": [
+      "Combat HUD, quick block, touch skill selection, shield visibility, controller input"
+    ],
+    "status": "local QA build",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 62,
+      "shippingGeography": 7,
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156.0.8078.79 used SwiftShader and synthetic touch at DPR 1 in the temporary QA profile. M01 P01 reproduced a missed tap on the old build. It now shows Block and guards. At 480×270 and 390×844 the Skills menu paused combat. Cinder Cleave consumed energy. M17 P01 at 720×405 exercised movement while guarding, shield charge, Cyclone on release, Polearm and pause/resume. Button centers were hittable and the combat strip targets were at least 44 CSS pixels in both dimensions. QA localStorage stayed empty at the sampled points. These were direct phase entries. The final run drew sampled WebGL frames, skipping intermediate draws. Under concurrent build load a separate run hit optional asset deadlines. An isolated rerun loaded both native chapters without those warnings.",
+    "device": "untested",
+    "localQA": {
+      "sha256": "d46fda2da1efea5f69f1fdf9bd9a58fe57dc20772caea3c126830a385eabe90e",
+      "bytes": 65630854,
+      "signature": "v2",
+      "webFilesMatched": 124
+    }
+  },
+  "previousCandidate": {
     "version": "v063-dock-three-01",
     "gameTree": "a41e001714061b43a0a254ca7ff32a604ca76394",
     "scope": [
@@ -83,25 +106,12 @@
       "signature": "v2"
     }
   },
-  "previousCandidate": {
-    "version": "v063-qa-actions-01",
-    "gameTree": "920a0c6c50dd84ef544980006a65bfacd8221b33",
-    "scope": [
-      "QA-only GitHub Actions workflow",
-      "Compact escort readouts and Steering Assist target"
-    ],
-    "status": "source integration",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 33,
-      "shippingGeography": 7,
-      "fullFinalRerun": false
-    },
-    "browser": "Chromium 156 SwiftShader M03.C01 direct escort entry with relay at 480x270 and 720x405",
-    "device": "untested"
-  },
   "remaining": [
+    {
+      "owner": "combat QA",
+      "scope": "Test rapid block, skill selection and charge cancellation during a full boss fight on physical Android. Check a real controller and device performance.",
+      "status": "pending"
+    },
     {
       "owner": "campaign QA",
       "scope": "Dock Three manual alignment, cold start on phone and uninterrupted M01 playthrough",

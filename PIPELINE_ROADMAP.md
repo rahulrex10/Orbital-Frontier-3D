@@ -1,6 +1,12 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Block and combat skills](production/checkpoints/v063-block-skills-01.md)
+
+For a quick test, enter M01 P01 in the QA selector. Tap **Block** to parry. Hold until **Cyclone** appears and release with 45 energy. Open **Skills** to pause and choose a move. **Cast** executes it and **Equip** selects it for later.
+
+The local build includes the Dock Three fixes. Web regression, focused controls and signed QA packaging passed. Check the checkpoint for browser coverage. Phone and full boss acceptance remain open. The hosted download below may be an earlier build.
+
 ### [Dock Three camera and controls](production/checkpoints/v063-dock-three-01.md)
 
 M01.C03 now keeps the Kestrel in frame on narrow screens. The HUD shows directional corrections and only the relevant touch actions. Hold either roll button and release to stop. Assist can centre the ship. Confirm the latch, view or skip Jora’s archive, then confirm departure.

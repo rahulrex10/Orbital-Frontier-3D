@@ -36,6 +36,7 @@ export class Input {
         this.setDevice('keyboard');this.cruise=false;
         this.keys.add(e.code);
         if(e.code==='KeyR')this.pressed.add('swap');
+        if(e.code==='KeyB')this.pressed.add('block');
         if(e.code==='KeyV')this.pressed.add('castSkill');
         if(e.code==='KeyG')this.pressed.add('cycleSkill');
         if(/^Digit[123]$/.test(e.code))this.pressed.add(e.code);
@@ -59,7 +60,7 @@ export class Input {
       this.clearHeld();
       this.keys.clear(); this.pressed.clear();
       this.moveX = this.moveY = 0;
-      this.padFire = this.padAim = this.padHeavy = this.padSprint = this.stickFlick = false;
+      this.padBlock = this.padFire = this.padAim = this.padHeavy = this.padSprint = this.stickFlick = false;
     };
     window.addEventListener('blur', cancelFocusInput);
     document.addEventListener('visibilitychange', () => {
@@ -343,13 +344,13 @@ export class Input {
       this.lookDY+=ry*dt*3*this.sensitivity*(this.invertY?-1:1);
       if(Math.abs(rx)>.72&&!this.stickFlick){this.flick=Math.sign(rx);this.stickFlick=true;}
       if(Math.abs(rx)<.3)this.stickFlick=false;
-      for(const [i,name] of [[0,'jump'],[1,'dash'],[3,'swap'],[5,'melee'],[9,'pause'],[10,'swap'],[11,'lock'],[14,'prev'],[15,'swap']]){
+      for(const [i,name] of [[0,'jump'],[1,'dash'],[2,'block'],[12,'cycleSkill'],[13,'castSkill'],[3,'swap'],[5,'melee'],[9,'pause'],[10,'swap'],[11,'lock'],[14,'prev'],[15,'swap']]){
         if(B(i)&&!this.padPrev[i])this.pressed.add(name);
         this.padPrev[i]=B(i);
       }
-      this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);
+      this.padBlock=B(2);this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);
     }else{
-      this.padSprint=this.padFire=this.padHeavy=this.padAim=this.stickFlick=false;
+      this.padBlock=this.padSprint=this.padFire=this.padHeavy=this.padAim=this.stickFlick=false;
       this.padPrev=[];
     }
     if(this.cruise&&this._stick.id===null){x=0;y=1;}

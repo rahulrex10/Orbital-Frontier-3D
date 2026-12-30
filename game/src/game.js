@@ -405,7 +405,58 @@ function releaseSkillInput(){
 function clearSkills(){
   releaseSkillInput();resonance.reset();combatFx.clear();skillBar.hidden=true;skillPhase=null;skillShake=0;
 }
+// Reuse the existing pause path so a phone player can read the options safely.
+const skillInfo={
+  staff:['Polearm','Sweep, recall and dive'],
+  cleave:['Cinder Cleave','Cut a forward arc'],
+  solar:['Solar Lance','Strike a target from above'],
+  ash:['Ashfall','Mark three impact zones'],
+  burst:['Overdrive','Counter, fire and slam']
+};
+function openSkillMenu(){
+  if(state!=='playing'||skillBar.hidden||!skillPhase)return;
+  releaseSkillInput();
+  skillBar.hidden=true;
+  openPause();
+  const list=$('skillChoices');
+  list.replaceChildren();
+  $('skillEnergy').textContent=Math.floor(hero.energy)+' EN';
+  for(const [i,move] of skills.entries()){
+    if(move.id==='storm')continue; // Cyclone always needs a charged block.
+    const button=document.createElement('button');
+    button.id='choose-'+move.id;
+    const [name,detail]=skillInfo[move.id];
+    const cool=resonance.cool[i];
+    const cast=!cool&&hero.energy>=move.cost&&resonance.canAct(hero);
+    const verb=cast?'CAST':'EQUIP';
+    const status=cool?cool.toFixed(1)+'s':move.cost+' EN';
+    for(const [tag,text] of [['strong',name],['span',detail],['small',verb+' · '+status]]){
+      const item=document.createElement(tag);item.textContent=text;button.append(item);
+    }
+    button.classList.toggle('equipped',resonance.selected===i);
+    button.addEventListener('click',()=>{
+      if(state!=='paused'||$('skillMenu').classList.contains('hidden')||!button.isConnected)return;
+      resonance.selected=i;
+      closePause();
+      resonance.request=cast;
+    });
+    list.append(button);
+  }
+  const guide=document.createElement('div');
+  guide.className='chargeGuide';
+  guide.innerHTML='<strong>Cyclone</strong><span>Hold Block, then release at full charge</span><small>CHARGED · 45 EN</small>';
+  list.append(guide);
+  showScreen($('skillMenu'));
+  $('skillBack').focus({preventScroll:true});
+}
 function bindSkills(){
+  $('skillBack').addEventListener('click',()=>{if(state==='paused')closePause();});
+  window.addEventListener('keydown',e=>{
+    if(!e.repeat&&e.code==='KeyK'&&state==='playing'){openSkillMenu();return;}
+    if(!e.repeat&&e.code==='Escape'&&!$('skillMenu').classList.contains('hidden')){
+      input.pressed.delete('pause');closePause();
+    }
+  });
   for(const id of ['ward','castSkill','nextSkill']){
     const b=$(id);
     b.addEventListener('pointerdown',event=>{
@@ -413,8 +464,8 @@ function bindSkills(){
       event.preventDefault();event.stopPropagation();
       if(id==='ward'){
         if(wardPointer!==null)return;
-        b.setPointerCapture(event.pointerId);wardPointer=event.pointerId;
-      }else if(id==='nextSkill')resonance.cycle();
+        b.setPointerCapture(event.pointerId);wardPointer=event.pointerId;resonance.tapBlock();
+      }else if(id==='nextSkill')openSkillMenu();
       else resonance.request=true;
     });
   }
@@ -423,6 +474,8 @@ function bindSkills(){
     if(e.pointerId===wardPointer)releaseSkillInput();
   });
   window.addEventListener('blur',releaseSkillInput);
+  window.addEventListener('gamepaddisconnected',()=>{if(input.padBlock)releaseSkillInput();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseSkillInput();});
   window.addEventListener('pagehide',e=>{if(!e.persisted)combatFx.dispose();});
 }
 function updateSkills(dt){
@@ -433,7 +486,8 @@ function updateSkills(dt){
     if(skillPhase)clearSkills();return;
   }
   skillPhase=phase;skillBar.hidden=false;
-  resonance.pressed=wardPointer!==null||input.keys.has('KeyB');
+  if(input.pressed.has('block'))resonance.tapBlock();
+  resonance.pressed=wardPointer!==null||input.keys.has('KeyB')||input.padBlock;
   if(input.pressed.has('cycleSkill'))resonance.cycle();
   if(input.pressed.has('castSkill'))resonance.request=true;
   resonance.step(dt,combatContext());
@@ -443,13 +497,22 @@ function updateSkills(dt){
   ward.classList.toggle('charged',meter===1);
   ward.classList.toggle('broken',resonance.lockout>0);
   ward.style.setProperty('--fill',100*(resonance.guarding?meter:resonance.ward/resonance.capacity)+'%');
-  ward.firstChild.textContent=meter===1?'Cyclone':'⬡ Ward';
-  ward.lastChild.textContent=resonance.lockout?resonance.lockout.toFixed(1)+'s':meter===1?'Release 45':
-    (input.isTouch?'':'B · ')+(resonance.guarding?Math.floor(meter*100)+'%':Math.ceil(resonance.ward)+' HP');
+  const pad=input.device==='ps'||input.device==='xbox';
+  const hints=pad?[input.device==='ps'?'□':'X','↓','↑']:input.isTouch?['Hold','Cast','Choose']:['B','V','K / G'];
+  const storm=skills.at(-1),stormCD=resonance.cool.at(-1);
+  const full=stormCD?stormCD.toFixed(1)+'s':hero.energy<storm.cost?'Need 45':'Release';
+  ward.firstChild.textContent=meter===1?'Cyclone':resonance.dome?'Dome':'Block';
+  ward.lastChild.textContent=resonance.lockout?resonance.lockout.toFixed(1)+'s':meter===1?full:
+    resonance.guarding?Math.floor(meter*100)+'%':hints[0]+' · '+Math.ceil(resonance.ward);
+  if(ward.getAttribute('aria-pressed')!==String(resonance.guarding))ward.setAttribute('aria-pressed',String(resonance.guarding));
   cast.firstChild.textContent=selected.name;
-  cast.lastChild.textContent=cool?cool.toFixed(1)+'s':(input.isTouch?'':'V · ')+selected.cost+' EN';
+  cast.lastChild.textContent=cool?cool.toFixed(1)+'s':hints[1]+' · '+selected.cost;
+  if(cast.dataset.skill!==selected.id){
+    cast.dataset.skill=selected.id;
+    cast.setAttribute('aria-label','Cast '+skillInfo[selected.id][0]+', '+selected.cost+' energy');
+  }
   cast.style.setProperty('--fill',100*(1-cool/selected.cd)+'%');
-  $('nextSkill').lastChild.textContent=input.isTouch?'Next':'G';
+  $('nextSkill').lastChild.textContent=hints[2];
 }
 function skillImpact(point,dir,big){
   effects.sparks(point,dir,big?18:9);audio.sfx(big?'slam':'hit');
@@ -5312,7 +5375,7 @@ function updateCutscene(dt) {
 
 // ---------------- screens / menus ----------------
 function showScreen(el) {
-  for (const id of ['titleScreen', 'flightScreen', 'missionScreen', 'exploreScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'pauseMenu', 'deadScreen', 'resultScreen']) {
+  for (const id of ['titleScreen', 'flightScreen', 'missionScreen', 'exploreScreen', 'briefScreen', 'shopScreen', 'settingsPanel', 'helpScreen', 'skillMenu', 'pauseMenu', 'deadScreen', 'resultScreen']) {
     show($(id), $(id) === el);
   }
   updateTouchVisibility();

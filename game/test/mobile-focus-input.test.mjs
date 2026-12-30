@@ -98,3 +98,24 @@ test('Dock Three releases negative roll on last finger and never latches cruise'
  start(aim,45);end(aim,45);assert.equal(input.aim,true);
  start(aim,46);end(aim,46);assert.equal(input.aim,false);
 });
+
+test('block captures a fast keyboard tap and gamepad skills use discrete presses',()=>{
+ const {input,win,dispatch}=setup();
+ dispatch(win,'keydown',{code:'KeyB'});
+ dispatch(win,'keyup',{code:'KeyB'});
+ assert.ok(input.pressed.has('block'));
+ assert.equal(input.keys.has('KeyB'),false);
+ input.postUpdate();
+ const buttons=Array.from({length:16},()=>({pressed:false}));
+ navigator.getGamepads=()=>[{connected:true,id:'Xbox',axes:[0,0,0,0],buttons}];
+ buttons[2].pressed=true;buttons[12].pressed=true;
+ input.poll(.016);
+ assert.equal(input.padBlock,true);
+ assert.deepEqual([...input.pressed],['block','cycleSkill']);
+ input.postUpdate();input.poll(.016);
+ assert.equal(input.pressed.size,0);assert.equal(input.padBlock,true);
+ buttons[2].pressed=buttons[12].pressed=false;buttons[13].pressed=true;
+ input.poll(.016);
+ assert.equal(input.padBlock,false);assert.deepEqual([...input.pressed],['castSkill']);
+ input.postUpdate();input.poll(.016);assert.equal(input.pressed.size,0);
+});

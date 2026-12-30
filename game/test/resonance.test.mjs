@@ -147,3 +147,42 @@ test('same-side hand counters the boot through forward and reverse travel',async
     }
   }
 });
+
+test('a tap between frames blocks immediately and expires without a Cyclone',()=>{
+  for(const hz of [20,30,60,120]){
+    const {s,h,step,events}=setup();
+    s.tapBlock();step(1,hz);
+    assert.equal(s.guarding,true);
+    assert.equal(s.block(v(0,1,3),h,10),'parry');
+    assert.equal(s.block(v(0,1,-3),h,10),null);
+    step(hz,hz);
+    assert.equal(s.guarding,false);
+    assert.equal(events.length,0);
+    assert.equal(h.energy,100);
+  }
+});
+test('a cancelled tap, broken shield or occupied hands cannot queue a future block',()=>{
+  const {s,h,step}=setup();
+  s.tapBlock();s.cancelInput();step(1);assert.equal(s.guarding,false);
+  h.meleeT=.3;s.tapBlock();step(1);h.meleeT=-1;step(1);
+  assert.equal(s.guarding,false);
+  s.tapBlock();step(1);s.block(v(0,1,3),h,300);s.tapBlock();step(200);
+  assert.equal(s.guarding,false);assert.equal(h.energy,100);
+});
+test('a tap can yield to an explicit cast, while holding the shield rejects it',()=>{
+  const {s,step,h,events}=setup();
+  s.tapBlock();s.pressed=true;step(3);s.request=true;step(1);
+  assert.equal(events[0][0],'denied');assert.equal(h.energy,100);
+  s.pressed=false;s.request=true;step(1);
+  assert.equal(s.guarding,false);assert.equal(s.action.skill.id,'staff');
+  assert.equal(h.energy,68);
+});
+test('holding past the dome threshold releases one Cyclone and respects cooldown',()=>{
+  const {s,h,events,step}=setup();
+  s.pressed=true;s.tapBlock();step(29);assert.equal(s.dome,true);
+  step(35);s.pressed=false;step(245);
+  assert.equal(h.energy,55);
+  s.tapBlock();s.pressed=true;step(60);s.pressed=false;step(2);
+  assert.equal(events.filter(([kind])=>kind==='cast').length,1);
+  assert.equal(events.at(-1)[0],'denied');assert.equal(h.energy,55);
+});

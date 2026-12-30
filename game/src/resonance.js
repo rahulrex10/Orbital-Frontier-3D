@@ -61,7 +61,12 @@ export class Resonance {
     this.guarding=false;this.eye=null;this.cool=skills.map(()=>0);this.time=0;
     this.flash=0;this.broken=0;this.travel=0;this.strafe=0;this.pose=null;this.cancelInput();
   }
-  cancelInput(){this.pressed=false;this.held=0;this.guarding=false;this.request=false;}
+  // A down/up pair can fit entirely between two Android WebView frames.
+  tapBlock(){
+    if(!this.guarding&&!this.lockout&&!this.action)this.tapTime=.22;
+  }
+  canAct(h){return !this.action&&h.deadT<0&&h.meleeT<0&&!h.duel&&h.dashT<=0&&!h.charge;}
+  cancelInput(){this.tapTime=0;this.pressed=false;this.held=0;this.guarding=false;this.request=false;}
   cycle(){this.selected=(this.selected+1)%(skills.length-1);}
   get counter(){return this.action?.skill.id==='burst'&&this.action.t>.52&&this.action.t<1.42;}
   get dome(){return this.ward>0&&(this.guarding&&this.held>=.45||this.counter||
@@ -87,15 +92,19 @@ export class Resonance {
     this.cool.forEach((v,i)=>this.cool[i]=Math.max(0,v-dt));
     const cap=60+level.hp*8;
     if(this.capacity!==cap){this.ward*=cap/this.capacity;this.capacity=cap;}
-    const free=!this.action&&h.deadT<0&&h.meleeT<0&&!h.duel&&h.dashT<=0&&!h.charge;
+    const free=this.canAct(h);
     const release=this.guarding&&!this.pressed&&this.held>=.95;
-    this.guarding=free&&this.pressed&&!this.lockout&&this.ward>0;
+    // A deliberate cast can interrupt a completed tap, never a held block.
+    if(!free||this.request||this.lockout)this.tapTime=0;
+    this.guarding=free&&(this.pressed||this.tapTime>0)&&!this.lockout&&this.ward>0;
+    this.tapTime=Math.max(0,this.tapTime-dt);
     this.held=this.guarding?this.held+dt:0;
     if(!this.guarding&&!this.lockout&&!this.dome)this.ward=Math.min(cap,this.ward+dt*12);
     if(this.request||release){
       const i=release?skills.length-1:this.selected,skill=skills[i];
       this.request=false;
-      if(free&&!this.guarding){
+      if(!free||this.guarding)emit('denied',this.guarding?'Release Block first':'Finish the current move first');
+      else {
         if(this.cool[i]>0||h.energy<skill.cost)emit('denied',this.cool[i]>0?'Refit cooling':'Need '+skill.cost+' energy');
         else {
           this.cool[i]=skill.cd;h.energy-=skill.cost;
