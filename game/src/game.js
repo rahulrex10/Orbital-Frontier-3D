@@ -1746,6 +1746,7 @@ function exitCourse(){
   course?.dispose();
   course=null;
   document.body.classList.remove('inBinarySurvey');
+  document.body.classList.remove('inQuietTransit','inOuterSector');
   document.body.classList.remove('inFlight');
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'ground',false,false);
   document.querySelector('.tbtn.heavy span').textContent='PULSE';
@@ -1778,12 +1779,14 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   audio.setMood(4);
   state='playing';
   document.body.classList.add('inFlight');
+  document.body.classList.toggle('inQuietTransit',!!sim.sector?.quiet);
+  document.body.classList.toggle('inOuterSector',!!sim.sector?.sky);
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'flight');
   if(sim.mode==='binarySurvey'){
     document.body.classList.add('inBinarySurvey');
     course.surveyLabels=[];for(const el of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label={fire:'THRUST',heavy:'SCAN',aim:'SCAN',lock:'SCAN',dash:'TAP BRAKE',jump:'—',melee:'—',swap:'—'}[el.dataset.btn],span=el.querySelector('span');if(label&&span){course.surveyLabels.push([el,span.textContent,el.getAttribute('aria-label')||span.textContent]);span.textContent=label;el.setAttribute('aria-label',label);}}
   }
-  $('routeHint').textContent=sim.mode==='binarySurvey'?'STICK / WASD STEER · HOLD THRUST · RELEASE TO STOP · TAP BRAKE · HOLD SCAN (F / RMB)':'AUTO-LOCK ACTIVE · FIRE BLASTER · PULSE (F / RMB) MISSILES · DASH BOOST';
+  $('routeHint').textContent=sim.mode==='binarySurvey'?'STICK / WASD STEER · HOLD THRUST · RELEASE TO STOP · TAP BRAKE · HOLD SCAN (F / RMB)':sim.sector?.quiet?'STEER THROUGH THREE RINGS · AVOID THE GRAVITY CORES':'AUTO-LOCK ACTIVE · FIRE BLASTER · PULSE (F / RMB) MISSILES · DASH BOOST';
   showScreen(null);
   show($('routeHUD'));
   show($('hud'));
@@ -1794,7 +1797,8 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   input.requestLock();
   banner(sim.label || sim.mode.toUpperCase(),
     sim.mode === 'binarySurvey' ? 'THRUST · STEER · STOP AT RECEIVER · HOLD SCAN' :
-    sim.mode === 'race' ? 'SLINGSHOT MOONS · PLACE TOP 2!' :
+    sim.sector?.quiet ? 'CHART THREE RINGS · FOLLOW THE LUNAR ARC' :
+    sim.mode === 'race' ? 'PLACE TOP 2 OR CROSS FIVE RINGS' :
     sim.mode === 'dogfight' ? 'AUTO-LOCK ACTIVE · FIRE MISSILES (F / MSL)' :
     sim.mode === 'escort' ? 'PROTECT THE CONVOY FREIGHTER' : 'CROSS THREE RINGS TO ESCAPE', 2400);
 }
@@ -1811,7 +1815,7 @@ function fly(dt){
       if(flightInputGuard&&!flightInputGuard.active)flightInputGuard=null;
       const c=safe.controls;if(safe.advance){
         if(sim.escortRelay&&!flightInputGuard?.active&&(input.pressed.has('confirm')||input.pressed.has('jump')))sim.escortRelay.toggleAssist();
-        sim.advance(dt,c.x,c.y,c.fire,c.dash,c.heavy);
+        sim.advance(dt,c.x,c.y,c.fire&&!sim.sector?.quiet,c.dash,c.heavy&&!sim.sector?.quiet);
       }
       for(const e of sim.events){
         if(e==='slingshot'){shakeMag=Math.min(0.45,shakeMag+0.12);run.slingshots++;audio.sfx('slingshot');}
@@ -1844,7 +1848,8 @@ function fly(dt){
     $('routeEscortFill').style.width = clamp((sim.escortHp / sim.escortMaxHp) * 100, 0, 100) + '%';
   } else {
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   KILLS ' + sim.kills + '   /   MSL ' + mslReady;
-    $('routeCount').textContent = 'KESTREL   /   ' + sim.captured + ' OF 3 RINGS';
+    if(sim.sector?.quiet)$('routeMeter').textContent='HULL '+sim.hull+'   /   BOOST '+Math.floor(sim.cells)+'   /   '+progress+'%';
+    $('routeCount').textContent = sim.captured>=3 ? 'RINGS '+sim.captured+' · REACH THE EXIT' : 'KESTREL   /   ' + sim.captured + ' OF 3 RINGS';
   }
   show($('routeSling'), sim.slingshotTimer > 0);
   if (sim.slingshotTimer > 0) $('routeSling').textContent = '⚡ GRAVITY SLINGSHOT ×' + sim.slingshotChain + '  +' + Math.round(sim.slingshotSpeed) + ' M/S';
@@ -3073,7 +3078,8 @@ function spawnGroup(groupIdx) {
   const [kind, count] = groups[groupIdx];
   const relayAvoid = ph.type === 'defend' && world.relay ? [[world.relay.x, world.relay.z]] : [];
   const defaults=groupIdx===0&&ph.openingGuard?[ph.openingGuard]:world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
-  const pts=!groupIdx&&world.approach?openingPatrol(world,m,hero.pos,defaults):defaults;
+  // A second defense wave can have the same size as the opening patrol.
+  const pts=!groupIdx&&ph.type==='wave'&&world.approach?openingPatrol(world,m,hero.pos,defaults):defaults;
   pts.forEach(([x, z], i) => {
     const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
@@ -3263,7 +3269,7 @@ function tickM12TerraceSurvey(ph){
   if(missionIdx!==11||run.phaseIdx!==0||run.finished||ph!==MISSIONS[11].phases[0]){d.close();marker.visible=false;return true;}
   if(runToken!==d.token){d.close();marker.visible=false;clearDockInput();groundHandoffGuard=true;startStockWave(ph);return true;}
   try{const h=d.tick(hero,runToken),s=d.status(hero);marker.position.set(s.point[0],world.groundHeight(...s.point)+2.4,s.point[1]);marker.visible=true;
-    setText('objSub',s.awaitNeutral?'Release controls':s.status==='confirmPending'?'Release to confirm upper approach':s.index===3?s.near?'INSPECT to confirm the upper approach. No water restoration yet.':'Reach the upper control approach':s.near?'INSPECT '+s.label:'Walk to '+s.label+' · '+s.index+'/3');
+    setText('objSub',s.awaitNeutral?'Release controls':s.status==='confirmPending'?'Release to confirm upper approach':s.index===3?s.near?'INSPECT to confirm the upper approach. No water restoration yet.':'Reach the upper control approach':s.near?'INSPECT '+s.label:'Walk to '+s.label+' · '+Math.ceil(Math.hypot(hero.pos.x-s.point[0],hero.pos.z-s.point[1]))+' m · '+s.index+'/3');
     if(s.line&&d.lastLine!==s.line){d.lastLine=s.line;radio('LIRA / RADIO',s.line,3.3);}
     if(!h)return true;if(!d.claim(h,ph,runToken,qaMissionSelect))throw Error('M12 survey receipt rejected');
     d.close();marker.visible=false;clearDockInput();groundHandoffGuard=true;
@@ -3302,7 +3308,7 @@ function enterM14WorkerRescue(ph){
 function tickM14WorkerRescue(ph,dt){
   const d=world?.m14WorkerRescue;if(!d)return false;
   if(missionIdx!==13||run.phaseIdx!==0||run.finished||runToken!==d.token||ph!==MISSIONS[13].phases[0]){d.close();return true;}
-  try{const h=d.tick(hero,runToken,dt),s=d.status(hero),p=s.point;marker.position.set(p[0],p[1]+2.4,p[2]);marker.visible=true;setText('objSub',s.neutral?'Release controls':s.state==='locate'?(s.near?'ASSIST the archivist':'Reach the upper catwalk archivist'):s.state==='guide'?'Walk just ahead of the worker · stay close':s.state==='confirmPending'?'Release to confirm relay access':s.near?'ASSIST to confirm relay access':'Descend the west ramp to the relay access');if(s.line&&d.lastLine!==s.line){d.lastLine=s.line;radio(s.state==='guide'?'ARCHIVIST':'LIRA / RADIO',s.line,3.3,{cooldown:0});}if(!h)return true;if(!d.claim(h,ph,runToken,qaMissionSelect))throw Error('worker receipt rejected');d.close();marker.visible=false;clearDockInput();groundHandoffGuard=true;}
+  try{const h=d.tick(hero,runToken,dt),s=d.status(hero),p=s.point;marker.position.set(p[0],p[1]+2.4,p[2]);marker.visible=true;setText('objSub',s.neutral?'Release controls':s.state==='locate'?(s.near?'ASSIST the archivist':'Reach the upper catwalk archivist'):s.state==='guide'?s.guidance:s.state==='confirmPending'?'Release to confirm relay access':s.near?'ASSIST to confirm relay access':'Descend the west ramp to the relay access');if(s.line&&d.lastLine!==s.line){d.lastLine=s.line;radio(s.state==='guide'?'ARCHIVIST':'LIRA / RADIO',s.line,3.3,{cooldown:0});}if(!h)return true;if(!d.claim(h,ph,runToken,qaMissionSelect))throw Error('worker receipt rejected');d.close();marker.visible=false;clearDockInput();groundHandoffGuard=true;}
   catch(err){console.warn('Worker rescue fallback',err);d.close();marker.visible=false;clearDockInput();clearRadio();groundHandoffGuard=true;startStockWave(ph);return true;}
   completePhase();return true;
 }
@@ -4184,7 +4190,8 @@ function updateHero(dt) {
       const accel=hero.grounded?(hasMove?14:19):hero.flight?6:4.5;
       const speed=hasMove?maxSpeed*Math.min(moveLen,1):0;
       hero.vel.x=damp(hero.vel.x,_moveDir.x*speed,accel,h);
-      hero.vel.z=damp(hero.vel.z,_moveDir.z*speed,accel,h);
+      const forwardZ=_moveDir.z*speed;
+      hero.vel.z=damp(hero.vel.z,world?.m14WorkerRescue?.guideSpeed?.(hero,forwardZ)??forwardZ,accel,h);
       if(rush&&(hero.meleeT<.59||hero.duel)){
         hero.vel.x=hero.vel.z=0;
         const e=rush.enemy;
@@ -6224,7 +6231,7 @@ async function boot() {
   if(m05MarketAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M05.meridianMarket')world.dispose();}finally{m05MarketAssets?.dispose();m05MarketAssets=null;}});
   m06NativeAssets=chapterGeographyPreload[5]?.asset??null;
   if(m06NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M06.damagedGantry')world.dispose();}finally{m06NativeAssets?.dispose();m06NativeAssets=null;}});
-  for(const [id,result] of Object.entries(chapterGeographyPreload))if(chapterWorldReview(previewSearch,+id)&&!result.asset)console.warn('Native geography fallback',id,result.reason);
+  for(const [id,result] of Object.entries(chapterGeographyPreload))if(chapterWorldReview(previewSearch,+id,true)&&!result.asset)console.warn('Native geography fallback',id,result.reason);
   // Start the two small, pinned M01 files alongside the pilot. Later chapters
   // must not spend the shared optional budget before the first crossing starts.
   const pendingDock=enabledRuntimeFlag('m01Dock',previewSearch)?boundedOptionalLoad(signal=>loadDockingAssets({

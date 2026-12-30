@@ -18,9 +18,10 @@ const resources=root=>{const set=new Set();root?.traverse(o=>{if(o.geometry)set.
 function disposeSet(set){for(const r of set)try{r.dispose?.();}catch{}}
 export function chapterWorldReview(search,mi,earlyCampaign=false){
  const q=new URLSearchParams(search);
- // Ordinary campaign entry can load the first six maps without turning on
+ // Ordinary campaign entry can load all chapter maps without turning on
  // the production story preset, optional encounters, or any QA save flags.
- if(earlyCampaign&&Number.isInteger(mi)&&mi>=0&&mi<6&&!q.has('campaignProfile')&&
+ if(earlyCampaign&&Number.isInteger(mi)&&mi>=0&&mi<18&&!q.has('campaignProfile')&&
+    (mi<6||(!q.has('shatteredOrbitPreview')&&!q.has('qaMissionSelect')))&&
     (!q.has('chapterWorlds')||q.get('chapterWorlds')==='1'))return true;
  if(mi===11&&m12SurveyEnabled(search))return true;if(mi===13&&(q.get('m14WorkerRescue')==='1'||q.get('m14RelayPulse')==='1')&&q.get('chapterWorlds')!=='0')return true;return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(mi)&&(productionCampaignEnabled(search)?(q.get('chapterWorlds')===null||q.get('chapterWorlds')==='1'):q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1')));}
 // Chapter geography is the visible purpose of the QA review. Its independently bounded
@@ -37,7 +38,7 @@ export async function preloadChapterGeography(search,specs,{timeoutMs=8000,bound
    candidate=await load(signal);
    if(signal.aborted){release();throw Error('native geography cancelled');}
    return candidate;
-  },{timeoutMs:earlyCampaign&&+id<6?timeoutMs*2:timeoutMs,onFailure:err=>{reason=String(err?.message??err).slice(0,160);}});
+  },{timeoutMs:earlyCampaign?timeoutMs*2:timeoutMs,onFailure:err=>{reason=String(err?.message??err).slice(0,160);}});
   if(!asset)release();
   return [id,{asset:asset??null,reason:asset?null:reason}];
  })));

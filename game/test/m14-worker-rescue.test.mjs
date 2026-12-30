@@ -1,5 +1,5 @@
 import './nodeImageShim.mjs';import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {loadM14ChapterAssets,createM14VaultWorld} from '../src/m14ChapterWorld.js';import {workerRequested,workerGate,loadWorker,mountWorker,START,SAFE,EXIT} from '../src/m14WorkerRescue.js';import {MISSIONS} from '../src/story.js';import {chapterWorldReview} from '../src/chapterWorld.js';import {Input} from '../src/input.js';import {cameraRelative} from '../src/groundOrbit.js';import {enabledRuntimeFlag} from '../src/prototypeRegistry.js';
+import {loadM14ChapterAssets,createM14VaultWorld} from '../src/m14ChapterWorld.js';import {catwalk,workerRequested,workerGate,loadWorker,mountWorker,START,SAFE,EXIT} from '../src/m14WorkerRescue.js';import {MISSIONS} from '../src/story.js';import {chapterWorldReview} from '../src/chapterWorld.js';import {Input} from '../src/input.js';import {cameraRelative} from '../src/groundOrbit.js';import {enabledRuntimeFlag} from '../src/prototypeRegistry.js';
 const asset=n=>fs.readFile(new URL('../../web/'+n,import.meta.url)),args={loader:new GLTFLoader(),fetchAsset:asset,signal:new AbortController().signal},vault=await loadM14ChapterAssets(args),worker=await loadWorker(args),phase=MISSIONS[13].phases[0],query='?m14WorkerRescue=1',V=a=>new T.Vector3(...a),world=()=>createM14VaultWorld(new T.Scene(),vault,{}),gate=(w,qa=false,token=7)=>workerGate(query,13,0,phase,token,0,qa,false,w);
 const command=(d,h,dt=1/60,edge=false,held=false,token=7)=>{d.capture({pressed:new Set(edge?['lock']:[]),keys:new Set(),moveX:0,moveY:0},held);return d.tick(h,token,dt);};
 function step(w,h,target,hz,device){const dx=target[0]-h.pos.x,dz=target[1]-h.pos.z,len=Math.hypot(dx,dz);if(len<.008)return;const a={keys:new Set(device==='keyboard'?['KeyW']:[]),_stick:{x:0,y:device==='touch'?-1:0,id:device==='touch'?1:null},gamepad:()=>null,cruise:false};Input.prototype.poll.call(a,1/hz);const c=cameraRelative(Math.atan2(dx,dz),a.moveX,a.moveY),dt=Math.min(1/hz,len/7.4);h.pos.x+=c.x*7.4*dt;h.pos.z+=c.z*7.4*dt;w.resolveXZ(h.pos,.45,h.pos.y);h.pos.y=w.groundHeight(h.pos.x,h.pos.z,h.pos.y);}
@@ -38,4 +38,48 @@ test('worker fault clears queued local rescue line before native stock fallback,
  d.capture({pressed:new Set(['lock']),keys:new Set()});host.f.updatePhase(1/60);
  assert.equal(d.status(h).state,'guide');assert.equal(q.length,1);assert.match(q[0],/recording/);
  w.dispose();
+});
+
+for(const fps of [30,60])test('full forward input lets the worker finish without joystick feathering at '+fps+' Hz',()=>{
+ const w=world(),d=mountWorker(gate(w,true),w,worker);
+ const h={grounded:true,pos:V([0,4.17,11]),deadT:-1};
+ try{
+  assert.equal(d.guideSpeed(h,-7.4),-7.4);
+  walk(w,h,[0,-4],fps,'touch');
+  command(d,h);command(d,h,1/fps,true);command(d,h);
+  assert.equal(d.status(h).state,'guide');
+  assert.equal(d.guideSpeed(h,0),0);
+  assert.equal(d.guideSpeed(h,7.4),7.4);
+  let vz=0;
+  for(let i=0;i<fps*30&&d.status(h).state==='guide';i++){
+   for(let j=0;j<120/fps;j++){
+    vz+=(d.guideSpeed(h,-7.4)-vz)*(1-Math.exp(-14/120));
+    h.pos.z+=vz/120;
+    w.resolveXZ(h.pos,.45,h.pos.y);
+    h.pos.y=w.groundHeight(h.pos.x,h.pos.z,h.pos.y);
+   }
+   d.capture({pressed:new Set(),keys:new Set(),moveY:1});
+   d.tick(h,7,1/fps);
+   assert.ok(h.pos.distanceTo(V(d.status(h).worker))<2.25);
+  }
+  assert.equal(d.status(h).state,'exit',JSON.stringify([h.pos.toArray(),d.status(h)]));
+  assert.equal(d.guideSpeed(h,-7.4),-7.4);
+ }finally{d.close();w.dispose();}
+});
+
+test('numeric foot height uses the supported floor, explicit preflight still verifies the mesh',()=>{
+ const group=new T.Group();
+ let rays=0;
+ const mesh=new T.Mesh();
+ mesh.raycast=()=>{rays++};
+ group.add(mesh);
+ const w={group,groundHeight:x=>x>0?0:4.17};
+ const t=catwalk(w);
+ assert.equal(t.floor(-.8,-4,t.level).top,t.level);
+ assert.equal(t.floor(.8,-4,t.level),null);
+ assert.equal(t.floor(-.8,0,t.level),null);
+ assert.equal(rays,0);
+ assert.equal(t.floor(-.8,-4,true),null);
+ assert.equal(rays,1);
+ mesh.geometry.dispose();mesh.material.dispose();
 });

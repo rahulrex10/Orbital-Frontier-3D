@@ -90,6 +90,12 @@ export class Crossing {
       }));
       this.mines = [[-12, 1, 53], [-16, 2, 57], [13, 0, 136], [-13, 1, 245], [14, 2, 379], [-14, 0, 491]]
         .map(([x, y, s], i) => ({ id: 'm' + i, x, y, s, alive: true, kind: 'mine' }));
+      // Keep the survey leg focused on steering and gravity. Training
+      // retains its original hazards. The three-ring threshold is unchanged.
+      if (this.sector?.quiet) {
+        this.raiders=[];
+        this.mines=[];
+      }
     } else if (this.mode === 'race') {
       const n = cfg.gates;
       this.gates = Array.from({ length: n }, (_, i) => {

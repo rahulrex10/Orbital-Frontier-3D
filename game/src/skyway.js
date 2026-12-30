@@ -60,7 +60,7 @@ export function skyway(assets, env, route = 0, opts = {}) {
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(58, 16 / 9, 0.1, 1500);
   const base = BIOMES[sim.biome % BIOMES.length];
-  const bio = sim.sector ? { ...base, name:sim.sector.name, horizon:sim.sector.horizon, zenith:sim.sector.zenith } : base;
+  const bio = sim.sector ? { ...base, ...sim.sector.sky, name:sim.sector.name, horizon:sim.sector.horizon, zenith:sim.sector.zenith } : base;
   const random = mulberry(314 + route * 17 + sim.biome * 43);
   scene.environment = env;
 
@@ -162,7 +162,17 @@ export function skyway(assets, env, route = 0, opts = {}) {
     }`
   })), sim.biome % 2 ? -155 : 148, 108, 430);
   dome.add(planet);
+  // Keep the survey moons clear, bank toward the fracture's unringed
+  // world and descend beneath the orbital station's tilted rings.
+  if(sim.sector?.quiet)planet.visible=false;
+  if(sim.sector&&route===10)planet.position.set(-239,152,-420);
+  if(sim.sector&&route===12){
+    planet.scale.setScalar(.67);
+    planet.rotation.z=-1.2;
+    planet.position.set(173,73,-435);
+  }
   for (const [r, width, a] of [[146, 2.2, 0.56], [153, 14, 0.3], [172, 1.4, 0.75], [180, 5.5, 0.5]]) {
+    if(!planet.visible||(sim.sector&&route===10))break;
     const ring = mesh(keep(new T.RingGeometry(r, r + width, 128)), plain(bio.ringColor, { side: T.DoubleSide, transparent: true, opacity: a, fog: false }), 0, 0, 0);
     ring.rotation.set(1.42, 0, 0.32 * (sim.biome % 2 ? -1 : 1), 'ZXY');
     planet.add(ring);
@@ -411,6 +421,8 @@ export function skyway(assets, env, route = 0, opts = {}) {
   // Convoy escort ship (with shield halo in escort mode)
   const escort = model(bio.convoy, 0, 0, 0, sim.mode === 'escort' ? 1.75 : 1.36);
   escort.rotation.y = Math.PI / 2;
+  // The silent lunar flyby is a solo survey, without the ambient freighter.
+  escort.visible = !sim.sector?.sky;
   let escortShield = null;
   if (sim.mode === 'escort') {
     escortShield = mesh(

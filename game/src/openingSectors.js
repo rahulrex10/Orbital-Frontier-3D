@@ -11,7 +11,17 @@ export const ARRIVALS = {
   'M05.meridianMarket': {name:'Market west lane',start:[-15,4],look:[8,-5],
     front:[[-3,0],[7,-10],[15,6]]},
   'M06.damagedGantry': {name:'West transfer bridge',start:[-22,7],look:[7,8],
-    front:[[-5,7],[4,11]]}
+    front:[[-5,7],[4,11]]},
+  'M07.copperChannels': {name:'West copper spillway',start:[-20,20],look:[-20,0],
+    front:[[-20,6],[-11,0],[0,0],[0,12],[19,0]]},
+  'M09.lunarCrater': {name:'South crater rim',start:[4,24],look:[-4,-6],front:[]},
+  'M11.anchoredFractureField': {name:'Eastern anchor',start:[12,16],look:[0,-20],front:[]},
+  'M12.rebuiltTerrace': {name:'West intake path',start:[-12,28],look:[-10,20],front:[]},
+  'M13.orbitalSurveyStation': {name:'Starboard chart dock',start:[16,20],look:[0,11],front:[]},
+  // Stay on the upper catwalk. The western ramp is the return path after the rescue.
+  'M14.choirVaultGallery': {name:'South catwalk',start:[0,16],look:[0,-4],front:[]},
+  'M17.valeEmergencySector': {name:'Vale east apron',start:[20,20],look:[20,-8],
+    front:[[20,8],[20,-3],[5,0],[0,12],[-7,-4],[-20,6]]}
 };
 
 export function arrival(world){

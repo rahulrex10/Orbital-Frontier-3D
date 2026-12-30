@@ -418,6 +418,11 @@ body[data-device=touch] #radioPortrait { display:flex; width:48px; height:48px; 
 @media (prefers-reduced-motion:reduce) { #csBox.shotIn,#csPortrait.popIn { animation:none; } }
 
 .inFlight #hud > :not(#btnPauseTouch),.inFlight .tbtn:not(.dash):not(.fire):not(.heavy):not(.lock){display:none!important}
+/* Place the next ring bearing below the rank and clear of the telemetry. */
+.inOuterSector #routeMeter {white-space:normal;line-height:1.25}
+.inOuterSector #routeGuide {left:auto;right:max(3vw,var(--sa-right));top:calc(var(--sa-top) + max(50px,8vh));transform:none;text-align:right}
+.inOuterSector #routeSling {top:auto;bottom:12vh;font-size:12px;letter-spacing:.5px;white-space:nowrap}
+.inQuietTransit #touchUI .tbtn:not(.dash){display:none!important}
 .inFlight #routeHUD {position:absolute;inset:0;color:white;pointer-events:none;text-shadow:0 2px 5px #0c162f;letter-spacing:.08em;font-weight:bold;z-index:11;
   padding:var(--sa-top) var(--sa-right) var(--sa-bottom) var(--sa-left)}
 #routeTop {position:absolute;left:max(3vw, var(--sa-left));top:var(--sa-top);display:flex;flex-direction:column;gap:4px;max-width:60vw}

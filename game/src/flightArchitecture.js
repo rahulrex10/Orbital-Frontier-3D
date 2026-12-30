@@ -27,6 +27,36 @@ export function flightArchitecture(sim, nodes) {
   }
 
   for (let i=0,s=10;s<sim.courseLen+60;i++,s+=sim.mode==='transit'?36:48) {
+    // Later routes reuse their own named meshes rather than the opening
+    // mode's kit. Leave the whole steering envelope clear in both axes.
+    if (sim.route===8) {
+      const side=i%2?1:-1;
+      place('P_LumenLedgeRock',side*42,-15,s,30,24,36,i*.62);
+      place('P_LumenCrystalSpire_030',-side*35,-8,s+15,14,30+(i%3)*8,14,i*.4);
+      if (i===2 || i===8) {
+        place(i===2?'P_LumenColdMoon':'P_LumenWarmMoon',side*81,24,s+90,68,68,68);
+      }
+      if(i%3===1)place('P_LumenCrystalCluster',0,-24,s,36,12,22,i*.8);
+      continue;
+    }
+    if (sim.route===10) {
+      const side=i%2?1:-1;
+      place('P_MasswrightOrbitStone_0'+(i%5+1),side*46,9*Math.sin(i),s,26,24,28,i*.55);
+      place('Playable_Ledge_0'+(i%3),-side*38,-16,s+14,17,12,39,i*.28);
+      if(i%4===0) {
+        place('Anchor_1',-38,3,s,12,44,13);
+        place('Anchor_2',38,3,s,12,44,13,Math.PI);
+      }
+      continue;
+    }
+    if (sim.route===12) {
+      const side=i%2?1:-1;
+      place('P_LumenCrystalTerrace',side*41,-14,s,25,19,45,i*.4);
+      place('P_LumenPrismPylon',side*33,0,s,8,39,10);
+      if(i%3===1)place('P_MeridianSkywayTruss',0,22,s,77,8,8);
+      if(i%4===2)place('P_LumenCrystalCluster',-side*38,1,s,19,32,18,i*.74);
+      continue;
+    }
     switch (sim.mode) {
       case 'transit':
         // Ribbed launch channel with open stretches between docking bays.
