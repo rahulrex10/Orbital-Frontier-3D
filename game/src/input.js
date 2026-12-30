@@ -133,7 +133,7 @@ export class Input {
       const r=base.offsetWidth*.415;
       let x=(e.clientX-st.cx)/r,y=(e.clientY-st.cy)/r;
       const d=Math.max(1,Math.hypot(x,y));
-      this.sprint=y<-(this.sprint?.96:1.23)&&Math.abs(x)<-y;
+      this.sprint=!document.body.dataset.dockStep&&y<-(this.sprint?.96:1.23)&&Math.abs(x)<-y;
       base.classList.toggle('boost',this.sprint);
       st.x=x/d;st.y=y/d;
       knob.style.transform='translate(calc(-50% + '+(st.x*r)+'px),calc(-50% + '+(st.y*r)+'px))';
@@ -141,7 +141,7 @@ export class Input {
     const end=e=>{
       if(e.pointerId!==st.id)return;
       // Release beyond the chevron to latch. Touch the stick again to stop.
-      this.cruise=this.sprint;
+      this.cruise=this.sprint&&!document.body.dataset.dockStep;
       this.sprint=false;
       resetStick();
       base.classList.toggle('boost',this.cruise);
@@ -169,7 +169,8 @@ export class Input {
         el.setPointerCapture(e.pointerId);ids.add(e.pointerId);el.classList.add('active');
         if(name==='fire'){fireIds.add(e.pointerId);this.pressed.add('fire');}
         else if(name==='aim'){
-          this._touchBtns.aim=!this._touchBtns.aim;
+          // Both roll directions are momentary. Ordinary combat keeps toggle aim.
+          this._touchBtns.aim=!!document.body.dataset.dockStep||!this._touchBtns.aim;
           el.classList.toggle('toggled',this._touchBtns.aim);
         }else if(name==='heavy'){this._heavyTouchIds.add(e.pointerId);this.heavyHeld=true;}
         else {
@@ -179,6 +180,10 @@ export class Input {
       const up=e=>{
         if(!ids.delete(e.pointerId))return; // stale release must not clear a newer pointer
         el.classList.toggle('active',ids.size>0);
+        if(name==='aim'&&!!document.body.dataset.dockStep&&!ids.size){
+          this._touchBtns.aim=false;
+          el.classList.remove('toggled');
+        }
         if(name==='fire')fireIds.delete(e.pointerId);
         if(name==='heavy'){this._heavyTouchIds.delete(e.pointerId);this.heavyHeld=this._heavyKeyHeld||this._heavyTouchIds.size>0;}
       };

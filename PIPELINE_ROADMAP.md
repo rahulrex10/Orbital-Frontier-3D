@@ -1,6 +1,12 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Dock Three camera and controls](production/checkpoints/v063-dock-three-01.md)
+
+M01.C03 now keeps the Kestrel in frame on narrow screens. The HUD shows directional corrections and only the relevant touch actions. Hold either roll button and release to stop. Assist can centre the ship. Confirm the latch, view or skip Jora’s archive, then confirm departure.
+
+Chromium assisted entry through the return to flight and the signed local QA package were checked. Manual alignment, phone testing, the uninterrupted mission and the separate physical boarding integration remain open.
+
 ### Android QA download
 
 Open [Android QA APK in GitHub Actions](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/qa-apk.yml), select a successful run and download **Shattered-Orbit-QA.apk** from Artifacts. Sign in to GitHub to download. Each build is retained for 30 days.

@@ -44,7 +44,7 @@ let chapterWorldAssets=null,m03RoadAssets=null,m04GateAssets=null,m05MarketAsset
 import { prepareM02Canyon, createM02World, useM02Canyon } from './m02Canyon.js';
 import { createM02GliderWorld, useM02Glider, loadM02GliderBundle } from './m02GliderMode.js';
 import { m02TerraceGate, mountM02Terrace, m02TerraceInput, claimM02QuietSurvey } from './m02TerraceRuntime.js';
-import { DockTrialController, loadDockingAssets, makeDockingView, canStartDockTrial, recordDockSourcePhase, dockInput, sourceElapsedDelta } from './dockingRuntime.js';
+import { dockReadout, DockTrialController, loadDockingAssets, makeDockingView, canStartDockTrial, recordDockSourcePhase, dockInput, sourceElapsedDelta } from './dockingRuntime.js';
 import { AnomalyTrialController, loadAnomalyAssets, makeAnomalyView, canStartAnomalyTrial, m05PhaseReceipt, anomalyInput } from './anomalyRuntime.js';
 import { FlightInputQuarantine } from './flightInputQuarantine.js';
 import { createM09ObservatoryWorld, useM09Observatory, loadM09ObservatoryBundle } from './m09Observatory.js';
@@ -559,9 +559,10 @@ function clearDockInput(){input.clearHeld();input.keys.clear();input.pressed.cle
 function clearDockTrial(){
   if(!dockTrial)return;
   const old=dockTrial;dockTrial=null;
+  delete document.body.dataset.dockStep;
   old.view.dispose();old.panel.remove();
   for(const [button,text,aria] of old.labels){button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);}
-  document.body.classList.remove('inDockTrial');clearDockInput();
+  document.body.classList.remove('inDockTrial','inDockThree');clearDockInput();
 }
 function enterDockTrial(opts,ph){
   if(!canStartDockTrial(previewSearch,missionIdx,run.phaseIdx,ph.type,dockAssets,dockSourceReceipts))return false;
@@ -572,10 +573,10 @@ function enterDockTrial(opts,ph){
     panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Optional Dock Three alignment');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
     panel.append(caption,objective,marks,controls);document.body.append(panel);
-    const names={fire:'ADVANCE',aim:'ROLL −',heavy:'ROLL +',lock:'ASSIST',melee:'CONFIRM',jump:'SKIP MEMORY',dash:'SKIP DOCK'};
+    const names={fire:'ADVANCE',aim:'ROLL −',heavy:'ROLL +',lock:'ASSIST',melee:'CONFIRM',jump:'SKIP LOG',dash:'SKIP DOCK'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
     dockTrial={view,controller,panel,caption,objective,marks,controls,labels};
-    document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
+    document.body.classList.add('inDockTrial','inDockThree');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
     return true;
   }catch(err){
     console.warn('Optional Dock Three unavailable; source transit unchanged',err);
@@ -593,11 +594,21 @@ function tickDockTrial(dt){
       if(controls.pause)openPause();
       else handoff=d.controller.tick(dt,controls,runToken);
     }
-    const h=d.controller.indicators(),signed=value=>value.aligned?'OK':(value.errorMarks>0?'− '+Math.abs(value.errorMarks):'+ '+Math.abs(value.errorMarks));
-    d.caption.textContent=h.caption;
-    d.objective.textContent=h.releaseControls?'Release controls to continue':h.objective;
-    d.marks.textContent='H '+signed(h.horizontal)+'   V '+signed(h.vertical)+'   ROLL '+signed(h.rotation)+'   APPROACH '+h.approach.mark+'%   MATCH '+signed(h.movement)+'   ASSIST '+(h.assist?'ON':'OFF');
-    d.controls.textContent= h.stage==='memory'?'ARCHIVE — Jora: “You brought the courier in without scraping a single plate.” Confirm to return.':(input.isTouch?'Stick align / match · ADVANCE · ROLL ± · CONFIRM · ASSIST · SKIP DOCK':'WASD align / match · mouse FIRE advance · AIM/F roll · E/Enter confirm · Q assist · Shift skip dock · Space skip memory');
+    const h=d.controller.indicators(), hud=dockReadout(h,input.isTouch);
+    document.body.dataset.dockStep=h.stage;
+    d.caption.textContent=hud.title;
+    d.objective.textContent=hud.instruction;
+    d.marks.textContent=hud.marks;
+    d.controls.textContent=hud.keys;
+    // The ground HUD may refresh lock and jet captions during a phase change.
+    for(const [button] of d.labels){
+      const name=button.dataset.btn;
+      if(name!=='lock'&&name!=='jump')continue;
+      const text=name==='lock'?(h.assist?'AUTO ON':'ASSIST'):'SKIP LOG';
+      const span=button.querySelector('span');
+      if(span.textContent!==text)span.textContent=text;
+      if(button.getAttribute('aria-label')!==text)button.setAttribute('aria-label',text);
+    }
     d.panel.style.display=state==='playing'?'':'none';
     d.view.pose(d.controller.state,camera.aspect,motionReduced());renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
   }catch(err){console.warn('Optional Dock Three runtime fallback',err);handoff={opts:{...d.controller.opts}};}
@@ -6151,6 +6162,11 @@ async function boot() {
   m06NativeAssets=chapterGeographyPreload[5]?.asset??null;
   if(m06NativeAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M06.damagedGantry')world.dispose();}finally{m06NativeAssets?.dispose();m06NativeAssets=null;}});
   for(const [id,result] of Object.entries(chapterGeographyPreload))if(chapterWorldReview(previewSearch,+id)&&!result.asset)console.warn('Native geography fallback',id,result.reason);
+  // Start the two small, pinned M01 files alongside the pilot. Later chapters
+  // must not spend the shared optional budget before the first crossing starts.
+  const pendingDock=enabledRuntimeFlag('m01Dock',previewSearch)?boundedOptionalLoad(signal=>loadDockingAssets({
+    loader:makeLoader(),fetchAsset:async name=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Dock HTTP '+r.status);return r.arrayBuffer();}
+  }),{onFailure:err=>console.warn('Optional Dock Three asset fallback',err)}):null;
   let selectedPilot=pilot;
   if(enabledRuntimeFlag('verrinHuman',previewSearch)){const selection=await boundedOptionalLoad(signal=>selectHumanFamily({search:previewSearch,stock:pilot,loader:makeLoader(),signal,fetchAsset:async(name,inner)=>{const r=await fetch(name,{signal:inner??signal});if(!r.ok)throw Error('Human family HTTP '+r.status);return r.arrayBuffer();}}));if(selection){selectedPilot=selection.gltf;humanVisualFamily=true;}}
   if(!humanVisualFamily&&enabledRuntimeFlag('verrinV002',previewSearch)){
@@ -6209,9 +6225,7 @@ async function boot() {
     }),{onFailure:warning}):Promise.resolve(null);
     [m02CanyonAssets,m02GliderAssets]=await Promise.all([base,extension]);
   }
-  if(enabledRuntimeFlag('m01Dock',previewSearch))dockAssets=await boundedOptionalLoad(signal=>loadDockingAssets({
-    loader:makeLoader(),fetchAsset:async name=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Dock HTTP '+r.status);return r.arrayBuffer();}
-  }),{onFailure:err=>console.warn('Optional Dock Three asset fallback',err)});
+  dockAssets=await pendingDock;
   if(enabledRuntimeFlag('m05Anomaly',previewSearch))anomalyAssets=await boundedOptionalLoad(signal=>loadAnomalyAssets({
     loader:makeLoader(),fetchAsset:async name=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('M05 HTTP '+r.status);return r.arrayBuffer();}
   }),{onFailure:err=>console.warn('Optional M05 passage asset fallback',err)});

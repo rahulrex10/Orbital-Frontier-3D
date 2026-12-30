@@ -830,3 +830,40 @@ body.inDockTrial #hud #btnPauseTouch {
   top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
   pointer-events:auto;
 }
+
+/* Dock Three only. Keep both the aperture and the pause target in view. */
+body.inDockThree #dockTrialHUD {
+  top:max(20px,var(--sa-top));max-width:438px;padding:6px 10px;
+  background:linear-gradient(105deg,#0b2235f2,#112938e8);border-color:#729aad;
+  text-align:left;font-size:clamp(12px,2.1vw,15px);line-height:1.15;
+}
+.inDockThree #dockTrialHUD h2 {
+  font-size:inherit;color:#92e7fc;letter-spacing:1.4px;margin:0 0 2px;
+}
+.inDockThree #dockTrialHUD p {margin:0}
+.inDockThree #dockTrialHUD p+p {color:#ffda92;white-space:pre-wrap}
+.inDockThree #dockTrialHUD small {font-size:11px}
+.inDockThree #touchBtns {
+  width:auto;height:auto;transform:none;display:grid;gap:6px;
+  grid-template-columns:repeat(2,clamp(56px,9vw,74px));
+}
+.inDockThree #touchUI .tbtn {
+  position:static;display:none;opacity:1;width:100%;height:clamp(44px,12vh,56px);
+  border-radius:12px;font:700 11px/1 Barlow,sans-serif;letter-spacing:.3px;
+  background:#102b41e6;border:1px solid #72a0ba;
+}
+.inDockThree #touchBtns svg {display:none}
+.inDockThree #touchBtns .dash,
+.inDockThree[data-dock-step="approach"] #touchBtns :is(.aim,.heavy,.fire,.lock),
+.inDockThree[data-dock-step="match"] #touchBtns .lock,
+.inDockThree[data-dock-step="memory-optional"] #touchBtns .jump,
+.inDockThree:is([data-dock-step="latch"],[data-dock-step="recover"],[data-dock-step="memory-optional"],[data-dock-step="memory"],[data-dock-step="depart-ready"]) #touchBtns .melee {display:flex}
+.inDockThree #touchBtns .aim {order:1}
+.inDockThree #touchBtns .heavy {order:2}
+.inDockThree #touchBtns .lock,.inDockThree #touchBtns .jump {order:3}
+.inDockThree #touchBtns .dash {order:4;color:#b8cedd}
+.inDockThree #touchBtns :is(.fire,.melee) {
+  order:5;grid-column:1/-1;background:#6a3b21ef;border-color:#ffbc62;color:#fff1d4;letter-spacing:1px;
+}
+.inDockThree #touchBtns .active {background:#266384;border-color:#88eaff}
+.inDockThree:not([data-dock-step="approach"],[data-dock-step="match"]) #stickBase {visibility:hidden}

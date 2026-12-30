@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import {loadDockingAssets,canStartDockTrial,recordDockSourcePhase,dockInput,DockTrialController,makeDockingView,SOURCE,DOCK_ASSET_PINS,sourceElapsedDelta} from '../src/dockingRuntime.js';
+import {dockReadout,loadDockingAssets,canStartDockTrial,recordDockSourcePhase,dockInput,DockTrialController,makeDockingView,SOURCE,DOCK_ASSET_PINS,sourceElapsedDelta} from '../src/dockingRuntime.js';
 const fetchAsset=n=>fs.readFile(new URL('../../web/'+n,import.meta.url)),loader=new GLTFLoader(),assets=await loadDockingAssets({fetchAsset,loader});
 const zero=()=>({axes:{horizontal:0,vertical:0,roll:0,advance:0,match:0},confirm:false,memorySkip:false,assist:false,skip:false,pause:false});
 const create=()=>new DockTrialController({runToken:17,receipts:SOURCE.phases.slice(0,2),opts:{mode:'transit',biome:0,label:'DOCK THREE ESCAPE'}});
@@ -14,3 +14,42 @@ test('explicit skip is zero-value, one handoff only, requires neutral',()=>{cons
 test('existing keyboard/controller/touch edge mapping and signed normalized nonfinite input',()=>{const c=dockInput({moveX:.8,moveY:-.6,aim:true,heavyHeld:false,firing:true,pressed:new Set(['melee','lock'])});assert.deepEqual(c.axes,{horizontal:1,vertical:-1,roll:-1,advance:1,match:1});assert.equal(c.confirm,true);assert.equal(c.assist,true);assert.equal(dockInput({moveX:NaN}).axes.horizontal,0);});
 
 test('optional docking adds no extra stock rank elapsed time; ordinary source clock unchanged',()=>{assert.equal(sourceElapsedDelta(.05,true),0);assert.equal(sourceElapsedDelta(.05,false),.05);});
+
+test('Dock Three guidance follows wrapped roll and switches to the live band',()=>{
+ const d=create();tick(d);
+ d.state.rollMark=350;d.state.collarMark=10;
+ const hud=dockReadout(d.indicators(),true);
+ assert.match(hud.marks,/LEFT 48.*UP 36.*ROLL \+ 20/);
+ assert.doesNotMatch(hud.marks,/HOLD/);
+ edge(d,'assist');
+ for(let i=0;i<200&&d.state.stage==='approach';i++)tick(d);
+ assert.equal(d.state.stage,'match');
+ assert.match(dockReadout(d.indicators(),true).marks,/HOLD/);
+});
+test('The Kestrel and collar centre stay framed at phone aspect ratios',()=>{
+ const d=create(),v=makeDockingView(assets);
+ try{
+  for(const aspect of [360/800,390/844,1,16/9,21/9]){
+   for(const reduced of [true,false]){
+    for(const approachMark of [0,20,50,80,100]){
+     for(const xMark of [-100,100]){
+      v.pose({...d.state,xMark,approachMark},aspect,reduced);
+      v.camera.updateMatrixWorld();
+      const bounds=new T.Box3().setFromObject(v.shipGroup,true);
+      for(const x of [bounds.min.x,bounds.max.x]){
+       for(const y of [bounds.min.y,bounds.max.y]){
+        for(const z of [bounds.min.z,bounds.max.z]){
+         const pt=new T.Vector3(x,y,z).project(v.camera);
+         assert.ok(Math.max(Math.abs(pt.x),Math.abs(pt.y),Math.abs(pt.z))<1,
+          JSON.stringify({aspect,reduced,approachMark,xMark,pt}));
+        }
+       }
+      }
+      const pivot=v.collar.position.clone().project(v.camera);
+      assert.ok(Math.abs(pivot.x)<.7&&Math.abs(pivot.y)<.7);
+     }
+    }
+   }
+  }
+ }finally{v.dispose();}
+});

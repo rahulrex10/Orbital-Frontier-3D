@@ -85,3 +85,16 @@ test('ground look swipe integrates true displacement across event segmentation a
  const run=parts=>{const f=setup(),{input,canvas,field,fire,start,move,end}=f;input.groundOrbit=true;start(canvas,9);start(field,2,30,700);move(field,2,50,675);start(fire,3);let dx=0,dy=0;for(let i=1;i<=parts;i++){move(canvas,9,100+120*i/parts,100+40*i/parts);dx+=input.lookDX;dy+=input.lookDY;input.postUpdate();}assert(input.stickActive);assert(input.firing);end(canvas,9,'pointercancel');move(canvas,9,300);assert.equal(input.lookDX,0);return [dx,dy];};
  const a=run(1);for(const n of [2,4,8,16]){const b=run(n);assert(Math.abs(a[0]-b[0])<1e-9);assert(Math.abs(a[1]-b[1])<1e-9);}
 });
+
+test('Dock Three releases negative roll on last finger and never latches cruise',()=>{
+ const {input,doc,aim,field,start,move,end}=setup();
+ doc.body.dataset.dockStep='approach';
+ start(aim,41);start(aim,42);assert.equal(input.aim,true);
+ end(aim,41);assert.equal(input.aim,true);
+ end(aim,42,'pointercancel');assert.equal(input.aim,false);
+ start(aim,43);end(aim,43,'lostpointercapture');assert.equal(input.aim,false);
+ start(field,44);move(field,44,100,-50);end(field,44);assert.equal(input.cruise,false);
+ delete doc.body.dataset.dockStep;
+ start(aim,45);end(aim,45);assert.equal(input.aim,true);
+ start(aim,46);end(aim,46);assert.equal(input.aim,false);
+});

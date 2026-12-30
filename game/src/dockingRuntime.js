@@ -63,6 +63,28 @@ export class DockTrialController{
  }
  indicators(){return {...getIndicators(this.state),releaseControls:!!this.departure||this.awaitNeutral};}
 }
+// Use the controller's own tolerances, including wraparound for the collar.
+export function dockReadout(h,touch){
+ const correction=(axis,minus,plus)=>axis.aligned?'OK':
+  (axis.errorMarks>0?minus:plus)+' '+Math.abs(axis.errorMarks);
+ const approach=h.stage==='approach',match=h.stage==='match';
+ const instruction={
+  approach:h.approach.ready?'Aligned · Hold Advance':'Centre the ship and match the roll',
+  match:'Match the band · Hold centre',
+  recover:'Off centre · Confirm to retry',
+  latch:'Aligned · Confirm latch',
+  'memory-optional':'Confirm to view Jora’s log or skip the log',
+  memory:'Jora · “You brought the courier in without scraping a single plate.”',
+  'depart-ready':'Confirm to unlatch and fly out'
+ }[h.stage]??h.objective;
+ const slide=axis=>correction(axis,'LEFT','RIGHT');
+ const marks=approach?
+  [slide(h.horizontal),correction(h.vertical,'DOWN','UP'),'ROLL '+correction(h.rotation,'−','+'),h.approach.mark+'%'].join('   ·   '):
+  match?slide(h.movement)+'   ·   HOLD '+Math.floor(100*h.movement.stableTicks/h.movement.requiredTicks)+'%':'';
+ const title=h.stage==='memory'?'ARCHIVE   /   EARLIER TRAINING':'DOCK THREE   /   '+(h.stage==='memory-optional'?'LOG':h.stage.replace('-ready','').toUpperCase());
+ const keys=touch?'':(approach||match?'WASD steer · Fire advance · Aim/F roll · Q assist':'E confirm · Space skip log')+' · Shift skip dock';
+ return {title,instruction:h.releaseControls?'Release controls to continue':instruction,marks,keys};
+}
 export function makeDockingView(assets){
  const scene=new T.Scene();scene.background=new T.Color(0x172833);scene.fog=new T.FogExp2(0x172833,.012);
  const camera=new T.PerspectiveCamera(50,1,.1,250);
@@ -78,11 +100,23 @@ export function makeDockingView(assets){
  return {scene,camera,station,collar,shipGroup,pose(s,aspect,reduced=false){
   if(disposed)return;
   collar.rotation.z=reduced?0:s.collarMark*Math.PI/180;
-  let z=19-10*s.approachMark/100;if(['match','latch','memory-optional','memory','depart-ready'].includes(s.stage))z=8.3;if(s.stage==='source-transit')z=17;
-  shipGroup.position.copy(center).add(new T.Vector3(s.xMark*.025,s.yMark*.025,z-3));if(s.stage==='match')shipGroup.position.z+=s.matchMark*.014;
-  shipGroup.rotation.z=reduced?0:s.rollMark*Math.PI/180;const memory=s.stage==='memory';key.color.set(memory?0xffcb83:0xc3dbef);fill.color.set(memory?0xffd9ac:0x8bb9de);
-  camera.position.copy(center).add(new T.Vector3(13,7,27));camera.lookAt(center.x,center.y+.4,center.z+6);
-  camera.aspect=aspect>0?aspect:1;camera.updateProjectionMatrix();
+  // Kestrel's local nose is at -3.10 and the latch faces are +2.46
+  // from the collar. Keep the nose outside that plane while matching.
+  const progress=s.approachMark/100, gap=5.6;
+  const z=gap+10.4*(1-progress)+(s.stage==='match'?Math.abs(s.matchMark)*.014:0);
+  shipGroup.position.set(center.x+s.xMark*.025,center.y+s.yMark*.025,center.z+z);
+  shipGroup.rotation.z=reduced?0:s.rollMark*Math.PI/180;
+  const memory=s.stage==='memory';
+  key.color.set(memory?0xffcb83:0xc3dbef);fill.color.set(memory?0xffd9ac:0x8bb9de);
+  // Stay on the approach axis while steering. Ease out to a three-quarter
+  // view as the player closes in. Keep the same shot across the archive cut.
+  const t=reduced?0:progress*progress*(3-2*progress);
+  camera.aspect=Number.isFinite(aspect)&&aspect>0?aspect:1;
+  const portrait=camera.aspect<1;
+  camera.fov=2*Math.atan(Math.max(.46,.46/camera.aspect))*180/Math.PI;
+  camera.position.set(center.x+10*t,center.y+2.5+3.5*t,center.z+35-14*t);
+  camera.lookAt(center.x,center.y+(portrait?-.6:1.45),center.z+7-4*t);
+  camera.updateProjectionMatrix();
  },dispose(){if(disposed)return;disposed=true;scene.clear();geo.dispose();mat.dispose();}};
 }
 export {files as DOCK_ASSET_PINS,SOURCE};
