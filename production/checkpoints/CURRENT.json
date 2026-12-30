@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-flight-portrait-01",
-  "checkpointPath": "production/checkpoints/v063-flight-portrait-01.md",
+  "checkpointId": "Actual native loadMissionWorld installs M08; missing/corrupt/disabled fallback and switch cleanup",
+  "checkpointPath": "production/checkpoints/v063-development-verify-01.md",
   "recordedDate": "2026-12-30",
   "transportParent": {
     "commit": "e1c82095a52bca4182a3818779bf01fce3c5c967",
@@ -62,6 +62,49 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "Actual native loadMissionWorld installs M08; missing/corrupt/disabled fallback and switch cleanup",
+    "branch": "development",
+    "sourceCommit": "4b24ebc9e76bd3be43081f1add1e8dfc440a6785",
+    "gameTree": "2269910b0d90f45d745b8795236bb21a85e20cf2",
+    "buildCommit": "29c2f0385d8812abf7e1da0d307e109d74567195",
+    "buildGameTree": "d7967071cf8f09c8d6e4594d58f5285622908226",
+    "scope": [
+      "Seven later mission routes and ordinary native maps",
+      "M09 quiet flight and portrait HUD",
+      "M14 worker pace, safe relay guidance and choice panel",
+      "Android QA workflow and local checks"
+    ],
+    "status": "local development review",
+    "live": false,
+    "tests": {
+      "candidateNodeBlock": {
+        "total": 1058,
+        "passed": 1054,
+        "failed": 4
+      },
+      "nativeMapRerun": 53,
+      "touchFlightRerun": 43,
+      "candidateRun": "began at af5a338, final changes landed during run",
+      "resonance": 19,
+      "sector": 29,
+      "flightEscortInput": 41,
+      "choirAndHud": 24,
+      "qaLaunchAndIsolation": 9,
+      "flightLayouts": 9,
+      "choiceLayouts": 8,
+      "shippingGeography": 7
+    },
+    "localQA": {
+      "sha256": "3ca6a5da558e8b5457ead2a0f3364351d70db99d2a4cbcfb2f7f298150392060",
+      "bytes": 65633232,
+      "webFilesMatched": 124,
+      "signature": "v2",
+      "package": "io.orbital.frontier.qa"
+    },
+    "browser": "M12 reached Mission Complete from QA phase one at 520×320. The pilot walked to the west, east and north conduits, confirmed the upper control, operated the three sluices, completed Jora and Taro’s farewell and departed. The result showed B rank, zero KOs and 750 temporary credits. After the optional adapter closes, the diagnostic mode reverts to the legacy boss phase type. The interaction log confirms the peaceful path. No boss was fought.\n\nM14 reached the Choir Warden from QA phase one at 520×320. The pilot assisted the worker, walked to safety, descended the ramp and confirmed the relay. Three timed syncs and the return worked both with an explicit Broadcast choice and with the original default timer. Both runs showed 180 temporary credits at phase three. The initial direct route stalled on the pad. A second attempt used the detour but pressed sync before the decision. The final browser pass showed the wait hint, the timer resolving Broadcast and then the working sync prompt. The boss fight and the Archive branch still need browser playthroughs. Storage was empty in the successful runs. The M12 and deliberate M14 runs used 3dace24. The timer run used the final game tree.",
+    "device": "untested"
+  },
+  "previousCandidate": {
     "version": "v063-flight-portrait-01",
     "branch": "development",
     "baseCommit": "50a01f8e299c02cf0c5d67264f719d77e59c6fd7",
@@ -84,30 +127,6 @@
       "signature": "v2"
     },
     "browser": "Chromium 156 SwiftShader, DPR 1. Synthetic touch selector entries and keyboard steering in the standard M09, M11 and M13 crossings. The next-ring guide cleared the meter, count, badge, pause and placement at 640×360, 480×270 and 390×844. The portrait hint cleared the touch buttons in all three. Sampled WebGL frames with intermediate draws suppressed. Direct entry did not exercise the M13 grav-car or finish the missions.",
-    "device": "untested"
-  },
-  "previousCandidate": {
-    "version": "v063-later-routes-01",
-    "branch": "development",
-    "sourceCommit": "834725820338728f1aa9aa0c1c03ee3840f411cb",
-    "gameTree": "efe734439c3689ce6ec3735b26a1719fb79d8b3f",
-    "scope": [
-      "Campaign map selection and seven later arrivals",
-      "Flight sectors and guidance",
-      "Choir worker movement and floor checks",
-      "Automatic QA artifact on development and main pushes"
-    ],
-    "status": "development review",
-    "live": false,
-    "tests": {
-      "routes": 28,
-      "focused": 92,
-      "shippingGeography": 7,
-      "androidLaunchBuilt": 1,
-      "game": "passed",
-      "fullFinalRerun": false
-    },
-    "browser": "Chromium 156.0.8078.79 with SwiftShader, DPR 1 and 640 × 360 synthetic touch QA entry showed the seven changed chapters during development. The early flight views led to sky and HUD changes. The M14 follow test initially stalled at the landing. On retest, keyboard movement from the upper checkpoint, Assist and sustained forward input led the worker to safety and exposed the west ramp objective. The test stopped there. These were sampled WebGL frames with intermediate draws suppressed, direct phase entry, no forced progress and empty local storage at the observed points. No physical Android, GPU benchmark or uninterrupted campaign claim.",
     "device": "untested"
   },
   "remaining": [

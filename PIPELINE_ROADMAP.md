@@ -1,6 +1,10 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Development verification](production/checkpoints/v063-development-verify-01.md)
+
+M14 now guides the pilot around the west launch pad between listening stations. The choice panel cleared eight phone layouts. M09 keeps boost but disables weapons inside its quiet crossing. Three local Android packages passed signing and asset checks. Hosted checks, physical Android and the full campaign remain open.
+
 ### [Portrait flight HUD](production/checkpoints/v063-flight-portrait-01.md)
 
 The M09, M11 and M13 standard crossings now keep the next gate and flight hints clear of the meter and touch controls at the three tested sizes. Local Android QA signature and asset checks passed. Physical device testing remains open.
