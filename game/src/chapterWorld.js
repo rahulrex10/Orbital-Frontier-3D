@@ -16,29 +16,35 @@ const FLOOR=.17, X=24,ZMIN=-35,ZMAX=35;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const resources=root=>{const set=new Set();root?.traverse(o=>{if(o.geometry)set.add(o.geometry);for(const m of [o.material].flat())if(m){set.add(m);for(const t of Object.values(m))if(t?.isTexture)set.add(t);}});return set;};
 function disposeSet(set){for(const r of set)try{r.dispose?.();}catch{}}
-export function chapterWorldReview(search,mi){const q=new URLSearchParams(search);if(mi===11&&m12SurveyEnabled(search))return true;if(mi===13&&(q.get('m14WorkerRescue')==='1'||q.get('m14RelayPulse')==='1')&&q.get('chapterWorlds')!=='0')return true;return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(mi)&&(productionCampaignEnabled(search)?(q.get('chapterWorlds')===null||q.get('chapterWorlds')==='1'):q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1')));}
+export function chapterWorldReview(search,mi,earlyCampaign=false){
+ const q=new URLSearchParams(search);
+ // Ordinary campaign entry can load the first six maps without turning on
+ // the production story preset, optional encounters, or any QA save flags.
+ if(earlyCampaign&&Number.isInteger(mi)&&mi>=0&&mi<6&&!q.has('campaignProfile')&&
+    (!q.has('chapterWorlds')||q.get('chapterWorlds')==='1'))return true;
+ if(mi===11&&m12SurveyEnabled(search))return true;if(mi===13&&(q.get('m14WorkerRescue')==='1'||q.get('m14RelayPulse')==='1')&&q.get('chapterWorlds')!=='0')return true;return [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].includes(mi)&&(productionCampaignEnabled(search)?(q.get('chapterWorlds')===null||q.get('chapterWorlds')==='1'):q.get('qaMissionSelect')==='1'&&(q.get('chapterWorlds')==='1'||(q.get('chapterWorlds')===null&&q.get('shatteredOrbitPreview')==='1')));}
 // Chapter geography is the visible purpose of the QA review. Its independently bounded
 // loads must not inherit the unrelated optional-character/model boot budget.
 // Start all together so any can succeed independently, even if its sibling
 // stalls. The loader owns late GLTF roots; this boundary owns returned bundles.
 const CHAPTER_IDS=Object.freeze({0:'M01.nocturneArchiveEscape',1:'M02.sunstoneTerraceApproach',2:'M03.canyonDepot',3:'M04.prismGateCauseway',4:'M05.meridianMarket',5:'M06.damagedGantry',6:'M07.copperChannels',7:'M08.nocturneObservatoryDock',8:'M09.lunarCrater',9:'M10.meridianRescueDepot',10:'M11.anchoredFractureField',11:'M12.rebuiltTerrace',12:'M13.orbitalSurveyStation',13:'M14.choirVaultGallery',14:'M15.restoredCommunity',15:'M16.mirrorLabyrinth',16:'M17.valeEmergencySector',17:'M18.wayfinderTerrace'});
-export async function preloadChapterGeography(search,specs,{timeoutMs=8000,bounded=boundedOptionalLoad}={}){
+export async function preloadChapterGeography(search,specs,{timeoutMs=8000,bounded=boundedOptionalLoad,earlyCampaign=false}={}){
  return Object.fromEntries(await Promise.all(Object.entries(specs).map(async ([id,load])=>{
-  if(!chapterWorldReview(search,+id))return [id,{asset:null,reason:'not requested'}];
+  if(!chapterWorldReview(search,+id,earlyCampaign))return [id,{asset:null,reason:'not requested'}];
   let candidate=null,released=false,reason='native geography unavailable';
   const release=()=>{if(candidate&&!released){released=true;try{candidate.dispose?.();}catch{}}};
   const asset=await bounded(async signal=>{
    candidate=await load(signal);
    if(signal.aborted){release();throw Error('native geography cancelled');}
    return candidate;
-  },{timeoutMs,onFailure:err=>{reason=String(err?.message??err).slice(0,160);}});
+  },{timeoutMs:earlyCampaign&&+id<6?timeoutMs*2:timeoutMs,onFailure:err=>{reason=String(err?.message??err).slice(0,160);}});
   if(!asset)release();
   return [id,{asset:asset??null,reason:asset?null:reason}];
  })));
 }
-export function chapterGeographyReport(search,mi,world,preload,displayed=true,constructionFailure=null){
+export function chapterGeographyReport(search,mi,world,preload,displayed=true,constructionFailure=null,earlyCampaign=false){
  const expected=CHAPTER_IDS[mi];if(!expected)return null;
- if(!chapterWorldReview(search,mi))return {status:'disabled',expected,active:null,displayed:false,reason:'native geography profile/review not requested'};
+ if(!chapterWorldReview(search,mi,earlyCampaign))return {status:'disabled',expected,active:null,displayed:false,reason:'native geography profile/review not requested'};
  if(world?.chapterId===expected)return {status:'active',expected,active:expected,displayed:!!displayed,reason:null};
  return {status:'fallback',expected,active:null,displayed:!!displayed,reason:constructionFailure||preload?.reason||'native geography not mounted'};
 }

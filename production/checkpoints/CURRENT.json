@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-resonance-01",
-  "checkpointPath": "production/checkpoints/v063-resonance-01.md",
-  "recordedDate": "2026-12-29",
+  "checkpointId": "v063-opening-sectors-01",
+  "checkpointPath": "production/checkpoints/v063-opening-sectors-01.md",
+  "recordedDate": "2026-12-30",
   "transportParent": {
-    "commit": "5cf68602a50f90221dcc321ef72beb32496f9fa4",
-    "tree": "4b2110f3398f16d442b29c3bac23231445d860c1"
+    "commit": "83bd953ef409bfe20af8a8796a505305f910a795",
+    "tree": "f0201c7d2e2719790d95bd9b6ff0f467687fd543"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,35 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-opening-sectors-01",
+    "gameTree": "50d8fc8996121df9fe48268b7ab2b4fd8314e1c3",
+    "scope": [
+      "Six native campaign starts and retry bearings",
+      "Four distinct standard flight routes using chapter meshes",
+      "Resonance combat carried forward"
+    ],
+    "status": "source review",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "openingSectors": 15,
+      "focused": 65,
+      "shippingGeography": 7,
+      "hostAndSectors": 37,
+      "entryRerun": 16,
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156 SwiftShader 720x405 QA direct entry, six ground and four standard flight views before and after",
+    "device": "untested",
+    "qaApk": {
+      "sha256": "693f26bc5fac0e02150322e51060a9f9c1b5fc2dbd278b5c2518db74a4dd9f6a",
+      "bytes": 64709396,
+      "assetMatches": 124,
+      "package": "io.orbital.frontier.qa",
+      "signing": "verified Android Debug v2"
+    }
+  },
+  "previousCandidate": {
     "version": "v063-resonance-01",
     "gameTree": "9f1885cdc2480f02c5cbd12ebed7ce529ca9a8c7",
     "scope": [
@@ -99,25 +128,12 @@
       "signing": "verified Android Debug v2"
     }
   },
-  "previousCandidate": {
-    "version": "v063-pr10-sync-01",
-    "mainParent": "03ae6888d2461c644d28348369e5a489dee70682",
-    "gameTree": "5d0b4fe6e200239547ecb6630822ff8f5ca55dff",
-    "scope": [
-      "PR #10 merge conflict resolution",
-      "Arena exploration and production native campaign coexistence"
-    ],
-    "status": "integrated for review",
-    "live": false,
-    "tests": {
-      "targeted": 69,
-      "shipping": 7,
-      "game": "passed"
-    },
-    "browser": "Chromium SwiftShader temporary QA selector",
-    "device": "untested"
-  },
   "remaining": [
+    {
+      "owner": "campaign QA",
+      "scope": "M01–M06 Android playthrough, including optional route transitions and enemy balance",
+      "status": "pending"
+    },
     {
       "owner": "Codex",
       "scope": "full boss fights, alternate pilot rigs, tight-space camera and balance on physical Android",

@@ -1,5 +1,22 @@
 # Shattered Orbit — living production roadmap
-**Local combat candidate · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### Missions 1–6
+
+The first six chapters now request their native maps on an ordinary launch. Each has a separate entry, camera bearing and route through the level. Existing story encounters still take precedence over the standard combat and flight modes.
+
+| Mission | Ground entry | Standard flight |
+|---|---|---|
+| M01 | Archive forecourt with the original teaching duel | Dock Three launch channel |
+| M02 | West irrigation bank, looking across the terraces | Sunstone canyon slalom |
+| M03 | Switchback overlook toward the relay | Low Atlas freight line |
+| M04 | South landing on the Prism Gate causeway | No flight phase |
+| M05 | West market street with split sentries | Meridian tower climb |
+| M06 | West transfer bridge toward the rescue area | No flight phase |
+
+**Verified in the simulation** — all four routes can be cleared at 30 and 60 Hz. Checkpoint tests restore the six ground starts and camera bearings. Physical Android, human playthroughs with the optional chapter encounters, and difficulty tuning remain open. Shared enemy classes and free-flight training still use existing assets.
+
+### Resonance combat
 
 | Combat work | State | Acceptance still needed |
 |---|---|---|
@@ -9,7 +26,7 @@
 | Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
 | S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
 
-This local candidate keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
+This source update keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
 
 ## Previous integration
 

@@ -44,7 +44,14 @@ test('Actual native loadMissionWorld installs M01; missing/corrupt/disabled fall
  const buildWorld=()=>({group:new T.Group(),setReflections(){},dispose(){}});
  ${section('loadMissionWorld','resetHero')}
  return {scene,load:()=>loadMissionWorld(0),get world(){return world},get failure(){return chapterGeographyFailure},assets:x=>m01DistrictAssets=x,query:x=>previewSearch=x};`)(T,MISSIONS,PALETTES,createM01NocturneDistrict,chapterWorldReview,preload[0].asset);
- host.load();const w=host.world;assert.equal(w.chapterId,'M01.nocturneArchiveEscape');assert.equal(w.gravPads.length,2);assert.equal(chapterGeographyReport(q,0,w,preload[0]).status,'active');host.assets(null);host.load();assert.equal(w.group.parent,null);assert.equal(chapterGeographyReport(q,0,host.world,{reason:'unavailable'}).status,'fallback');host.assets({nodes:{}});host.load();assert.equal(host.failure,'native world construction failed');host.query('');host.load();assert.equal(host.failure,null);assert.equal(chapterGeographyReport('',0,host.world,preload[0]).status,'disabled');preload[0].asset.dispose();
+ host.load();const w=host.world;assert.equal(w.chapterId,'M01.nocturneArchiveEscape');assert.equal(w.gravPads.length,2);assert.equal(chapterGeographyReport(q,0,w,preload[0]).status,'active');host.assets(null);host.load();assert.equal(w.group.parent,null);assert.equal(chapterGeographyReport(q,0,host.world,{reason:'unavailable'}).status,'fallback');host.assets({nodes:{}});host.load();assert.equal(host.failure,'native world construction failed');
+ host.query('');host.assets(preload[0].asset);host.load();
+ assert.equal(host.world.chapterId,'M01.nocturneArchiveEscape');
+ assert.equal(chapterGeographyReport('',0,host.world,preload[0],true,null,true).status,'active');
+ host.query('?chapterWorlds=0');host.load();assert.equal(host.failure,null);
+ assert.equal(host.world.chapterId,undefined);
+ assert.equal(chapterGeographyReport('?chapterWorlds=0',0,host.world,preload[0],true,null,true).status,'disabled');
+ preload[0].asset.dispose();
  assert.match(src,/0:signal=>loadM01ChapterAssets/);assert.match(src,/m01DistrictAssets=chapterGeographyPreload\[0\]/);
 });
 

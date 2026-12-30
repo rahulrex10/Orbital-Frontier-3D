@@ -78,7 +78,7 @@ test('actual native boot prioritizes dedicated geography before shared optional 
  const boot=src.slice(src.indexOf('async function boot()'));
  assert(boot.indexOf('await preloadChapterGeography')<boot.indexOf('await boundedOptionalLoad'));
  assert.match(boot,/2:signal=>loadM03ChapterAssets/);assert.match(boot,/11:signal=>loadChapterWorldAssets/);
- assert.match(src,/chapterGeography:chapterGeographyReport\(previewSearch,missionIdx,world,chapterGeographyPreload\[missionIdx\],!course&&\(!owner\|\|\['m12TerraceSurvey','m14WorkerRescue','m14RelayPulse','m15CabinClosure'\]\.includes\(owner\)\),chapterGeographyFailure\)/);
+ assert.match(src,/chapterGeography:chapterGeographyReport\(previewSearch,missionIdx,world,chapterGeographyPreload\[missionIdx\],!course&&\(!owner\|\|\['m12TerraceSurvey','m14WorkerRescue','m14RelayPulse','m15CabinClosure'\]\.includes\(owner\)\),chapterGeographyFailure,true\)/);
 });
 test('exact native loadMissionWorld owns real M03 and M12 on default QA, switches cleanly, explicit fallback/opt-out with no scene duplication',async()=>{
  const results=await preloadChapterGeography(q,{2:signal=>loadM03ChapterAssets({signal,loader:new GLTFLoader(),fetchAsset:get}),11:signal=>loadChapterWorldAssets({signal,loader:new GLTFLoader(),fetchAsset:get})});

@@ -1,5 +1,6 @@
 import {loadM11ChapterAssets,createM11FractureWorld} from './m11ChapterWorld.js';
 let m11FractureAssets=null;
+import {arrival,openingPatrol} from './openingSectors.js';
 import {Resonance,skills,clearance} from './resonance.js';
 import {makeResonanceView} from './resonanceView.js';
 import {m05PursuitReceipt,m05PursuitGate,m05PursuitInput,makeM05PursuitView,mountM05Pursuit,claimM05Pursuit} from './m05Pursuit.js';
@@ -1682,7 +1683,11 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   if(relay)opts={...opts,escortRelay:true};
   if(opts.mode==='binarySurvey'){
     course=makeBinarySurveyCourse(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,m13ChartAssets.moons);
-  }else course=skyway(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,route,opts);
+  }else {
+    const sectorNodes=free?null:chapterGeographyPreload[route]?.asset?.nodes;
+    course=skyway(sourceFlightTemplates(templates,kestrelSelection,free),scene.environment,route,
+      {...opts,campaign:!free,sectorNodes});
+  }
   const sim = course.sim;
   $('routeBadge').textContent = (sim.label || sim.mode.toUpperCase()) + ' · ' + course.biome.name;
   audio.setMood(4);
@@ -2453,7 +2458,7 @@ function loadMissionWorld(idx) {
   const mood = idx % 3; // per-mission light/weather variant: low sun / noon / high sun
   const sunLift = [0.72, 1.0, 1.35][mood], fogMul = [1.18, 1.0, 0.84][mood];
   world=null;chapterGeographyFailure=null;
-  if(chapterWorldReview(previewSearch,idx)){
+  if(chapterWorldReview(previewSearch,idx,true)){
     try{if(idx===11&&chapterWorldAssets)world=createM12TerraceWorld(scene,chapterWorldAssets,PALETTES[mission.district%3]);
       else if(idx===2&&m03RoadAssets)world=createM03RoadWorld(scene,m03RoadAssets,PALETTES[mission.district%3]);
       else if(idx===3&&m04GateAssets)world=createM04GateWorld(scene,m04GateAssets,PALETTES[mission.district%3]);
@@ -2490,7 +2495,7 @@ function loadMissionWorld(idx) {
   hemi.color.setHex(pal.hemiSky); hemi.groundColor.setHex(pal.hemiGnd); hemi.intensity = pal.hemiI;
   applyEnvironment(pal);
 }
-function resetHero(pos) {
+function resetHero(pos,campaign=false) {
   input.clearHeld();
   resetCombat();
   hero.pos.copy(pos); hero.vel.set(0, 0, 0);
@@ -2500,6 +2505,11 @@ function resetHero(pos) {
   hero.deadT = -1; hero.dashT = 0; hero.iframesT = 0; hero.hurtT = 0; hero.meleeT = -1; hero.charge = 0;
   hero.yaw = Math.PI; hero.grounded = true; hero.jetT = 0; hero.flight = false; hero.chain = 0; hero.combo = 0;
   camYaw = Math.PI; camPitch = -0.06; boom.reset();
+  if(campaign){
+    world.approach=arrival(world);
+    const a=world.approach;
+    if(a){hero.pos.set(a.x,a.y,a.z);hero.yaw=camYaw=a.yaw;}
+  }
 }
 // ---------------- exploration mode ----------------
 // Free-roam district visits (title → Explore): a fixed-seed arena per
@@ -2974,7 +2984,8 @@ function spawnGroup(groupIdx) {
   run.spawnGraceT = 2.0;
   const [kind, count] = groups[groupIdx];
   const relayAvoid = ph.type === 'defend' && world.relay ? [[world.relay.x, world.relay.z]] : [];
-  const pts=groupIdx===0&&ph.openingGuard?[ph.openingGuard]:world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
+  const defaults=groupIdx===0&&ph.openingGuard?[ph.openingGuard]:world.spawnPoints(count, kind === 'turret' ? 16 : 18, 46, [...relayAvoid, [hero.pos.x, hero.pos.z]]);
+  const pts=!groupIdx&&world.approach?openingPatrol(world,m,hero.pos,defaults):defaults;
   pts.forEach(([x, z], i) => {
     const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
@@ -3014,6 +3025,7 @@ function startPhase(idx, group = 0) {
   enterM16LastGateTrial(idx,ph);
   missionLab?.phaseEntered(missionIdx,idx,runToken);
   run.phaseStartPos.copy(hero.pos);
+  if(world?.approach)run.phaseStartYaw=camYaw;
   marker.visible = false;
   show($('bossWrap'), false);
   show($('enemyEdgeArrow'), false);
@@ -3497,6 +3509,9 @@ function restartPhase(silent = false) {
   // Native M14 has overlapping floors: retain the checkpoint's reachable support.
   hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, world?.chapterId==='M14.choirVaultGallery'?run.phaseStartPos.y:999);
   camYaw = Math.PI; camPitch = -0.06;
+  if(world?.approach&&Number.isFinite(run.phaseStartYaw)){
+    hero.yaw=camYaw=run.phaseStartYaw;boom.reset();
+  }
   if (world.relay) world.removeRelay();
   if(world?.isM16LastGate){resetM16LastGateTrial(world);clearDockInput();groundHandoffGuard=true;}
   if(m09QuietTrial){clearM09QuietTrial();m09QuietUsedToken=null;m09QuietCompletedToken=null;}
@@ -3520,7 +3535,7 @@ function startMission(idx, skipCutscene = false, qaPhase = 0, fixture = null) {
   runToken++;
   missionIdx = idx;
   loadMissionWorld(idx);
-  resetHero(SPAWN.clone());
+  resetHero(SPAWN.clone(),true);
   hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
   run.score = 0; run.combo = 0; run.maxCombo = 0; run.comboT = 0; run.kills = 0; run.shots = 0; run.hits = 0;
   run.damageTaken = 0; run.creditsEarned = 0; run.startT = elapsed; run.deaths = 0; run.finished = false;
@@ -5597,7 +5612,7 @@ function bindUI() {
       return {mi:missionIdx,pi:run.phaseIdx,state,training:!!course&&training,
         mode:run.m04Gate?'m04GateCalibration':run.m08Access?'m08StationAccess':owner || course?.sim.mode || (hero.flight?'hover':ph?.type),
         chapterWorld:world?.chapterId??'legacy-shared-arena',
-        chapterGeography:chapterGeographyReport(previewSearch,missionIdx,world,chapterGeographyPreload[missionIdx],!course&&(!owner||['m12TerraceSurvey','m14WorkerRescue','m14RelayPulse','m15CabinClosure'].includes(owner)),chapterGeographyFailure),
+        chapterGeography:chapterGeographyReport(previewSearch,missionIdx,world,chapterGeographyPreload[missionIdx],!course&&(!owner||['m12TerraceSurvey','m14WorkerRescue','m14RelayPulse','m15CabinClosure'].includes(owner)),chapterGeographyFailure,true),
         ...(owner==='m12TerraceSurvey'?{sourceGoal:'Inspect the three dry conduits and confirm upper approach',failure:'Unavailable survey falls back to source wave; restart resets inspection'}:{}),
         choices:{...save.choices},pendingChoice:run.choice?.resolved?null:run.choice?.id,
         progress:{choir:run.bossRef?.choirEcho?.token===runToken?{voice:run.bossRef.choirEcho.voice,state:run.bossRef.choirEcho.state,misses:run.bossRef.choirEcho.misses}:null,hint:m02TerraceTrial?.quietSurvey?(m02TerraceTrial.runtime?.status.label||'Preparing physical quiet survey'):$(course?'routeCount':'objSub').textContent,
@@ -6074,7 +6089,7 @@ async function boot() {
     17:signal=>loadM18ChapterAssets({signal,loader:makeLoader(),fetchAsset:async(name,inner)=>{
       const r=await fetch(name,{signal:inner});if(!r.ok)throw Error('Wayfinder geography HTTP '+r.status);return r.arrayBuffer();
     }})
-  });
+  },{earlyCampaign:true});
   chapterWorldAssets=chapterGeographyPreload[11]?.asset??null;
   if(chapterWorldAssets)window.addEventListener('pagehide',event=>{if(event.persisted)return;try{if(world?.chapterId==='M12.rebuiltTerrace')world.dispose();}finally{chapterWorldAssets?.dispose();chapterWorldAssets=null;}});
   m03RoadAssets=chapterGeographyPreload[2]?.asset??null;
