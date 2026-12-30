@@ -1,6 +1,9 @@
 import * as T from 'three';
+import {MISSIONS} from './story.js';
 import {BASE,SOURCES,canStart,loadAssets,createController,makeView} from './prototypes/rover-workshop/adapter.mjs';
-export function homecomingReceipt(mi,pi,ph,token){return mi===14&&pi===0&&ph?.type==='crossing'&&ph.mode==='escort'&&ph.label==='HOMECOMING ESCORT'&&Number.isInteger(token)?Object.freeze({phase:'M15.C01',token}):null;}
+const homecomingReceipts=new WeakSet();
+export function homecomingReceipt(mi,pi,ph,token){if(mi!==14||pi!==0||ph?.type!=='crossing'||ph.mode!=='escort'||ph.label!=='HOMECOMING ESCORT'||!Number.isInteger(token))return null;const receipt=Object.freeze({phase:'M15.C01',token});if(ph===MISSIONS[14].phases[0])homecomingReceipts.add(receipt);return receipt;}
+export const issuedHomecomingReceipt=(receipt,token)=>homecomingReceipts.has(receipt)&&receipt.token===token&&receipt.phase==='M15.C01';
 export function workshopGate(search,mi,pi,ph,token,prior,finished){const m=mi===9?'M10':mi===14?'M15':null;if(!m||finished||!Number.isInteger(token)||new URLSearchParams(search).get('roverWorkshopLab')!=='1')return null;
  if(m==='M10'&&(pi!==0||ph?.type!=='crossing'||ph.mode!=='escort'||ph.label!=='EVACUATION CORRIDOR')||m==='M15'&&(pi!==1||ph?.type!=='rescue'||ph.text!=='Guide each shelter home'||prior?.token!==token||prior.phase!=='M15.C01'))return null;
  const receipt={hostAccepted:true,base:BASE,runToken:'stock-'+token,phaseId:SOURCES[m].phaseId,completedSourcePhases:[...SOURCES[m].prior]};

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "pack": "CHAR.CAST.JORA@v002",
+  "characters": [
+    {
+      "id": "CHAR.CAST.JORA@v002",
+      "name": "Jora",
+      "body_node": "Jora_Body",
+      "rig_node": "Jora_Rig",
+      "height_m": 1.74,
+      "triangles": 18570,
+      "mesh_vertices": 10091,
+      "material_slots": [
+        "J_skin",
+        "violet",
+        "violetshade",
+        "ink",
+        "bronze",
+        "indigo",
+        "ivory",
+        "leather",
+        "J_skinshade",
+        "J_skinlight",
+        "pupil",
+        "iris_j",
+        "eye",
+        "eyeline",
+        "eye_glint",
+        "J_brow",
+        "J_lips",
+        "J_liplow",
+        "J_hair",
+        "J_hairlight"
+      ],
+      "bone_count": 22,
+      "bones": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Chest",
+        "Neck",
+        "Head",
+        "ClavicleL",
+        "UpperArmL",
+        "ForearmL",
+        "HandL",
+        "ThighL",
+        "ShinL",
+        "FootL",
+        "ToeL",
+        "ClavicleR",
+        "UpperArmR",
+        "ForearmR",
+        "HandR",
+        "ThighR",
+        "ShinR",
+        "FootR",
+        "ToeR"
+      ],
+      "bone_names_documented": "Hips, Spine, Spine1, Chest, Neck, Head and sides Clavicle, UpperArm, Forearm, Hand, Thigh, Shin, Foot, Toe match game/src/avatar.js aliases; skeleton proportions differ; no full retarget test",
+      "authored_clip": "Idle",
+      "duration_seconds": 2,
+      "source": "Original procedural geometry + supplied exact artbook portrait, S02_0 and mission storyboard imagery",
+      "status": "Base rig/Idle only; no game integration or other animation clips.",
+      "skin_check": {
+        "weighted_vertices": 10091,
+        "unweighted_vertices": 0,
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "deformed_vertices_at_mid_idle": 8931,
+        "max_idle_deformation_m": 0.0193,
+        "loop_closure_max_m": 0.0,
+        "passed": true
+      },
+      "file": "jora_character_base.glb",
+      "collision": {
+        "file": "jora_collision_capsule.glb",
+        "radius_m": 0.205,
+        "height_m": 1.74,
+        "bottom_z_m": 0,
+        "notes": "separate illustrative capsule, no runtime controller/body collision test"
+      }
+    }
+  ],
+  "orientation": "Blender +Y forward, Z up; glTF -Z forward, +Y up; meters",
+  "reference_conflict": "V2 original artbook p6 establishes female Jora; S02_0 conflicts, not used as gender authority. Hollow Gate source art influences broad forms only; no exact panel recreated.",
+  "reference_files": [
+    "references/v2_page-06.png"
+  ],
+  "source_docs": [
+    "docs/VANGUARD.md",
+    "docs/MESHES.md",
+    "docs/manifest.json",
+    "tools/wayfinder.py",
+    "game/src/avatar.js"
+  ],
+  "limitations": "Scoped visual refinement, v001 preserved; only custom base rig and short tested Idle. No facial blendshape or lip-sync rig, complete action library, vertex/IK retarget, Android integration, or final production skin/materials. Cloth and hair are manually weighted to bones, no simulation.",
+  "visual_revision": "v002 retains mature silver-haired mentor and copper drop, reshapes eyes/lids, cheek and jaw planes, simpler cloth mantle; visual candidate, not art final."
+}

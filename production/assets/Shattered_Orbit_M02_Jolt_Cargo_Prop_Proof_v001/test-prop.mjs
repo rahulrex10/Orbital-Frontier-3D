@@ -1,0 +1,24 @@
+import init from './node_modules/jolt-physics/dist/jolt-physics.wasm-compat.js';import * as T from 'three';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {compileCollision,verifyCollisionScene} from './source/m02Canyon.js';import {makePropSandbox,cornerBounds} from './jolt-prop.mjs';
+const SHA={'m02_sunstone_collisions.glb':'dacf106bfc39283b19da9735a096802003350af5cb29b141f3e8a0475e85eb36','meridian_modular_kit.glb':'8f66086d36c2ef94e66fb2a90f1a66cd2920789c5701629ae9c2e2c7dd16517f','m02_asset_manifest.json':'86df5866b9e2512adaf06aac2ea08884886665b8bcb7ece050e07e688a8da641'};
+const verify=async name=>{let b=await readFile('source/'+name);assert.equal(createHash('sha256').update(b).digest('hex'),SHA[name]);return b;};const load=async n=>{let b=await verify(n);return new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');};
+const world=compileCollision(JSON.parse((await verify('m02_asset_manifest.json')).toString())),coll=await load('m02_sunstone_collisions.glb'),verifiedProxies=verifyCollisionScene(world,coll.scene);assert.equal(verifiedProxies,32);
+const g=await load('meridian_modular_kit.glb'),node=g.scene.getObjectByName('P_MeridianCargoCrate');assert(node);node.removeFromParent();node.position.set(0,0,0);node.updateMatrixWorld(true);
+const box=new T.Box3().setFromObject(node),prop={node,size:box.getSize(new T.Vector3()).toArray(),center:box.getCenter(new T.Vector3()).toArray()};const J=await init(),before=J.JoltInterface.prototype.sGetFreeMemory(),total=J.JoltInterface.prototype.sGetTotalMemory();
+const results={sourceHashes:SHA,verifiedProxies,propSize:prop.size,propCenter:prop.center,package:'jolt-physics@1.1.2',initialWasmBytes:total,freeBefore:before,tests:{},samples:[]};
+for(const spawn of ['drop','parapet']){
+ let runs={};for(let fps of [30,60,120]){
+ let p=makePropSandbox(J,{world},prop,{spawn});assert.equal(p.numBodies,32);assert.equal(p.staticBodies,31);const resourceStart=p.free,initial=p.state;
+ p.pause(true);p.tick(.1);assert.deepEqual(p.state,initial);p.pause(false);p.tick(NaN);assert.deepEqual(p.state,initial);
+ let minBottom=Infinity,minLeft=Infinity,maxY=-Infinity,firstContact=-1;for(let i=0;i<fps*5;i++){let s=p.tick(1/fps),b=cornerBounds(s,prop.size);minBottom=Math.min(minBottom,b.min.y);minLeft=Math.min(minLeft,b.min.x);maxY=Math.max(maxY,b.max.y);if(firstContact<0&&b.min.y<4.10)firstContact=s.steps;assert(s.p.every(Number.isFinite));if(fps===60&&[0,12,30,60,180,299].includes(i))results.samples.push({spawn,step:i,state:s});}
+ let end=p.state,b=cornerBounds(end,prop.size),beforeReset=p.state;assert.equal(end.steps,600);assert(Math.abs(b.min.y-4.08)<.03);assert(Math.hypot(...end.linear)<.03);assert(Math.hypot(...end.angular)<.03);assert(minBottom>=4.05);assert(minLeft>=7.88);assert(firstContact>0);
+ if(spawn==='parapet')assert(minLeft<7.905,'crate never approached actual parapet');
+ p.testInjectOutside();p.tick(1/30);assert.equal(p.state.recoveries,1);assert.deepEqual(p.state.p,initial.p);p.reset();assert.deepEqual(p.state.p,initial.p);
+ let parent=new T.Group();parent.add(p.visual);p.dispose();p.dispose();assert.equal(parent.children.length,0);assert.equal(p.numBodies,0);let mem=J.JoltInterface.prototype.sGetFreeMemory();runs[fps]={end,minBottom,minLeft,maxY,firstContact,sleeping:!end.active,freeDuring:resourceStart,freeAfter:mem,resetVerified:true,disposeVerified:true};
+ console.log(spawn,fps,runs[fps]);
+ }
+ assert.deepEqual(runs[30].end,runs[60].end);assert.deepEqual(runs[60].end,runs[120].end);results.tests[spawn]=runs;
+}
+results.freeAfter=J.JoltInterface.prototype.sGetFreeMemory();results.freeDelta=before-results.freeAfter;assert.equal(results.freeDelta,0);console.log('WASM free before/after',before,results.freeAfter,'delta',results.freeDelta);await writeFile('physics-results.json',JSON.stringify(results,null,2));
+const preview=[];
+for(const [spawn,step] of [['drop',12],['drop',299],['parapet',299]]){const rec=results.samples.find(r=>r.spawn===spawn&&r.step===step);const v=node.clone(true);v.quaternion.fromArray(rec.state.q);v.position.fromArray(rec.state.p).sub(new T.Vector3(...prop.center).applyQuaternion(v.quaternion));v.updateMatrixWorld(true);const meshes=[];v.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position;meshes.push({name:o.name,vertices:Array.from({length:p.count},(_,i)=>o.localToWorld(new T.Vector3().fromBufferAttribute(p,i)).toArray()),indices:o.geometry.index?Array.from(o.geometry.index.array):Array.from({length:p.count},(_,i)=>i),color:o.material.color.toArray()});});preview.push({spawn,step,p:rec.state.p,meshes});}
+await writeFile('crate-preview-poses.json',JSON.stringify(preview));

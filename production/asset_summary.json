@@ -1,0 +1,27 @@
+{
+  "archive_count": 74,
+  "archive_members_included": 1515,
+  "archive_members_excluded": 292,
+  "archive_expanded_bytes_included": 774598758,
+  "unique_asset_content": 1290,
+  "duplicate_content_paths": 349,
+  "formats": {
+    "md": 63,
+    "py": 147,
+    "mjs": 147,
+    "json": 251,
+    "jpg": 172,
+    "blend": 54,
+    "glb": 254,
+    "png": 336,
+    "js": 40,
+    "txt": 37,
+    "webp": 1,
+    "csv": 9,
+    "sh": 2,
+    "bin": 1,
+    "html": 1
+  },
+  "source_snapshot": "v063 verified game commit 2dcd4b059b9fd4bbaf992db46625b3917d417a7c; tree 44fdb5541197a24d16fa5932871d5344dc996a95; release source archive SHA-256 7fcb29ae3ecdb2e0c23915025c5b1c5de64da47a1b0b56034f9fd8d22578038e; production-assets semantic CI publication guard retained; shipping geography and compiled Android launch-boundary gates retained.",
+  "asset_note": "Native geometry checkpoint folders include original and corrected development authoring GLB/renders. v063 exposes eighteen distinct native chapter worlds under the explicit production and QA profiles; authoring pack inclusion does not establish every gameplay objective or performance/device acceptance. Only actual geometry/art members and selected authoring metadata are included; original private archives retain QA/code patches. The v060 packaging-only raw pinned frontier model remains alongside the optimized variant. The versioned design library records historical documentation and historical v061 implementation coverage and current v063 checkpoint; canonical Bible and all historical documents remain byte-identical."
+}

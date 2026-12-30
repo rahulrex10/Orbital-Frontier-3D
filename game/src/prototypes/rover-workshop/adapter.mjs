@@ -13,11 +13,12 @@ const entries=m=>m==='M10'?{world:B.m10.environment,beauty:{file:'meridian_proto
 const requireNode=(root,n)=>{let a=root.getObjectsByProperty('name',n);if(a.length!==1)throw Error('Expected unique authored anchor '+n);return a[0];};
 function resources(root,rs){root?.traverse(o=>{if(o.geometry)rs.add(o.geometry);for(const m of [o.material].flat().filter(Boolean)){rs.add(m);for(const v of Object.values(m))if(v?.isTexture)rs.add(v);}});}
 function release(rs){for(const x of rs)try{x.dispose?.();}catch{}rs.clear();}
-export async function loadAssets({mission,fetchAsset,loader,subtle=globalThis.crypto?.subtle,timeoutMs=12000,signal}){
+export async function loadAssets({mission,fetchAsset,loader,subtle=globalThis.crypto?.subtle,timeoutMs=12000,signal,cosmetics=null}){
  if(!SOURCES[mission]||!subtle||typeof fetchAsset!=='function'||typeof loader?.parseAsync!=='function'||!Number.isFinite(timeoutMs)||timeoutMs<1)throw Error('Invalid asset resolver');
  const roots={},owned=new Set(),missing=[];let ready=false,closed=false,views=0;
  for(const [id,decl] of Object.entries(entries(mission))){
   const required=mission==='M10'||['world','beauty','col','rover','kestrel'].includes(id);
+  if(!required&&Array.isArray(cosmetics)&&!cosmetics.includes(id)){missing.push(id);continue;}
   const c=new AbortController();let timer;let expired=false;
   const abort=()=>c.abort();if(signal?.aborted)c.abort();signal?.addEventListener('abort',abort,{once:true});
   const parse=async()=>{

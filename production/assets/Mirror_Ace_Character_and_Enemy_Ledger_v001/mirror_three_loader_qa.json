@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "triangles": 3792,
+  "joints": 23,
+  "skinnedPrimitives": 11,
+  "clip": "Idle",
+  "seconds": 2,
+  "evaluatedVertexCount": 4802,
+  "maxMidDisplacementM": 0.03574326221103707,
+  "loopErrorM": 0,
+  "scope": "Actual exported GLB parse and AnimationMixer, no runtime integration, Android FPS or contact claim."
+}

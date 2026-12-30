@@ -1,0 +1,653 @@
+{
+  "schema": 1,
+  "completed_packs": [
+    "ENV.MERIDIAN@v001"
+  ],
+  "asset_count": 22,
+  "assets": [
+    {
+      "id": "ENV.MERIDIAN.TRACK.STRAIGHT_8M@v001",
+      "version": "v001",
+      "node": "P_MeridianStraightTrack",
+      "file": "meridian_modular_kit.glb",
+      "description": "Eight-metre modular two-lane deck; bronze edge, twin teal inlays and panel seams",
+      "collision": "walkable rectangle, top z=.36 m",
+      "missions": [
+        "M01",
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.2,
+        8.0,
+        1.004
+      ],
+      "triangles": 628,
+      "material_slots": [
+        "iron",
+        "slate",
+        "steel",
+        "dust",
+        "bronze",
+        "cyan",
+        "dark",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.TRACK.CURVE_R24_A15@v001",
+      "version": "v001",
+      "node": "P_MeridianCurvedTrack15",
+      "file": "meridian_modular_kit.glb",
+      "description": "15-degree curved two-lane track, R24 m, 7.2 m wide; endpoints tessellated exactly",
+      "collision": "walkable sector, top z=.36 m",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.3745,
+        7.205,
+        1.13
+      ],
+      "triangles": 624,
+      "material_slots": [
+        "iron",
+        "slate",
+        "steel",
+        "bronze",
+        "cyan",
+        "dust"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.WALKWAY.CATWALK_4M@v001",
+      "version": "v001",
+      "node": "P_MeridianCatwalk4",
+      "file": "meridian_modular_kit.glb",
+      "description": "Four-metre industrial catwalk; narrow playable rescue and archive walkway",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.65,
+        4.0,
+        0.81
+      ],
+      "triangles": 144,
+      "material_slots": [
+        "iron",
+        "blue",
+        "steel",
+        "dark",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.SERVICE_BRIDGE@v001",
+      "version": "v001",
+      "node": "P_MeridianServiceBridge",
+      "file": "meridian_modular_kit.glb",
+      "description": "Service cross bridge, level top and clear walking space",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.3,
+        4.3,
+        0.928
+      ],
+      "triangles": 180,
+      "material_slots": [
+        "iron",
+        "steel",
+        "dark",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.WALKWAY.RESCUE_PAD@v001",
+      "version": "v001",
+      "node": "P_MeridianRescuePad",
+      "file": "meridian_modular_kit.glb",
+      "description": "Ten by eight metre passenger rescue/service deck with amber edge markers",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M10",
+        "M17"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        10.0,
+        8.0,
+        1.215
+      ],
+      "triangles": 544,
+      "material_slots": [
+        "iron",
+        "steel",
+        "slate",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.BARRIER.RAIL_4M@v001",
+      "version": "v001",
+      "node": "P_MeridianRailing4",
+      "file": "meridian_modular_kit.glb",
+      "description": "Segmented railing with contrasting bronze top and support posts",
+      "collision": "barrier",
+      "missions": [
+        "M01",
+        "M05",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        0.27,
+        4.0,
+        1.15
+      ],
+      "triangles": 204,
+      "material_slots": [
+        "iron",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.STATION_RIB@v001",
+      "version": "v001",
+      "node": "P_MeridianStationRib",
+      "file": "meridian_modular_kit.glb",
+      "description": "Open gothic-industrial overhead rib; 8 m clear opening, mechanical bronze bands",
+      "collision": "static support outside deck",
+      "missions": [
+        "M01",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        9.1,
+        1.6,
+        7.15
+      ],
+      "triangles": 552,
+      "material_slots": [
+        "iron",
+        "slate",
+        "amber_dim",
+        "bronze",
+        "cyan"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.ARCHIVE_GATE@v001",
+      "version": "v001",
+      "node": "P_MeridianArchiveGate",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct arch gate with bronze seams and amber access bands; open portal",
+      "collision": "pillar proxies; no blocking in passage",
+      "missions": [
+        "M01",
+        "M05"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        5.1,
+        1.63,
+        5.75
+      ],
+      "triangles": 408,
+      "material_slots": [
+        "dark",
+        "bronze",
+        "amber",
+        "slate",
+        "gold"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.DOCK.COLLAR@v001",
+      "version": "v001",
+      "node": "P_MeridianDockingCollar",
+      "file": "meridian_modular_kit.glb",
+      "description": "Large 9.4 m inner opening dock collar; segmented industrial clamp bands",
+      "collision": "static ring, flight-mode aperture; separate trigger required",
+      "missions": [
+        "M01",
+        "M17"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        12.7194,
+        4.4,
+        12.5
+      ],
+      "triangles": 1536,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "dark",
+        "copper",
+        "amber",
+        "steel",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.DOCK.LATCH@v001",
+      "version": "v001",
+      "node": "P_MeridianDockLatch",
+      "file": "meridian_modular_kit.glb",
+      "description": "Individual articulated latch housing; separate mesh pivot near base",
+      "collision": "static or animated latch; logic pending",
+      "missions": [
+        "M01"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.8,
+        1.2,
+        1.36
+      ],
+      "triangles": 168,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "steel",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.WALL_PANEL@v001",
+      "version": "v001",
+      "node": "P_MeridianWallPanel",
+      "file": "meridian_modular_kit.glb",
+      "description": "Low-profile archive/service corridor wall with ribbed panels",
+      "collision": "static wall",
+      "missions": [
+        "M01",
+        "M05"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.6,
+        0.57,
+        2.85
+      ],
+      "triangles": 280,
+      "material_slots": [
+        "slate",
+        "bronze",
+        "dark",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.RELAY_CONSOLE@v001",
+      "version": "v001",
+      "node": "P_MeridianRelayConsole",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct small relay signal/evidence console with interactive screen area",
+      "collision": "solid console base; screen contact point pending",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.24,
+        0.96,
+        1.94
+      ],
+      "triangles": 336,
+      "material_slots": [
+        "dark",
+        "slate",
+        "bronze",
+        "amber",
+        "cyan_dim",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.CARGO_CRATE@v001",
+      "version": "v001",
+      "node": "P_MeridianCargoCrate",
+      "file": "meridian_modular_kit.glb",
+      "description": "Cargo case with copper binding bands and small label strip",
+      "collision": "box proxy",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.17,
+        0.945,
+        0.9
+      ],
+      "triangles": 180,
+      "material_slots": [
+        "slate",
+        "steel",
+        "bronze",
+        "dark",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.LANTERN@v001",
+      "version": "v001",
+      "node": "P_MeridianLantern",
+      "file": "meridian_modular_kit.glb",
+      "description": "Localized warm directional lantern: age and warmth without bloom flood",
+      "collision": "dressing or post proxy",
+      "missions": [
+        "M01",
+        "M05",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        0.49,
+        0.48,
+        2.77
+      ],
+      "triangles": 140,
+      "material_slots": [
+        "dark",
+        "bronze",
+        "iron",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.MARKET_CANOPY@v001",
+      "version": "v001",
+      "node": "P_MeridianMarketCanopy",
+      "file": "meridian_modular_kit.glb",
+      "description": "Weathered market awning, roof panels and frame",
+      "collision": "posts/stand; walk beneath",
+      "missions": [
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.79,
+        2.6,
+        2.99
+      ],
+      "triangles": 208,
+      "material_slots": [
+        "bronze",
+        "iron",
+        "pale",
+        "cloth"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.STATION_SPIRE@v001",
+      "version": "v001",
+      "node": "P_MeridianCitySpire",
+      "file": "meridian_modular_kit.glb",
+      "description": "Gothic-industrial floating-city tower, striped bronze buttress and amber windows",
+      "collision": "building exterior static, not walkable",
+      "missions": [
+        "M01",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        4.6,
+        3.8,
+        10.3
+      ],
+      "triangles": 1112,
+      "material_slots": [
+        "stone",
+        "slate",
+        "bronze",
+        "amber_dim",
+        "iron",
+        "dark",
+        "gold"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.FLOATING_UNDERSPIRE@v001",
+      "version": "v001",
+      "node": "P_MeridianCityUnderspire",
+      "file": "meridian_modular_kit.glb",
+      "description": "Floating city lower structural tapered stone/metal buttress; module top at base zero",
+      "collision": "distant structural dressing",
+      "missions": [
+        "M01",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        5.0,
+        4.7118,
+        6.3929
+      ],
+      "triangles": 116,
+      "material_slots": [
+        "bronze",
+        "earth",
+        "slate"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.HALL@v001",
+      "version": "v001",
+      "node": "P_MeridianCityHall",
+      "file": "meridian_modular_kit.glb",
+      "description": "Wide residential/service hall with repeated lit windows and low polygon roof",
+      "collision": "building exterior static",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        6.3,
+        5.4,
+        4.1
+      ],
+      "triangles": 392,
+      "material_slots": [
+        "stone",
+        "slate",
+        "amber_dim",
+        "bronze",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.RESCUE_BEACON@v001",
+      "version": "v001",
+      "node": "P_MeridianRescueBeacon",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct amber rescue service beacon and objective marker housing",
+      "collision": "solid base",
+      "missions": [
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.25,
+        0.78,
+        1.72
+      ],
+      "triangles": 196,
+      "material_slots": [
+        "iron",
+        "slate",
+        "amber_dim",
+        "amber",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.BARRIER.LANE_DIVIDER@v001",
+      "version": "v001",
+      "node": "P_MeridianLaneBarrier",
+      "file": "meridian_modular_kit.glb",
+      "description": "Small lane-divider obstacle with readable silhouette",
+      "collision": "barrier; optional route, never block exits",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.78,
+        1.35,
+        1.65
+      ],
+      "triangles": 132,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "steel",
+        "cyan_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.TRACK_SUPPORT@v001",
+      "version": "v001",
+      "node": "P_MeridianTrackSupport",
+      "file": "meridian_modular_kit.glb",
+      "description": "Broad underside track mount and tapering open support",
+      "collision": "structural under-deck, dressing",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        4.7,
+        4.8,
+        4.9791
+      ],
+      "triangles": 88,
+      "material_slots": [
+        "iron",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.OVERHEAD_TRUSS_8M@v001",
+      "version": "v001",
+      "node": "P_MeridianSkywayTruss",
+      "file": "meridian_modular_kit.glb",
+      "description": "Open 8 metre longitudinal station truss, high roof beams and subtle light strip",
+      "collision": "overhead static; walking clearance above 4.3 m",
+      "missions": [
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.36,
+        8.061,
+        1.92
+      ],
+      "triangles": 288,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "cyan_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    }
+  ],
+  "notes": "Complementary to ENV.SUNSTONE@v001. Do not overwrite the shared base catalog; merge by stable ID and retain pack/version."
+}

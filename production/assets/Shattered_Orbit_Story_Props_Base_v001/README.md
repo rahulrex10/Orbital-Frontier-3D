@@ -1,0 +1,9 @@
+# Shattered Orbit — Story Props Base v001
+Four original reusable 3D object bases. All units meters; exported glTF Y-up, Blender Z-up. Actual S04_1 archived artwork and existing master bible provided visual direction; S08 was not locally available. The flag identity and seal are proposed concepts rather than final locked artwork. Each model uses a local origin and separate named stable asset ID. The .blend displays them separated; individual GLBs are centered at their authored origin. The model render sheet is from actual geometry, individually framed, not a scale-comparison image.
+
+- Copper Compass: 98 x 109 x 21 mm including eye; exactly three 5 mm rim recesses independently measured in GLB at 60/180/300 degrees. Crescent inlay, static needle, one eye.
+- Broken Ring handheld: 116 x 115 x 22 mm, faceted open stone ring distinct from monumental ring assets.
+- Three Roads Flag: 671 x 365 x 39 mm; original three-path emblem, static folded cloth, proposed faction identity. No cloth simulation, attachment or animation.
+- Archive Data Seal: 76 x 50 x 16 mm; keyed token, static geometry, no working electronics. Existing physical ledger is NOT duplicated.
+
+Reuse existing `ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001` (M02 kit, `P_PaperGlider`) and `ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001` (Sunstone expansion, `P_ManifestLedger`). No character, weapon, mission implementation, runtime/Android performance or repository change. Mission references are proposed placement only and must be reconciled with narrative before integration. Reproduce with Blender 4.3 and `blender -b --factory-startup --python build_story_props.py`, then `python validate_story_props.py` with Pillow. The archive contains source, all four standalone GLBs, actual inspection render sheet and individual inspection images, manifest and verified geometry report.

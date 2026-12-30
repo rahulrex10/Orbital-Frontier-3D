@@ -1,0 +1,106 @@
+{
+  "TaroVance": {
+    "glb_bytes": 382580,
+    "mesh_nodes": 1,
+    "mesh_definitions": 1,
+    "material_primitives": 16,
+    "triangles": 11100,
+    "gltf_vertex_count_total": 5805,
+    "skin_count": 1,
+    "joint_names": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "joint_count": 23,
+    "weights_max_error": 2.9802322387695312e-08,
+    "joint_max_index": 21,
+    "animations": [
+      {
+        "name": "Idle",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 2
+      },
+      {
+        "name": "Wave",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 3
+      }
+    ],
+    "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+  },
+  "GliderChild": {
+    "glb_bytes": 316940,
+    "mesh_nodes": 1,
+    "mesh_definitions": 1,
+    "material_primitives": 16,
+    "triangles": 8854,
+    "gltf_vertex_count_total": 4612,
+    "skin_count": 1,
+    "joint_names": [
+      "Root",
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "joint_count": 23,
+    "weights_max_error": 2.9802322387695312e-08,
+    "joint_max_index": 21,
+    "animations": [
+      {
+        "name": "Idle",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 2
+      },
+      {
+        "name": "Wave",
+        "channels": 69,
+        "duration_s": 2.5,
+        "varying_channels": 3
+      }
+    ],
+    "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "prior_sha256": "cf5f2a05f9d28d4a6a02eb7155d5d9b85cbea388c8763d3fb5b51efe06f65b0f",
+  "new_sha256": "f6dc7161678d048c33fdd15919123e47e29e270225f991c027e66bd57ec63d1b",
+  "preserved_binary_bytes": 4763244,
+  "joints": 59,
+  "new_actions": [
+    {
+      "name": "Run",
+      "duration": 0.6,
+      "channels": 177
+    },
+    {
+      "name": "Backpedal",
+      "duration": 0.96,
+      "channels": 177
+    },
+    {
+      "name": "WalkForward",
+      "duration": 0.96,
+      "channels": 177
+    }
+  ],
+  "all_previous_original_geometry_rest_skin_animation_unchanged": true
+}

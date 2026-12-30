@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "track": {
+    "unchangedBinarySha256": "905185ac3cd0f15abd71400d7c6c924a923d7ab5b7776ad9b7593f2b361d267f",
+    "materialsChanged": [
+      "iron",
+      "slate",
+      "steel",
+      "dust",
+      "bronze",
+      "cyan",
+      "amber_dim",
+      "dark"
+    ],
+    "materialSlots": 17,
+    "meshDefinitions": 22,
+    "exactNonMaterialJSON": true
+  },
+  "car": {
+    "unchangedBinarySha256": "845b5fe558598a41a70719dede10b62b278b3a15b5e4b5a4890f1c496cf16b85",
+    "materialsChanged": [
+      "ivory",
+      "ivory_shadow",
+      "ink",
+      "glass",
+      "signal",
+      "amber",
+      "bronze_dark",
+      "bronze"
+    ],
+    "materialSlots": 11,
+    "meshDefinitions": 7,
+    "exactNonMaterialJSON": true
+  },
+  "scope": "all mesh/node/geometry and binary data byte-identical; only existing material metadata changed, no new slots or primitives"
+}

@@ -1,0 +1,1 @@
+{"name":"shattered-orbit-m09-observatory-integration-addon","version":"0.0.2","private":true,"type":"module","scripts":{"test":"node --test m09Observatory.test.mjs"},"dependencies":{"three":"0.180.0"}}

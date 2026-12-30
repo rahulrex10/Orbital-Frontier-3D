@@ -173,11 +173,13 @@ export function equipPilot(model,root){
     const speed=s.speed||0,run=smoothstep(speed,2.7,4.1);
     const sprint=smoothstep(speed,6.35,7.45);
     const progress=s.meleeT>=0?s.meleeT:0,strike=s.meleeT>=0;
-    const idle=!!s.showcase,dual=s.weapon===1&&!strike&&!s.charging;
+    const fx=s.special,staff=fx?.id==='staff',storm=fx?.id==='storm',burst=fx?.id==='burst';
+    const cutting=fx?.id==='cleave'||burst&&fx.t>=1.94&&fx.t<2.72;
+    const idle=!!s.showcase,dual=!fx&&!s.blocking&&s.weapon===1&&!strike&&!s.charging;
     const armed=s.weapon!==2||s.charging;
     second.visible=dual;
-    rig.Sidearm.visible=!!armed;
-    rig.Sabre.visible=s.holstered===true?false:(idle||strike||s.weapon===2||s.weapon===undefined);
+    rig.Sidearm.visible=fx?!!(burst||storm):!!armed;
+    rig.Sabre.visible=fx?!!cutting:!s.blocking&&!s.holstered&&(idle||strike||s.weapon===2||s.weapon===undefined);
     rig.Helmet.visible=model.helmet;
     rig.Crown.visible=rig.Unmasked.visible=!model.helmet;
     // The contact interval scales with stride so a planted boot travels back
@@ -210,7 +212,13 @@ export function equipPilot(model,root){
       const spin=s.combo===2;
       const fallen=smoothstep(s.deadT||0,0,.68);
       root.rotation.set(-1.54*fallen,pi+(spin?2*pi*smoothstep(progress,.16,.61):0),0,'YXZ');
-      root.position.y=.18*fallen;
+      root.position.set(0,.18*fallen,0);
+      if(fx){
+        // Rotate around the pelvis, keeping the tumbling body above the floor.
+        root.rotation.set(-fx.flip,pi+fx.yaw,fx.bank,'YXZ');
+        root.position.set(0,-.96,0).applyQuaternion(root.quaternion);
+        root.position.y+=.96+fx.rise;
+      }
       if(prevSpeed>1.1&&speed<=1.1&&s.grounded)brake=.25;
       prevSpeed=speed;brake=Math.max(0,brake-dt);
       gait=ease(gait,s.grounded&&!s.dashing&&speed>=.25?stepScale:0,brake?17:13);
@@ -230,6 +238,11 @@ export function equipPilot(model,root){
         const plant=cycle<duty;
         const travel=plant?.5-cycle/duty:smoothstep(cycle,duty,1)-.5;
         const dist=travel*stride*duty*gait;
+        // The same-side hand trails the planted boot. Filter rapid reversals
+        // in pilot space so strafing and backpedalling preserve the bend pole.
+        const drive=travel*2*forward*gait;
+        f.pump=ease(f.pump??0,drive,24);
+        f.sway=ease(f.sway??0,travel*2*sideways*gait,22);
         const gather=lateral*gait;
         const swingPhase=clamp((cycle-duty)/(1-duty),0,1);
         const fold=Math.sin(pi*swingPhase)**2*gait;
@@ -238,6 +251,11 @@ export function equipPilot(model,root){
         const toe=f.target.set(k*(stance+.025*air+.043*gather)-sideways*dist*(1-.66*lateral),
           .094+fold*(.079+.174*run+.062*sprint)+air*(.152+.078*k),
           k*(.063+.028*aim)*(1-gait)-dist*forward+air*(.135+.20*k)+power*k*.153);
+        if(fx||s.blocking){
+          toe.x+=k*.083;toe.z+=k*.12;
+          const tuck=Math.min(1,(fx?.rise||0)*.9);
+          toe.y+=tuck*(.31+.12*k);toe.z+=tuck*(.08-.26*k);
+        }
         // A crossing step should pass beside the other boot, never through it.
         toe.x=k*Math.max(.059,k*toe.x);
         if(k<0){toe.y+=kickPose*.91;toe.z-=kickPose*.67;}
@@ -270,6 +288,10 @@ export function equipPilot(model,root){
         }
         rig.Hips.position.y=Math.max(standing-.115,rig.Hips.position.y);
       }
+      if(fx||s.blocking){
+        rig.Hips.position.y-=.092;
+        rig.Hips.position.z-=.067*(fx?.twist||0);
+      }
       const coil=(2*hipSwing-1)*power*sign;
       rig.Hips.rotation.set(.01,.154*(1-gait)-.115*step+.46*coil,.025*step);
       for(const {k,side,target,roll} of feet){
@@ -288,16 +310,25 @@ export function equipPilot(model,root){
         -.046*power+.1*(s.hitSide||0)*flinch,'YXZ');
       orient(rig.Head,Q(.74*pitch+breath-.082*flinch+(s.talking?.038*Math.sin(10*t):0),
         look+.096*cut+Math.sin(1.62*t)*.041*(1-aim),.27*bank));
-      for(const {k,side} of feet){
+      if(fx){
+        rig.Chest.rotation.y+=fx.twist*.7;
+        rig.Spine1.rotation.y+=fx.twist*.36;
+        rig.Spine.rotation.x-=.15+fx.wind*.25;
+      }else if(s.blocking)rig.Chest.rotation.y-=.25;
+      for(const {k,side,pump,sway} of feet){
         const gun=k>0||dual;
         const recoil=(dual&&(s.offhand?1:-1)!==k)?0:kick;
         const weight=gun?aim:brace;
         const clavicle=rig['Clavicle'+side];
         clavicle.rotation.set(0,k*(.21*weight-.15*recoil+.3*power),k*(.14*weight+.17*power));
         const shoulder=rig['UpperArm'+side],elbow=rig['Forearm'+side],hand=rig['Hand'+side];
-        const armTarget=V(k*(.314+.102*lift),.897+Math.abs(step)*.163+.17*lift,.055+k*step*.31-.13*gait);
-        let angle=.28+.63*gait-k*step*.63, yaw=-k*.27,roll=0;
-        if(idle&&k>0){armTarget.set(.36,1.18,-.354);angle=1.27;yaw=-.66;}
+        const pull=clamp(pump,-1,1);
+        const bend=.092*gait+.072*run+.065*pull*pull;
+        const armTarget=V(k*(.33+.09*lift)+.066*sway,
+          .89+bend-.055*pull+.15*lift+breath,
+          -.055-.095*gait+pull*(.225+.095*run));
+        let angle=.29+.50*gait-.32*pull, yaw=-k*.16,roll=0;
+        if(idle&&k>0){armTarget.set(.35,1.03+breath,-.225);angle=.56;yaw=-.18;}
         if(gun||brace>.001){
           const axis=V(k<0&&!dual?.042:dual?k*.443:.124,k<0&&!dual?-.044:.01,
             (k<0&&!dual?-.441:-.482)+.065*recoil).applyQuaternion(Q(pitch,look));
@@ -312,9 +343,31 @@ export function equipPilot(model,root){
           angle=lerp(1.19,pi/2-.61*arc,power);
           yaw=lerp(1.26,1.61*arc,power);
           roll=power*pi*.5;
-          if(!strike&&rig.Sabre.visible){angle=1.18;yaw=1.26;roll=.84;}
+          if(!strike&&rig.Sabre.visible){
+            if(!idle)armTarget.lerp(V(-.37+.035*sway,1.09+breath,-.34+.085*pull),.82);
+            angle=1.18;yaw=1.26;roll=.84;
+          }
         }
-        reach(shoulder,elbow,hand,armTarget,V(k*.54,-.94,.25));
+        if(s.blocking&&k<0){
+          armTarget.set(.085,1.38,-.442);angle=1.36;yaw=-.46;roll=.94;
+        }else if(staff){
+          const lag=fx.twist-.29*Math.sin(fx.t*6.4);
+          const along=k*.28*Math.cos(fx.tilt);
+          armTarget.set(along*Math.cos(lag)-.22*Math.sin(lag),
+            1.26+k*.255*Math.sin(fx.tilt)+.2*fx.throwT,
+            -.37+along*Math.sin(lag)-.18*fx.throwT);
+          angle=1.34-k*.26;yaw=lag*.54;roll=k*1.12-fx.tilt;
+        }else if(cutting&&k<0){
+          const swingT=burst?fx.t-2:fx.t;
+          const a=-1.5+3*smoothstep(swingT,.16,.28);
+          armTarget.set(-.14+.45*Math.sin(a),1.27-.13*Math.cos(a),-.36-.2*Math.cos(a));
+          angle=1.35;yaw=-a;roll=1.1;
+        }else if(fx){
+          const channel=fx.id==='solar'||fx.id==='ash';
+          armTarget.set(k*(channel?.24:.58),channel?1.87:1.32+.16*Math.sin(fx.t*7),-.39);
+          angle=channel?2.67:1.52;yaw=-k*.83;roll=.13*k;
+        }
+        reach(shoulder,elbow,hand,armTarget,V(k*.35,-.32,.86));
         orient(hand,Q(angle,yaw).multiply(Q(0,roll)));
       }
       // Gravity at rest, aerodynamic lift in motion and delayed follow-through.
@@ -323,6 +376,7 @@ export function equipPilot(model,root){
       const wind=smoothstep(speed,0,10);
       let previous=1.23-.75*wind-.16*lift+.12*Math.max(0,-forward)*wind;
       let lateral=.23+sideways*wind*1.14+bank*1.9+cut*.42;
+      if(fx){previous-=.88*fx.wind;lateral+=1.04*fx.wind;}
       for(let i=0;i<5;i++){
         const x=clamp(spring(pitchSpring[i],previous,dt,23-i*1.5),.31,1.42);
         const y=clamp(spring(yawSpring[i],lateral,dt,20-i),-1.32,1.32);
@@ -339,7 +393,7 @@ export function equipPilot(model,root){
       const gun=k>0||dual;
       const recoil=(dual&&(s.offhand?1:-1)!==k)?0:kickVal;
       const hand=rig['Hand'+side];
-      if(gun&&armed&&s.aimPoint&&aim>.01&&!strike){
+      if(!fx&&gun&&armed&&s.aimPoint&&aim>.01&&!strike){
         const socket=k>0?model.parts.muzzle:model.parts.leftMuzzle;
         const blend=s.fireNow?1:aim*(1-clamp(recoil,0,.95));
         const goal=s.aimPoint.clone().sub(hand.getWorldPosition(V()));
@@ -351,17 +405,21 @@ export function equipPilot(model,root){
         const delta=new T.Quaternion().setFromUnitVectors(bore,goal.normalize());
         hand.quaternion.slerp(arm.invert().multiply(delta).multiply(wrist),blend);
       }
-      for(const finger of ['Index','Middle','Ring','Little'])
-        rig[finger+'1'+side].rotation.z=-k*(.11+.17*(gun?aim:brace));
+      const grip=staff?1-fx.throwT:(k<0?rig.Sabre.visible||dual:rig.Sidearm.visible)?1:0;
+      for(const finger of ['Index','Middle','Ring','Little']){
+        const trigger=finger==='Index'&&gun&&!staff;
+        rig[finger+'1'+side].rotation.z=-k*(.11+grip*(trigger?.09+.1*aim:.29));
+      }
     }
     model.skinUpdate?.(dt,s);
     bladeLight.intensity=rig.Sabre.visible?(strike?2.1:.76):0;
     if(bladeLight.intensity)model.group.worldToLocal(lightSocket.getWorldPosition(bladeLight.position));
     updateTrail(dt,progress>.12&&progress<.79);
     flames.forEach((flame,i)=>{
-      flame.visible=lift>.035||kickPose>.07&&i>=2;
+      const thrust=Math.max(lift,kickPose,Math.min(1,fx?.rise||0));
+      flame.visible=thrust>.035;
       const r=i%2?.034:.056;
-      flame.scale.set(r,Math.max(lift,kickPose)*(i%2?.51:.78)*(.89+.11*Math.sin(t*69+i)),r);
+      flame.scale.set(r,thrust*(i%2?.51:.78)*(.89+.11*Math.sin(t*69+i)),r);
       flame.rotation.x=-.22;
     });
   };

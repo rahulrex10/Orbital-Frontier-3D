@@ -1,0 +1,12 @@
+# Shattered Orbit / Orbital + Ground Vehicle Base v001
+Original procedural Blender meshes inspired by Rahul's approved S05 vehicle sheets and M08/M10/M13/TRACK mission references. Base assets, not driving gameplay. No weapons, no paid tools, no repository writes. Editable Blender scene (studio lineup) with separate origin-centred individually exported GLBs, direct three-angle rendered images, named components, collision proxy GLBs, manifest and test reports.
+
+| Asset | Mission | Scale W x L x H (m) | Seats | Triangles | glTF renderable primitives |
+|---|---|---|---|---|---|
+| Aethel Magrail Runner | M08 | 0.98 x 2.87 x 1.27 | 1 | 6,420 | 20 |
+| Aethel Grav Car | M13 | 2.35 x 4.35 x 1.41 | 2 | 19,060 | 30 |
+| Basin Utility Rescue Rover | M10 | 2.61 x 4.67 x 2.20 | 6 | 20,372 | 33 |
+
+Meridian track is 7.2m width (nominal 3.6m lane) and 8m straight segments. All rest-pose vehicle widths fit each nominal lane; turning envelopes, vehicle physics and track clearance on curves remain untested. Blender +Y forward / +Z up / meters; glTF -Z forward / +Y up. Named steering pivots rotate about Blender local Z (glTF local Y) and spin/ramp pivots local X. Pivots have direct mesh children or descendant meshes; static mesh parts joined in sibling groups, preserving moving nodes. Tested 20 moving pivots by real GLTFLoader world-space point movement plus root independence, all 39 named anchor/pivot coordinates match authored positions, 9 total nominal seats, actual triangle and material counts, finite geometry and collision dimensions. See JSON QA. Front-wheel steering and wheel/rotor spin are named controls, not authored clips. Rover cargo bench seats and rear ramp are actual geometry, ramp closed rest pose; seats and boarding anchors are placeholders that need character pose adjustment. Car and rover cab exterior shells, not finished immersive interiors.
+
+Rebuild: blender -b -t 4 --python-exit-code 1 -P generate_orbital_vehicles.py. Run validate_vehicles.mjs with Three.js r180 GLTFLoader; adjacent path points to existing M02 vendor dependency, change for standalone package. Build sheet using Pillow build_vehicle_preview.py. ZIP includes originals of nine supplied visual references. Visual direction is a low-detail stylized base; final materials, textures, cabin detailing, wear, vehicle suspension, LOD, vehicle handling and Android performance are still pending. No claim of running in the game or on device.

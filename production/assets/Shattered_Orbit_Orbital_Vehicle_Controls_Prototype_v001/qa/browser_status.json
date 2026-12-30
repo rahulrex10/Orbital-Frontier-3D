@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "reason": "No runnable local Chromium executable was present: Playwright browser cache was empty, and installed chromium wrapper points to a missing binary. No browser screenshot or live-input WebGL verification is claimed.",
+  "verified_alternative": "Node actual GLTFLoader parse and shared browser asset visual-binding function; deterministic controls test; syntax check demo JS.",
+  "next": "On a machine with Chromium/Playwright, run the included smoke-browser.mjs using CHROMIUM_PATH if required."
+}

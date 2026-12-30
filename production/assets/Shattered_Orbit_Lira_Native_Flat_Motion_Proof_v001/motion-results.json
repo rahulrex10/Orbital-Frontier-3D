@@ -1,0 +1,103 @@
+{
+  "verified": 32,
+  "plan": {
+    "duration": 6.360000000000001,
+    "segments": 13,
+    "turnDegrees": 90
+  },
+  "nativeClips": [
+    {
+      "name": "Idle",
+      "duration": 2.5416667461395264,
+      "tracks": 69
+    },
+    {
+      "name": "Gesture",
+      "duration": 2.5416667461395264,
+      "tracks": 69
+    }
+  ],
+  "miss": [],
+  "samples": 765,
+  "soleSamples": 24480,
+  "maxPen": 1.4331009090540192e-7,
+  "maxStanceGap": 0,
+  "maxSwingPen": 1.3561901202052695e-7,
+  "maxStanceSlip": 1.3591295136502415e-7,
+  "maxAnkle": 1.3948390722157782e-7,
+  "minHeadroom": null,
+  "maxHipFrameJump": 0.0013628625409500827,
+  "maxActualBodyHeightM": 1.8957884118249204,
+  "maxActualHorizontalRadiusM": 0.45682781115725724,
+  "actualMeshVertexSamples": 622128,
+  "actualMeshBarrierIntersections": 0,
+  "actualMeshFloorPenetrationM": 1.4298323414152492e-7,
+  "stages": [
+    {
+      "t": 0,
+      "stage": "Idle"
+    },
+    {
+      "t": 0.4,
+      "stage": "Walk"
+    },
+    {
+      "t": 3.7666666666666666,
+      "stage": "Hold"
+    },
+    {
+      "t": 3.941666666666667,
+      "stage": "Turn"
+    },
+    {
+      "t": 5.866666666666666,
+      "stage": "Stop"
+    }
+  ],
+  "rates": {
+    "30": {
+      "time": 6.360000000000001,
+      "position": [
+        9.65,
+        4.08,
+        13.5
+      ],
+      "yaw": 1.5707963267948966
+    },
+    "60": {
+      "time": 6.360000000000001,
+      "position": [
+        9.65,
+        4.08,
+        13.5
+      ],
+      "yaw": 1.5707963267948966
+    }
+  },
+  "interruption": {
+    "fault": "unsupported-floor",
+    "heldLastSafe": true,
+    "idempotentDetach": true
+  },
+  "headroomInterpretation": "No overhead collision boxes within radius .55m across all sampled roots; open upper space",
+  "profile": {
+    "id": "Lira-23-v002-flat-motion-v001",
+    "sourceAsset": "Lira_human_v002.glb",
+    "sourceSHA": "57a76de76d15b24c63bff8555562e4fe158c97f63282c3ec0e908533c14a3828",
+    "rigJoints": 23,
+    "skinPrimitives": 25,
+    "nativeClipsUnchanged": true,
+    "authority": "scripted fixed flat-route noncombat visual only",
+    "walk": true,
+    "turn": true,
+    "stop": true,
+    "idle": "procedural neutral rest",
+    "jump": false,
+    "run": false,
+    "backpedal": false,
+    "stairs": false,
+    "arbitraryNavigation": false,
+    "gameplayIntegration": false,
+    "androidTested": false
+  }
+}

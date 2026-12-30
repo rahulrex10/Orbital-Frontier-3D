@@ -1,0 +1,77 @@
+{
+  "scope": "actual source world module, glTF templates, original M01 collision/geometry and RNG parity; Blender render not WebGL simulation",
+  "sourceSha": {
+    "frontier-opt.glb": "c518faa560094e26edec8a4fc5b0a8c67ddf48736856e54a59791c12bf61cc2e",
+    "frontier-v2.glb": "f6489497d31efe28f28d8ec1de9e967b3d6611e2093381ae57ef7e73cada895a",
+    "wayfinder.glb": "ad2d2b08ca4cc397405246bef59906424fc6854c017291cb598fd01177fffbd7",
+    "foundry.glb": "5787d5c52458e410d2df7105165ae2c1bab5132ce4101a5745b10043924d6b4e"
+  },
+  "comparisons": [
+    {
+      "district": 1,
+      "seed": 1,
+      "geometryHash": "3886929fd7df73ac0762ee4a3b8370a7b60dd77dfb04221d4b78698ab5608421",
+      "collisionHash": "344c6a8b8489926f55fabda6de4c4c6096d4c590ae6c98dc3037af473b008621",
+      "meshes": 504,
+      "triangles": 1052164,
+      "inst": 9618,
+      "counts": [
+        61,
+        45,
+        24,
+        15,
+        7
+      ],
+      "collisionSamples": 529,
+      "materialChanged": true,
+      "before": {
+        "renderMeshes": 1414,
+        "sourceCount": 495,
+        "tris": 210392,
+        "materials": 64
+      },
+      "after": {
+        "renderMeshes": 1414,
+        "sourceCount": 495,
+        "tris": 210392,
+        "materials": 67
+      }
+    },
+    {
+      "district": 0,
+      "seed": 2,
+      "geometryHash": "870918ae771499ff924056de6d262607d14bde91163f4f2637034e094cd4bdf6",
+      "collisionHash": "f6d6bd56085e9e35b942b4517a83b87d69a18c84c6ce12babf738dc70ae7cb9f",
+      "meshes": 536,
+      "triangles": 1045136,
+      "inst": 4563,
+      "counts": [
+        61,
+        32,
+        25,
+        16,
+        7
+      ],
+      "collisionSamples": 529,
+      "materialChanged": false
+    },
+    {
+      "district": 2,
+      "seed": 3,
+      "geometryHash": "deb6c0d8d60a6ccb01d0a432034690f7d3cec4a528bd2a4d3fb9179a24dcfa51",
+      "collisionHash": "79f7fd9470337a990823d55408538afb193e324b93153ebb835e85f81bdb1be4",
+      "meshes": 501,
+      "triangles": 1137014,
+      "inst": 4673,
+      "counts": [
+        74,
+        31,
+        25,
+        19,
+        7
+      ],
+      "collisionSamples": 529,
+      "materialChanged": false
+    }
+  ]
+}

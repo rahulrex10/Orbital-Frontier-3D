@@ -1,6 +1,7 @@
 // Orbital flight, gravitational slingshot racing, dogfight & convoy escort.
 // Positive s is distance along the course path. Lateral thrusters work against
 // drag and softened gravity in a bounded 3D corridor. Pure JS, node-testable.
+import { applyFlightSector } from './flightSectors.js';
 import { sphere } from './combat.js';
 import { clamp, mulberry } from './tuning.js';
 import {createEscortRelay} from './escortRelay.js';
@@ -70,13 +71,14 @@ export class Crossing {
     this.finishTime = 0;
 
     if (this.mode === 'transit') {
-      // Exact deterministic layout preserved for legacy tests & Story transit
+      // Legacy deterministic layout for training and routes outside the opening chapters
       this.gates = Array.from({ length: 9 }, (_, i) => ({
         s: 64 + i * 57,
         x: i ? 10 * Math.sin(i * 1.7 + route) : 0,
         y: i ? 5.5 * Math.cos(i * 1.2 + route) : 0,
         kind: 'ring',
       }));
+      if (opts.campaign) applyFlightSector(this);
       this.wells = [
         { x: -18, y: 2, s: 148, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0, bendRad: 0 },
         { x: 17, y: -4, s: 294, r: 5.9, slingshotR: 15.5, strength: 4100, cooled: 0, bendRad: 0 },
@@ -97,6 +99,7 @@ export class Crossing {
         const y = i === 0 ? 0 : Math.cos(i * 0.92 + route * 1.3) * 6.2;
         return { s, x, y, kind: i === n - 1 ? 'finish' : i % 3 === 1 ? 'boost' : 'ring', taken: false };
       });
+      if (opts.campaign) applyFlightSector(this);
       this.wells = Array.from({ length: 5 }, (_, i) => {
         const g = this.gates[Math.min(this.gates.length - 1, 1 + i * 2)];
         const side = i % 2 === 0 ? -1 : 1;
@@ -148,6 +151,7 @@ export class Crossing {
         kind: i % 2 === 0 ? 'boost' : 'ring',
         taken: false,
       }));
+      if (opts.campaign) applyFlightSector(this);
       this.wells = Array.from({ length: 4 }, (_, i) => ({
         x: (i % 2 ? 1 : -1) * (15 + (i % 3) * 2),
         y: (i % 3 - 1) * 5,
@@ -199,6 +203,7 @@ export class Crossing {
         kind: i === n - 1 ? 'finish' : 'ring',
         taken: false,
       }));
+      if (opts.campaign) applyFlightSector(this);
       this.wells = Array.from({ length: 3 }, (_, i) => ({
         x: (i % 2 ? -1 : 1) * 17.5,
         y: (i - 1) * 4,

@@ -1,0 +1,252 @@
+{
+  "Kestrel": {
+    "model": {
+      "bytes": 44844,
+      "triangles": 868,
+      "vertices_across_primitives": 1306,
+      "mesh_nodes": 2,
+      "material_primitives": 9,
+      "unique_materials": 9,
+      "node_names": [
+        "Kestrel_Anchor_Cockpit_or_Lens",
+        "Kestrel_Anchor_EngineEffect_1",
+        "Kestrel_Anchor_Nav_L",
+        "Kestrel_Anchor_Nav_R",
+        "Kestrel_Anchor_RootPivot",
+        "Kestrel_Canopy",
+        "Kestrel_Hull",
+        "Kestrel_Root"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -2.901279926300049,
+          3.0999999046325684
+        ],
+        [
+          -0.5176500082015991,
+          0.7639827132225037
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    },
+    "collision": {
+      "bytes": 6700,
+      "triangles": 108,
+      "vertices_across_primitives": 204,
+      "mesh_nodes": 1,
+      "material_primitives": 1,
+      "unique_materials": 1,
+      "node_names": [
+        "Kestrel_CollisionProxy",
+        "Kestrel_CollisionRoot"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -3.0,
+          3.1600000858306885
+        ],
+        [
+          -0.5699999928474426,
+          0.6299999952316284
+        ],
+        [
+          -3.299999952316284,
+          3.299999952316284
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    }
+  },
+  "Firewing": {
+    "model": {
+      "bytes": 60612,
+      "triangles": 1238,
+      "vertices_across_primitives": 1900,
+      "mesh_nodes": 2,
+      "material_primitives": 8,
+      "unique_materials": 8,
+      "node_names": [
+        "Firewing_Anchor_Cockpit_or_Lens",
+        "Firewing_Anchor_EngineEffect_1",
+        "Firewing_Anchor_EngineEffect_2",
+        "Firewing_Anchor_Nav_L",
+        "Firewing_Anchor_Nav_R",
+        "Firewing_Anchor_RootPivot",
+        "Firewing_Canopy",
+        "Firewing_Hull",
+        "Firewing_Root"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -2.736639976501465,
+          3.0399999618530273
+        ],
+        [
+          -0.38395431637763977,
+          1.159999966621399
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    },
+    "collision": {
+      "bytes": 7996,
+      "triangles": 132,
+      "vertices_across_primitives": 252,
+      "mesh_nodes": 1,
+      "material_primitives": 1,
+      "unique_materials": 1,
+      "node_names": [
+        "Firewing_CollisionProxy",
+        "Firewing_CollisionRoot"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -3.0,
+          3.1600000858306885
+        ],
+        [
+          -0.5699999928474426,
+          1.1399999856948853
+        ],
+        [
+          -3.299999952316284,
+          3.299999952316284
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    }
+  },
+  "Nightjar": {
+    "model": {
+      "bytes": 61820,
+      "triangles": 1246,
+      "vertices_across_primitives": 1914,
+      "mesh_nodes": 2,
+      "material_primitives": 9,
+      "unique_materials": 9,
+      "node_names": [
+        "Nightjar_Anchor_Cockpit_or_Lens",
+        "Nightjar_Anchor_EngineEffect_1",
+        "Nightjar_Anchor_EngineEffect_2",
+        "Nightjar_Anchor_Nav_L",
+        "Nightjar_Anchor_Nav_R",
+        "Nightjar_Anchor_RootPivot",
+        "Nightjar_Canopy",
+        "Nightjar_Hull",
+        "Nightjar_Root"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -2.866640090942383,
+          3.140000104904175
+        ],
+        [
+          -0.39944374561309814,
+          0.9927307963371277
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    },
+    "collision": {
+      "bytes": 7996,
+      "triangles": 132,
+      "vertices_across_primitives": 252,
+      "mesh_nodes": 1,
+      "material_primitives": 1,
+      "unique_materials": 1,
+      "node_names": [
+        "Nightjar_CollisionProxy",
+        "Nightjar_CollisionRoot"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -3.0,
+          3.1600000858306885
+        ],
+        [
+          -0.5699999928474426,
+          1.1399999856948853
+        ],
+        [
+          -3.299999952316284,
+          3.299999952316284
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    }
+  },
+  "Wisp": {
+    "model": {
+      "bytes": 27584,
+      "triangles": 560,
+      "vertices_across_primitives": 728,
+      "mesh_nodes": 1,
+      "material_primitives": 7,
+      "unique_materials": 7,
+      "node_names": [
+        "Wisp_Anchor_Cockpit_or_Lens",
+        "Wisp_Anchor_EngineEffect_1",
+        "Wisp_Anchor_EngineEffect_2",
+        "Wisp_Anchor_Nav_L",
+        "Wisp_Anchor_Nav_R",
+        "Wisp_Anchor_RootPivot",
+        "Wisp_Hull",
+        "Wisp_Root"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -0.6800000071525574,
+          0.628000020980835
+        ],
+        [
+          -0.33000001311302185,
+          0.41499999165534973
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    },
+    "collision": {
+      "bytes": 4644,
+      "triangles": 68,
+      "vertices_across_primitives": 128,
+      "mesh_nodes": 1,
+      "material_primitives": 1,
+      "unique_materials": 1,
+      "node_names": [
+        "Wisp_CollisionProxy",
+        "Wisp_CollisionRoot"
+      ],
+      "gltf_local_bounds_xyz_m": [
+        [
+          -0.6899999976158142,
+          0.6449999809265137
+        ],
+        [
+          -0.4000000059604645,
+          0.4000000059604645
+        ],
+        [
+          -0.5099999904632568,
+          0.5099999904632568
+        ]
+      ],
+      "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+    }
+  }
+}

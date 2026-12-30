@@ -1,0 +1,304 @@
+{
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "foundry_git_blob": "391c10f4eeffcd3555346eac94244cf9025a9d0e",
+  "frontier_v2_git_blob": "0b6460190f909d8be85ba2703db5f97469448dd6",
+  "coordinate": "Blender +X nose, +Z up (inherited origin and orientation from source), GLB +Y up. Source metre units retained for six assets; decorative covers arbitrary art scale. No functional module engineering.",
+  "assets": {
+    "FinKit": {
+      "source": "foundry.glb",
+      "source_geometry": true,
+      "source_triangle_count": 624,
+      "render_triangles": 624,
+      "bounds_blender_m": [
+        [
+          -0.800000011920929,
+          0.8799999952316284
+        ],
+        [
+          -0.919621467590332,
+          0.919621467590332
+        ],
+        [
+          -0.14100000262260437,
+          0.1599999964237213
+        ]
+      ],
+      "dimensions_blender_m": [
+        1.6800000071525574,
+        1.839242935180664,
+        0.3009999990463257
+      ],
+      "pivot": "FinKit_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.03999999165534973,
+        0.0,
+        0.009499996900558472
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "Plating": {
+      "source": "foundry.glb",
+      "source_geometry": true,
+      "source_triangle_count": 624,
+      "render_triangles": 712,
+      "bounds_blender_m": [
+        [
+          -0.800000011920929,
+          0.8799999952316284
+        ],
+        [
+          -0.919621467590332,
+          0.919621467590332
+        ],
+        [
+          -0.14100000262260437,
+          0.19550000131130219
+        ]
+      ],
+      "dimensions_blender_m": [
+        1.6800000071525574,
+        1.839242935180664,
+        0.33650000393390656
+      ],
+      "pivot": "Plating_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.03999999165534973,
+        0.0,
+        0.027249999344348907
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "TwinBoost": {
+      "source": "foundry.glb",
+      "source_geometry": true,
+      "source_triangle_count": 9432,
+      "render_triangles": 9432,
+      "bounds_blender_m": [
+        [
+          -0.7407749891281128,
+          0.5864999890327454
+        ],
+        [
+          -1.1299999952316284,
+          1.1299999952316284
+        ],
+        [
+          -0.5099999904632568,
+          0.5099999904632568
+        ]
+      ],
+      "dimensions_blender_m": [
+        1.3272749781608582,
+        2.259999990463257,
+        1.0199999809265137
+      ],
+      "pivot": "TwinBoost_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        -0.07713750004768372,
+        0.0,
+        0.0
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "FluxCell": {
+      "source": "foundry.glb",
+      "source_geometry": true,
+      "source_triangle_count": 4716,
+      "render_triangles": 4716,
+      "bounds_blender_m": [
+        [
+          -0.8876999616622925,
+          0.8820000290870667
+        ],
+        [
+          -0.6800000071525574,
+          0.6800000071525574
+        ],
+        [
+          -0.6800000071525574,
+          0.6800000071525574
+        ]
+      ],
+      "dimensions_blender_m": [
+        1.7696999907493591,
+        1.3600000143051147,
+        1.3600000143051147
+      ],
+      "pivot": "FluxCell_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        -0.002849966287612915,
+        0.0,
+        0.0
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "VXShip": {
+      "source": "frontier-v2.glb",
+      "source_geometry": true,
+      "source_triangle_count": 8192,
+      "render_triangles": 8204,
+      "bounds_blender_m": [
+        [
+          -2.6500000953674316,
+          2.6750001907348633
+        ],
+        [
+          -3.294377326965332,
+          3.294377326965332
+        ],
+        [
+          0.4799998104572296,
+          2.3959200382232666
+        ]
+      ],
+      "dimensions_blender_m": [
+        5.325000286102295,
+        6.588754653930664,
+        1.915920227766037
+      ],
+      "pivot": "VXShip_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.01250004768371582,
+        0.0,
+        1.437959924340248
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "RiftShip": {
+      "source": "frontier-v2.glb",
+      "source_geometry": true,
+      "source_triangle_count": 2144,
+      "render_triangles": 2184,
+      "bounds_blender_m": [
+        [
+          -2.4300003051757812,
+          2.5
+        ],
+        [
+          -3.37144136428833,
+          3.37144136428833
+        ],
+        [
+          -0.009999999776482582,
+          3.4200000762939453
+        ]
+      ],
+      "dimensions_blender_m": [
+        4.930000305175781,
+        6.74288272857666,
+        3.430000076070428
+      ],
+      "pivot": "RiftShip_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.034999847412109375,
+        0.0,
+        1.7050000382587314
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "Railguns_SocketCover": {
+      "source": "original decorative shell; no source weapon geometry",
+      "source_geometry": false,
+      "source_triangle_count": 0,
+      "render_triangles": 132,
+      "bounds_blender_m": [
+        [
+          -0.41499999165534973,
+          0.41499999165534973
+        ],
+        [
+          -0.30000001192092896,
+          0.30000001192092896
+        ],
+        [
+          -0.11500000208616257,
+          0.18150000274181366
+        ]
+      ],
+      "dimensions_blender_m": [
+        0.8299999833106995,
+        0.6000000238418579,
+        0.2965000048279762
+      ],
+      "pivot": "Railguns_SocketCover_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.0,
+        0.0,
+        0.033250000327825546
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    },
+    "MissileRack_SocketCover": {
+      "source": "original decorative shell; no source weapon geometry",
+      "source_geometry": false,
+      "source_triangle_count": 0,
+      "render_triangles": 132,
+      "bounds_blender_m": [
+        [
+          -0.41499999165534973,
+          0.41499999165534973
+        ],
+        [
+          -0.30000001192092896,
+          0.30000001192092896
+        ],
+        [
+          -0.11500000208616257,
+          0.18150000274181366
+        ]
+      ],
+      "dimensions_blender_m": [
+        0.8299999833106995,
+        0.6000000238418579,
+        0.2965000048279762
+      ],
+      "pivot": "MissileRack_SocketCover_VisualRootPivot",
+      "pivot_position": [
+        0,
+        0,
+        0
+      ],
+      "visual_center": [
+        0.0,
+        0.0,
+        0.033250000327825546
+      ],
+      "collision": "separate coarse box artist proxy; not tested game physics"
+    }
+  }
+}

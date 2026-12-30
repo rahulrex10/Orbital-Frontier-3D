@@ -80,9 +80,9 @@ export async function loadM09ObservatoryBundle({fetchAsset,loader,timeoutMs=1200
 export async function tryLoadM09ObservatoryBundle(opts,onWarn=()=>{}){try{return await loadM09ObservatoryBundle(opts);}catch(err){try{onWarn(err);}catch(_){}return null;}}
 /* Ground proof: initializes exact existing source-bridge state only with actual prior phase evidence.
   ASSIST_LANDING is used solely as abstract ground-placement state; no flight touchdown event exposed. */
-export function createM09GroundFlow({addendum,sourceEvidence,runId='m09-local',checkpoint=null}){
+export function createM09GroundFlow({addendum,sourceEvidence,runId='m09-local',checkpoint=null,priorQuietDiscovery=false}){
  if(!evidenceOK(sourceEvidence))throw Error('M09 source wave/transit completion evidence required');
- let s=createM09(runId,'source-bridge'),warning=null,bypassed=false,lateMap=false,recoveryAnchor=addendum.arrival_spawn_gltf.slice(),out=[];
+ let s=createM09(runId,'source-bridge'),warning=null,bypassed=false,lateMap=!!priorQuietDiscovery,recoveryAnchor=addendum.arrival_spawn_gltf.slice(),out=[];
  const seen=new Set();
  for(const id of sourceEvidence)s=dispatch(s,{type:'SOURCE_PHASE_DONE',id});
  s=dispatch(s,{type:'ASSIST_LANDING'}); // abstract supported walk spawn; explicitly NOT touchdown
@@ -125,7 +125,7 @@ export function createM09GroundFlow({addendum,sourceEvidence,runId='m09-local',c
   s=dispatch(s,{type:'TICK',ms:Math.min(300000,Math.round(dt*1000))});flushStory();
  }
  function prompt(hero){
-  if(!hero?.pos||s.paused||bypassed||!['explore','contact'].includes(s.stage)||s.route!==M09_ROUTE.length-1)return '';
+  if(priorQuietDiscovery||!hero?.pos||s.paused||bypassed||!['explore','contact'].includes(s.stage)||s.route!==M09_ROUTE.length-1)return '';
   if(!s.discovered.starMap&&!lateMap&&near(hero.pos,map,hero.grounded,1.1))return 'READ THE STAR MAP · ACT';
   if(s.stage==='explore'&&s.discovered.observatory&&near(hero.pos,astronomer,hero.grounded,1.0))return 'MEET THE ASTRONOMER · ACT';
   return '';
@@ -155,7 +155,7 @@ export function createM09GroundFlow({addendum,sourceEvidence,runId='m09-local',c
   return true;
  }
  return {get story(){return JSON.parse(JSON.stringify(s));},get warning(){return warning;},reward:0,prompt,interact,input,tick,allowStockReach,
-  objective(){const next=way[s.route+1];return {target:(next&&s.stage==='explore'&&!bypassed?next:exit).slice(),legacyTarget:exit.slice(),text:bypassed?'Reach the far disk beacon':next&&s.stage==='explore'?'Follow the crystal terraces':'Explore the map or Astronomer, or reach the far disk beacon',optional:true,sourceCompletionPending:true,mapRead:s.discovered.starMap||lateMap};},
+  objective(){const next=way[s.route+1];return {target:(next&&s.stage==='explore'&&!bypassed?next:exit).slice(),legacyTarget:exit.slice(),text:bypassed?'Reach the far disk beacon':next&&s.stage==='explore'?'Follow the crystal terraces':priorQuietDiscovery?'Reach the far disk beacon · survey already complete':'Explore the map or Astronomer, or reach the far disk beacon',optional:true,sourceCompletionPending:true,mapRead:s.discovered.starMap||lateMap};},
   recover(){s=dispatch(s,{type:'FAIL_RETRY'});flushStory();return recoveryAnchor.slice();},
   setPaused(p){s=dispatch(s,{type:p?'PAUSE':'RESUME'});},
   snapshot(){return {runId,story:saveStory(s),anchor:recoveryAnchor.slice(),seen:[...seen],lateMap,bypassed};},
@@ -178,12 +178,12 @@ export function clipM09Camera(pivot,desired,boxes,pad=.20){
  if(first<1){const d=pivot.distanceTo(desired),t=Math.max(0,first-.10/Math.max(d,.10));end.lerpVectors(pivot,desired,t);return {safe:true,clipped:true,position:end};}
  return {safe:true,clipped:false,position:end};
 }
-export function createM09ObservatoryWorld(scene,prepared,pal=null,{sourceEvidence,runId='m09-local',checkpoint=null,astronomerFactory=null}={}){
+export function createM09ObservatoryWorld(scene,prepared,pal=null,{sourceEvidence,runId='m09-local',checkpoint=null,astronomerFactory=null,priorQuietDiscovery=false}={}){
  if(prepared?.mode!=='m09GroundProofV002'||!evidenceOK(sourceEvidence))throw Error('M09 ground proof unavailable or incorrect source phase');
  const world=createM02World(scene,prepared,pal),cleanup=world.dispose,stockReach=world.reachedObjective;let mixer=null;
  try{
   world.isM02Canyon=false;world.isM09Observatory=true;world.m09OptionalActive=true;
-  const flow=createM09GroundFlow({addendum:prepared.addendum,sourceEvidence,runId,checkpoint});
+  const flow=createM09GroundFlow({addendum:prepared.addendum,sourceEvidence,runId,checkpoint,priorQuietDiscovery});
   // Stock camera cover sees the actual tall armillary bbox too; ground collision still uses authored proxy.
   world.boxes.push(...prepared.cameraBoxes);
   let actor=null,actorWarning=null;

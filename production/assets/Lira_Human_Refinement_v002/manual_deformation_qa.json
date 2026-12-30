@@ -1,0 +1,15 @@
+{
+  "mode": "manual upper-body diagnostic on actual preserved 23-joint rig; not stock gameplay, locomotion or contact solver",
+  "source": {
+    "max_displacement_m": 0.3611895714415513,
+    "moving_vertices_above_5mm": 4610,
+    "finite": true
+  },
+  "candidate": {
+    "max_displacement_m": 0.3611895714415513,
+    "moving_vertices_above_5mm": 4421,
+    "finite": true
+  },
+  "contact_vertex_count": 1272,
+  "source_candidate_contact_pose_delta_m": 0.0
+}

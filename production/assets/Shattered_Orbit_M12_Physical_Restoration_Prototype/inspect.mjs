@@ -1,0 +1,3 @@
+import*as T from'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{readFile}from'node:fs/promises';
+const web='../../v038_release/source/web/';const loader=new GLTFLoader();
+for(const n of ['m12_dam_dry_named_scene.glb','m12_dam_dry_collisions.glb','m12_dam_wet_collisions.glb']){const b=await readFile(web+n);let g=(await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;g.updateMatrixWorld(true);console.log(n);for(const o of g.children){const b=new T.Box3().setFromObject(o,true);console.log(o.name,b.min.toArray().map(x=>+x.toFixed(3)),b.max.toArray().map(x=>+x.toFixed(3)));}}

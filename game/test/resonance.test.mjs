@@ -1,0 +1,149 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {equipPilot} from '../src/wayfinder.js';
+import {Resonance,skills,poseAt,clearance} from '../src/resonance.js';
+import {makeResonanceView} from '../src/resonanceView.js';
+
+const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
+function setup(){
+  const s=new Resonance(),events=[],hits=[],beams=[];
+  const h={pos:v(),yaw:0,meleeT:-1,deadT:-1,energy:100,iframesT:0,dashT:0};
+  const enemy=z=>({pos:v(0,0,z),kind:'walker',centerY:1.1,radius:.4,hitR:.5,state:'chase',yaw:Math.PI});
+  const ctx={enemies:[enemy(2),enemy(-2)],h,world:{boxes:[],circles:[],groundHeight:()=>0,resolveXZ(){}},
+    level:{hp:0,heavy:0},yaw:0,hit:(...args)=>hits.push(args),beam:damage=>beams.push(damage),emit:(...args)=>events.push(args)};
+  const step=(n,hz=60)=>{for(let i=0;i<n;i++){s.step(1/hz,ctx);s.resolve(ctx,1/hz);}};
+  return {ctx,s,h,hits,beams,events,step};
+}
+test('guard direction, opening parry, dome, depletion and recovery',()=>{
+  const {s,h,step}=setup();s.pressed=true;step(3);
+  assert.equal(s.block(v(0,1,-1),h,10),null);
+  assert.equal(s.block(v(0,1,1),h,10),'parry');
+  step(30);assert.equal(s.block(v(0,1,-1),h,10),'block');
+  s.block(v(0,1,-1),h,100);assert.equal(s.ward,0);
+  step(170);assert.equal(s.ward,0);assert.equal(s.action,null);
+  step(80);assert.ok(s.ward>0);
+});
+test('cancelling a fully charged guard cannot silently fire or spend energy',()=>{
+  const {s,h,step}=setup();s.pressed=true;step(90);s.cancelInput();step(1);
+  assert.equal(h.energy,100);assert.equal(s.action,null);
+});
+test('Cinder directional half-plane, cover, energy and cooldown',()=>{
+  for(const wall of [false,true]){
+    const {ctx,s,h,hits,step}=setup();
+    if(wall)ctx.world.boxes.push({minX:-2,maxX:2,minZ:.6,maxZ:1,top:4});
+    s.selected=1;s.request=true;step(60);assert.equal(h.energy,76);
+    assert.equal(hits.length,1);assert.equal(hits[0][0],ctx.enemies[wall?1:0]);
+    s.request=true;step(1);assert.equal(h.energy,76);
+    step(185);h.energy=10;s.request=true;step(1);assert.equal(h.energy,10);assert.equal(s.action,null);
+  }
+});
+test('cyclone pulls multiple enemies, excludes the relay and respects cover',()=>{
+  const {ctx,s,h,step,hits}=setup();
+  ctx.enemies[0].pos.z=6;ctx.enemies[1].pos.z=-6;
+  ctx.enemies.push({...ctx.enemies[0],targetRelay:true,pos:v(4,0,0)});
+  ctx.world.boxes.push({minX:-2,maxX:2,minZ:-3,maxZ:-2,top:6});
+  s.pressed=true;step(65);s.pressed=false;step(140);
+  assert.equal(s.action.skill.id,'storm');assert.equal(h.energy,55);
+  assert.ok(ctx.enemies[0].pos.z<3);assert.equal(ctx.enemies[1].pos.z,-6);
+  assert.equal(ctx.enemies[2].pos.x,4);
+  assert.equal(new Set(hits.map(x=>x[0])).size,2);
+});
+for(const [i,skill] of skills.entries())test(skill.name+' contacts fire once per window at 30/60/120 Hz',()=>{
+  for(const hz of [30,60,120]){
+    const {ctx,s,h,step,events}=setup();ctx.level={hp:2,heavy:2};
+    if(skill.id==='storm'){s.pressed=true;step(hz,hz);s.pressed=false;}
+    else{s.selected=i;s.request=true;}
+    step(hz*5,hz);
+    assert.equal(s.capacity,76);assert.equal(h.energy,100-skill.cost);
+    assert.deepEqual(events.filter(e=>e[0]==='beat').map(e=>e[1].i),skill.beats.map((_,j)=>j));
+    assert.equal(s.pose,null);
+  }
+});
+test('Tri-Eye telegraph locks before contact, one damage event, cover, dodge and sidestep',()=>{
+  for(const mode of ['hit','cover','dash','move']){
+    const {ctx,h,s,beams}=setup(),boss=ctx.enemies[0];boss.pos.z=10;
+    if(mode==='cover')ctx.world.boxes.push({minX:-4,maxX:4,minZ:3,maxZ:5,top:12});
+    for(let i=0;i<228;i++){
+      if(i===190){if(mode==='dash')h.dashT=.2;if(mode==='move')h.pos.x=3;}
+      s.triEye(1/60,boss,ctx);
+    }
+    assert.deepEqual(beams,mode==='hit'?[30]:[]);
+    assert.equal(s.eye.ends.length,3);
+    s.triEye(.01,null,ctx);assert.equal(s.eye,null);
+  }
+});
+test('actual GLB arm and hand transforms stay finite with continuous grip and returning staff',async()=>{
+  globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1});
+  const raw=readFileSync(new URL('../../web/vanguard.glb',import.meta.url));
+  const {scene}=await new GLTFLoader().parseAsync(Uint8Array.from(raw).buffer,'');
+  const actor={group:new T.Group(),parts:{}};equipPilot(actor,scene);
+  const world=new T.Scene(),view=makeResonanceView(world),camera=new T.PerspectiveCamera();
+  const {ctx,h,s}=setup();s.request=true;
+  for(let i=0;i<230;i++){
+    s.step(1/60,ctx);actor.animate(1/60,{grounded:true,deadT:-1,meleeT:-1,weapon:0,special:s.pose});
+    view.draw(s,h,actor,camera,ctx.world,1/60,false);
+    for(const name of ['HandL','HandR','ForearmL','ForearmR','Silk4']){
+      const p=actor.bones[name].getWorldPosition(v());assert.ok(p.toArray().every(Number.isFinite));
+    }
+    if(s.pose)assert.equal(actor.bones.Sabre.visible,false);
+  }
+  assert.equal(poseAt('staff',2.36).throwT,0);assert.equal(s.pose,null);
+  for(const weapon of [0,1,2]){
+    const aimPoint=v(.22,1.5,-12);
+    for(let i=0;i<80;i++){
+      actor.animate(1/60,{grounded:true,speed:3,forward:1,distance:.05,deadT:-1,meleeT:-1,weapon,aimPoint,aiming:weapon!==2,ads:weapon===0,fireNow:weapon!==2});
+      assert.equal(actor.bones.Sabre.visible,weapon===2);
+      assert.equal(actor.bones.Sidearm.visible,weapon!==2);
+      if(weapon===2){
+        assert.ok(actor.parts.tip.getWorldPosition(v()).y>.04,'held blade should clear floor');
+      }else if(i>50){
+        const muzzle=actor.parts.muzzle.getWorldPosition(v());
+        const grip=actor.bones.HandR.getWorldPosition(v());
+        assert.ok(muzzle.sub(grip).normalize().dot(aimPoint.clone().sub(grip).normalize())>.94);
+      }
+    }
+  }
+  view.dispose();assert.equal(world.children.length,0);
+});
+test('Cyclone lifts both nearby walkers and guards only for its opening',()=>{
+  const {ctx,s,step,h}=setup();s.pressed=true;step(65);s.pressed=false;step(95);
+  assert.ok(ctx.enemies.every(e=>e.vortexLift>1));
+  assert.equal(s.block(v(0,1,-1),h,12),'block');
+  assert.equal(s.ward,48);
+  step(20);assert.equal(s.block(v(0,1,-1),h,12),null);
+  step(64);assert.ok(ctx.enemies.every(e=>e.vortexLift<.05));
+});
+test('a roof caps thruster clearance only inside its footprint',()=>{
+  const roof={minX:-3,maxX:3,minZ:-2,maxZ:2,bottom:3};
+  assert.equal(clearance({overhead:[roof]},v(),.55,2),1);
+  assert.equal(clearance({overhead:[roof]},v(4,0,4),.55,2),Infinity);
+});
+test('same-side hand counters the boot through forward and reverse travel',async()=>{
+  globalThis.self=globalThis;
+  globalThis.createImageBitmap=async()=>({width:512,height:512});
+  const bytes=readFileSync(new URL('../../web/vanguard.glb',import.meta.url));
+  const pack=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'');
+  const model={group:new T.Group(),parts:{}};
+  equipPilot(model,pack.scene);
+  for(const [forward,sideways,speed] of [[1,0,1.49],[-1,0,1.49],[1,0,5],[0,1,3]]){
+    const samples=[];
+    for(let i=0;i<180;i++){
+      model.animate(1/60,{speed,distance:speed/60,grounded:true,weapon:0,deadT:-1,meleeT:-1,forward,sideways});
+      const values=['HandR','FootR','HandL','FootL'].map(name=>model.bones[name].getWorldPosition(new T.Vector3())[sideways?'x':'z']);
+      assert.ok(values.every(Number.isFinite));
+      if(i>=60)samples.push(values);
+    }
+    for(const j of [0,2]){
+      const avg=k=>samples.reduce((s,r)=>s+r[k],0)/samples.length;
+      const a=avg(j),b=avg(j+1);
+      const cov=samples.reduce((v,r)=>v+(r[j]-a)*(r[j+1]-b),0)/samples.length;
+      const swing=samples.map(r=>r[j]);
+      console.log({forward,sideways,speed,j,cov,travel:Math.max(...swing)-Math.min(...swing)});
+      assert.ok(Math.max(...swing)-Math.min(...swing)>.04);
+      assert.ok(cov<0);
+    }
+  }
+});

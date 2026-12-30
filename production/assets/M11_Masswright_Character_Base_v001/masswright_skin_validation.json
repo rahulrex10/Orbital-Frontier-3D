@@ -1,0 +1,45 @@
+{
+  "skin_mesh": "Masswright_Skinned_Mesh",
+  "bones": 59,
+  "weighted_vertices": 6215,
+  "min_influences": 1,
+  "max_influences": 2,
+  "weight_sum_error_max": 6.276369094848633e-05,
+  "nonfinite_positions": 0,
+  "moved_vertices_gt_5mm": 4746,
+  "max_deformation_m": 1.042577227137934,
+  "region_deformation": {
+    "FootL": {
+      "vertices": 111,
+      "mean_move_m": 0.0,
+      "max_move_m": 0.0
+    },
+    "FootR": {
+      "vertices": 111,
+      "mean_move_m": 0.0,
+      "max_move_m": 0.0
+    },
+    "UpperArmL": {
+      "vertices": 289,
+      "mean_move_m": 0.22105,
+      "max_move_m": 0.47664
+    },
+    "ForearmL": {
+      "vertices": 174,
+      "mean_move_m": 0.61679,
+      "max_move_m": 0.83705
+    },
+    "HandR": {
+      "vertices": 105,
+      "mean_move_m": 0.84019,
+      "max_move_m": 0.93751
+    },
+    "Silk4": {
+      "vertices": 184,
+      "mean_move_m": 0.14598,
+      "max_move_m": 0.17853
+    }
+  },
+  "status": "PASS",
+  "tested": "evaluated Blender Armature modifier rest vs FieldGesture frame 28; planted feet, active upper-body/cloth; no runtime or intersection claim"
+}

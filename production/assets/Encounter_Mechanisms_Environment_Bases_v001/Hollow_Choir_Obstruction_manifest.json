@@ -1,0 +1,103 @@
+{
+  "asset_id": "ENV.ENCOUNTER.HOLLOW_CHOIR_OBSTRUCTION@v001",
+  "proposal_only": true,
+  "axis": "Blender Z up, glTF Y up, meters; X-route bridge",
+  "source": {
+    "classification": "M16 THE HOLLOW CHOIR source current boss (story.js line 403). Proposed resonance obstruction variant distinct from M14 Choir Warden; no new coded boss.",
+    "reused": [
+      "lumen_modular_kit.glb:P_LumenPrismGateRing",
+      "vale_wayfinder_modular_kit.glb:P_ResonancePillar_KIT two instances"
+    ],
+    "collision_scope": "Reference frame boxes only. Central route remains clear. Floating voices decorative; no frequency puzzle or hit logic."
+  },
+  "files": {
+    "base": "Hollow_Choir_Obstruction_Base.glb",
+    "editable": "Hollow_Choir_Obstruction_Base.blend",
+    "collision_reference": "Hollow_Choir_Obstruction_Collision_Reference.glb"
+  },
+  "counts": {
+    "Choir_InnerMarker_00": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Choir_VoiceFragment_00": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Choir_InnerMarker_01": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Choir_VoiceFragment_01": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Choir_InnerMarker_02": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "Choir_VoiceFragment_02": {
+      "triangles": 24,
+      "material_slots": 4,
+      "reused_original_module": null
+    },
+    "P_LumenPrismGateRing": {
+      "triangles": 1504,
+      "material_slots": 6,
+      "reused_original_module": "P_LumenPrismGateRing"
+    },
+    "P_ResonancePillar_KIT": {
+      "triangles": 432,
+      "material_slots": 7,
+      "reused_original_module": "P_ResonancePillar_KIT"
+    },
+    "P_ResonancePillar_ReuseR": {
+      "triangles": 432,
+      "material_slots": 7,
+      "reused_original_module": "P_ResonancePillar_KIT"
+    },
+    "REF_Choir_Frame_Left": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    },
+    "REF_Choir_Frame_Right": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    },
+    "REF_Choir_Cap": {
+      "triangles": 12,
+      "material_slots": 1,
+      "reused_original_module": null
+    }
+  },
+  "pivots": {
+    "Choir_VoicePivot_00": {
+      "mid_displacement_m": 0.2493993072954661,
+      "loop_error_m": 0.0
+    },
+    "Choir_VoicePivot_01": {
+      "mid_displacement_m": 0.19924841629526557,
+      "loop_error_m": 0.0
+    },
+    "Choir_VoicePivot_02": {
+      "mid_displacement_m": 0.2493993072954661,
+      "loop_error_m": 0.0
+    }
+  },
+  "animation": {
+    "seconds": 2,
+    "frames": [
+      1,
+      61
+    ],
+    "fps": 30
+  },
+  "status": "Base visuals and pivot animation only; no gameplay, physics, APK or device performance claim."
+}

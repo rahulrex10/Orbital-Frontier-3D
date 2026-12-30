@@ -1,16 +1,36 @@
 import * as T from 'three';
+import {MISSIONS} from './story.js';
 import {LoyaltySceneAdapter,FILES,eligible} from './prototypes/loyalty/loyalty-adapter.mjs';
 import {SOURCE,ART} from './prototypes/loyalty/loyalty-transition.mjs';
 export const M08_FILES=Object.freeze({[FILES.bike[0]]:'M08_AethelMagBike_base.glb',[FILES.kit[0]]:'M08_meridian_modular_kit.glb',[FILES.ship[0]]:'m01_dock_kestrel.glb'});
+// Native receipt identity stays private and retired records cannot cross a
+// retry. QA seeds through the same functions on its isolated temporary run.
+const sourceRecords=new WeakSet(),sourceReceipts=new WeakSet(),retiredRecords=new WeakSet();
+const issued=r=>!!r&&sourceRecords.has(r)&&!retiredRecords.has(r);
+const makeRecord=o=>{const r=Object.freeze(o);sourceRecords.add(r);return r;};
+const isSourcePhase=(mi,pi,ph)=>mi===7&&ph===MISSIONS[7].phases[pi];
 export function recordM08Phase(record,mi,pi,ph,token){
- if(mi!==7||!Number.isInteger(token))return record;
- if(pi===0&&ph?.type==='wave'&&ph.text===SOURCE.phases[0].text)return {waveComplete:true,receipt:null};
- if(pi===1&&record?.waveComplete&&ph?.type==='boss'&&ph.name===SOURCE.phases[1].name&&!record.receipt)return {...record,receipt:Object.freeze({mission:'M08',phaseIdx:1,name:ph.name,waveComplete:true,bossComplete:true,id:'M08-source-'+token,token})};
+ if(!isSourcePhase(mi,pi,ph)||!Number.isSafeInteger(token)||token<0)return record;
+ if(pi===0&&ph.type==='wave'&&ph.text===SOURCE.phases[0].text){
+  if(issued(record)){if(record.waveToken===token)return record;retiredRecords.add(record);}
+  return makeRecord({waveComplete:true,waveToken:token,receipt:null});
+ }
+ if(pi===1&&issued(record)&&record.waveComplete&&record.waveToken===token&&ph.type==='boss'&&ph.name===SOURCE.phases[1].name&&!record.receipt){
+  const receipt=Object.freeze({mission:'M08',phaseIdx:1,name:ph.name,waveComplete:true,bossComplete:true,id:'M08-source-'+token,token});
+  sourceReceipts.add(receipt);retiredRecords.add(record);return makeRecord({...record,receipt});
+ }
  return record;
 }
+// Only the authoritative native C02 checkpoint restart may carry a completed C01
+// wave proof into the newly allocated callback token. It never grants a boss receipt.
+export function carryM08WaveOnRetry(record,mi,pi,ph,oldToken,newToken){
+ if(!isSourcePhase(mi,pi,ph)||pi!==1||ph.type!=='boss'||ph.name!==SOURCE.phases[1].name||!Number.isSafeInteger(oldToken)||newToken!==oldToken+1||!issued(record)||record.waveComplete!==true||record.waveToken!==oldToken||record.receipt!==null)return record;
+ retiredRecords.add(record);return makeRecord({...record,waveToken:newToken});
+}
 export function m08Gate(search,mi,pi,ph,record,token){
- const receipt=record?.receipt;if(receipt?.token!==token)return null;
- const gate={enabled:new URLSearchParams(search).get('m08Bike')==='1',hostAccepted:true,missionIndex:mi,phaseIndex:pi,type:ph?.type,mode:ph?.mode,runId:'m08-campaign-'+token,sourceReceipt:receipt};
+ if(!isSourcePhase(mi,pi,ph)||pi!==2||!issued(record))return null;
+ const receipt=record.receipt;if(!sourceReceipts.has(receipt)||receipt.token!==token||record.waveToken!==token||ph.label!==SOURCE.phases[2].label)return null;
+ const gate={enabled:new URLSearchParams(search).get('m08Bike')==='1',hostAccepted:true,missionIndex:mi,phaseIndex:pi,type:ph.type,mode:ph.mode,runId:'m08-campaign-'+token,sourceReceipt:receipt};
  return eligible(gate)?gate:null;
 }
 export function makeM08View(){

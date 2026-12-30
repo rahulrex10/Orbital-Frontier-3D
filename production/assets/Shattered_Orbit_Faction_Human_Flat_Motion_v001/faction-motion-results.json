@@ -1,0 +1,281 @@
+{
+  "scope": "actual original native upper body with independent measured lower-body flat guide IK; no stairs or stock host",
+  "path": {
+    "first": [
+      [
+        9.649999618530273,
+        4.119999885559082,
+        13.899999618530273
+      ],
+      [
+        10.050000190734863,
+        4.119999885559082,
+        10.199999809265137
+      ]
+    ],
+    "second": [
+      [
+        10.050000190734863,
+        4.119999885559082,
+        10.199999809265137
+      ],
+      [
+        9.399999618530273,
+        4.119999885559082,
+        5.099999904632568
+      ]
+    ],
+    "verifiedSamples": 180,
+    "anchors": 27,
+    "headings": [
+      -0.1076900292047366,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      -0.10769002920473428,
+      -0.10769002920473428,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      -0.10769002920473399,
+      0.010304274638612434,
+      0.12676764785014596,
+      0.12676764785014596,
+      0.1267676478501482,
+      0.12676764785014596,
+      0.12676764785014596,
+      0.1267676478501482,
+      0.12676764785014596,
+      0.12676764785014596,
+      0.12676764785014838,
+      0.12676764785014596,
+      0.1267676478501458,
+      0.1267676478501482,
+      0.1267676478501458,
+      0.12676764785014596,
+      0.12676764785014855
+    ]
+  },
+  "reports": {
+    "Basin_Civilian_Preview": {
+      "profile": "Basin-59-native-v001",
+      "sha": "3c48be73537958eebd46647ab43a8e3b45b6599e97f368242ce7d9bb2e518efc",
+      "tests": [
+        {
+          "fps": 30,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 516,
+          "stanceSamples": 331748,
+          "swingSamples": 331828,
+          "maxStancePen": 1.7763568394002505e-15,
+          "maxSwingPen": 0,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 2.5121479338940403e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 1.7763568394002505e-15,
+          "maxSoleSlide": 5.329070518200751e-15,
+          "soleSamples": 87204,
+          "bodySamples": 287056,
+          "maxBodyRadius": 0.3824841830166032,
+          "maxHeight": 1.7982178327745988,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        },
+        {
+          "fps": 60,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 1032,
+          "stanceSamples": 663496,
+          "swingSamples": 663656,
+          "maxStancePen": 1.7763568394002505e-15,
+          "maxSwingPen": 0,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 2.5121479338940403e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 1.7763568394002505e-15,
+          "maxSoleSlide": 5.329070518200751e-15,
+          "soleSamples": 174408,
+          "bodySamples": 561064,
+          "maxBodyRadius": 0.3879577269930818,
+          "maxHeight": 1.7982176686685527,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        }
+      ],
+      "faultHold": true
+    },
+    "Sky_Civilian_Preview": {
+      "profile": "Sky-59-native-v001",
+      "sha": "e35f65ea6bf7cd9bbabbfe590139571a2499f4a5330db94857c719e4c807b861",
+      "tests": [
+        {
+          "fps": 30,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 516,
+          "stanceSamples": 331748,
+          "swingSamples": 331828,
+          "maxStancePen": 1.7763568394002505e-15,
+          "maxSwingPen": 0,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 2.5121479338940403e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 1.7763568394002505e-15,
+          "maxSoleSlide": 5.329070518200751e-15,
+          "soleSamples": 87204,
+          "bodySamples": 268048,
+          "maxBodyRadius": 0.3800594484454657,
+          "maxHeight": 1.7914295592351355,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        },
+        {
+          "fps": 60,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 1032,
+          "stanceSamples": 663496,
+          "swingSamples": 663656,
+          "maxStancePen": 1.7763568394002505e-15,
+          "maxSwingPen": 0,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 2.5121479338940403e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 1.7763568394002505e-15,
+          "maxSoleSlide": 5.329070518200751e-15,
+          "soleSamples": 174408,
+          "bodySamples": 523912,
+          "maxBodyRadius": 0.38482377620954006,
+          "maxHeight": 1.7914274711016915,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        }
+      ],
+      "faultHold": true
+    },
+    "Order_Guard_Preview": {
+      "profile": "Order-59-native-v001",
+      "sha": "011ef4d69063128c018d426f6450d58b152ec0285537a0c6bd6b2270beed6d1c",
+      "tests": [
+        {
+          "fps": 30,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 516,
+          "stanceSamples": 592040,
+          "swingSamples": 592180,
+          "maxStancePen": 0.0015522814561528264,
+          "maxSwingPen": 0.001414264171342161,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 1.9860273225978185e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 0.0025184344699455963,
+          "maxSoleSlide": 5.0242958677880805e-15,
+          "soleSamples": 94428,
+          "bodySamples": 408716,
+          "maxBodyRadius": 0.44343547197385264,
+          "maxHeight": 1.8014523004887977,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        },
+        {
+          "fps": 60,
+          "done": true,
+          "end": [
+            9.399999618530273,
+            4.08,
+            5.099999904632568
+          ],
+          "walkTime": 18.566666666666254,
+          "n": 1032,
+          "stanceSamples": 1184080,
+          "swingSamples": 1184360,
+          "maxStancePen": 0.0015522814561528264,
+          "maxSwingPen": 0.0015190748513882468,
+          "maxStanceGap": 1.7763568394002505e-15,
+          "maxFootError": 2.5121479338940403e-15,
+          "maxSlip": 8.881784197001252e-16,
+          "maxSoleStanceGap": 0.0025184344699455963,
+          "maxSoleSlide": 5.0242958677880805e-15,
+          "soleSamples": 188856,
+          "bodySamples": 798854,
+          "maxBodyRadius": 0.4455442650027955,
+          "maxHeight": 1.8014523004887977,
+          "headingMin": -0.10769002920473447,
+          "headingMax": 0.1267676478501487,
+          "contactNodes": [
+            "COL_Walkable_StartA",
+            "COL_Walkable_StartB",
+            "COL_Walkable_PreStair"
+          ],
+          "stopCorrect": true,
+          "poseClip": "Idle"
+        }
+      ],
+      "faultHold": true
+    }
+  }
+}

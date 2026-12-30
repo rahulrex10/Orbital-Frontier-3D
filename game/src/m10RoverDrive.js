@@ -1,0 +1,118 @@
+/** M10 optional physical utility rover rescue, before unchanged native EVACUATION CORRIDOR. */
+import * as T from 'three';
+import {workshopGate} from './roverWorkshopRuntime.js';
+import {loadAssets} from './prototypes/rover-workshop/adapter.mjs';
+import {bindActor} from './prototypes/masswright/mobile/masswright-visual.mjs';
+import {M11_HASHES} from './prototypes/masswright/mobile/m11AssetHashes.mjs';
+import {HUMAN_ASSETS} from './verrinHumanFamily.js';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
+export const FLAG='m10RoverDrive';
+const transferResults=new WeakMap(),transferReceipts=new WeakSet();
+export function claimRoverTransfer(runtime,handoff,phase,token){
+ if(!handoff||transferResults.get(handoff)!==runtime||runtime.phase!==phase||runtime.token!==token||handoff.phase!==phase||handoff.currencyDelta!==0||handoff.completeSourcePhase!==false||runtime.stage!=='ready'||runtime.onboard.length!==0||runtime.loading||runtime.transferred!==runtime.people.filter(p=>p.status==='transferred').length||![4,5].includes(runtime.transferred))return null;
+ transferResults.delete(handoff);const receipt=Object.freeze({phase,token,count:runtime.transferred});transferReceipts.add(receipt);return receipt;
+}
+export const issuedRoverTransfer=(receipt,phase,token)=>transferReceipts.has(receipt)&&receipt.phase===phase&&receipt.token===token;
+
+const STEP=1/60,LEFT=-Math.PI/2,v=(x,y,z)=>new T.Vector3(x,y,z),safe=f=>{try{f();}catch{}},ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const ROUTE=[[0,10,0],[0,4,0],[0,-12,0],[0,-12,LEFT],[4.7,-12,LEFT],[7.9,-12,LEFT]];
+const DRIVER_START=[-2.2,11.2],BASE=.36,OPEN=2.2;
+const CIVILIANS=[{name:'Basin_Civilian_Preview.glb',sha256:'3c48be73537958eebd46647ab43a8e3b45b6599e97f368242ce7d9bb2e518efc',bytes:3923188},{name:'Sky_Civilian_Preview.glb',sha256:'e35f65ea6bf7cd9bbabbfe590139571a2499f4a5330db94857c719e4c807b861',bytes:3866288}];
+const seats=['RoverRescueSeat_L1','RoverRescueSeat_R1','RoverRescueSeat_L2','RoverRescueSeat_R2','RoverCopilotSeat'];
+export function m10RoverGate(search,mi,pi,phase,token,finished){const q=new URLSearchParams(search);if(q.get(FLAG)!=='1'||mi!==9)return null;q.set('roverWorkshopLab','1');const g=workshopGate('?'+q,mi,pi,phase,token,null,finished);return g?{...g,sourcePhase:phase,sourceToken:token}:null;}
+export function m10RoverInput(i){const has=k=>i.pressed?.has(k)??false;return{x:Number.isFinite(i.moveX)?i.moveX:0,z:Number.isFinite(i.moveY)?i.moveY:0,look:Number.isFinite(i.lookDX)?i.lookDX:0,action:has('confirm')||has('melee'),assist:has('lock'),extra:has('jump'),skip:has('dash'),pause:has('pause'),held:!!(i.firing||i.aim||i.heavyHeld||i.padHeavy)};}
+const neutral=c=>!c.x&&!c.z&&!c.look&&!c.action&&!c.assist&&!c.extra&&!c.skip&&!c.held;
+function local(x,z,yaw,a,b){const cs=Math.cos(yaw),sn=Math.sin(yaw);return [x+a*cs+b*sn,z-a*sn+b*cs];}
+function atWorld(p,yaw,a,b,y=0){const [x,z]=local(p.x,p.z,yaw,a,b);return v(x,p.y+y,z);}
+function unique(o,n){const a=o.getObjectsByProperty('name',n);if(a.length!==1)throw Error('M10 anchor '+n);return a[0];}
+export function createRoverSurface(world,col,rover,roverCol){
+ world.updateMatrixWorld(true);col.updateMatrixWorld(true);rover.updateMatrixWorld(true);roverCol.updateMatrixWorld(true);
+ const floors=[],blocks=[];col.traverse(o=>{if(o.isMesh){if(/^C_MainDeck_|^C_RescuePad$/.test(o.name))floors.push(o);else{const b=new T.Box3().setFromObject(o);if(b.max.y>.42&&b.min.y<2.6)blocks.push(b);}}});if(floors.length!==8)throw Error('M10 floor count');
+ const bbox=new T.Box3().setFromObject(rover),body=new T.Box3().setFromObject(roverCol);if(bbox.max.x<1.3||bbox.max.z<2.3||body.max.z<2.2)throw Error('M10 rover bounds');
+ const halfX=Math.max(Math.abs(bbox.min.x),bbox.max.x),halfZ=Math.max(Math.abs(bbox.min.z),bbox.max.z);
+ const wheelNodes=['RoverFrontL_Steer','RoverFrontR_Steer','RoverRearL_Spin','RoverRearR_Spin'],wheels=wheelNodes.map(n=>unique(rover,n).getWorldPosition(v(0,0,0)));
+ const ray=new T.Raycaster(),down=v(0,-1,0),up=v(0,1,0);function sample(x,z){ray.set(v(x,.8,z),down);ray.far=.65;return ray.intersectObjects(floors,true)[0]?.point.y??null;}
+ function floor(x,z){let y=sample(x,z);if(y!==null)return y;for(const [dx,dz] of [[.01,0],[0,.01]]){let a=sample(x+dx,z+dz),b=sample(x-dx,z-dz);if(a!==null&&b!==null&&Math.abs(a-b)<.001)return (a+b)/2;}return null;}
+ function obstacle(x,z,yaw,hx,hz){const cs=Math.cos(yaw),sn=Math.sin(yaw),ax=[cs,-sn],az=[sn,cs];for(const b of blocks){const cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2,ex=(b.max.x-b.min.x)/2,ez=(b.max.z-b.min.z)/2,dx=cx-x,dz=cz-z;let overlap=true;for(const [u,w] of [[1,0],[0,1],ax,az])if(Math.abs(dx*u+dz*w)>ex*Math.abs(u)+ez*Math.abs(w)+hx*Math.abs(ax[0]*u+ax[1]*w)+hz*Math.abs(az[0]*u+az[1]*w)+.035){overlap=false;break;}if(overlap)return true;}return false;}
+ function pose(x,z,yaw){if(z<-13.8||z>13.2||x<-2.7||x>10.2)return null;if(obstacle(x,z,yaw,halfX,halfZ))return null;
+ const probes=[...wheels.map(w=>[w.x,w.z])];for(const a of [-halfX,0,halfX])for(const b of [-halfZ,0,halfZ])probes.push([a,b]);
+ const heights=probes.map(([a,b])=>floor(...local(x,z,yaw,a,b)));if(heights.some(y=>y===null||Math.abs(y-BASE)>.025))return null;return{y:heights[0],wheel:heights.slice(0,4)};
+ }
+ function foot(x,z){const y=floor(x,z);if(y===null||obstacle(x,z,0,.28,.28)||[[.25,0],[-.25,0],[0,.25],[0,-.25]].some(([a,b])=>floor(x+a,z+b)===null))return null;
+ ray.set(v(x,y+.2,z),up);ray.far=1.68;if(ray.intersectObject(world,true).length)return null;return v(x,y,z);
+ }
+ function camera(target,wanted){const d=wanted.clone().sub(target),len=d.length();ray.set(target,d.normalize());ray.far=len;const h=ray.intersectObject(world,true)[0];return h?target.clone().addScaledVector(d,Math.max(.4,h.distance-.2)):wanted;}
+ return{pose,foot,camera,floor,halfX,halfZ,wheels,floors:floors.length};
+}
+export function validateRoverRoute(surface){let cases=0;for(let i=1;i<ROUTE.length;i++){const a=ROUTE[i-1],b=ROUTE[i],n=Math.max(1,Math.ceil(Math.max(Math.hypot(a[0]-b[0],a[1]-b[1])/.05,Math.abs(a[2]-b[2])/.02)));for(let k=0;k<=n;k++){const t=k/n,q=a.map((x,j)=>x+(b[j]-x)*t),s=surface.pose(...q);if(!s)throw Error('M10 unsupported vehicle route '+i+'/'+k+' '+q);cases++;}}return cases;}
+function resources(roots){const set=new Set();for(const root of roots)if(root)safe(()=>root.traverse(o=>{for(const x of [o.geometry,o.skeleton,...[o.material].flat().filter(Boolean).flatMap(m=>[m,...Object.values(m).filter(t=>t?.isTexture)])])if(x)set.add(x);}));return set;}
+function disposeRoots(roots){for(const root of roots)safe(()=>root.removeFromParent());for(const x of resources(roots))safe(()=>x.dispose?.());for(const r of roots)safe(()=>r.clear());}
+function makeViewParts(rover){
+ const ramp=unique(rover,'RoverRearRampPivot'),leftDoor=unique(rover,'RoverDoor_L'),steer=['RoverFrontL_Steer','RoverFrontR_Steer'].map(n=>unique(rover,n)),spins=['RoverFrontL_Spin','RoverFrontR_Spin','RoverRearL_Spin','RoverRearR_Spin'].map(n=>unique(rover,n));
+ const extension=new T.Mesh(new T.BoxGeometry(1.70,.075,Math.hypot(.91,.61)),new T.MeshStandardMaterial({color:0x777b76,roughness:.9}));extension.name='M10_LoadingRampExtension';extension.position.set(0,.274,3.304);extension.rotation.x=Math.atan2(.61,.91);extension.visible=false;rover.add(extension);
+ const cue=new T.Mesh(new T.SphereGeometry(.09,8,6),new T.MeshBasicMaterial({color:0x8fc7a7}));cue.visible=false;const seatCues=seats.map(n=>{const o=unique(rover,n),p=cue.clone();p.position.copy(o.getWorldPosition(v(0,0,0)));p.position.y+=.17;rover.add(p);return p;});cue.geometry.dispose();cue.material.dispose(); // replace cue ownership below; source clone geometry owned individually
+ // Seat indicators are small in-cabin occupancy lamps, not fabricated seated models.
+ for(const o of seatCues){o.geometry=new T.SphereGeometry(.09,8,6);o.material=new T.MeshBasicMaterial({color:0x8fc7a7});}
+ const marker=new T.Mesh(new T.RingGeometry(.62,.79,24),new T.MeshBasicMaterial({color:0xe1c17d,side:T.DoubleSide}));marker.rotation.x=-Math.PI/2;
+ const barrier=new T.Group();for(const x of [-2.4,0,2.4]){const b=new T.Mesh(new T.BoxGeometry(1.8,.7,.35),new T.MeshStandardMaterial({color:0xa36744,roughness:.9}));b.position.set(x,.76,-16.8);barrier.add(b);}barrier.visible=false;
+ return{ramp,leftDoor,steer,spins,extension,seatCues,marker,barrier};
+}
+export class RoverDrive{
+ constructor({surface,view,rover,parts,driver,crew,phase,opts,token,choices,reducedMotion}){Object.assign(this,{surface,view,rover,parts,driver,crew,phase,opts,token,reducedMotion});this.p=v(0,BASE,10);this.yaw=0;this.driverPos=surface.foot(...DRIVER_START);if(!this.driverPos)throw Error('M10 driver start');this.driverFacing=0;this.cameraYaw=0;this.v=0;this.stage='board';this.way=1;this.guide=false;this.awaitNeutral=true;this.acc=0;this.paused=false;this.handed=false;this.clock=0;this.spin=0;this.rampOpen=false;this.rampChecks=0;this.loading=null;this.transferred=0;this.onboard=[];this.extraChoice='pending';this.alternate=choices?.ch03_shuttle==='saved_shuttle';this.checkpoint=null;
+ this.people=crew.map((a,i)=>({id:i,actor:a,status:'waiting',pos:i<2?v(i===0?-1.8:1.8,BASE,7.6):v(i===3?2.0:1.2,BASE,i===3?-13.8:-10.2)}));this.people[4].pos.set(2.2,BASE,-9.6);this.snapshotCheckpoint();this.pose(0,0);}
+ get goal(){return this.stage==='board'?this.boardPoint():this.stage==='alpha'||this.stage==='driveAlpha'?v(0,BASE,4):this.stage==='fork'||this.stage==='driveFork'?v(0,BASE,-12):this.stage==='pickup'||this.stage==='drivePickup'?v(4.7,BASE,-12):v(7.9,BASE,-12);}
+ boardPoint(){return atWorld(this.p,this.yaw,-1.64,-.29);}
+ get near(){if(this.stage==='board')return this.driverPos.distanceTo(this.boardPoint())<.43;return this.p.distanceTo(this.goal)<.30&&Math.abs(this.v)<.12&&(Math.abs(ang(this.yaw-(['drivePickup','pickup','driveTransfer','transfer','ready'].includes(this.stage)?LEFT:0)))<.08);}
+ get status(){const text={board:'Walk to the driver-side door. Interact to board.',driveAlpha:'Drive the utility rover to Shelter Alpha; stop at its pad.',alpha:'Open the ramp and wait while two evacuees board.',driveFork:'Drive to the junction. The main bridge is blocked.',fork:'Select the alternate rescue pad at the stopped junction.',drivePickup:'Turn toward the alternate pad and drive to waiting Bravo evacuees.',pickup:this.onboard.length<4?'Open ramp, collect the remaining two evacuees.':'Optional extra pickup: EXTRA to accept, INTERACT to leave.',driveTransfer:'Close ramp and drive to the marked transfer point.',transfer:'Stop, open ramp, and let passengers physically disembark.',ready:'All collected passengers transferred. Confirm the original flight escort.'};return{stage:this.stage,label:text[this.stage],near:this.near,guide:this.guide,position:this.p.toArray(),speed:Math.abs(this.v),yaw:this.yaw,driverPosition:this.driverPos.toArray(),onboard:this.onboard.length,transferred:this.transferred,extra:this.extraChoice,alternate:this.alternate,ramp:this.rampOpen,people:this.people.map(a=>({id:a.id,status:a.status,position:a.pos.toArray()}))};}
+ snapshotCheckpoint(){this.checkpoint={p:this.p.clone(),yaw:this.yaw,driverPos:this.driverPos.clone(),stage:this.stage,way:this.way,people:this.people.map(a=>({pos:a.pos.clone(),status:a.status})),onboard:this.onboard.slice(),transferred:this.transferred,extraChoice:this.extraChoice};}
+ pause(){this.paused=true;this.awaitNeutral=true;this.acc=0;this.v=0;}resume(){this.paused=false;this.awaitNeutral=true;this.acc=0;}retry(){if(this.handed)return;this.done=false;const c=this.checkpoint;this.p.copy(c.p);this.yaw=c.yaw;this.driverPos.copy(c.driverPos);this.stage=c.stage;this.way=c.way;this.people.forEach((a,i)=>{a.pos.copy(c.people[i].pos);a.status=c.people[i].status;});this.onboard=c.onboard.slice();this.transferred=c.transferred;this.extraChoice=c.extraChoice;this.loading=null;this.rampOpen=false;this.guide=false;this.v=0;this.resume();this.pose(0,0);}
+ transition(stage,way){this.stage=stage;if(way!==undefined)this.way=way;this.v=0;this.guide=false;this.awaitNeutral=true;this.snapshotCheckpoint();}
+ startLoad(ids,unload=false){if(this.v!==0||this.loading)return;this.rampOpen=true;this.loading={queue:ids.slice(),unload,active:null,index:0,opening:0};}
+ loadPath(person,unload){
+ const foot=atWorld(this.p,this.yaw,0,3.82),flat=person.pos.clone(),rampPoints=[];
+ this.parts.ramp.rotation.x=OPEN;this.parts.extension.visible=true;this.rover.updateMatrixWorld(true);
+ const ray=new T.Raycaster();let previous=0;for(let z=3.74;z>=2.21;z-=.045){const q=this.rover.localToWorld(v(0,2.5,z));ray.set(q,v(0,-1,0));ray.far=3;const h=ray.intersectObjects([this.parts.ramp,this.parts.extension],true)[0];if(!h||Math.abs(h.point.y-this.p.y-previous)>.14)throw Error('M10 visible ramp support discontinuity '+z);previous=h.point.y-this.p.y;rampPoints.push(h.point.clone());this.rampChecks++;}
+ let path;
+ if(unload){const n=person.id%2===0?-1:1;const exit=atWorld(this.p,this.yaw,n*(person.id===4?2.2:1.75),4.15);path=[...rampPoints.reverse(),foot,exit];}
+ else path=[flat,foot,...rampPoints];
+ // Validate only actual flat foot approach/exit via collision; the incline is
+ // the visible owned ramp + extension, not a flat-floor or seat-animation claim.
+ const start=unload?foot:flat,end=unload?path.at(-1):foot,n=Math.ceil(start.distanceTo(end)/.06);for(let i=0;i<=n;i++){const q=start.clone().lerp(end,i/n);if(!this.surface.foot(q.x,q.z))throw Error('M10 passenger foot path blocked '+this.stage+'/'+person.id+' at '+q.toArray()+' rover '+this.p.toArray()+' yaw '+this.yaw+' from '+start.toArray()+' to '+end.toArray());}
+ return path;}
+ loadingStep(){
+ const l=this.loading;if(!l)return;if(l.opening<.35){l.opening+=STEP;return;}if(!l.active){const i=l.queue.shift();if(i===undefined){this.loading=null;this.rampOpen=false;if(this.stage==='alpha'){this.transition('driveFork',2);return;}if(this.stage==='pickup'){this.snapshotCheckpoint();return;}if(this.stage==='transfer'){this.transition('ready');return;}return;}const person=this.people[i],path=this.loadPath(person,l.unload);person.status=l.unload?'disembarking':'boarding';person.pos.copy(path[0]);l.active={i,path,segment:1};}
+ const a=l.active,person=this.people[a.i],target=a.path[a.segment],d=target.clone().sub(person.pos);if(d.length()<=STEP*1.25){person.pos.copy(target);a.segment++;if(a.segment>=a.path.length){person.status=l.unload?'transferred':'onboard';if(l.unload){this.transferred++;this.onboard=this.onboard.filter(x=>x!==a.i);}else this.onboard.push(a.i);l.active=null;}}else{const m=d.normalize().multiplyScalar(STEP*1.25);person.pos.add(m);person.actor.scene.rotation.y=Math.atan2(m.x,m.z)+Math.PI;}
+ }
+ action(c){if(this.loading)return;if(this.stage==='board'&&this.near){this.transition('driveAlpha',1);return;}if(this.stage==='driveAlpha'&&this.near)this.transition('alpha');else if(this.stage==='alpha')this.startLoad([0,1]);else if(this.stage==='driveFork'&&this.near)this.transition('fork');else if(this.stage==='fork')this.transition('drivePickup',3);
+ else if(this.stage==='drivePickup'&&this.near)this.transition('pickup');else if(this.stage==='pickup'){if(this.onboard.length<4)this.startLoad([2,3]);else if(this.extraChoice==='pending'){if(c.extra){this.extraChoice='collected';this.startLoad([4]);}else if(c.action){this.extraChoice='deferred';this.people[4].status='deferred';this.transition('driveTransfer',5);}}else if(c.action)this.transition('driveTransfer',5);}
+ else if(this.stage==='driveTransfer'&&this.near)this.transition('transfer');else if(this.stage==='transfer')this.startLoad(this.onboard.slice(),true);else if(this.stage==='ready')this.done=true;
+ }
+ drive(c){if(!this.stage.startsWith('drive'))return 0;let steer=Math.max(-1,Math.min(1,c.x||0)),throttle=Math.max(-1,Math.min(1,c.z||0));
+ if(this.guide){const [x,z,yaw]=ROUTE[this.way],delta=v(x-this.p.x,0,z-this.p.z),d=delta.length();const wanted=d>.10?Math.atan2(-delta.x,-delta.z):yaw,err=ang(wanted-this.yaw);steer=T.MathUtils.clamp(err*3,-1,1);throttle=d>.10&&Math.abs(err)<.07?Math.min(1,d*.7):0;if(d<.10&&Math.abs(err)<.06&&Math.abs(this.v)<.12){if(this.stage==='drivePickup'&&this.way===3)this.way=4;else{this.v=0;return 0;}}}
+ this.v=T.MathUtils.lerp(this.v,throttle*(throttle>=0?3.3:1.45),Math.min(1,STEP*(throttle?2.8:5.8)));const yaw=this.yaw+steer*STEP*1.45,dx=-Math.sin(yaw)*this.v*STEP,dz=-Math.cos(yaw)*this.v*STEP;
+ const next=this.surface.pose(this.p.x+dx,this.p.z+dz,yaw);if(!next){this.v=0;return 0;}this.p.set(this.p.x+dx,next.y,this.p.z+dz);this.yaw=ang(yaw);this.spin+=this.v*STEP/.40;this.parts.steer.forEach(x=>x.rotation.y=steer*.32);return Math.abs(this.v);}
+ walk(c){let d=v(-Math.cos(this.cameraYaw)*c.x+Math.sin(this.cameraYaw)*c.z,0,Math.sin(this.cameraYaw)*c.x+Math.cos(this.cameraYaw)*c.z);if(this.guide){d=this.boardPoint().sub(this.driverPos);d.y=0;if(d.length()<.35)d.set(0,0,0);}if(d.length()>1)d.normalize();d.multiplyScalar(STEP*1.9);const q=this.surface.foot(this.driverPos.x+d.x,this.driverPos.z+d.z);if(!q||Math.abs(q.x-this.p.x)<1.36&&Math.abs(q.z-this.p.z)<2.42)return 0;const speed=q.distanceTo(this.driverPos)/STEP;if(speed>.02)this.driverFacing=Math.atan2(q.x-this.driverPos.x,q.z-this.driverPos.z);this.driverPos.copy(q);return speed;}
+ pose(dt,speed){this.rover.position.copy(this.p);this.rover.rotation.y=this.yaw;this.parts.ramp.rotation.x=this.rampOpen?OPEN*Math.min(1,(this.loading?.opening??.35)/.35):0;this.parts.extension.visible=this.rampOpen&&(this.loading?.opening??.35)>=.35;this.parts.leftDoor.rotation.y=(this.stage==='board'&&this.near)?0.8:0;this.parts.spins.forEach(o=>o.rotation.x=this.spin);this.parts.seatCues.forEach((o,i)=>o.visible=i<this.onboard.length);this.parts.barrier.visible=!['board','driveAlpha','alpha'].includes(this.stage);
+ this.driver.scene.visible=this.stage==='board';this.driver.scene.position.copy(this.driverPos);this.driver.scene.rotation.y=this.driverFacing+Math.PI;this.driver.play(this.stage==='board'&&speed>.02?'Walk':'Idle');this.driver.update(dt);
+ for(const a of this.people){a.actor.scene.visible=a.status!=='onboard';a.actor.scene.position.copy(a.pos);a.actor.play(['boarding','disembarking'].includes(a.status)?'Walk':'Idle');a.actor.update(dt);}
+ const goal=this.goal;this.parts.marker.position.copy(goal);this.parts.marker.position.y+=.05;this.parts.marker.visible=!this.loading;this.parts.marker.material.color.set(this.near?0x8fc7a7:0xe1c17d);
+ const target=(this.stage==='board'?this.driverPos:this.p).clone().add(v(0,1.25,0)),heading=this.stage==='board'?this.cameraYaw:this.yaw+Math.PI+this.cameraYaw,r=this.stage==='board'?4:6.5;const wanted=target.clone().add(v(-Math.sin(heading)*r,2.65,-Math.cos(heading)*r));this.view.camera.position.copy(this.surface.camera(target,wanted));this.view.camera.lookAt(target);}
+ tick(dt,c,token){if(this.handed||token!==this.token)return null;const finish=reason=>{this.handed=true;return{phase:this.phase,opts:this.opts,currencyDelta:0,completeSourcePhase:false,reason};};if(this.paused)return null;if(c.skip)return finish('optional rover bypass');if(this.awaitNeutral){if(neutral(c))this.awaitNeutral=false;return null;}if(this.done){if(!neutral(c))return null;const h=finish('optional physical rescue complete');if(this.stage==='ready'&&!this.onboard.length&&!this.loading&&[4,5].includes(this.transferred)&&this.transferred===this.people.filter(p=>p.status==='transferred').length)transferResults.set(h,this);return h;}
+ if(c.assist){this.guide=!this.guide;}else if(Math.hypot(c.x||0,c.z||0)>.2)this.guide=false;if(c.look)this.cameraYaw=ang(this.cameraYaw-c.look);if(c.action||c.extra&&this.stage==='pickup'&&this.onboard.length>=4&&this.extraChoice==='pending')this.action(c);this.acc+=Math.min(.1,Math.max(0,dt||0));let n=0,speed=0;while(this.acc+1e-8>=STEP){this.acc-=STEP;n++;if(this.loading)this.loadingStep();else if(!this.awaitNeutral){if(this.stage==='board')speed=this.walk(c);else speed=this.drive(c);}}this.pose(n*STEP,speed);return null;}
+}
+async function pinned(pin,{fetchAsset,loader,signal,subtle}){const raw=await fetchAsset(pin.name,signal),b=raw instanceof ArrayBuffer?new Uint8Array(raw):new Uint8Array(raw.buffer,raw.byteOffset,raw.byteLength);const hash=Array.from(new Uint8Array(await subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==pin.sha256||pin.bytes&&b.length!==pin.bytes||signal.aborted)throw Error('M10 actor pin');const g=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');if(signal.aborted){disposeRoots([g.scene]);throw Error('M10 late decode');}return g;}
+export async function mountM10Rover({gate,fetchAsset,loader,signal,opts={},choices={},human=false,reducedMotion=false,timeoutMs=13000,subtle=globalThis.crypto?.subtle}){
+ if(gate?.mission!=='M10'||!gate.sourcePhase||!subtle)return{active:false,reason:'M10 source gate'};const ac=new AbortController();let assets,parts,view,closed=false,timer,abort;const owned=new Set(),actors=[];
+ const detach=()=>{if(closed)return;closed=true;ac.abort();for(const a of actors)safe(()=>a.reset());disposeRoots([...owned]);owned.clear();safe(()=>view?.scene.clear());safe(()=>assets?.dispose());};
+ const pin=human?HUMAN_ASSETS.pose:{name:'Verrin_v002_PosePreview.glb',...M11_HASHES['Verrin_v002_PosePreview.glb']};
+ try{const promises=[loadAssets({mission:'M10',fetchAsset,loader,signal:ac.signal,timeoutMs:2500}).then(a=>{if(closed||ac.signal.aborted){a.dispose();throw Error('M10 late scene');}assets=a;return a;}),...[pin,...CIVILIANS].map(p=>pinned(p,{fetchAsset,loader,signal:ac.signal,subtle}).then(g=>{if(closed||ac.signal.aborted){disposeRoots([g.scene]);throw Error('M10 late actor');}owned.add(g.scene);return g;}))];
+ const [a,g,basin,sky]=await Promise.race([Promise.all(promises),new Promise((_,reject)=>{abort=()=>{ac.abort();reject(Error('M10 cancelled'));};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();timer=setTimeout(()=>{ac.abort();reject(Error('M10 deadline'));},timeoutMs);})]);
+ const {world,beauty,col,rover,roverCol}=a.roots,surface=createRoverSurface(world,col,rover,roverCol),checks=validateRoverRoute(surface);
+ const rig=g=>{const bones=new Set();g.scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.bones.forEach(b=>bones.add(b));});if(bones.size!==59)throw Error('M10 rig contract');const actor=bindActor(g,['Idle','Walk']);actors.push(actor);return actor;};
+ const driver=rig(g),crew=[basin,sky,basin,sky,basin].map((g,i)=>{const root=cloneSkeleton(g.scene);root.name='M10_Evacuee_'+i;owned.add(root);return rig({scene:root,animations:g.animations});});
+ parts=makeViewParts(rover);owned.add(parts.marker);owned.add(parts.barrier);owned.add(parts.extension);for(const c of parts.seatCues)owned.add(c);
+ // All original rover meshes already owned by asset bundle; only new components above are owned here.
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(56,1,.05,150);scene.background=new T.Color(0x59646b);scene.fog=new T.FogExp2(0x59646b,.008);scene.add(new T.HemisphereLight(0xd5e2e1,0x3d484a,2.1));const key=new T.DirectionalLight(0xf1d3a5,2.4);key.position.set(9,24,7);scene.add(key);view={scene,camera};scene.add(beauty,rover,driver.scene,...crew.map(a=>a.scene),parts.marker,parts.barrier);
+ const runtime=new RoverDrive({surface,view,rover,parts,driver,crew,phase:gate.sourcePhase,opts,token:gate.sourceToken,choices,reducedMotion});if(ac.signal.aborted||signal?.aborted)throw Error('M10 cancelled');return{active:true,runtime,view,detach,stats:{checks,floors:surface.floors,wheels:surface.wheels.length,geometry:a.stats}};
+ }catch(e){detach();return{active:false,reason:e.message};}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+}

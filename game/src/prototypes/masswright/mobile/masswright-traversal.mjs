@@ -39,10 +39,10 @@ export class TraversalInput{
  }
 }
 export class MasswrightTraversal{
- constructor(route,options={}){this.route=route;this.reducedMotion=!!options.reducedMotion;this.assist=options.assist!==false;this.reset();}
+ constructor(route,options={}){this.route=route;this.reducedMotion=!!options.reducedMotion;this.assist=options.assist!==false;this.resolution=!!options.resolution;this.reset();}
  reset(){
   this.current=0;this.selected=1;this.checkpoint=0;this.pos={...this.route.ledges[0]};this.pos={x:this.pos.x,y:this.pos.y,z:this.pos.z};
-  this.state='grounded';this.paused=false;this.acc=0;this.elapsed=0;this.fieldTime=0;this.input={x:0,z:0};this.drift={x:0,z:0};this.flight=null;this.recoveryTimer=0;this.recoveries=0;this.activated=new Set();this.ledger=new Set();this.score=0;this.jetUsed=false;this.events=[];this.completed=false;
+  this.state='grounded';this.paused=false;this.acc=0;this.elapsed=0;this.fieldTime=0;this.input={x:0,z:0};this.drift={x:0,z:0};this.flight=null;this.recoveryTimer=0;this.recoveries=0;this.activated=new Set();this.ledger=new Set();this.score=0;this.jetUsed=false;this.events=[];this.completed=false;this.scanned=new Set();this.guardianDialogue=0;this.thirdRelay=false;
  }
  clearInput(){this.input={x:0,z:0};}
  setInput(x=0,z=0){if(this.paused||this.state==='recovering'||this.state==='resolved'){this.clearInput();return;}const v=norm(x,z);this.input={x:v[0],z:v[1]};}
@@ -61,6 +61,7 @@ export class MasswrightTraversal{
  startHop(){
   if(this.paused||this.state!=='grounded'||!this.neighbours().includes(this.selected))return false;
   if(this.selected>this.current&&this.route.ledges[this.current].required&&!this.activated.has(this.current)){this.event('interaction-needed');return false;}
+  if(this.resolution&&this.selected>this.current&&this.current>0&&!this.fieldOpen){this.event('field-window-closed');return false;}
   const a=this.route.ledges[this.current],b=this.route.ledges[this.selected];
   const d=distance(a,b),duration=clamp(d/5.6,1.65,2.65);
   this.flight={from:a.index,to:b.index,start:{...this.pos},target:{x:b.x,y:b.y,z:b.z},t:0,duration,offsetX:0,offsetZ:0};
@@ -79,15 +80,21 @@ export class MasswrightTraversal{
   this.current=this.checkpoint;const l=this.route.ledges[this.current];this.pos={x:l.x,y:l.y,z:l.z};
   this.selected=this.current===3?2:this.current+1;this.state='grounded';this.flight=null;this.drift={x:0,z:0};this.jetUsed=false;this.clearInput();this.event('recovered',{anchor:this.checkpoint});
  }
+ get fieldOpen(){const p=(this.fieldTime%5.8)/5.8;return p>=.32&&p<.88;}
  interact(){
   if(this.paused||this.state!=='grounded')return false;
   if(this.current===1||this.current===2){
    if(this.activated.has(this.current)){this.event('anchor-already-active');return false;}
-   this.activated.add(this.current);this.award('anchor:'+this.current,100);this.event('anchor-activated',{anchor:this.current,phase:PHASES.hop});return true;
+   if(this.resolution&&!this.scanned.has(this.current)){this.scanned.add(this.current);this.event('anchor-scanned',{anchor:this.current});return true;}
+   this.activated.add(this.current);if(this.resolution)this.checkpoint=this.current;this.award('anchor:'+this.current,100);this.event('anchor-activated',{anchor:this.current,phase:PHASES.hop});return true;
   }
   if(this.current===3){
    if(this.activated.size!==2){this.event('anchors-needed');return false;}
    if(distance(this.pos,this.route.guardian)>3.1){this.event('approach-guardian');return false;}
+   if(this.resolution){
+    if(this.guardianDialogue<2){this.event('guardian-dialogue',{index:this.guardianDialogue++});return true;}
+    if(!this.thirdRelay){this.thirdRelay=true;this.event('third-relay-open');return true;}
+   }
    this.award('resonance',250);this.completed=true;this.state='resolved';this.clearInput();this.event('resonance-resolved',{phase:PHASES.resolution,guardian:'Masswright',violenceRequired:false});return true;
   }
   this.event('no-anchor-here');return false;
@@ -113,7 +120,7 @@ export class MasswrightTraversal{
   if(u>=1-1e-10){
    const l=this.route.ledges[f.to];this.pos.y=l.y;
    if(!insideLedge(l,this.pos,this.route.radius)){this.event('missed-ledge',{target:l.index});this.requestRecovery('missed-ledge');return;}
-   this.current=l.index;this.checkpoint=l.index;this.state='grounded';this.flight=null;this.drift={x:0,z:0};this.clearInput();this.selected=this.current===3?2:this.current+1;
+   this.current=l.index;if(!this.resolution)this.checkpoint=l.index;this.state='grounded';this.flight=null;this.drift={x:0,z:0};this.clearInput();this.selected=this.current===3?2:this.current+1;
    this.event('landed',{anchor:this.checkpoint,phase:PHASES.entry});
   }
  }
@@ -122,6 +129,6 @@ export class MasswrightTraversal{
  snapshot(){
   const period=5.8,phase=(this.fieldTime%period)/period;
   const telegraph=phase<.32,field=this.reducedMotion?0.35:(.28+.23*(.5+.5*Math.sin(2*Math.PI*phase)));
-  return {state:this.state,completed:this.completed,paused:this.paused,current:this.current,selected:this.selected,checkpoint:this.checkpoint,position:{...this.pos},drift:{...this.drift},flight:this.flight?{to:this.flight.to,fraction:this.flight.t/this.flight.duration,jetUsed:this.jetUsed}:null,activated:[...this.activated],score:this.score,rewards:[...this.ledger],recoveries:this.recoveries,elapsed:this.elapsed,fieldPhase:phase,fieldIntensity:field,fieldTelegraph:telegraph,assist:this.assist,reducedMotion:this.reducedMotion,guardian:this.route.guardian,stableSelection:this.route.ledges[this.selected]?.id};
+  return {resolution:this.resolution,fieldOpen:this.fieldOpen,scanned:[...this.scanned],guardianDialogue:this.guardianDialogue,thirdRelay:this.thirdRelay,state:this.state,completed:this.completed,paused:this.paused,current:this.current,selected:this.selected,checkpoint:this.checkpoint,position:{...this.pos},drift:{...this.drift},flight:this.flight?{to:this.flight.to,fraction:this.flight.t/this.flight.duration,jetUsed:this.jetUsed}:null,activated:[...this.activated],score:this.score,rewards:[...this.ledger],recoveries:this.recoveries,elapsed:this.elapsed,fieldPhase:phase,fieldIntensity:field,fieldTelegraph:telegraph,assist:this.assist,reducedMotion:this.reducedMotion,guardian:this.route.guardian,stableSelection:this.route.ledges[this.selected]?.id};
  }
 }

@@ -1,0 +1,444 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "fps": 30,
+      "initial": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.0999999999999985,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 2.1000000000000036,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 12.899999999999997
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          12.899999999999997
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Walk",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "after": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 3.0999999999999917,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.597500000000011,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.40249999999999
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": true,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.40249999999999
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Walk",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "peak": 0.2398148148148147,
+      "frames": 14,
+      "landError": 0.0009167223881840769,
+      "end": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 9.166666666666787,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Idle",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "started": [
+        "Idle",
+        "Walk",
+        "HopAir",
+        "LandContact",
+        "Idle",
+        "Walk",
+        "Idle",
+        "Walk",
+        "Idle",
+        "Walk",
+        "Idle"
+      ]
+    },
+    {
+      "fps": 60,
+      "initial": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 1.0999999999999985,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 2.1000000000000036,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 12.899999999999997
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": false,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          12.899999999999997
+        ],
+        "hop": null,
+        "hopCount": 0,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Walk",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "after": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "walk",
+          "paused": false,
+          "score": 0,
+          "ledger": [],
+          "flags": {},
+          "completed": false,
+          "elapsed": 3.0999999999999917,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P00",
+          "routeChoice": "upper",
+          "progress": 4.597500000000011,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": 10.40249999999999
+          },
+          "visualArc": 0,
+          "workerHelped": false,
+          "gatePassed": false,
+          "timingOpen": true,
+          "assist": true,
+          "done": [],
+          "checkpoint": {
+            "s": 0,
+            "state": "walk",
+            "phase": "M14.P00"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          10.40249999999999
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Walk",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "peak": 0.2398148148148147,
+      "frames": 28,
+      "landError": 0.0009167223881840769,
+      "end": {
+        "active": true,
+        "mode": "M14",
+        "sourcePhase": "M14.P00",
+        "core": {
+          "state": "complete",
+          "paused": false,
+          "score": 360,
+          "ledger": [
+            "worker_assisted",
+            "sentinel_passage",
+            "choice:ch14_choir"
+          ],
+          "flags": {
+            "archived_choir": true
+          },
+          "completed": true,
+          "elapsed": 9.166666666666787,
+          "recoveries": 0,
+          "reducedMotion": false,
+          "mission": "M14",
+          "phase": "M14.P02",
+          "routeChoice": "upper",
+          "progress": 30,
+          "position": {
+            "x": 0,
+            "y": 2,
+            "z": -15
+          },
+          "visualArc": 0,
+          "workerHelped": true,
+          "gatePassed": true,
+          "timingOpen": false,
+          "assist": true,
+          "done": [
+            "worker",
+            "sentinel"
+          ],
+          "checkpoint": {
+            "s": 30,
+            "state": "choice",
+            "phase": "M14.P02"
+          },
+          "action": null,
+          "choice": null
+        },
+        "lower": null,
+        "actualHeroPosition": [
+          0,
+          2,
+          -15
+        ],
+        "hop": null,
+        "hopCount": 1,
+        "landingLock": 0,
+        "hopEnabled": true,
+        "movementEnabled": false,
+        "movement": null,
+        "actualAnimation": "Idle",
+        "actualGrounded": true,
+        "contactStats": {
+          "minY": 2,
+          "maxY": 2,
+          "nodes": [
+            "COL_Choir_Walk_00",
+            "COL_Choir_Walk_01",
+            "COL_Choir_Walk_02",
+            "COL_Choir_Walk_03",
+            "COL_Choir_Walk_04",
+            "COL_Choir_Walk_05"
+          ],
+          "edgeFallbacks": 0
+        },
+        "noLegacyRewards": true
+      },
+      "started": [
+        "Idle",
+        "Walk",
+        "HopAir",
+        "LandContact",
+        "Idle",
+        "Walk",
+        "Idle",
+        "Walk",
+        "Idle",
+        "Walk",
+        "Idle"
+      ]
+    }
+  ],
+  "textureDecodeStubs": 12,
+  "airborneAnimation": "actual original Blender-authored HopAir clip, crossfade from Walk or Idle, exact LandContact endpoint",
+  "landing": "actual LandContact with sampled skinned bounds root correction, noncombat sabre hidden",
+  "tests": "held jump, pause neutral, unsupported clearance/floor and footprint, source gate refusal, lower stair blocked, visual ownership refusal, restore and no local extra rewards",
+  "scope": "actual Three.js GLTFLoader, actual collision floor and visual ray, mocked exclusive host only, no browser or Android proof"
+}

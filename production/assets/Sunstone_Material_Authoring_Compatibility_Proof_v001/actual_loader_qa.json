@@ -1,0 +1,76 @@
+{
+  "actualGLTFLoader": true,
+  "source": {
+    "triangles": 4603,
+    "primitives": 75,
+    "materials": 19,
+    "textures": 7,
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "candidate": {
+    "triangles": 4603,
+    "primitives": 75,
+    "materials": 19,
+    "textures": 7,
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ]
+  },
+  "androidTested": false
+}

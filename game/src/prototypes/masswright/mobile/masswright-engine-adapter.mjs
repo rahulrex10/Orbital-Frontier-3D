@@ -53,16 +53,16 @@ async function compile(loaded,raw){
  const count=g=>{let triangles=0,primitives=0;g.traverseVisible(o=>{if(o.isMesh){primitives++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});return{triangles,primitives};};
  return {route,world,player,guardian,stones:stones.scene,group,collision:collision.scene,probe,relays:relayNodes,stats:{landingRays:probe.rayProof.length,centralAirClearanceSamples:probe.airChecks.length,environment:count(world.scene),allVisible:count(group),hiddenOriginalBridges:world.hiddenBridges,hiddenDecorCount:world.hiddenDecor.length,relays:relayNodes.map(x=>({index:x.index,node:x.node,position:x.position.toArray()}))},disposed:false,dispose(){if(this.disposed)return;this.disposed=true;try{player.reset();}catch{}try{guardian.reset();}catch{}const seen=new Set();dispose(group,seen);dispose(collision.scene,seen);}};
 }
-export async function loadMasswrightBundle({fetchAsset,loader,subtle=globalThis.crypto?.subtle,timeoutMs=18000,search='',human=false}){
+export async function loadMasswrightBundle({fetchAsset,loader,subtle=globalThis.crypto?.subtle,timeoutMs=18000,search='',human=false,signal}){
  if(typeof fetchAsset!=='function'||typeof loader?.parseAsync!=='function'||!finite(timeoutMs)||timeoutMs<=0)throw Error('invalid M11 loader');
- const controller=new AbortController(),seen=new Set();let expired=false,timer,loaded=[];
+ const controller=new AbortController(),seen=new Set();let expired=false,timer,abort,loaded=[];
  function cleanup(){for(const g of loaded)dispose(g.scene,seen);loaded=[];}
- const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>{expired=true;controller.abort();cleanup();rej(Error('M11 asset timeout'));},timeoutMs);});
+ const timeout=new Promise((_,rej)=>{abort=()=>{expired=true;controller.abort();cleanup();rej(Error('M11 asset timeout or cancellation'));};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();timer=setTimeout(abort,timeoutMs);});
  const work=(async()=>{const revision=await selectArtRevision('M11',{search,fetchAsset,subtle,signal:controller.signal});if(expired)throw Error('expired M11 revision');const raw={};for(const n of assets){const b=human&&n==='Verrin_v002_PosePreview.glb'?await verifyHumanAsset('pose',await fetchAsset(HUMAN_ASSETS.pose.name,controller.signal),subtle):revision?.get(n)??await verify(n,await fetchAsset(n,controller.signal),subtle);if(expired)throw Error('expired M11 fetch');raw[n.replaceAll('.','_')]=b;}
   for(const n of models){const b=raw[n.replaceAll('.','_')],g=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');if(expired){dispose(g.scene,seen);throw Error('expired M11 parse');}loaded.push(g);}
   const result=await compile(loaded,raw);result.stats.visualRevision=revision?'v003':'v002';loaded=[];return result;
  })();
- try{return await Promise.race([work,timeout]);}catch(e){expired=true;controller.abort();cleanup();throw e;}finally{clearTimeout(timer);}
+ try{return await Promise.race([work,timeout]);}catch(e){expired=true;controller.abort();cleanup();throw e;}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
 function clearInput(i){if(!i)return;try{i.clearHeld?.();}catch{}i.keys?.clear?.();i.pressed?.clear?.();i.fireIds?.clear?.();for(const k of ['moveX','moveY','lookDX','lookDY','flick'])if(k in i)i[k]=0;for(const k of ['cruise','sprint','fireHeld','heavyHeld','aimHeld','padFire','padAim','padHeavy','padSprint'])if(k in i)i[k]=false;if(i._stick){i._stick.x=0;i._stick.y=0;i._stick.id=null;}}
 function stockInput(i){const out={x:clean(i?.moveX),z:-clean(i?.moveY),hop:!!i?.pressed?.has?.('jump'),jet:!!i?.pressed?.has?.('dash'),interact:!!(i?.pressed?.has?.('confirm')||i?.pressed?.has?.('melee'))};i?.pressed?.clear?.();return out;}
@@ -76,13 +76,14 @@ export class MasswrightEngineAdapter{
   if(!selectMasswrightEpisode(context.search,context.missionIdx,context.phaseIdx,context.phaseType)||this.active||this.busy)return {active:false,reason:'default-off-or-running'};
   this.busy=true;const gen=++this.generation;let bundle,lease,restore;
   try{
-   bundle=await loadMasswrightBundle(opts);if(gen!==this.generation){bundle.dispose();return {active:false,reason:'cancelled'};}
+   this.loadAbort=new AbortController();bundle=await loadMasswrightBundle({...opts,signal:this.loadAbort.signal});if(gen!==this.generation){bundle.dispose();return {active:false,reason:'cancelled'};}
    restore=capture(this.hero,this.camera);
    lease=await this.host.claimExclusive({sourcePhase:M11_SOURCE.source,proposal:M11_SOURCE.proposal,proposed:true,noLegacyRewards:true,ownsPlayerVisual:true,hideLegacyActorVisual:true});
    if(!lease||typeof lease.release!=='function')throw Error('M11 exclusive lease declined');
-   if(gen!==this.generation){bundle.dispose();lease.release({reason:'cancelled',legacyUnchanged:true});return {active:false,reason:'cancelled'};}
-   this.scene.add(bundle.group);this.bundle=bundle;this.lease=lease;this.restore=restore;this.sim=new MasswrightTraversal(bundle.route,{reducedMotion:this.reducedMotion,assist:this.assist});
+   if(gen!==this.generation){bundle.dispose();const staleLease=lease;lease=null;try{staleLease.release({reason:'cancelled',legacyUnchanged:true});}catch{}return {active:false,reason:'cancelled'};}
+   this.scene.add(bundle.group);this.bundle=bundle;this.lease=lease;this.restore=restore;this.sim=new MasswrightTraversal(bundle.route,{reducedMotion:this.reducedMotion,assist:this.assist,resolution:!!context.resolution});
    this.active=true;this.busy=false;this.acc=0;this.events=[];this.contactNodes=new Set();this.contacts=0;this.lastSupportFault=null;this.neutralRequired=true;this.actions={hop:false,jet:false,interact:false};clearInput(this.input);
+   if(this.sim.resolution){bundle.relayMarkers=[];for(const [i,p] of [...bundle.relays.map(r=>[r.index,r.position]),[3,new T.Vector3(bundle.route.ledges[3].x,bundle.route.ledges[3].y,bundle.route.ledges[3].z)]]){const l=bundle.route.ledges[i],ring=new T.Mesh(new T.RingGeometry(.72,.84,24),new T.MeshBasicMaterial({color:0xc8a65f,side:T.DoubleSide}));ring.name='M11_Relay_Status_'+i;ring.rotation.x=-Math.PI/2;ring.position.set(p.x,l.y+.04,p.z);bundle.group.add(ring);bundle.relayMarkers.push({i,ring});}const field=new T.Mesh(new T.RingGeometry(1.28,1.36,40),new T.MeshBasicMaterial({color:0xc8a65f,side:T.DoubleSide}));field.name='M11_Field_Window_Status';field.rotation.x=-Math.PI/2;field.visible=false;bundle.group.add(field);bundle.fieldMarker=field;}
    bundle.player.play('Idle');bundle.guardian.play('Idle');if(!this.positionActor(true))throw Error('M11 initial ledge missing contact');this.renderActor(0,true);
    return {active:true,stats:bundle.stats};
   }catch(e){if(bundle)bundle.dispose();if(lease)try{lease.release({reason:'setup-failure',legacyUnchanged:true});}catch{}else try{this.host.rollbackFailedClaim?.({reason:e.message});}catch{}if(gen!==this.generation)return{active:false,reason:'cancelled'};if(restore)restore();clearInput(this.input);this.active=false;this.busy=false;this.bundle=null;this.lease=null;this.restore=null;return {active:false,reason:e.message,fallback:'legacy-unchanged'};}
@@ -94,7 +95,8 @@ export class MasswrightEngineAdapter{
  jet(){if(!this.active)return false;const b=this.sim.jetHop();this.eventPump();return b;}
  interact(){
   if(!this.active||this.sim.paused||this.sim.state!=='grounded'||!this.hero.grounded)return false;
-  const i=this.sim.current;if(i===1||i===2){const a=this.bundle.relays.find(x=>x.index===i);if(!a||Math.hypot(this.hero.pos.x-a.position.x,this.hero.pos.z-a.position.z)>3.15){this.emit({type:'approach-verified-relay',node:a?.node});return false;}}
+  const i=this.sim.current;if(i===1||i===2){const a=this.bundle.relays.find(x=>x.index===i);if(!a||Math.hypot(this.hero.pos.x-a.position.x,this.hero.pos.z-a.position.z)>(this.sim.resolution?1.65:3.15)||(this.sim.resolution&&!this.bundle.probe.floor(i,this.sim.pos))){this.emit({type:'approach-verified-relay',node:a?.node});return false;}}
+  if(this.sim.resolution&&i===3){const g=this.bundle.route.guardian;if(Math.hypot(this.hero.pos.x-g.x,this.hero.pos.z-g.z)>2.8||!this.bundle.probe.floor(i,this.sim.pos)){this.emit({type:'approach-guardian'});return false;}}
   const b=this.sim.interact();this.eventPump();return b;
  }
  recover(reason='manual'){if(!this.active)return false;const b=this.sim.requestRecovery(reason);this.eventPump();return b;}
@@ -103,6 +105,7 @@ export class MasswrightEngineAdapter{
   if(s.state==='grounded'||s.state==='resolved'){
    // Keep a minimal personal-space buffer around original guardian on last ledge: no character overlap intended.
    if(s.current===3){const g=this.bundle.route.guardian,dx=p.x-g.x,dz=p.z-g.z,d=Math.hypot(dx,dz);if(d<.83){const ux=d>.001?dx/d:0,uz=d>.001?dz/d:1;this.sim.pos.x=g.x+ux*.83;this.sim.pos.z=g.z+uz*.83;p.x=this.sim.pos.x;p.z=this.sim.pos.z;}}
+   if(this.sim.resolution&&(s.current===1||s.current===2)){const a=this.bundle.relays.find(x=>x.index===s.current)?.position;if(a){const dx=p.x-a.x,dz=p.z-a.z,d=Math.hypot(dx,dz);if(d<.95){const ux=d>.001?dx/d:1,uz=d>.001?dz/d:0;this.sim.pos.x=a.x+ux*.95;this.sim.pos.z=a.z+uz*.95;p.x=this.sim.pos.x;p.z=this.sim.pos.z;}}}
    const f=this.bundle.probe.floor(s.current,p);if(!f){if(this.sim.state==='resolved'||this.lastSupportFault===s.current)throw Error('M11 recovered checkpoint remains unsupported: '+s.current);this.lastSupportFault=s.current;this.recover('missing landing proxy contact');return false;}
    this.lastSupportFault=null;
    this.hero.pos.set(p.x,f.y,p.z);this.hero.grounded=true;this.contacts++;this.contactNodes.add(f.node);
@@ -117,6 +120,8 @@ export class MasswrightEngineAdapter{
  renderActor(dt=0,snap=false){
   const st=this.sim.snapshot(),p={...st.position,x:this.hero.pos.x,y:this.hero.pos.y,z:this.hero.pos.z};
   applyActorPosition(this.bundle.player,this.bundle.guardian,{...st,position:p},this.bundle.route);
+  for(const {i,ring} of this.bundle.relayMarkers||[]){const active=i===3?st.thirdRelay:st.activated.includes(i),scanned=st.scanned.includes(i);ring.material.color.setHex(active?0x83c79d:scanned?0x78aebf:0xc8a65f);}
+  if(this.bundle.fieldMarker){const ring=this.bundle.fieldMarker,l=this.bundle.route.ledges[st.current];ring.visible=st.state==='grounded'&&st.current>0&&st.current<3&&st.activated.includes(st.current)&&st.selected>st.current;ring.position.set(l.x,l.y+.045,l.z);ring.material.color.setHex(st.fieldOpen?0x83c79d:0xc8a65f);}
   this.bundle.stones.position.set(this.bundle.route.guardian.x,this.bundle.route.guardian.y+.10,this.bundle.route.guardian.z);this.bundle.stones.rotation.y=this.reducedMotion?0:.25*Math.sin(st.fieldPhase*2*Math.PI);
   if(!st.paused){this.bundle.player.update(dt);this.bundle.guardian.update(dt);}
   if(this.camera){const target=this.hero.pos.clone().add(new T.Vector3(0,1.18,0)),wanted=target.clone().add(new T.Vector3(2.25,2.8,5.6));
@@ -141,8 +146,8 @@ export class MasswrightEngineAdapter{
  setReducedMotion(v){this.reducedMotion=!!v;this.sim?.setReducedMotion(v);}
  setAssist(v){this.assist=!!v;this.sim?.setAssist(v);}
  skipResolution(){if(!this.active)return false;const ok=this.sim.skipResolution();this.eventPump();return ok;}
- restart(){if(!this.active)return false;this.sim.reset();this.bundle.player.reset();this.bundle.guardian.reset();this.bundle.player.play('Idle');this.bundle.guardian.play('Idle');this.neutralRequired=true;this.actions={hop:false,jet:false,interact:false};this.acc=0;this.contacts=0;this.contactNodes.clear();this.lastSupportFault=null;this.events=[];clearInput(this.input);this.positionActor(true);this.renderActor(0,true);return true;}
+ restart(){if(!this.active)return false;if(this.sim.resolution){if(this.sim.completed)return false;this.sim.setPaused(false);if(this.sim.state!=='recovering')this.sim.requestRecovery('retry current active anchor');this.eventPump();this.neutralRequired=true;this.actions={hop:false,jet:false,interact:false};this.acc=0;clearInput(this.input);return true;}this.sim.reset();this.bundle.player.reset();this.bundle.guardian.reset();this.bundle.player.play('Idle');this.bundle.guardian.play('Idle');this.neutralRequired=true;this.actions={hop:false,jet:false,interact:false};this.acc=0;this.contacts=0;this.contactNodes.clear();this.lastSupportFault=null;this.events=[];clearInput(this.input);this.positionActor(true);this.renderActor(0,true);return true;}
  snapshot(){if(!this.active)return {active:false};return {active:true,sourcePhase:M11_SOURCE.source,proposal:M11_SOURCE.proposal,core:this.sim.snapshot(),actualHero:this.hero.pos.toArray(),grounded:this.hero.grounded,physicalContacts:this.contacts,contactNodes:[...this.contactNodes],animations:{verrin:this.bundle.player.current,masswright:this.bundle.guardian.current,verrinStarted:[...this.bundle.player.started],masswrightStarted:[...this.bundle.guardian.started]},noLegacyRewards:true};}
  takeEvents(){const e=this.events.slice();this.events.length=0;return e;}
- stop(reason='explicit exit'){++this.generation;this.active=false;this.busy=false;clearInput(this.input);if(this.bundle)this.bundle.dispose();if(this.restore)try{this.restore();}catch{}if(this.lease)try{this.lease.release({reason,legacyUnchanged:true});}catch{}this.bundle=null;this.lease=null;this.restore=null;this.sim=null;return {active:false,reason,legacyUnchanged:true};}
+ stop(reason='explicit exit'){++this.generation;try{this.loadAbort?.abort();}catch{}this.loadAbort=null;this.active=false;this.busy=false;clearInput(this.input);if(this.bundle)this.bundle.dispose();if(this.restore)try{this.restore();}catch{}if(this.lease)try{this.lease.release({reason,legacyUnchanged:true});}catch{}this.bundle=null;this.lease=null;this.restore=null;this.sim=null;return {active:false,reason,legacyUnchanged:true};}
 }

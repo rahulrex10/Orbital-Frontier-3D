@@ -35,9 +35,9 @@ export const randRange = (rng, a, b) => a + rng() * (b - a);
 // ---- Player stats derived from upgrade levels (0..5 each) ------------------
 export const UPGRADES = {
   dmg:    { name: 'Blaster Power',   desc: '+15% bolt damage per level',        max: 5, base: 120, growth: 1.65 },
-  hp:     { name: 'Plating',         desc: '+20 max hull per level',            max: 5, base: 120, growth: 1.65 },
+  hp:     { name: 'Plating',         desc: '+20 max hull and +8 Ward per level',  max: 5, base: 120, growth: 1.65 },
   jet:    { name: 'Jetpack Cells',   desc: '+dash charge, faster recharge',     max: 5, base: 140, growth: 1.7 },
-  heavy:  { name: 'Pulse Cannon',    desc: '+25% heavy-shot damage & radius',   max: 5, base: 160, growth: 1.75 },
+  heavy:  { name: 'Pulse Cannon',    desc: '+25% heavy damage & radius, +9% skill damage', max: 5, base: 160, growth: 1.75 },
   speed:  { name: 'Servo Legs',      desc: '+6% move speed, lower dash cooldown', max: 5, base: 110, growth: 1.6 },
   magnet: { name: 'Salvage Magnet',  desc: 'Wider pickup tractor radius',       max: 5, base: 90,  growth: 1.55 },
 };

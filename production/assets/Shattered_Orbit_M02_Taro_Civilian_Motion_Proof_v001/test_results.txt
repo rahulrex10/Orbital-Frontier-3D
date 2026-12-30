@@ -1,0 +1,54 @@
+up {
+  n: 728,
+  miss: 0,
+  first: [],
+  maxPen: 0,
+  maxGap: 2.907842269195271e-7,
+  maxSwing: 0,
+  ankleError: 2.0888606837022986e-7,
+  contacts: [
+    'COL_Walkable_StartA',
+    'COL_Walkable_StartB',
+    'COL_Walkable_PreStair',
+    'COL_Stair1',
+    'COL_Stair2',
+    'COL_Stair3',
+    'COL_Stair4',
+    'COL_Stair5',
+    'COL_Stair6',
+    'COL_Stair7',
+    'COL_Stair8',
+    'COL_Walkable_UpperA',
+    'COL_Walkable_UpperB'
+  ],
+  soles: 177632
+}
+up 30 40.324999999998354 true
+up 60 40.324999999998354 true
+down {
+  n: 728,
+  miss: 0,
+  first: [],
+  maxPen: 0,
+  maxGap: 2.9077832230939293e-7,
+  maxSwing: 0,
+  ankleError: 2.0830920520365572e-7,
+  contacts: [
+    'COL_Walkable_UpperB',
+    'COL_Walkable_UpperA',
+    'COL_Stair8',
+    'COL_Stair7',
+    'COL_Stair6',
+    'COL_Stair5',
+    'COL_Stair4',
+    'COL_Stair3',
+    'COL_Stair2',
+    'COL_Stair1',
+    'COL_Walkable_PreStair',
+    'COL_Walkable_StartB',
+    'COL_Walkable_StartA'
+  ],
+  soles: 177632
+}
+down 30 40.324999999998354 true
+down 60 40.324999999998354 true

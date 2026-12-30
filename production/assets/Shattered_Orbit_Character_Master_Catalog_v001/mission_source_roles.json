@@ -1,0 +1,326 @@
+[
+  {
+    "mission": "M01",
+    "title": "The Last Order",
+    "speakers": [
+      "JORA",
+      "VERRIN",
+      "LIRA / RADIO"
+    ],
+    "bosses": [],
+    "procedural": [
+      "walker",
+      "drone"
+    ]
+  },
+  {
+    "mission": "M02",
+    "title": "The Paper Glider",
+    "speakers": [
+      "TARO",
+      "VERRIN",
+      "JORA"
+    ],
+    "bosses": [],
+    "procedural": [
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M03",
+    "title": "Sunstone Pass",
+    "speakers": [
+      "CAEL",
+      "VERRIN",
+      "LIRA / RADIO",
+      "JORA / RETURN"
+    ],
+    "bosses": [],
+    "procedural": [
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M04",
+    "title": "The New Map",
+    "speakers": [
+      "JORA",
+      "VERRIN",
+      "CAEL",
+      "LIRA / RADIO"
+    ],
+    "bosses": [
+      {
+        "kind": "brute",
+        "name": "RELAY WARDEN"
+      }
+    ],
+    "procedural": [
+      "turret",
+      "drone"
+    ]
+  },
+  {
+    "mission": "M05",
+    "title": "Broken Relay",
+    "speakers": [
+      "CAEL",
+      "VERRIN",
+      "JORA",
+      "LIRA / RADIO"
+    ],
+    "bosses": [],
+    "procedural": [
+      "turret",
+      "drone"
+    ]
+  },
+  {
+    "mission": "M06",
+    "title": "The Unmarked Dead",
+    "speakers": [
+      "LIRA",
+      "VERRIN"
+    ],
+    "bosses": [],
+    "procedural": [
+      "walker",
+      "drone"
+    ]
+  },
+  {
+    "mission": "M07",
+    "title": "The Hollow Gate",
+    "speakers": [
+      "VERRIN",
+      "LIRA"
+    ],
+    "bosses": [
+      {
+        "kind": "brute",
+        "name": "GATE SENTINEL"
+      }
+    ],
+    "procedural": [
+      "drone",
+      "turret",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M08",
+    "title": "The Price of Loyalty",
+    "speakers": [
+      "JORA",
+      "CAEL",
+      "VERRIN",
+      "LIRA / RADIO"
+    ],
+    "bosses": [
+      {
+        "kind": "boss",
+        "name": "WARDEN PRIME — CAEL'S GUARD"
+      }
+    ],
+    "procedural": [
+      "walker",
+      "drone"
+    ]
+  },
+  {
+    "mission": "M09",
+    "title": "Beyond the Known Sky",
+    "speakers": [
+      "LIRA",
+      "ASTRONOMER / TRANSLATION",
+      "VERRIN",
+      "ASTRONOMER"
+    ],
+    "bosses": [],
+    "procedural": [
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M10",
+    "title": "A City on Loan",
+    "speakers": [
+      "JORA",
+      "CAEL",
+      "VERRIN",
+      "LIRA"
+    ],
+    "bosses": [],
+    "procedural": [
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M11",
+    "title": "Three Roads",
+    "speakers": [
+      "CAEL",
+      "VERRIN",
+      "JORA / PUBLIC CHANNEL",
+      "LIRA"
+    ],
+    "bosses": [
+      {
+        "kind": "brute",
+        "name": "CONVERGENCE WARDEN"
+      }
+    ],
+    "procedural": []
+  },
+  {
+    "mission": "M12",
+    "title": "The Open Horizon",
+    "speakers": [
+      "JORA",
+      "VERRIN",
+      "TARO",
+      "LIRA",
+      "CHILD"
+    ],
+    "bosses": [
+      {
+        "kind": "boss",
+        "name": "THE HOLLOW WARDEN"
+      }
+    ],
+    "procedural": [
+      "drone",
+      "walker",
+      "turret"
+    ]
+  },
+  {
+    "mission": "M13",
+    "title": "Blank Spots on the Chart",
+    "speakers": [
+      "LIRA",
+      "VERRIN",
+      "ASTRONOMER / TRANSLATION",
+      "TARO"
+    ],
+    "bosses": [],
+    "procedural": [
+      "turret",
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M14",
+    "title": "The Choir Below",
+    "speakers": [
+      "LIRA / RADIO",
+      "VERRIN",
+      "JORA / RETURN",
+      "CAEL",
+      "LIRA",
+      "ASTRONOMER / TRANSLATION"
+    ],
+    "bosses": [
+      {
+        "kind": "brute",
+        "name": "CHOIR WARDEN"
+      }
+    ],
+    "procedural": [
+      "turret",
+      "drone",
+      "walker"
+    ]
+  },
+  {
+    "mission": "M15",
+    "title": "Three Roads, Rebuilt",
+    "speakers": [
+      "JORA",
+      "VERRIN",
+      "LIRA",
+      "TARO"
+    ],
+    "bosses": [
+      {
+        "kind": "brute",
+        "name": "ROADKEEPER"
+      }
+    ],
+    "procedural": []
+  },
+  {
+    "mission": "M16",
+    "title": "The Last Blank Spot",
+    "speakers": [
+      "ASTRONOMER / TRANSLATION",
+      "VERRIN",
+      "LIRA / RADIO",
+      "JORA / PUBLIC CHANNEL",
+      "LIRA",
+      "TARO",
+      "JORA"
+    ],
+    "bosses": [
+      {
+        "kind": "boss",
+        "name": "THE HOLLOW CHOIR"
+      }
+    ],
+    "procedural": []
+  },
+  {
+    "mission": "M17",
+    "title": "When the Sky Falls In",
+    "speakers": [
+      "LIRA",
+      "ASTRONOMER / TRANSLATION",
+      "VERRIN",
+      "JORA / PUBLIC CHANNEL",
+      "CAEL",
+      "TARO"
+    ],
+    "bosses": [
+      {
+        "kind": "boss",
+        "name": "S-9 VAYAN — THE SKYSHACKLE"
+      }
+    ],
+    "procedural": [
+      "drone",
+      "walker",
+      "turret"
+    ]
+  },
+  {
+    "mission": "M18",
+    "title": "The Last Road",
+    "speakers": [
+      "LIRA",
+      "ASTRONOMER / TRANSLATION",
+      "VERRIN",
+      "JORA / PUBLIC CHANNEL",
+      "CAEL",
+      "JORA",
+      "CHILD",
+      "LIRA / RADIO",
+      "ASTRONOMER"
+    ],
+    "bosses": [
+      {
+        "kind": "boss",
+        "name": "THE HOLLOW WARDEN"
+      }
+    ],
+    "procedural": [
+      "drone",
+      "walker",
+      "turret"
+    ]
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "checkpointId": "v063-main-integration-01",
+  "checkpointPath": "production/checkpoints/v063-main-integration-01.md",
+  "recordedDate": "2026-12-30",
+  "transportParent": {
+    "commit": "ebce0211df6c845d0903d9abd5e425224e64f013",
+    "tree": "9c73d41ef77c9679070537d5ddbe0c382129f3cd"
+  },
+  "repositoryRuntime": {
+    "version": "v063",
+    "sourceCommit": "2dcd4b059b9fd4bbaf992db46625b3917d417a7c",
+    "sourceTree": "44fdb5541197a24d16fa5932871d5344dc996a95",
+    "sourceArchiveSha256": "7fcb29ae3ecdb2e0c23915025c5b1c5de64da47a1b0b56034f9fd8d22578038e",
+    "webArchiveSha256": "fa608a0c73eabd0b2e749ee155f93857aa7218451d97582729bd260242551d49"
+  },
+  "privatePreview": {
+    "version": "v063",
+    "revision": 31,
+    "confirmedAt": "2026-12-29T08:05:52Z",
+    "profile": "campaignProfile=production"
+  },
+  "evidence": {
+    "localTests": {
+      "passed": 1046,
+      "total": 1046
+    },
+    "independentTests": {
+      "passed": 1046,
+      "total": 1046
+    },
+    "testFiles": 189,
+    "nativeWorldShipping": {
+      "passed": 18,
+      "total": 18
+    },
+    "shippingOrdinary": {
+      "passed": 7,
+      "total": 7
+    },
+    "shippingLab": {
+      "passed": 7,
+      "total": 7
+    },
+    "qaPhaseEntries": 49,
+    "productionFlags": 63,
+    "qaExplicitFlags": 57,
+    "phaseInventory": "production/design/v061_phase_status.csv",
+    "phaseInventoryNote": "Historical v061 phase map; v062/v063 changes recorded separately in immutable checkpoints, not 49 accepted objectives.",
+    "historicalBrowserVisuals": {
+      "version": "v060",
+      "captured": 18,
+      "total": 18
+    },
+    "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
+    "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
+    "currentApkCompilation": "blocked by Codex quota; signed APK compilation still pending",
+    "physicalAndroid": "untested",
+    "fullHumanCampaign": "untested",
+    "devicePerformance": "untested",
+    "finalPackageReadback": "verified",
+    "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
+  },
+  "candidate": {
+    "version": "v063-main-integration-01",
+    "gameTree": "34e9b2df43627aceb0f8e120b0c82ab9c9861eed",
+    "scope": [
+      "Merge production-assets into main with combat and opening sectors",
+      "Preserve sector palettes, lighting, reduced motion and exploration",
+      "Combine stock and preview Android flavors with the isolated QA build"
+    ],
+    "status": "source integration",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 82,
+      "shippingGeography": 7,
+      "androidProfilesAndSelector": 9,
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156 SwiftShader, QA direct entry M01.C01, M03.C01 and M17.C01",
+    "device": "untested",
+    "androidLocal": {
+      "variants": [
+        "stockDebug",
+        "previewDebug",
+        "stockQa"
+      ],
+      "signature": "verified",
+      "webFilesMatchedPerPackage": 124
+    }
+  },
+  "previousCandidate": {
+    "version": "v063-opening-sectors-01",
+    "gameTree": "50d8fc8996121df9fe48268b7ab2b4fd8314e1c3",
+    "scope": [
+      "Six native campaign starts and retry bearings",
+      "Four distinct standard flight routes using chapter meshes",
+      "Resonance combat carried forward"
+    ],
+    "status": "source review",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "openingSectors": 15,
+      "focused": 65,
+      "shippingGeography": 7,
+      "hostAndSectors": 37,
+      "entryRerun": 16,
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156 SwiftShader 720x405 QA direct entry, six ground and four standard flight views before and after",
+    "device": "untested",
+    "qaApk": {
+      "sha256": "693f26bc5fac0e02150322e51060a9f9c1b5fc2dbd278b5c2518db74a4dd9f6a",
+      "bytes": 64709396,
+      "assetMatches": 124,
+      "package": "io.orbital.frontier.qa",
+      "signing": "verified Android Debug v2"
+    }
+  },
+  "remaining": [
+    {
+      "owner": "HUD",
+      "scope": "At 480×270 on M03.C01 the TGT marker crosses the rings readout above the convoy bar. Check safe offsets at small landscape sizes.",
+      "status": "open"
+    },
+    {
+      "owner": "campaign QA",
+      "scope": "M01–M06 Android playthrough, including optional route transitions and enemy balance",
+      "status": "pending"
+    },
+    {
+      "owner": "Codex",
+      "scope": "full boss fights, alternate pilot rigs, tight-space camera and balance on physical Android",
+      "status": "pending"
+    },
+    {
+      "owner": "native gameplay implementation",
+      "scope": "M01 physical boarding/docking",
+      "status": "queued",
+      "evidence": "exact independent corrected v062 composition 78/78 + 48/48; v064 owner integration ready, not live; Antigravity signed-out branch historical, no duplication"
+    },
+    {
+      "owner": "campaign QA",
+      "scope": "full 49-phase human campaign, physical Android and performance",
+      "status": "untested"
+    }
+  ],
+  "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately.",
+  "mergedSource": {
+    "commit": "2cd6714aa7635d72bbe780ac8607e28ce3f042cc",
+    "tree": "29e89cc732a56f1a9a28afecfc957c06c37dcf07"
+  }
+}

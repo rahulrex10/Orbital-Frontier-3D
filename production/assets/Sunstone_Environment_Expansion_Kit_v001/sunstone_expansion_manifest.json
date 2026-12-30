@@ -1,0 +1,1913 @@
+{
+  "name": "Sunstone complementary environment expansion v001",
+  "base_dependency": "m02_sunstone_modular_kit.glb",
+  "base_dependency_status": "M02 base geometry reused, not duplicated in expansion modular kit. Assembled scenes embed reused mesh instances for standalone inspection.",
+  "coordinate": "metres; Blender Z-up -> glTF Y-up via (x,z,-y)",
+  "new_asset_count": 33,
+  "assets": [
+    {
+      "id": "ENV.SUNSTONE.ARCH.CONVOYCANYONGATE@v001",
+      "node": "P_ConvoyCanyonGate",
+      "category": "ARCH",
+      "description": "Convoy landmark: weathered sandstone portal with large readable open lane",
+      "collision_hint": "pillars",
+      "pivot": "base center",
+      "triangles": 1756,
+      "dimensions_xyz_m": [
+        14.036,
+        4.023,
+        12.049
+      ],
+      "materials": [
+        "shade",
+        "buff",
+        "ochre",
+        "sienna",
+        "russet",
+        "strata",
+        "pale"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.CONVOYSERVICEDECK@v001",
+      "node": "P_ConvoyServiceDeck",
+      "category": "ARCH",
+      "description": "Large sandstone-backed cargo/service landing pad",
+      "collision_hint": "walkable deck",
+      "pivot": "base center",
+      "triangles": 336,
+      "dimensions_xyz_m": [
+        9.8,
+        8.0,
+        1.04
+      ],
+      "materials": [
+        "ochre",
+        "buff",
+        "ink",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.CONVOYRELAYTOWER@v001",
+      "node": "P_ConvoyRelayTower",
+      "category": "PROP",
+      "description": "Tall service relay beacon and physical maintenance lattice",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 272,
+      "dimensions_xyz_m": [
+        2.5,
+        2.5,
+        5.96
+      ],
+      "materials": [
+        "shade",
+        "darkmetal",
+        "rust",
+        "iron",
+        "bronze",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.RELAYTERMINAL@v001",
+      "node": "P_RelayTerminal",
+      "category": "INTERACT",
+      "description": "Low service terminal with restrained teal panel",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 112,
+      "dimensions_xyz_m": [
+        1.25,
+        1.2,
+        1.44
+      ],
+      "materials": [
+        "shade",
+        "rust",
+        "iron",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.FREIGHTBUNDLE@v001",
+      "node": "P_FreightBundle",
+      "category": "PROP",
+      "description": "Repair freight cases with visible reusable lash bands",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.65,
+        1.68,
+        0.33
+      ],
+      "materials": [
+        "cargo",
+        "darkmetal",
+        "rust",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001",
+      "node": "P_ManifestLedger",
+      "category": "INTERACT",
+      "description": "Durable paper manifest board with blank original linework",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        0.38,
+        0.1,
+        0.26
+      ],
+      "materials": [
+        "wood",
+        "guidecream",
+        "speck"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.UNDERBELLYCATWALK@v001",
+      "node": "P_UnderbellyCatwalk",
+      "category": "ARCH",
+      "description": "Five-point-nine metre wet-looking metal catwalk bay",
+      "collision_hint": "walkable deck",
+      "pivot": "floor level",
+      "triangles": 308,
+      "dimensions_xyz_m": [
+        3.4,
+        5.9,
+        0.351
+      ],
+      "materials": [
+        "darkmetal",
+        "iron",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.INDUSTRIALTRUSSBAY@v001",
+      "node": "P_IndustrialTrussBay",
+      "category": "ARCH",
+      "description": "Rusted lattice substructure below traversable platforms",
+      "collision_hint": "static structure",
+      "pivot": "base center",
+      "triangles": 360,
+      "dimensions_xyz_m": [
+        4.48,
+        6.18,
+        5.86
+      ],
+      "materials": [
+        "darkmetal",
+        "rust",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.INDUSTRIALRAILBAY@v001",
+      "node": "P_IndustrialRailBay",
+      "category": "ARCH",
+      "description": "Twin metal catwalk barriers, 2.8m modules",
+      "collision_hint": "barrier",
+      "pivot": "base center",
+      "triangles": 128,
+      "dimensions_xyz_m": [
+        2.007,
+        2.905,
+        1.05
+      ],
+      "materials": [
+        "rust",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.UNDERBELLYSPUR@v001",
+      "node": "P_UnderbellySpur",
+      "category": "ARCH",
+      "description": "Side spur bridge leading to refuge shelter",
+      "collision_hint": "walkable deck",
+      "pivot": "floor level",
+      "triangles": 276,
+      "dimensions_xyz_m": [
+        5.6,
+        2.9,
+        1.13
+      ],
+      "materials": [
+        "iron",
+        "dampstone",
+        "rust",
+        "darkmetal"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.SERVICEPIPERUN@v001",
+      "node": "P_ServicePipeRun",
+      "category": "ARCH",
+      "description": "Three connected large industrial pipe segments and collars",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 648,
+      "dimensions_xyz_m": [
+        1.78,
+        4.44,
+        3.088
+      ],
+      "materials": [
+        "iron",
+        "rust",
+        "darkmetal"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REFUGESHELTER@v001",
+      "node": "P_RefugeShelter",
+      "category": "ARCH",
+      "description": "Open rescue refuge with metal roof, recessed walls and bench",
+      "collision_hint": "walkable shelter",
+      "pivot": "floor level",
+      "triangles": 228,
+      "dimensions_xyz_m": [
+        4.7,
+        4.0,
+        3.36
+      ],
+      "materials": [
+        "darkmetal",
+        "dampstone",
+        "rust",
+        "shelterblue",
+        "iron",
+        "dampink",
+        "cargo"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.SHELTERSIGNAL@v001",
+      "node": "P_ShelterSignal",
+      "category": "INTERACT",
+      "description": "Refuge identifier with small mint light",
+      "collision_hint": "interact/marker",
+      "pivot": "base center",
+      "triangles": 140,
+      "dimensions_xyz_m": [
+        1.06,
+        0.254,
+        1.84
+      ],
+      "materials": [
+        "darkmetal",
+        "iron",
+        "tealcore",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.SHELTERCARGOSTACK@v001",
+      "node": "P_ShelterCargoStack",
+      "category": "PROP",
+      "description": "Reusable supplies with corrosion-toned cladding",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.66,
+        1.24,
+        1.145
+      ],
+      "materials": [
+        "cargo",
+        "darkmetal",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.DAMAGEDGANTRYBEAM@v001",
+      "node": "P_DamagedGantryBeam",
+      "category": "PROP",
+      "description": "Bent nontraversable beam, no hidden moving mechanism",
+      "collision_hint": "static dressing",
+      "pivot": "base center",
+      "triangles": 92,
+      "dimensions_xyz_m": [
+        1.157,
+        3.71,
+        1.663
+      ],
+      "materials": [
+        "rust",
+        "darkmetal",
+        "rivets"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.UNDERBELLYUTILITYLIGHT@v001",
+      "node": "P_UnderbellyUtilityLight",
+      "category": "PROP",
+      "description": "Compact ambient amber guide light",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 152,
+      "dimensions_xyz_m": [
+        1.08,
+        0.29,
+        1.29
+      ],
+      "materials": [
+        "rust",
+        "iron",
+        "darkmetal",
+        "lantern"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMPIER@v001",
+      "node": "P_DamPier",
+      "category": "ARCH",
+      "description": "Tall masonry buttress with layered stone courses",
+      "collision_hint": "static pillar",
+      "pivot": "base center",
+      "triangles": 168,
+      "dimensions_xyz_m": [
+        3.2,
+        3.65,
+        6.02
+      ],
+      "materials": [
+        "sienna",
+        "buff",
+        "ochre",
+        "russet",
+        "shade"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMSLUICE@v001",
+      "node": "P_DamSluice",
+      "category": "ARCH",
+      "description": "Stone flood-control frame with independent movable shutter",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        4.95,
+        2.25,
+        5.83
+      ],
+      "materials": [
+        "russet",
+        "ochre",
+        "pale",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMSLUICEPANEL@v001",
+      "node": "P_DamSluicePanel",
+      "category": "ARCH",
+      "description": "Independent raised/closed shutter component; local bottom origin",
+      "collision_hint": "static, animated later",
+      "pivot": "base center",
+      "triangles": 140,
+      "dimensions_xyz_m": [
+        3.46,
+        0.335,
+        4.48
+      ],
+      "materials": [
+        "darkmetal",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ORBIT.DAMBROKENRINGSECTOR@v001",
+      "node": "P_DamBrokenRingSector",
+      "category": "ORBIT",
+      "description": "Weathered forty-five-degree annular stone-metal sector; compose seven sectors to leave broken gap",
+      "collision_hint": "nonwalkable structure",
+      "pivot": "ring center",
+      "triangles": 216,
+      "dimensions_xyz_m": [
+        2.51,
+        1.42,
+        4.204
+      ],
+      "materials": [
+        "ochre",
+        "shade",
+        "bronze",
+        "strata",
+        "darkmetal",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.RESONANCECONSOLE@v001",
+      "node": "P_ResonanceConsole",
+      "category": "INTERACT",
+      "description": "Independent three-route restoration control",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        1.45,
+        1.42,
+        1.38
+      ],
+      "materials": [
+        "shade",
+        "bronze",
+        "iron",
+        "tealcore",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RESONANCECONDUIT@v001",
+      "node": "P_ResonanceConduit",
+      "category": "ARCH",
+      "description": "Visible enclosed fictional conduit with repeated signal collars",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.61,
+        4.05,
+        0.55
+      ],
+      "materials": [
+        "shade",
+        "rust",
+        "bronze",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.STEPPEDSPILLWAY@v001",
+      "node": "P_SteppedSpillway",
+      "category": "WATER",
+      "description": "Channelbed gradient as actual stepped terrain",
+      "collision_hint": "nonwalkable channel",
+      "pivot": "base center",
+      "triangles": 280,
+      "dimensions_xyz_m": [
+        4.03,
+        5.85,
+        1.67
+      ],
+      "materials": [
+        "sienna",
+        "drybed",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.RESTOREDWATERCASCADE@v001",
+      "node": "P_RestoredWaterCascade",
+      "category": "WATER",
+      "description": "Opaque turquoise restored water surface, geometric falling bands",
+      "collision_hint": "nonwalkable; wet state only",
+      "pivot": "base center",
+      "triangles": 144,
+      "dimensions_xyz_m": [
+        3.16,
+        4.55,
+        5.305
+      ],
+      "materials": [
+        "shallow",
+        "water",
+        "deep",
+        "foam"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.DRYCANALBED@v001",
+      "node": "P_DryCanalBed",
+      "category": "WATER",
+      "description": "Dry cracked bed strip matching restored canal width",
+      "collision_hint": "nonwalkable",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        3.45,
+        6.0,
+        0.4
+      ],
+      "materials": [
+        "sienna",
+        "drybed",
+        "strata"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.WORKSHOPCANOPY@v001",
+      "node": "P_WorkshopCanopy",
+      "category": "ARCH",
+      "description": "Wide open repair shelter with warm cloth gable and timber frame",
+      "collision_hint": "static posts",
+      "pivot": "base center",
+      "triangles": 276,
+      "dimensions_xyz_m": [
+        5.32,
+        5.2,
+        4.152
+      ],
+      "materials": [
+        "wood",
+        "cloth"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.WORKSHOPBENCH@v001",
+      "node": "P_WorkshopBench",
+      "category": "PROP",
+      "description": "Original workbench and abstract repair components",
+      "collision_hint": "barrier/dressing",
+      "pivot": "base center",
+      "triangles": 224,
+      "dimensions_xyz_m": [
+        3.0,
+        1.45,
+        1.21
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "rust",
+        "iron",
+        "cargo"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.WORKSHOPRACK@v001",
+      "node": "P_WorkshopRack",
+      "category": "PROP",
+      "description": "Open shelves for salvaged repair parts",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 280,
+      "dimensions_xyz_m": [
+        2.45,
+        0.6,
+        2.12
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "cargo",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REPAIRLIFTPLATFORM@v001",
+      "node": "P_RepairLiftPlatform",
+      "category": "ARCH",
+      "description": "Grounded vehicle maintenance plate, no implemented lift motion",
+      "collision_hint": "static plate",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        3.9,
+        5.9,
+        0.46
+      ],
+      "materials": [
+        "shade",
+        "iron",
+        "rust",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.MARKETPRODUCECOUNTER@v001",
+      "node": "P_MarketProduceCounter",
+      "category": "PROP",
+      "description": "Community market table with original baskets and simple produce shapes",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 2336,
+      "dimensions_xyz_m": [
+        2.78,
+        1.43,
+        1.272
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "cargo",
+        "shade",
+        "sienna",
+        "ochre",
+        "russet",
+        "strata"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REBUILTBRIDGEDECK@v001",
+      "node": "P_RebuiltBridgeDeck",
+      "category": "ARCH",
+      "description": "Locally repaired timber bridge deck and replacement rails",
+      "collision_hint": "walkable",
+      "pivot": "floor level",
+      "triangles": 612,
+      "dimensions_xyz_m": [
+        6.3,
+        2.8,
+        1.35
+      ],
+      "materials": [
+        "wood",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.RESTOREDGARDENPLOT@v001",
+      "node": "P_RestoredGardenPlot",
+      "category": "FOLIAGE",
+      "description": "Small irrigation-backed green agricultural terrace bed",
+      "collision_hint": "ground dressing",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        4.45,
+        3.0,
+        0.35
+      ],
+      "materials": [
+        "fielddark",
+        "grass",
+        "sienna",
+        "fieldjade"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.RESTORATIONBLOSSOMTREE@v001",
+      "node": "P_RestorationBlossomTree",
+      "category": "FOLIAGE",
+      "description": "Original flowering community tree variant, faceted silhouette",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 264,
+      "dimensions_xyz_m": [
+        3.043,
+        3.155,
+        4.111
+      ],
+      "materials": [
+        "wood",
+        "bloom",
+        "bloomlight",
+        "sage",
+        "olive"
+      ],
+      "status": "original exported geometry; playability not asserted"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "M03_CONVOY",
+      "scene_file": "m03_convoy_scene.glb",
+      "named_scene_file": "m03_convoy_named_scene.glb",
+      "layout_file": "m03_convoy_layout.json",
+      "runtime_batch_nodes": 71,
+      "runtime_batch_triangles": 32464,
+      "collision_file": "m03_convoy_collisions.glb",
+      "objects": 108,
+      "triangles": 32464,
+      "unique_new_nodes": [
+        "P_ConvoyCanyonGate",
+        "P_ConvoyRelayTower",
+        "P_ConvoyServiceDeck",
+        "P_FreightBundle",
+        "P_ManifestLedger",
+        "P_RelayTerminal"
+      ],
+      "reused_m02_asset_ids": [
+        "P_CanalEdge",
+        "P_CanyonArch",
+        "P_CanyonCliff_A",
+        "P_CanyonCliff_B",
+        "P_RubbleScatter",
+        "P_TerraceBlock"
+      ],
+      "collision_count": 3,
+      "collision_triangles": 84,
+      "proxies": [
+        {
+          "name": "COL_CargoLanding",
+          "kind": "walkable",
+          "blender_center": [
+            10.2,
+            -1,
+            3.6999999999999997
+          ],
+          "blender_size": [
+            9.7,
+            8.4,
+            0.36
+          ],
+          "gltf_center": [
+            10.2,
+            3.6999999999999997,
+            1
+          ],
+          "gltf_size": [
+            9.7,
+            0.36,
+            8.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_GateLeft",
+          "kind": "barrier",
+          "blender_center": [
+            -8.5,
+            20,
+            4.1
+          ],
+          "blender_size": [
+            4.3,
+            5.2,
+            9
+          ],
+          "gltf_center": [
+            -8.5,
+            4.1,
+            -20
+          ],
+          "gltf_size": [
+            4.3,
+            9,
+            5.2
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_GateRight",
+          "kind": "barrier",
+          "blender_center": [
+            8.5,
+            20,
+            4.1
+          ],
+          "blender_size": [
+            4.3,
+            5.2,
+            9
+          ],
+          "gltf_center": [
+            8.5,
+            4.1,
+            -20
+          ],
+          "gltf_size": [
+            4.3,
+            9,
+            5.2
+          ],
+          "rotation_about_y": 0
+        }
+      ],
+      "render": "m03_convoy_preview.png"
+    },
+    {
+      "id": "M06_UNDERBELLY",
+      "scene_file": "m06_underbelly_scene.glb",
+      "named_scene_file": "m06_underbelly_named_scene.glb",
+      "layout_file": "m06_underbelly_layout.json",
+      "runtime_batch_nodes": 87,
+      "runtime_batch_triangles": 27108,
+      "collision_file": "m06_underbelly_collisions.glb",
+      "objects": 133,
+      "triangles": 27108,
+      "unique_new_nodes": [
+        "P_DamagedGantryBeam",
+        "P_IndustrialRailBay",
+        "P_IndustrialTrussBay",
+        "P_RefugeShelter",
+        "P_ServicePipeRun",
+        "P_ShelterCargoStack",
+        "P_ShelterSignal",
+        "P_UnderbellyCatwalk",
+        "P_UnderbellySpur",
+        "P_UnderbellyUtilityLight"
+      ],
+      "reused_m02_asset_ids": [
+        "P_CanyonCliff_A",
+        "P_CanyonCliff_B",
+        "P_TerraceDoor"
+      ],
+      "collision_count": 22,
+      "collision_triangles": 616,
+      "proxies": [
+        {
+          "name": "COL_Walk0",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            -15.0,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            15.0
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier-1_0",
+          "kind": "barrier",
+          "blender_center": [
+            -1.47,
+            -15.0,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            -1.47,
+            5.5,
+            15.0
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier1_0",
+          "kind": "barrier",
+          "blender_center": [
+            1.47,
+            -15.0,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            1.47,
+            5.5,
+            15.0
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Walk1",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            -9.1,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            9.1
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier-1_1",
+          "kind": "barrier",
+          "blender_center": [
+            -1.47,
+            -9.1,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            -1.47,
+            5.5,
+            9.1
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Walk2",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            -3.1999999999999993,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            3.1999999999999993
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier-1_2",
+          "kind": "barrier",
+          "blender_center": [
+            -1.47,
+            -3.1999999999999993,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            -1.47,
+            5.5,
+            3.1999999999999993
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier1_2",
+          "kind": "barrier",
+          "blender_center": [
+            1.47,
+            -3.1999999999999993,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            1.47,
+            5.5,
+            3.1999999999999993
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Walk3",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            2.700000000000003,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            -2.700000000000003
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier1_3",
+          "kind": "barrier",
+          "blender_center": [
+            1.47,
+            2.700000000000003,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            1.47,
+            5.5,
+            -2.700000000000003
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Walk4",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            8.600000000000001,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            -8.600000000000001
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier-1_4",
+          "kind": "barrier",
+          "blender_center": [
+            -1.47,
+            8.600000000000001,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            -1.47,
+            5.5,
+            -8.600000000000001
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier1_4",
+          "kind": "barrier",
+          "blender_center": [
+            1.47,
+            8.600000000000001,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            1.47,
+            5.5,
+            -8.600000000000001
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Walk5",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            14.5,
+            4.82
+          ],
+          "blender_size": [
+            3.4,
+            5.9,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            4.82,
+            -14.5
+          ],
+          "gltf_size": [
+            3.4,
+            0.36,
+            5.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Barrier-1_5",
+          "kind": "barrier",
+          "blender_center": [
+            -1.47,
+            14.5,
+            5.5
+          ],
+          "blender_size": [
+            0.16,
+            5.85,
+            1.0
+          ],
+          "gltf_center": [
+            -1.47,
+            5.5,
+            -14.5
+          ],
+          "gltf_size": [
+            0.16,
+            1.0,
+            5.85
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_RescueSpur0",
+          "kind": "walkable",
+          "blender_center": [
+            3.15,
+            -9.1,
+            4.82
+          ],
+          "blender_size": [
+            5.6,
+            2.9,
+            0.36
+          ],
+          "gltf_center": [
+            3.15,
+            4.82,
+            9.1
+          ],
+          "gltf_size": [
+            5.6,
+            0.36,
+            2.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Refuge0",
+          "kind": "walkable",
+          "blender_center": [
+            7.1,
+            -9.1,
+            4.82
+          ],
+          "blender_size": [
+            4.1,
+            4.0,
+            0.36
+          ],
+          "gltf_center": [
+            7.1,
+            4.82,
+            9.1
+          ],
+          "gltf_size": [
+            4.1,
+            0.36,
+            4.0
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_RescueSpur1",
+          "kind": "walkable",
+          "blender_center": [
+            -3.15,
+            2.7,
+            4.82
+          ],
+          "blender_size": [
+            5.6,
+            2.9,
+            0.36
+          ],
+          "gltf_center": [
+            -3.15,
+            4.82,
+            -2.7
+          ],
+          "gltf_size": [
+            5.6,
+            0.36,
+            2.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Refuge1",
+          "kind": "walkable",
+          "blender_center": [
+            -7.1,
+            2.7,
+            4.82
+          ],
+          "blender_size": [
+            4.1,
+            4.0,
+            0.36
+          ],
+          "gltf_center": [
+            -7.1,
+            4.82,
+            -2.7
+          ],
+          "gltf_size": [
+            4.1,
+            0.36,
+            4.0
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_RescueSpur2",
+          "kind": "walkable",
+          "blender_center": [
+            3.15,
+            14.5,
+            4.82
+          ],
+          "blender_size": [
+            5.6,
+            2.9,
+            0.36
+          ],
+          "gltf_center": [
+            3.15,
+            4.82,
+            -14.5
+          ],
+          "gltf_size": [
+            5.6,
+            0.36,
+            2.9
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_Refuge2",
+          "kind": "walkable",
+          "blender_center": [
+            7.1,
+            14.5,
+            4.82
+          ],
+          "blender_size": [
+            4.1,
+            4.0,
+            0.36
+          ],
+          "gltf_center": [
+            7.1,
+            4.82,
+            -14.5
+          ],
+          "gltf_size": [
+            4.1,
+            0.36,
+            4.0
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_UnderbellyFall",
+          "kind": "reset_volume",
+          "blender_center": [
+            0,
+            0,
+            -3
+          ],
+          "blender_size": [
+            20,
+            38,
+            0.4
+          ],
+          "gltf_center": [
+            0,
+            -3,
+            0
+          ],
+          "gltf_size": [
+            20,
+            0.4,
+            38
+          ],
+          "rotation_about_y": 0
+        }
+      ],
+      "render": "m06_underbelly_preview.png"
+    },
+    {
+      "id": "M12_DAM_DRY",
+      "scene_file": "m12_dam_dry_scene.glb",
+      "named_scene_file": "m12_dam_dry_named_scene.glb",
+      "layout_file": "m12_dam_dry_layout.json",
+      "runtime_batch_nodes": 124,
+      "runtime_batch_triangles": 23328,
+      "collision_file": "m12_dam_dry_collisions.glb",
+      "objects": 116,
+      "triangles": 23328,
+      "unique_new_nodes": [
+        "P_ConvoyServiceDeck",
+        "P_DamBrokenRingSector",
+        "P_DamPier",
+        "P_DamSluice",
+        "P_DamSluicePanel",
+        "P_DryCanalBed",
+        "P_RebuiltBridgeDeck",
+        "P_ResonanceConduit",
+        "P_ResonanceConsole",
+        "P_SteppedSpillway"
+      ],
+      "reused_m02_asset_ids": [
+        "P_CanyonCliff_A",
+        "P_CanyonCliff_B",
+        "P_RetainingWall",
+        "P_TerraceBlock"
+      ],
+      "collision_count": 5,
+      "collision_triangles": 140,
+      "proxies": [
+        {
+          "name": "COL_OperatorDeck0",
+          "kind": "walkable",
+          "blender_center": [
+            -12.2,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            -12.2,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_OperatorDeck1",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_OperatorDeck2",
+          "kind": "walkable",
+          "blender_center": [
+            12.2,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            12.2,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_WalkBridge0",
+          "kind": "walkable",
+          "blender_center": [
+            -6.1,
+            -10,
+            3.0759999999999996
+          ],
+          "blender_size": [
+            6.3,
+            2.6,
+            0.36
+          ],
+          "gltf_center": [
+            -6.1,
+            3.0759999999999996,
+            10
+          ],
+          "gltf_size": [
+            6.3,
+            0.36,
+            2.6
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_WalkBridge1",
+          "kind": "walkable",
+          "blender_center": [
+            6.1,
+            -10,
+            3.0759999999999996
+          ],
+          "blender_size": [
+            6.3,
+            2.6,
+            0.36
+          ],
+          "gltf_center": [
+            6.1,
+            3.0759999999999996,
+            10
+          ],
+          "gltf_size": [
+            6.3,
+            0.36,
+            2.6
+          ],
+          "rotation_about_y": 0
+        }
+      ],
+      "render": "m12_dam_dry_preview.png"
+    },
+    {
+      "id": "M12_DAM_WET",
+      "scene_file": "m12_dam_wet_scene.glb",
+      "named_scene_file": "m12_dam_wet_named_scene.glb",
+      "layout_file": "m12_dam_wet_layout.json",
+      "runtime_batch_nodes": 138,
+      "runtime_batch_triangles": 22020,
+      "collision_file": "m12_dam_wet_collisions.glb",
+      "objects": 122,
+      "triangles": 22020,
+      "unique_new_nodes": [
+        "P_ConvoyServiceDeck",
+        "P_DamBrokenRingSector",
+        "P_DamPier",
+        "P_DamSluice",
+        "P_DamSluicePanel",
+        "P_RebuiltBridgeDeck",
+        "P_ResonanceConduit",
+        "P_ResonanceConsole",
+        "P_RestoredWaterCascade",
+        "P_SteppedSpillway"
+      ],
+      "reused_m02_asset_ids": [
+        "P_CanalWaterStrip",
+        "P_CanyonCliff_A",
+        "P_CanyonCliff_B",
+        "P_RetainingWall",
+        "P_TerraceBlock"
+      ],
+      "collision_count": 5,
+      "collision_triangles": 140,
+      "proxies": [
+        {
+          "name": "COL_OperatorDeck0.001",
+          "kind": "walkable",
+          "blender_center": [
+            -12.2,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            -12.2,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_OperatorDeck1.001",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_OperatorDeck2.001",
+          "kind": "walkable",
+          "blender_center": [
+            12.2,
+            -9.9,
+            3.0
+          ],
+          "blender_size": [
+            7.2,
+            6.4,
+            0.36
+          ],
+          "gltf_center": [
+            12.2,
+            3.0,
+            9.9
+          ],
+          "gltf_size": [
+            7.2,
+            0.36,
+            6.4
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_WalkBridge0.001",
+          "kind": "walkable",
+          "blender_center": [
+            -6.1,
+            -10,
+            3.0759999999999996
+          ],
+          "blender_size": [
+            6.3,
+            2.6,
+            0.36
+          ],
+          "gltf_center": [
+            -6.1,
+            3.0759999999999996,
+            10
+          ],
+          "gltf_size": [
+            6.3,
+            0.36,
+            2.6
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_WalkBridge1.001",
+          "kind": "walkable",
+          "blender_center": [
+            6.1,
+            -10,
+            3.0759999999999996
+          ],
+          "blender_size": [
+            6.3,
+            2.6,
+            0.36
+          ],
+          "gltf_center": [
+            6.1,
+            3.0759999999999996,
+            10
+          ],
+          "gltf_size": [
+            6.3,
+            0.36,
+            2.6
+          ],
+          "rotation_about_y": 0
+        }
+      ],
+      "render": "m12_dam_wet_preview.png"
+    },
+    {
+      "id": "M15_RESTORED_COMMUNITY",
+      "scene_file": "m15_restored_community_scene.glb",
+      "named_scene_file": "m15_restored_community_named_scene.glb",
+      "layout_file": "m15_restored_community_layout.json",
+      "runtime_batch_nodes": 179,
+      "runtime_batch_triangles": 38980,
+      "collision_file": "m15_restored_community_collisions.glb",
+      "objects": 160,
+      "triangles": 38980,
+      "unique_new_nodes": [
+        "P_MarketProduceCounter",
+        "P_RebuiltBridgeDeck",
+        "P_RepairLiftPlatform",
+        "P_RestorationBlossomTree",
+        "P_RestoredGardenPlot",
+        "P_WorkshopBench",
+        "P_WorkshopCanopy",
+        "P_WorkshopRack"
+      ],
+      "reused_m02_asset_ids": [
+        "P_CanalEdge",
+        "P_CanyonCliff_A",
+        "P_CanyonCliff_B",
+        "P_MarketCanopy",
+        "P_Shrub",
+        "P_TerraceBlock",
+        "P_TerraceLantern"
+      ],
+      "collision_count": 6,
+      "collision_triangles": 168,
+      "proxies": [
+        {
+          "name": "COL_CommunityTerrace",
+          "kind": "walkable",
+          "blender_center": [
+            9.1,
+            -7,
+            1.7
+          ],
+          "blender_size": [
+            12,
+            15,
+            0.36
+          ],
+          "gltf_center": [
+            9.1,
+            1.7,
+            7
+          ],
+          "gltf_size": [
+            12,
+            0.36,
+            15
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_GardenTerrace",
+          "kind": "walkable",
+          "blender_center": [
+            -7,
+            5.8,
+            1.7
+          ],
+          "blender_size": [
+            10.1,
+            13,
+            0.36
+          ],
+          "gltf_center": [
+            -7,
+            1.7,
+            -5.8
+          ],
+          "gltf_size": [
+            10.1,
+            0.36,
+            13
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_CommunityLink",
+          "kind": "walkable",
+          "blender_center": [
+            5.5,
+            1.12,
+            1.7
+          ],
+          "blender_size": [
+            4.3,
+            2.8,
+            0.36
+          ],
+          "gltf_center": [
+            5.5,
+            1.7,
+            -1.12
+          ],
+          "gltf_size": [
+            4.3,
+            0.36,
+            2.8
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_BridgeLandingRight",
+          "kind": "walkable",
+          "blender_center": [
+            5.5,
+            3.5,
+            1.7
+          ],
+          "blender_size": [
+            4.3,
+            3.3,
+            0.36
+          ],
+          "gltf_center": [
+            5.5,
+            1.7,
+            -3.5
+          ],
+          "gltf_size": [
+            4.3,
+            0.36,
+            3.3
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_BridgeLandingLeft",
+          "kind": "walkable",
+          "blender_center": [
+            -4.9,
+            3.5,
+            1.7
+          ],
+          "blender_size": [
+            4.2,
+            3.3,
+            0.36
+          ],
+          "gltf_center": [
+            -4.9,
+            1.7,
+            -3.5
+          ],
+          "gltf_size": [
+            4.2,
+            0.36,
+            3.3
+          ],
+          "rotation_about_y": 0
+        },
+        {
+          "name": "COL_RestoredBridge",
+          "kind": "walkable",
+          "blender_center": [
+            0,
+            3.5,
+            1.77
+          ],
+          "blender_size": [
+            7.05,
+            2.94,
+            0.36
+          ],
+          "gltf_center": [
+            0,
+            1.77,
+            -3.5
+          ],
+          "gltf_size": [
+            7.05,
+            0.36,
+            2.94
+          ],
+          "rotation_about_y": 0
+        }
+      ],
+      "render": "m15_restored_community_preview.png"
+    }
+  ],
+  "refs": [
+    "M03_0-3",
+    "M06_0-3",
+    "M12_0-3",
+    "S01_10",
+    "S04_3"
+  ],
+  "notes": [
+    "All meshes original procedural and deterministic. No rigged actors, game code, vehicles, combat or music. Runtime scene GLB batches static geometry by spatial zone and material; separate named scene remains for artist edits. Interactables retained as named nodes. No Android FPS claimed.",
+    "Collision proxies separate; static environment physics and actual gameplay must be integrated and playtested.",
+    "Dry and wet M12 scenes share same dam placements, new water is explicitly state geometry.",
+    "Previews are actual geometry render, not AI images or fake gameplay."
+  ]
+}

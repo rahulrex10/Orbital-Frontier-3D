@@ -1,12 +1,12 @@
 // Explicit disposable QA session. No access to persistent campaign storage.
 export const qaMissionEnabled=search=>new URLSearchParams(search).get('qaMissionSelect')==='1';
-export function qaPhasePlan(missions,mi,pi){
+export function qaPhasePlan(missions,mi,pi,preset){
  if(!Number.isInteger(mi)||!Number.isInteger(pi)||mi<0||pi<0||!missions[mi]?.phases[pi])return null;
  const choices={},prior=missions[mi].phases.slice(0,pi).map((phase,index)=>({phase,index}));
  let currentOutcome=null;
  for(let i=0;i<=mi;i++){
   const c=missions[i].choice;if(!c||i===mi&&c.phaseIdx>=pi)continue;
-  const a=c.defaultBranch!=='B';const flag=a?c.flagA:c.flagB;
+  const a=preset==='A'||(preset!=='B'&&c.defaultBranch!=='B');const flag=a?c.flagA:c.flagB;
   choices[c.id]=flag;
   if(i===mi)currentOutcome={id:c.id,title:a?c.titleA:c.titleB,flag,reward:0};
  }

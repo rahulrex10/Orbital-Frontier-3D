@@ -1,0 +1,353 @@
+{
+  "asset_id": "ART.PROPOSED.AEGIS_ONE@v001",
+  "classification": "S02_3 concept blue slab-armored humanoid machine",
+  "source_art": "Stitch/S02_3.jpg; master bible v3 atlas S02-04. No exact code mission assignment verified.",
+  "source_status": "proposed original visual, no existing named source model or new implemented foe",
+  "axis": "Blender -Y forward Z up; glTF +Z forward +Y up; meter scale",
+  "files": {
+    "model": "Aegis_One_Base.glb",
+    "editable": "Aegis_One_Base.blend",
+    "collision": "Aegis_One_Collision.glb"
+  },
+  "counts": {
+    "Aegis_One_Body": {
+      "triangles": 1480,
+      "vertices": 824,
+      "materials": [
+        "Iron",
+        "SlateBlue",
+        "EdgePale",
+        "SteelBlue",
+        "Ice"
+      ]
+    },
+    "Aegis_One_Optional_Slab": {
+      "triangles": 164,
+      "vertices": 90,
+      "materials": [
+        "SlateBlue",
+        "EdgePale",
+        "SteelBlue",
+        "Iron",
+        "Ice"
+      ]
+    },
+    "COL_Aegis_One": {
+      "triangles": 240,
+      "vertices": 122,
+      "materials": [
+        "Collider"
+      ]
+    }
+  },
+  "joints": [
+    {
+      "name": "Root",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        0.25
+      ],
+      "parent": null
+    },
+    {
+      "name": "Hips",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        1.4
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        1.72
+      ],
+      "parent": "Root"
+    },
+    {
+      "name": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        1.72
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        2.58
+      ],
+      "parent": "Hips"
+    },
+    {
+      "name": "Head",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.58
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.03
+      ],
+      "parent": "Torso"
+    },
+    {
+      "name": "LShoulder",
+      "head_blender_xyz_m": [
+        -0.64,
+        0,
+        2.36
+      ],
+      "tail_blender_xyz_m": [
+        -0.89,
+        0,
+        1.82
+      ],
+      "parent": "Torso"
+    },
+    {
+      "name": "LElbow",
+      "head_blender_xyz_m": [
+        -0.89,
+        0,
+        1.82
+      ],
+      "tail_blender_xyz_m": [
+        -0.96,
+        -0.1,
+        1.24
+      ],
+      "parent": "LShoulder"
+    },
+    {
+      "name": "LHand",
+      "head_blender_xyz_m": [
+        -0.96,
+        -0.1,
+        1.24
+      ],
+      "tail_blender_xyz_m": [
+        -0.96,
+        -0.1,
+        1.04
+      ],
+      "parent": "LElbow"
+    },
+    {
+      "name": "LHip",
+      "head_blender_xyz_m": [
+        -0.28,
+        0,
+        1.42
+      ],
+      "tail_blender_xyz_m": [
+        -0.32,
+        0.02,
+        0.8
+      ],
+      "parent": "Hips"
+    },
+    {
+      "name": "LKnee",
+      "head_blender_xyz_m": [
+        -0.32,
+        0.02,
+        0.8
+      ],
+      "tail_blender_xyz_m": [
+        -0.35,
+        0,
+        0.21
+      ],
+      "parent": "LHip"
+    },
+    {
+      "name": "LFoot",
+      "head_blender_xyz_m": [
+        -0.35,
+        0,
+        0.21
+      ],
+      "tail_blender_xyz_m": [
+        -0.35,
+        -0.3,
+        0.08
+      ],
+      "parent": "LKnee"
+    },
+    {
+      "name": "RShoulder",
+      "head_blender_xyz_m": [
+        0.64,
+        0,
+        2.36
+      ],
+      "tail_blender_xyz_m": [
+        0.89,
+        0,
+        1.82
+      ],
+      "parent": "Torso"
+    },
+    {
+      "name": "RElbow",
+      "head_blender_xyz_m": [
+        0.89,
+        0,
+        1.82
+      ],
+      "tail_blender_xyz_m": [
+        0.96,
+        -0.1,
+        1.24
+      ],
+      "parent": "RShoulder"
+    },
+    {
+      "name": "RHand",
+      "head_blender_xyz_m": [
+        0.96,
+        -0.1,
+        1.24
+      ],
+      "tail_blender_xyz_m": [
+        0.96,
+        -0.1,
+        1.04
+      ],
+      "parent": "RElbow"
+    },
+    {
+      "name": "RHip",
+      "head_blender_xyz_m": [
+        0.28,
+        0,
+        1.42
+      ],
+      "tail_blender_xyz_m": [
+        0.32,
+        0.02,
+        0.8
+      ],
+      "parent": "Hips"
+    },
+    {
+      "name": "RKnee",
+      "head_blender_xyz_m": [
+        0.32,
+        0.02,
+        0.8
+      ],
+      "tail_blender_xyz_m": [
+        0.35,
+        0,
+        0.21
+      ],
+      "parent": "RHip"
+    },
+    {
+      "name": "RFoot",
+      "head_blender_xyz_m": [
+        0.35,
+        0,
+        0.21
+      ],
+      "tail_blender_xyz_m": [
+        0.35,
+        -0.3,
+        0.08
+      ],
+      "parent": "RKnee"
+    },
+    {
+      "name": "SlabPivot",
+      "head_blender_xyz_m": [
+        1.07,
+        -0.14,
+        1.3
+      ],
+      "tail_blender_xyz_m": [
+        1.07,
+        -0.14,
+        2.15
+      ],
+      "parent": "RHand"
+    }
+  ],
+  "animation": {
+    "name": "Aegis_Guard_Idle_2s",
+    "duration_sec": 2,
+    "fps": 30,
+    "pose_statistics": {
+      "Aegis_One_Body": {
+        "maxMidDisplacementM": 0.22859587591586183,
+        "loopErrorM": 0.0,
+        "boundsRestBlenderM": [
+          [
+            -1.22,
+            -0.58,
+            -0.0
+          ],
+          [
+            1.22,
+            0.415,
+            3.09
+          ]
+        ],
+        "boundsMidBlenderM": [
+          [
+            -1.20999,
+            -0.58,
+            -0.0
+          ],
+          [
+            1.20907,
+            0.43584,
+            3.09
+          ]
+        ]
+      },
+      "Aegis_One_Optional_Slab": {
+        "maxMidDisplacementM": 0.4046547453007807,
+        "loopErrorM": 0.0,
+        "boundsRestBlenderM": [
+          [
+            0.78,
+            -0.765,
+            0.1
+          ],
+          [
+            1.48,
+            -0.365,
+            2.65
+          ]
+        ],
+        "boundsMidBlenderM": [
+          [
+            0.60195,
+            -0.89404,
+            0.18325
+          ],
+          [
+            1.55039,
+            -0.03588,
+            2.72686
+          ]
+        ]
+      }
+    }
+  },
+  "collider": {
+    "radius_m": 1.0,
+    "height_m": 3.1,
+    "base_y_m": 0,
+    "scope": "authored prototype envelope excluding external plate or floating fragments; not source hitbox"
+  },
+  "limitations": "rigid one-bone plate/robe sectors, not dynamic cloth, no game integration or Android performance claim"
+}

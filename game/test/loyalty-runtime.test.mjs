@@ -1,6 +1,7 @@
+import {MISSIONS} from '../src/story.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {recordM08Phase,m08Gate,makeM08View,loyaltyInput,M08Runtime,createM08Adapter,SOURCE,ART} from '../src/loyaltyRuntime.js';
-const ph=SOURCE.phases,token=19,fetchAsset=n=>fs.readFile(new URL('../../web/'+n,import.meta.url)),parseGLB=b=>new GLTFLoader().parseAsync(b,''),opts={mode:'race',biome:1,label:'NOCTURNE BREAKOUT'};
+const ph=MISSIONS[7].phases,token=19,fetchAsset=n=>fs.readFile(new URL('../../web/'+n,import.meta.url)),parseGLB=b=>new GLTFLoader().parseAsync(b,''),opts={mode:'race',biome:1,label:'NOCTURNE BREAKOUT'};
 function receipt(){let r=recordM08Phase(null,7,0,ph[0],token);return recordM08Phase(r,7,1,ph[1],token);}
 const gate=()=>m08Gate('?m08Bike=1',7,2,ph[2],receipt(),token);
 const empty=()=>({controls:{x:0,y:0,steer:0,throttle:0,brake:0,drift:false,interact:false},held:false,skip:false,pause:false});

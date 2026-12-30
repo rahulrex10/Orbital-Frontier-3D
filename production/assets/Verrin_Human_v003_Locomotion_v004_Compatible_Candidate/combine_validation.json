@@ -1,0 +1,25 @@
+{
+  "source_visual_preview_SHA256": "2738b025b0655a66f87cf569b3ccf6288517aa5c5d0238e12e55e7e018635d24",
+  "source_motion_SHA256": "f6dc7161678d048c33fdd15919123e47e29e270225f991c027e66bd57ec63d1b",
+  "source_static_visual_SHA256": "815eab07911de0f4b0550f96e50eb7944f0b816cfe4ea906dd878d08c5e4f365",
+  "combined_SHA256": "c07832e071ba27a1248d2fb6069ec70b69e4d1a7fd616726e8dcaa4e7a62b94c",
+  "combined_bytes": 4893536,
+  "exact_nodes_names_rest_parent_count": 68,
+  "exact_ordered_joints": 59,
+  "inverse_bind_bytes_exact": true,
+  "original_visual_geometry_materials_buffer_prefix_exact": 4481508,
+  "original_visual_clips_preserved": [
+    "Idle",
+    "LandContact",
+    "Turn",
+    "Walk"
+  ],
+  "appended_original_motion_channels": [
+    "HopAir",
+    "Run",
+    "Backpedal",
+    "WalkForward"
+  ],
+  "all_8_clip_channel_inputs_outputs_exact_v004": true,
+  "no_retargeting": true
+}

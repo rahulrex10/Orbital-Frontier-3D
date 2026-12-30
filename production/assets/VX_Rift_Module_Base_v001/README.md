@@ -1,0 +1,11 @@
+# VX / Rift and Kestrel visual modules — base v001
+User-owned source stock mesh geometry from the read-only commit cb443892, exact original binary pack Git blobs verified. The source-based nonfunctional visual assets FinKit, Plating, TwinBoost, FluxCell, VXShip and RiftShip preserve original stock geometry and origin, with restrained painted surfaces, palette changes and additional purely visual facets/panels. Separate VX ivory-orange and Rift purple mineral silhouette overlays follow the approved original S03 art references. Existing source weapon assets were **not** extracted or modified. The Railguns_SocketCover and MissileRack_SocketCover are invented solid decorative blank exterior badges with no ports, functional equipment, engineering, targeting, guidance, or internals. All outputs are game artwork only.
+
+- Real combined editable Blender source with all 8 assets organized and spaced in an atlas, named root & visual-center pivots.
+- Eight separate origin-based render GLBs, eight separate 12-triangle coarse box collision artist proxies. Collision proxy scale matches visual bounds, not runtime physics.
+- Full asset manifest, source geometry counts, dimension, palette material, and validation. No game edits or runtime performance claim.
+- Rendered module sheet, two hulls sheet and individual previews.
+
+Source reproducibility: acquire the user's exact source packs from GitHub at cb443892f4c947bdf0bbefca613dbf1e9610ee4e, paths web/foundry.glb (blob 391c10f4eeffcd3555346eac94244cf9025a9d0e) and web/frontier-v2.glb (blob 0b6460190f909d8be85ba2703db5f97469448dd6), place inside source/ and run Blender 4.3.2: blender -b -t 5 --python-exit-code 1 -P build_vx_modules.py. The supplied actual editable .blend is complete without external packs. We do not include the larger original packs because they contain unrelated assets. The supplied script imports only approved decorative hulls/modules and deletes all others; no source weapon models in this package.
+
+Independent Blender re-import test passed for all 16 visual and collision GLBs; all tested vertex coordinates finite. Source-based ship shells remain simple prototype geometry and need future art refinement and engine integration.

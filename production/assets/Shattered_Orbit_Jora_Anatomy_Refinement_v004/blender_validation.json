@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "vertices": 10471,
+  "triangles": 19426,
+  "rig_bones": 22,
+  "native_rest_matrices_exact": true,
+  "hand_replacement": [
+    {
+      "side": "L",
+      "vertices": 501,
+      "components": 1,
+      "triangles": 998
+    },
+    {
+      "side": "R",
+      "vertices": 501,
+      "components": 1,
+      "triangles": 998
+    }
+  ],
+  "material_slots": 20,
+  "v002_material_values_restored": true,
+  "height": 1.7340068980120122,
+  "bounds_blender": [
+    [
+      -0.33980801701545715,
+      0.33983007073402405
+    ],
+    [
+      -0.1570684015750885,
+      0.1747990846633911
+    ],
+    [
+      0.005993111524730921,
+      1.7400000095367432
+    ]
+  ],
+  "max_mid_idle_m": 0.0192846423205502,
+  "moved_vertices": 9311,
+  "loop_closure_m": 6.0325519998570245e-18,
+  "collision_sha256": "4cbf22f0387603f98eb9839ce993bc77a8c27b5f9dea0c7a014a6cd1f49f5177",
+  "file_sha256": "3f46ea8225b27c3a59c72b3fc2727f498dee44fb0433db7927c560e60023d988"
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "story-props-v001",
+  "units": "meters",
+  "coordinate": "Blender Z-up; glTF Y-up",
+  "assets": [
+    {
+      "id": "PROP.STORY.COPPER_COMPASS@v001",
+      "node": "P_CopperCompass",
+      "file": "P_CopperCompass.glb",
+      "description": "Palm-size copper dial with three distinct rim recesses and crescent inlay; static needle; one lanyard eye.",
+      "missions": [
+        "M02",
+        "M03",
+        "M07",
+        "M11",
+        "M18"
+      ],
+      "pivot": "base center; dial +Z; keyed recesses at 60/180/300 degrees",
+      "dimensions_xyz_m": [
+        0.09781,
+        0.109,
+        0.021
+      ],
+      "blender_triangles": 1442,
+      "material_names": [
+        "Copper",
+        "Cream",
+        "Ink",
+        "CopperEdge",
+        "Patina",
+        "RustRed"
+      ],
+      "collision": "handheld interaction only; no static world collision"
+    },
+    {
+      "id": "PROP.STORY.BROKEN_RING_HANDHELD@v001",
+      "node": "P_BrokenRingHandheld",
+      "file": "P_BrokenRingHandheld.glb",
+      "description": "Handheld faceted stone annulus with open fracture, warm mineral seam; distinct from monumental orbital fragments.",
+      "missions": [
+        "M03",
+        "M07",
+        "M11",
+        "M18"
+      ],
+      "pivot": "base center of original annulus",
+      "dimensions_xyz_m": [
+        0.11601,
+        0.11546,
+        0.02173
+      ],
+      "blender_triangles": 140,
+      "material_names": [
+        "StoneFace",
+        "Stone",
+        "StoneEdge",
+        "Copper"
+      ],
+      "collision": "handheld interaction only; no static world collision"
+    },
+    {
+      "id": "PROP.STORY.THREE_ROADS_FLAG@v001",
+      "node": "P_ThreeRoadsFlag",
+      "file": "P_ThreeRoadsFlag.glb",
+      "description": "Original cloth faction banner concept; three open roads mark, subdued woven teal and thread edging; static cloth only.",
+      "missions": [
+        "M02",
+        "M06",
+        "M12",
+        "M18"
+      ],
+      "pivot": "hoist center, local X fly, local Y height when mounted",
+      "dimensions_xyz_m": [
+        0.671,
+        0.365,
+        0.03898
+      ],
+      "blender_triangles": 268,
+      "material_names": [
+        "Canvas",
+        "StoneEdge",
+        "Thread"
+      ],
+      "collision": "visual dressing; cloth not simulated"
+    },
+    {
+      "id": "PROP.STORY.ARCHIVE_DATA_SEAL@v001",
+      "node": "P_ArchiveDataSeal",
+      "file": "P_ArchiveDataSeal.glb",
+      "description": "Keyed palm-size archive evidence token, three witness bars; no actual electronic or security functionality.",
+      "missions": [
+        "M07",
+        "M09",
+        "M10",
+        "M18"
+      ],
+      "pivot": "base center; witness face +Z",
+      "dimensions_xyz_m": [
+        0.076,
+        0.05,
+        0.0155
+      ],
+      "blender_triangles": 124,
+      "material_names": [
+        "Steel",
+        "Patina",
+        "CopperEdge",
+        "Ink"
+      ],
+      "collision": "handheld interaction only; no static world collision"
+    }
+  ],
+  "reuse": [
+    {
+      "id": "ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001",
+      "reason": "existing approved paper glider, no duplicate"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001",
+      "reason": "existing physical ledger; new data seal is separate"
+    }
+  ]
+}

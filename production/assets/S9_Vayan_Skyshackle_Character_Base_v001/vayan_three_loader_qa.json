@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "engineRevision": "180",
+  "source": "Official local pinned GLTFLoader r180 parseAsync actual exported GLBs; AnimationMixer evaluated actual skinned vertices at 0/.5/2 sec",
+  "skinnedPrimitives": 17,
+  "joints": 25,
+  "triangles": 5392,
+  "clip": "Vayan_Idle_Base_2s",
+  "seconds": 2,
+  "evaluatedVertexCount": 8828,
+  "maxMidDisplacementM": 0.15518973035063627,
+  "loopErrorM": 0,
+  "colliderBoundsM": [
+    4,
+    5,
+    4
+  ],
+  "modelBoundsMinM": [
+    -2,
+    0,
+    -2
+  ],
+  "scope": "No renderer, no game integration/controller, no APK or Android FPS."
+}

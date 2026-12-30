@@ -1,0 +1,98 @@
+{
+  "source_sha1_git_blob_verified": true,
+  "assets": [
+    {
+      "asset": "Sky_Civilian",
+      "rig_bones": 59,
+      "source_rest_parity": true,
+      "base": {
+        "triangles": 18814,
+        "mesh_count": 27,
+        "primitive_count": 36,
+        "materials": 14
+      },
+      "collision_ellipsoid": {
+        "triangles": 352,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "materials": 0
+      },
+      "clips": [
+        {
+          "name": "Idle",
+          "channels": 177
+        },
+        {
+          "name": "Walk",
+          "channels": 177
+        }
+      ],
+      "deformation_samples": 216,
+      "all_finite": true,
+      "max_vertex_displacement_m": 0.21162,
+      "weapon_nodes_absent": true
+    },
+    {
+      "asset": "Basin_Civilian",
+      "rig_bones": 59,
+      "source_rest_parity": true,
+      "base": {
+        "triangles": 20130,
+        "mesh_count": 36,
+        "primitive_count": 45,
+        "materials": 15
+      },
+      "collision_ellipsoid": {
+        "triangles": 352,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "materials": 0
+      },
+      "clips": [
+        {
+          "name": "Idle",
+          "channels": 177
+        },
+        {
+          "name": "Walk",
+          "channels": 177
+        }
+      ],
+      "deformation_samples": 288,
+      "all_finite": true,
+      "max_vertex_displacement_m": 0.21162,
+      "weapon_nodes_absent": true
+    },
+    {
+      "asset": "Order_Guard",
+      "rig_bones": 59,
+      "source_rest_parity": true,
+      "base": {
+        "triangles": 31492,
+        "mesh_count": 12,
+        "primitive_count": 24,
+        "materials": 20
+      },
+      "collision_ellipsoid": {
+        "triangles": 352,
+        "mesh_count": 1,
+        "primitive_count": 1,
+        "materials": 0
+      },
+      "clips": [
+        {
+          "name": "Idle",
+          "channels": 177
+        },
+        {
+          "name": "Walk",
+          "channels": 177
+        }
+      ],
+      "deformation_samples": 96,
+      "all_finite": true,
+      "max_vertex_displacement_m": 0.21857,
+      "weapon_nodes_absent": true
+    }
+  ]
+}

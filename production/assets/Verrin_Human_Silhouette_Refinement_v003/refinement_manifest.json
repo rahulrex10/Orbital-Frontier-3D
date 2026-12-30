@@ -1,0 +1,467 @@
+{
+  "source": "Verrin v002 exact archived Blender/GLB; original human stylized refinement",
+  "bone_count": 59,
+  "rest_bones_exact": true,
+  "unchanged_other_mesh_weights": true,
+  "retained_sunbreak_original_skin_weights": true,
+  "original_sunbreak_components": 256,
+  "retained_sunbreak_components": 78,
+  "removed_sunbreak_components": 178,
+  "old_sunbreak_vertices": 10580,
+  "new_sunbreak_vertices": 3990,
+  "all_13_sunbreak_material_slots_present": true,
+  "max_body_vertex_displacement_m": 0.043760527178845515,
+  "max_face_vertex_displacement_m": 0.0030000061163480596,
+  "max_hair_vertex_displacement_m": 0.01465969137683306,
+  "samples": [
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 8,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.003446064038697444
+    },
+    {
+      "clip": "Idle",
+      "frame": 8,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.00335092847320049
+    },
+    {
+      "clip": "Idle",
+      "frame": 8,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.003812261220830976
+    },
+    {
+      "clip": "Idle",
+      "frame": 8,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.00412787157293638
+    },
+    {
+      "clip": "Idle",
+      "frame": 16,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.011486033829514191
+    },
+    {
+      "clip": "Idle",
+      "frame": 16,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.011168629553522689
+    },
+    {
+      "clip": "Idle",
+      "frame": 16,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.012646573719533427
+    },
+    {
+      "clip": "Idle",
+      "frame": 16,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.01367476972017061
+    },
+    {
+      "clip": "Idle",
+      "frame": 24,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.01674286774257404
+    },
+    {
+      "clip": "Idle",
+      "frame": 24,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.016280683933271076
+    },
+    {
+      "clip": "Idle",
+      "frame": 24,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.018377667256692688
+    },
+    {
+      "clip": "Idle",
+      "frame": 24,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.019853562325609374
+    },
+    {
+      "clip": "LandContact",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.11501981472201338
+    },
+    {
+      "clip": "LandContact",
+      "frame": 1,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.110775242897846
+    },
+    {
+      "clip": "LandContact",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.08000004264524932
+    },
+    {
+      "clip": "LandContact",
+      "frame": 1,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.08000004264524932
+    },
+    {
+      "clip": "LandContact",
+      "frame": 8,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.1887344951204094
+    },
+    {
+      "clip": "LandContact",
+      "frame": 8,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.14538911203791718
+    },
+    {
+      "clip": "LandContact",
+      "frame": 8,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.15273317973164335
+    },
+    {
+      "clip": "LandContact",
+      "frame": 8,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.1615710541168748
+    },
+    {
+      "clip": "LandContact",
+      "frame": 16,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.06391884450174697
+    },
+    {
+      "clip": "LandContact",
+      "frame": 16,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.05012983549650787
+    },
+    {
+      "clip": "LandContact",
+      "frame": 16,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.022000074498991242
+    },
+    {
+      "clip": "LandContact",
+      "frame": 16,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.022000074498991242
+    },
+    {
+      "clip": "LandContact",
+      "frame": 24,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.002412324826874308
+    },
+    {
+      "clip": "LandContact",
+      "frame": 24,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.00191023950248746
+    },
+    {
+      "clip": "LandContact",
+      "frame": 24,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.0008147954853590858
+    },
+    {
+      "clip": "LandContact",
+      "frame": 24,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.0008147954853590858
+    },
+    {
+      "clip": "Turn",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Turn",
+      "frame": 1,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Turn",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Turn",
+      "frame": 1,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.0
+    },
+    {
+      "clip": "Turn",
+      "frame": 8,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.03480796611789034
+    },
+    {
+      "clip": "Turn",
+      "frame": 8,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.033142738079085854
+    },
+    {
+      "clip": "Turn",
+      "frame": 8,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.03857776270578732
+    },
+    {
+      "clip": "Turn",
+      "frame": 8,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.05674869251835803
+    },
+    {
+      "clip": "Turn",
+      "frame": 16,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.0795990393378582
+    },
+    {
+      "clip": "Turn",
+      "frame": 16,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.07568092134779729
+    },
+    {
+      "clip": "Turn",
+      "frame": 16,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.06731662899159065
+    },
+    {
+      "clip": "Turn",
+      "frame": 16,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.09815739433487755
+    },
+    {
+      "clip": "Turn",
+      "frame": 24,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.1959090242824551
+    },
+    {
+      "clip": "Turn",
+      "frame": 24,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.1858481393443202
+    },
+    {
+      "clip": "Turn",
+      "frame": 24,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.08612919081320375
+    },
+    {
+      "clip": "Turn",
+      "frame": 24,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.12413369802924779
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.33320488614838906
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.3457021533082248
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.01737592401580652
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.017507171805930324
+    },
+    {
+      "clip": "Walk",
+      "frame": 8,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.09203766140871723
+    },
+    {
+      "clip": "Walk",
+      "frame": 8,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.08830010160486616
+    },
+    {
+      "clip": "Walk",
+      "frame": 8,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.006958202194284412
+    },
+    {
+      "clip": "Walk",
+      "frame": 8,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.006969394407762041
+    },
+    {
+      "clip": "Walk",
+      "frame": 16,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.326359947447526
+    },
+    {
+      "clip": "Walk",
+      "frame": 16,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.33858149700921325
+    },
+    {
+      "clip": "Walk",
+      "frame": 16,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.01630889124073371
+    },
+    {
+      "clip": "Walk",
+      "frame": 16,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.016435699990070742
+    },
+    {
+      "clip": "Walk",
+      "frame": 24,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_disp": 0.0919795878690971
+    },
+    {
+      "clip": "Walk",
+      "frame": 24,
+      "mesh": "Sunbreak",
+      "finite": true,
+      "max_disp": 0.08820541400766392
+    },
+    {
+      "clip": "Walk",
+      "frame": 24,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_disp": 0.006958202171818925
+    },
+    {
+      "clip": "Walk",
+      "frame": 24,
+      "mesh": "Crown",
+      "finite": true,
+      "max_disp": 0.0069692853235137795
+    }
+  ],
+  "notes": "Source bones/rest/contacts/gear socket geometry unchanged. Skinned geometry removed only disconnected armor extras, preserved retained weights. No scars, no realistic human reproduction, render refinement only."
+}

@@ -1,0 +1,39 @@
+{
+  "deckSides": 8,
+  "aperture": 8.5,
+  "upperArcs": 4,
+  "realDockPieces": 7,
+  "spots": 154,
+  "boxes": 78,
+  "merged": 15,
+  "triangles": 40666,
+  "renderPrimitives": 39,
+  "uniqueGeometries": 39,
+  "uniqueMaterials": 39,
+  "marks": [
+    [
+      -24,
+      12
+    ],
+    [
+      20,
+      -24
+    ],
+    [
+      20,
+      24
+    ],
+    [
+      -16,
+      -28
+    ],
+    [
+      -8,
+      32
+    ],
+    [
+      24,
+      0
+    ]
+  ]
+}

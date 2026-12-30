@@ -616,6 +616,13 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
   #hud #radioBox {position:absolute;top:auto;bottom:var(--sa-bottom);left:50%;transform:translateX(-50%);
     width:34vw;padding:4px 6px}
   #hud #radioPortrait {display:none}
+  body:has(#resonance:not([hidden])) #hud #radioBox {
+    position:static;transform:none;width:clamp(162px,29vw,240px);max-width:32vw;
+    margin-top:1px;pointer-events:none;
+  }
+  body:has(#resonance:not([hidden])) #hud #radioText {-webkit-line-clamp:3}
+  body:has(#resonance:not([hidden])) #bossWrap {width:32vw}
+  body:has(#resonance:not([hidden])) #bossName {font-size:clamp(11px,2vw,17px);letter-spacing:1px}
   #hud #radioText {font-size:10px}
   #hud .choiceOpt {padding:2px 4px;font-size:10px;gap:3px}
   #hud #topRight {transform:scale(.63);transform-origin:top right}
@@ -676,3 +683,106 @@ body[data-qa-mission-select="1"]::after{content:"QA MODE · TEMPORARY SAVE";posi
 .qaMissionCard{display:flex;flex-direction:column;gap:6px;cursor:default}
 .qaPhaseBtn{min-height:44px;white-space:normal;text-align:left;padding:7px 9px;border:1px solid #859aae;border-radius:5px;background:#243549;color:#f3ebd9;font-size:13px}
 .qaPhaseBtn:focus-visible{outline:3px solid #ffd27a}
+
+#qaTools,#qaPane{color:#e5efff;background:#101e38;border:1px solid #415577;border-radius:7px;font-size:14px}
+#qaTools{margin:0 26px 10px;padding:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#qaTools small{flex-basis:100%;color:#bed2ed}
+#qaTools select,#qaTools button,#qaPane button{font:inherit;color:inherit;border:1px solid #6382a9;border-radius:5px;background:#203755;padding:6px 10px;min-height:44px;max-width:100%}
+#qaTools #qaGo,#qaPane #qaRestart{background:#ffbb59;color:#142743;border-color:#ffd491}
+#qaCheckpoint{flex:1 1 260px;min-width:0}
+#qaPane{margin:8px 0;padding:8px;line-height:1.4;text-align:left}
+#qaPane strong{color:#ffcc78}
+#qaPane button{margin:5px 0}
+#qaPane summary{cursor:pointer}
+#qaPane pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px monospace;user-select:text}
+/* M08 physical hoverbike only: keep the native pause target outside the optional
+   HUD even on narrow portrait screens. Safe insets and 44px target preserved. */
+body.inM08Hoverbike #dockTrialHUD {
+  top:var(--sa-top);left:var(--sa-left);right:calc(var(--sa-right) + 56px);
+  width:auto;max-width:670px;margin-inline:auto;transform:none;
+  padding:7px 9px;line-height:1.2;font-size:clamp(11px,1.8vw,15px);
+}
+body.inM08Hoverbike #dockTrialHUD h2 {font-size:clamp(13px,2.2vw,18px);margin:0 0 3px}
+body.inM08Hoverbike #dockTrialHUD p {margin:2px 0}
+body.inM08Hoverbike #dockTrialHUD small {font-size:clamp(10px,1.5vw,12px)}
+body.inM08Hoverbike #hud #btnPauseTouch {
+  top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
+  z-index:15;
+}
+/* M09 only: keep native pause button out of the quiet HUD and readable on touch. */
+body.inM09Quiet #dockTrialHUD {
+  top:var(--sa-top);left:var(--sa-left);right:calc(var(--sa-right) + 56px);width:auto;
+  max-width:670px;margin-inline:auto;transform:none;padding:7px 9px;line-height:1.2;font-size:clamp(11px,1.8vw,15px);
+}
+body.inM09Quiet #dockTrialHUD h2 {font-size:clamp(13px,2.2vw,18px);margin:0 0 3px}
+body.inM09Quiet #dockTrialHUD p {margin:2px 0}
+body.inM09Quiet #dockTrialHUD .m09QuietDialogue {color:#ffdfaa;font-size:clamp(11px,1.6vw,13px);text-align:left;padding-top:3px}
+body.inM09Quiet #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;z-index:15}
+
+/* M07: private playable dialogue is separate from the hidden tactical radio HUD. */
+#dockTrialHUD .m07DistributionDialogue{white-space:pre-line;color:#f4e4bd;font-size:clamp(12px,1.7vw,16px);line-height:1.35;margin:.55em 0 0;max-width:44ch;}
+#dockTrialHUD .m07DistributionDialogue:empty{display:none;}
+
+/* M02 local dialogue stays visible while the native HUD is hidden. */
+.m02RouteDialogue{white-space:pre-line;color:#f4e4b2;font-size:clamp(12px,2.7vw,16px);line-height:1.35;margin:.55em auto;max-width:44ch;}
+.m02RouteDialogue:empty{display:none;}
+
+/* M05 witness route uses movement and inspection, not shooter controls. */
+.inM05Pursuit #touchUI .tbtn.fire, .inM05Pursuit #touchUI .tbtn.aim, .inM05Pursuit #touchUI .tbtn.heavy, .inM05Pursuit #touchUI .tbtn.lock, .inM05Pursuit #touchUI .tbtn.jump, .inM05Pursuit #touchUI .tbtn.swap {display:none!important}
+.inM05Pursuit #dockTrialHUD {width:min(600px,90vw);padding:8px 12px;line-height:1.22;overflow-wrap:anywhere}
+.inM05Pursuit #dockTrialHUD h2{font-size:clamp(13px,2.5vw,20px)}
+
+#dockTrialHUD .m15RecoveryDialogue{white-space:pre-line;color:#f4e4bd;font-size:clamp(12px,1.7vw,16px);line-height:1.3;text-align:left;margin:.45em auto 0;max-width:48ch;overflow-wrap:anywhere}
+#dockTrialHUD .m15RecoveryDialogue:empty{display:none}
+
+/* Native M13 survey is navigation, not a shooter. Match labels and portrait hints to actual controls. */
+.inBinarySurvey .tbtn.lock { display:none!important; }
+.inBinarySurvey #routeGuide { width:min(90vw,520px); white-space:normal; text-align:center; line-height:1.25; top:19vh; font-size:clamp(12px,2.2vh,18px); }
+.inBinarySurvey #routeMeter { white-space:normal; line-height:1.25; }
+.inBinarySurvey #routeSling { top:29vh; max-width:90vw; font-size:clamp(11px,2vh,16px); }
+.inBinarySurvey #routeHint { width:min(74vw,440px); max-width:74vw; text-wrap:balance; }
+
+/* All optional playable scenes share the same HUD and native pause target.
+   Reserve a 44px touch button + 12px clear gap at the safe-area right edge.
+   This must follow scene-specific width declarations (notably M05 pursuit);
+   do not raise the whole native HUD above route captions or change input. */
+body.inDockTrial #dockTrialHUD {
+  top:var(--sa-top);left:var(--sa-left);right:calc(var(--sa-right) + 56px);
+  width:auto;max-width:670px;margin-inline:auto;transform:none;
+}
+body.inDockTrial.inM05Pursuit #dockTrialHUD {max-width:600px}
+#resonance:not([hidden]) {
+  position:absolute;z-index:24;display:flex;align-items:stretch;gap:4px;
+  bottom:calc(var(--sa-bottom) + 2px);left:47%;transform:translateX(-50%);
+  font-family:Barlow,sans-serif;pointer-events:none;
+}
+#resonance button {
+  --fill:100%;display:grid;align-content:center;justify-items:center;
+  background:linear-gradient(90deg,currentColor var(--fill),#374c62 var(--fill)) bottom/100% 3px no-repeat,
+    linear-gradient(135deg,#112c42ee,#0b1628ec);
+  border:1px solid #79cdda8a;border-radius:9px;color:#99f6ff;
+  padding:4px 7px;height:46px;min-width:64px;touch-action:none;pointer-events:auto;
+  font:700 13px/1.12 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.045em;
+}
+#resonance small {font-size:10px;color:#e3ecf6;letter-spacing:.06em}
+#resonance #castSkill {min-width:86px;color:#ffcf80;border-color:#efad646d}
+#resonance #nextSkill {min-width:44px}
+#resonance #nextSkill b {font:700 23px/.72 sans-serif}
+#resonance button:active,#resonance #ward.charged {box-shadow:inset 0 0 20px #40dcfc85;border-color:white}
+#resonance #ward.broken {color:#ff9267}
+#eyeWarn {position:absolute;bottom:110%;left:50%;transform:translateX(-50%);white-space:nowrap;
+  color:#ffd0e7;background:#361735e8;padding:4px 9px;border-left:3px solid #ff62ae;font-weight:700}
+body.inDockTrial #resonance,body.inFlight #resonance {display:none!important}
+@media(max-aspect-ratio:1/1) {
+  #resonance:not([hidden]) {flex-direction:column;left:var(--sa-left);transform:none;bottom:calc(max(3vh,var(--sa-bottom)) + min(26vw,112px) + 13px)}
+  #eyeWarn {left:0;transform:none}
+}
+@media(orientation:landscape) and (max-width:590px) {
+  #resonance:not([hidden]){left:43%;gap:2px}
+  #resonance button {min-width:46px;padding:3px;font-size:11px}
+  #resonance #castSkill {min-width:68px}
+}
+body.inDockTrial #hud #btnPauseTouch {
+  top:var(--sa-top);right:var(--sa-right);width:44px;height:44px;
+  pointer-events:auto;
+}

@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "model": {
+    "bytes": 603684,
+    "sha256": "2f964b56f9b08cffcd88f213f5e20bc9333c9f7d4f9a09a615385ae3ece741bc",
+    "nodes": 34,
+    "meshes": {
+      "Harmonic_Sovereign_Body": {
+        "triangles": 5164,
+        "primitives": 13
+      },
+      "Harmonic_Sovereign_Optional_Voice_Fragments": {
+        "triangles": 560,
+        "primitives": 6
+      }
+    },
+    "triangles": 5724,
+    "primitives": 19,
+    "materials": 13,
+    "joints": 31,
+    "duration_seconds": 3.0
+  },
+  "collider": {
+    "bytes": 14696,
+    "sha256": "98a9078719ec623069c26c90ed60e3d4586e49d5414f7a2bd97ff348e4d08976",
+    "nodes": 1,
+    "meshes": {
+      "COL_Harmonic_Sovereign_Capsule": {
+        "triangles": 240,
+        "primitives": 1
+      }
+    },
+    "triangles": 240,
+    "primitives": 1,
+    "materials": 1,
+    "joints": 0,
+    "duration_seconds": null
+  },
+  "blender_eval": {
+    "name": "Sovereign_Resonance_Base_3s",
+    "fps": 30,
+    "frames": [
+      1,
+      91
+    ],
+    "duration_sec": 3,
+    "rigid_plate_weight": 1.0,
+    "body_eval_max_mid_displacement_m": 1.596146,
+    "body_eval_loop_error_m": 0.0,
+    "finite_vertices": true
+  },
+  "three_runtime_smoke": {
+    "status": "pass",
+    "engineRevision": "180",
+    "source": "Official local pinned GLTFLoader r180 parseAsync actual exported GLBs; AnimationMixer evaluated actual skinned vertices at 0/1.5/3 sec",
+    "skinnedPrimitives": 19,
+    "joints": 31,
+    "triangles": 5724,
+    "clip": "Sovereign_Resonance_Base_3s",
+    "seconds": 3,
+    "evaluatedVertexCount": 9772,
+    "maxMidDisplacementM": 1.5961480958193743,
+    "loopErrorM": 0,
+    "colliderBoundsM": [
+      4,
+      5,
+      4
+    ],
+    "modelBoundsMinM": [
+      -2,
+      0,
+      -2
+    ],
+    "scope": "No renderer, no game integration/controller, no APK or Android FPS."
+  },
+  "scope": "structural/index/weight/joint/clip checks plus Three.js loader and animation; no real game integration, FPS, combat, physics, final texture or mocap claim"
+}

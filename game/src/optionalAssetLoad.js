@@ -1,3 +1,4 @@
+import {productionCampaignEnabled} from './prototypeRegistry.js';
 /** Optional assets are never allowed to hold entry to the stock game indefinitely.
  * A pending decode may finish after timeout, but its result has no live mutation callback. */
 export async function boundedOptionalLoad(load,{timeoutMs=8000,onFailure=()=>{},schedule=setTimeout,cancel=clearTimeout}={}){
@@ -15,7 +16,7 @@ export async function boundedOptionalLoad(load,{timeoutMs=8000,onFailure=()=>{},
  * asset load is wrapped. A late result has no live assignment callback.
  * Deliberately avoids parallelizing all optional geometry on mobile. */
 export function createOptionalBootLoader(search='',{budgetMs=12000,now=()=>performance.now()}={}){
- if(new URLSearchParams(search).get('shatteredOrbitPreview')!=='1')return boundedOptionalLoad;
+ if(new URLSearchParams(search).get('shatteredOrbitPreview')!=='1'&&!productionCampaignEnabled(search))return boundedOptionalLoad;
  if(!Number.isFinite(budgetMs)||budgetMs<=0||typeof now!=='function')throw new TypeError('invalid optional boot budget');
  let deadline=null;
  const notify=(options,error)=>{try{options.onFailure?.(error);}catch{}};

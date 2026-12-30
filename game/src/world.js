@@ -2169,6 +2169,12 @@ export function buildWorld(scene, districtIdx, templates, seed = 11, opts = {}) 
   }
 
   let elapsed = 0;
+  if(opts.mobile)group.traverse(o=>{
+    if(o===plazaMirror||o===plaza||o.children.length||o.isLight)return;
+    const m=o.material;
+    if(!m||m.emissiveMap||m.emissive?.getHex()||m.isShaderMaterial)return;
+    if(o.isMesh||o.isPoints||o.isSprite)omit.push(o);
+  });
   function update(dt, t) {
     elapsed += dt;
     for(const p of breakables){

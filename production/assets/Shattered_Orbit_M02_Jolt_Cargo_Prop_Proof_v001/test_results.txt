@@ -1,0 +1,136 @@
+drop 30 {
+  end: {
+    p: [ 9.531576156616211, 4.529999732971191, 12.645320892333984 ],
+    q: [
+      2.8870999813079834e-8,
+      0.05519263446331024,
+      2.0954757928848267e-9,
+      0.9984757304191589
+    ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.079999713447582,
+  minLeft: 8.898062725181228,
+  maxY: 6.043435262501479,
+  firstContact: 48,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+drop 60 {
+  end: {
+    p: [ 9.531576156616211, 4.529999732971191, 12.645320892333984 ],
+    q: [
+      2.8870999813079834e-8,
+      0.05519263446331024,
+      2.0954757928848267e-9,
+      0.9984757304191589
+    ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.079999713447582,
+  minLeft: 8.898062725181228,
+  maxY: 6.0481950510146625,
+  firstContact: 46,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+drop 120 {
+  end: {
+    p: [ 9.531576156616211, 4.529999732971191, 12.645320892333984 ],
+    q: [
+      2.8870999813079834e-8,
+      0.05519263446331024,
+      2.0954757928848267e-9,
+      0.9984757304191589
+    ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.078963008010171,
+  minLeft: 8.898062725181228,
+  maxY: 6.049555944264174,
+  firstContact: 46,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+parapet 30 {
+  end: {
+    p: [ 8.475000381469727, 4.53000020980835, 12.70000171661377 ],
+    q: [ 0, 0, 0, 1 ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.080000221729279,
+  minLeft: 7.890000402927399,
+  maxY: 5.0331990122795105,
+  firstContact: 12,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+parapet 60 {
+  end: {
+    p: [ 8.475000381469727, 4.53000020980835, 12.70000171661377 ],
+    q: [ 0, 0, 0, 1 ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.080000221729279,
+  minLeft: 7.890000402927399,
+  maxY: 5.037958800792694,
+  firstContact: 12,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+parapet 120 {
+  end: {
+    p: [ 8.475000381469727, 4.53000020980835, 12.70000171661377 ],
+    q: [ 0, 0, 0, 1 ],
+    linear: [ 0, 0, 0 ],
+    angular: [ 0, 0, 0 ],
+    active: false,
+    steps: 600,
+    recoveries: 0
+  },
+  minBottom: 4.080000221729279,
+  minLeft: 7.890000402927399,
+  maxY: 5.039319694042206,
+  firstContact: 11,
+  sleeping: true,
+  freeDuring: 122347824,
+  freeAfter: 133059336,
+  resetVerified: true,
+  disposeVerified: true
+}
+WASM free before/after 133059336 133059336 delta 0

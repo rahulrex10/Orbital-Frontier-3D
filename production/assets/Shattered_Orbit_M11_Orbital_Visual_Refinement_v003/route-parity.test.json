@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "before": {
+    "primitives": 89,
+    "triangles": 9514
+  },
+  "after": {
+    "primitives": 85,
+    "triangles": 9594
+  },
+  "landingSurfaceRaySamples": 1156,
+  "maxSupportHeightDeviationM": 0,
+  "unchanged": {
+    "orbital_collision_proxies.glb": "67241b22005f371b9579f22d4a0d3d6aba26caa980eabf79fbb6c163d29676c6",
+    "Verrin_v002_PosePreview.glb": "e1847f8311f88521f58d7c518093ac295e67d8220cf5880ad0108a09272cc9fc",
+    "masswright_character_base.glb": "95968381dd81f6fc9433f2d57c4f49a5ecd67078460209816825b2ededb5aa39",
+    "masswright_orbit_stones.glb": "28baaa03c7f497d18f317ec930a2f54680caef2749e2624a98f7ebe42aab0d94",
+    "orbital_asset_manifest.json": "7f9a9a1b7b8f1d5360e6f008302f5396972c15e3506ece47e082203e86893662"
+  },
+  "scope": "Actual original vs refined GLTFLoader landing geometry; collision and actor hashes preserved from archived manifest; no device FPS claim."
+}

@@ -1,0 +1,60 @@
+{
+  "RedWingPilot": {
+    "joint_count": 23,
+    "imported_mesh": "RedWingPilot_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 6212,
+        "changed_vertices": 5120,
+        "max_displacement_m": 0.012768899025044094,
+        "finite": true
+      },
+      "Gesture": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 6212,
+        "changed_vertices": 3913,
+        "max_displacement_m": 0.24986577283957614,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  },
+  "FactionCaptain": {
+    "joint_count": 23,
+    "imported_mesh": "FactionCaptain_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 7306,
+        "changed_vertices": 5614,
+        "max_displacement_m": 0.012768899025044094,
+        "finite": true
+      },
+      "Gesture": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 7306,
+        "changed_vertices": 3741,
+        "max_displacement_m": 0.2475978018017069,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  }
+}

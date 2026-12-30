@@ -32,14 +32,14 @@ export async function loadM13ChartBundle({fetchAsset,loader,timeoutMs=12000,subt
   for(const n of ['M13_ChartMap','M13_FalseRelay','M13_SpurAperture','M13_ColdMoon','M13_WarmMoon'])if(visual.getObjectsByProperty('name',n).length!==1)throw Error('M13 required visual anchor missing '+n);
   for(const a of [...m.route,...m.branch,m.chart_stand])if(Math.abs(groundHeight(w,a[0],a[2],a[1])-a[1])>.035)throw Error('M13 invalid walk anchor');
   const batch=batchStaticCanyon(visual,16);if(batch.stats.sourceTriangles!==m.visual_triangles||batch.stats.batchedTriangles!==m.visual_triangles){disposeRoot(batch.group,seen);throw Error('M13 triangle mismatch');}
-  return {mode:'m13ChartGroundV001',geometry:w,manifest:m,verifiedProxies,template:batch.group,stats:batch.stats};
+  return {mode:'m13ChartGroundV001',geometry:w,manifest:m,verifiedProxies,template:batch.group,stats:batch.stats,moons:{cold:visual.getObjectByName('M13_ColdMoon').clone(true),warm:visual.getObjectByName('M13_WarmMoon').clone(true)}};
  })();
  try{return await Promise.race([work,stop]);}catch(e){expired=true;c.abort();for(const g of loaded)disposeRoot(g,seen);throw e;}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
 }
 export async function tryLoadM13ChartBundle(opts,warn=()=>{}){try{return await loadM13ChartBundle(opts);}catch(e){try{warn(e)}catch(_){}return null;}}
 /* Original standalone concept: optional false branch, physical chart dwell and source wave deferred.
    This ground version does not call its separate car/flight sim nor create fake race receipts. */
-export function createM13ChartFlow({manifest:m,sourceEvidence,runId='m13-local',checkpoint=null}){
+export function createM13ChartFlow({manifest:m,sourceEvidence,runId='m13-local',checkpoint=null,requireSurveyChart=false}){
  if(!okEvidence(sourceEvidence))throw Error('M13 actual source race completion evidence required');
  let paused=false,found=false,chart=false,bypassed=false,dwell=0,routeIndex=0,recovery=m.route[0],events=[],warning=null;const seen=new Set();
  const emit=(key,extra={})=>{const id='M13/'+runId+'/ground/'+key;if(seen.has(id))return;seen.add(id);events.push({id,key,proposedOnly:true,currencyDelta:0,...extra});};
@@ -58,15 +58,15 @@ export function createM13ChartFlow({manifest:m,sourceEvidence,runId='m13-local',
   if(!chart){if(near(h,m.chart_stand,1.10))dwell+=Math.min(dt,.25);else dwell=0;if(dwell>=.6-1e-8){chart=true;recovery=m.chart_stand;emit('chart-inspected',{localFlag:'prototype_m13_chart_retrieved',sourceFlagWritten:false});}}
  }
  function prompt(h){if(paused||bypassed)return '';if(!found&&near(h,m.false_stand,1.6))return 'FALSE SIGNAL · inspect the relay';if(!chart&&near(h,m.chart_stand,1.6))return 'READ CHART · hold position';return '';}
- function input(i,h){if(paused||!i?.pressed?.has||!i.pressed.delete)return false;if(i.pressed.has('lock')&&!bypassed&&near(h,m.route[0],1.6)){bypassed=true;i.pressed.delete('lock');emit('optional-bypass',{reason:'explicit'});return true;}return false;}
- function allowStockReach(h){if(!near(h,m.upper_path_target_gltf,1.4))return false;if(!chart&&!bypassed){bypassed=true;emit('optional-bypass',{reason:'direct source exit'});}emit('stock-reach-ready',{sourcePhaseStillPending:true,nextSourcePhase:2});return true;}
- return {reward:0,get warning(){return warning;},tick,prompt,input,allowStockReach,setPaused(v){paused=!!v;},objective(){return {target:(bypassed||chart?m.upper_path_target_gltf:m.route[Math.min(routeIndex+1,m.route.length-1)]).slice(),legacyTarget:m.upper_path_target_gltf.slice(),text:bypassed||chart?'Reach the spur observatory beacon':'Explore the old spur signal and chart, or reach the beacon',optional:true,sourceCompletionPending:true,found,chart,bypassed,dwell};},recover(){dwell=0;return recovery.slice();},snapshot(){return {runId,routeIndex,anchor:recovery.slice(),seen:[...seen],found,chart,bypassed};},drainEvents(){return events.splice(0);}};
+ function input(i,h){if(requireSurveyChart||paused||!i?.pressed?.has||!i.pressed.delete)return false;if(i.pressed.has('lock')&&!bypassed&&near(h,m.route[0],1.6)){bypassed=true;i.pressed.delete('lock');emit('optional-bypass',{reason:'explicit'});return true;}return false;}
+ function allowStockReach(h){if(!near(h,m.upper_path_target_gltf,1.4)||requireSurveyChart&&!chart)return false;if(!chart&&!bypassed){bypassed=true;emit('optional-bypass',{reason:'direct source exit'});}emit('stock-reach-ready',{sourcePhaseStillPending:true,nextSourcePhase:2});return true;}
+ return {reward:0,get warning(){return warning;},tick,prompt,input,allowStockReach,setPaused(v){paused=!!v;},objective(){return {target:(bypassed||chart?m.upper_path_target_gltf:requireSurveyChart&&routeIndex>=m.route.length-2?m.chart_stand:m.route[Math.min(routeIndex+1,m.route.length-1)]).slice(),legacyTarget:m.upper_path_target_gltf.slice(),text:bypassed||chart?'Reach the spur observatory beacon':requireSurveyChart?'Inspect the old chart before departing':'Explore the old spur signal and chart, or reach the beacon',optional:true,sourceCompletionPending:true,found,chart,bypassed,dwell};},recover(){dwell=0;return recovery.slice();},snapshot(){return {runId,routeIndex,anchor:recovery.slice(),seen:[...seen],found,chart,bypassed};},drainEvents(){return events.splice(0);}};
 }
-export function createM13ChartWorld(scene,prepared,pal=null,{sourceEvidence,runId='m13-local',checkpoint=null}={}){
+export function createM13ChartWorld(scene,prepared,pal=null,{sourceEvidence,runId='m13-local',checkpoint=null,requireSurveyChart=false}={}){
  if(prepared?.mode!=='m13ChartGroundV001'||!okEvidence(sourceEvidence))throw Error('M13 ground proof unavailable or source evidence absent');
  const w=createM02World(scene,prepared,pal),stock=w.reachedObjective,cleanup=w.dispose;
  try{
-  const flow=createM13ChartFlow({manifest:prepared.manifest,sourceEvidence,runId,checkpoint});
+  const flow=createM13ChartFlow({manifest:prepared.manifest,sourceEvidence,runId,checkpoint,requireSurveyChart});
   w.isM02Canyon=false;w.isM13Chart=true;w.m13OptionalActive=true;w.group.name='M13_ChartSpur_World';w.chartFlow=flow;
   w.legacyTarget=prepared.geometry.upper.slice();Object.defineProperty(w,'target',{enumerable:true,configurable:true,get:()=>w.m13OptionalActive?flow.objective().target:w.legacyTarget});
   w.m13Objective=()=>flow.objective();w.m13Prompt=h=>flow.prompt(h);w.applyM13Input=(i,h)=>flow.input(i,h);w.updateM13=(dt,h)=>flow.tick(dt,h);

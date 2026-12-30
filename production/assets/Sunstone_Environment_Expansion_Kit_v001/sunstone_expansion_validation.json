@@ -1,0 +1,459 @@
+{
+  "kit": {
+    "file": "sunstone_expansion_modular_kit.glb",
+    "bytes": 646432,
+    "mesh_nodes": 33,
+    "unique_meshes": 33,
+    "material_primitives": 134,
+    "triangles": 11720,
+    "materials": 36
+  },
+  "new_assets": [
+    "P_ConvoyCanyonGate",
+    "P_ConvoyRelayTower",
+    "P_ConvoyServiceDeck",
+    "P_DamBrokenRingSector",
+    "P_DamPier",
+    "P_DamSluice",
+    "P_DamSluicePanel",
+    "P_DamagedGantryBeam",
+    "P_DryCanalBed",
+    "P_FreightBundle",
+    "P_IndustrialRailBay",
+    "P_IndustrialTrussBay",
+    "P_ManifestLedger",
+    "P_MarketProduceCounter",
+    "P_RebuiltBridgeDeck",
+    "P_RefugeShelter",
+    "P_RelayTerminal",
+    "P_RepairLiftPlatform",
+    "P_ResonanceConduit",
+    "P_ResonanceConsole",
+    "P_RestorationBlossomTree",
+    "P_RestoredGardenPlot",
+    "P_RestoredWaterCascade",
+    "P_ServicePipeRun",
+    "P_ShelterCargoStack",
+    "P_ShelterSignal",
+    "P_SteppedSpillway",
+    "P_UnderbellyCatwalk",
+    "P_UnderbellySpur",
+    "P_UnderbellyUtilityLight",
+    "P_WorkshopBench",
+    "P_WorkshopCanopy",
+    "P_WorkshopRack"
+  ],
+  "m02_base_names_reused_but_not_in_new_kit": true,
+  "scenes": [
+    {
+      "id": "M03_CONVOY",
+      "named": {
+        "file": "m03_convoy_named_scene.glb",
+        "bytes": 334924,
+        "mesh_nodes": 108,
+        "unique_meshes": 14,
+        "material_primitives": 658,
+        "triangles": 32464,
+        "materials": 22
+      },
+      "batch": {
+        "file": "m03_convoy_scene.glb",
+        "bytes": 2479732,
+        "mesh_nodes": 71,
+        "unique_meshes": 71,
+        "material_primitives": 76,
+        "triangles": 32464,
+        "materials": 22
+      },
+      "collision": {
+        "file": "m03_convoy_collisions.glb",
+        "bytes": 6132,
+        "mesh_nodes": 3,
+        "unique_meshes": 3,
+        "material_primitives": 3,
+        "triangles": 84,
+        "materials": 1
+      },
+      "primitive_reduction_percent": 88.4
+    },
+    {
+      "id": "M06_UNDERBELLY",
+      "named": {
+        "file": "m06_underbelly_named_scene.glb",
+        "bytes": 236948,
+        "mesh_nodes": 133,
+        "unique_meshes": 30,
+        "material_primitives": 531,
+        "triangles": 27108,
+        "materials": 19
+      },
+      "batch": {
+        "file": "m06_underbelly_scene.glb",
+        "bytes": 1616252,
+        "mesh_nodes": 87,
+        "unique_meshes": 85,
+        "material_primitives": 96,
+        "triangles": 27108,
+        "materials": 19
+      },
+      "collision": {
+        "file": "m06_underbelly_collisions.glb",
+        "bytes": 39664,
+        "mesh_nodes": 22,
+        "unique_meshes": 22,
+        "material_primitives": 22,
+        "triangles": 616,
+        "materials": 1
+      },
+      "primitive_reduction_percent": 81.9
+    },
+    {
+      "id": "M12_DAM_DRY",
+      "named": {
+        "file": "m12_dam_dry_named_scene.glb",
+        "bytes": 237248,
+        "mesh_nodes": 116,
+        "unique_meshes": 16,
+        "material_primitives": 625,
+        "triangles": 23328,
+        "materials": 16
+      },
+      "batch": {
+        "file": "m12_dam_dry_scene.glb",
+        "bytes": 1575684,
+        "mesh_nodes": 124,
+        "unique_meshes": 120,
+        "material_primitives": 139,
+        "triangles": 23328,
+        "materials": 16
+      },
+      "collision": {
+        "file": "m12_dam_dry_collisions.glb",
+        "bytes": 9800,
+        "mesh_nodes": 5,
+        "unique_meshes": 5,
+        "material_primitives": 5,
+        "triangles": 140,
+        "materials": 1
+      },
+      "primitive_reduction_percent": 77.8
+    },
+    {
+      "id": "M12_DAM_WET",
+      "named": {
+        "file": "m12_dam_wet_named_scene.glb",
+        "bytes": 241896,
+        "mesh_nodes": 122,
+        "unique_meshes": 17,
+        "material_primitives": 648,
+        "triangles": 22020,
+        "materials": 20
+      },
+      "batch": {
+        "file": "m12_dam_wet_scene.glb",
+        "bytes": 1544596,
+        "mesh_nodes": 138,
+        "unique_meshes": 134,
+        "material_primitives": 153,
+        "triangles": 22020,
+        "materials": 20
+      },
+      "collision": {
+        "file": "m12_dam_wet_collisions.glb",
+        "bytes": 9840,
+        "mesh_nodes": 5,
+        "unique_meshes": 5,
+        "material_primitives": 5,
+        "triangles": 140,
+        "materials": 1
+      },
+      "primitive_reduction_percent": 76.4
+    },
+    {
+      "id": "M15_RESTORED_COMMUNITY",
+      "named": {
+        "file": "m15_restored_community_named_scene.glb",
+        "bytes": 405132,
+        "mesh_nodes": 160,
+        "unique_meshes": 24,
+        "material_primitives": 867,
+        "triangles": 38980,
+        "materials": 27
+      },
+      "batch": {
+        "file": "m15_restored_community_scene.glb",
+        "bytes": 2740464,
+        "mesh_nodes": 179,
+        "unique_meshes": 179,
+        "material_primitives": 179,
+        "triangles": 38980,
+        "materials": 27
+      },
+      "collision": {
+        "file": "m15_restored_community_collisions.glb",
+        "bytes": 11528,
+        "mesh_nodes": 6,
+        "unique_meshes": 6,
+        "material_primitives": 6,
+        "triangles": 168,
+        "materials": 1
+      },
+      "primitive_reduction_percent": 79.4
+    }
+  ],
+  "dry_wet_collision_parity": true,
+  "raised_shutters": [
+    [
+      "SluicePanel1.001",
+      [
+        -7.800000190734863,
+        4.75,
+        -8
+      ]
+    ],
+    [
+      "SluicePanel3.001",
+      [
+        0,
+        4.75,
+        -8
+      ]
+    ],
+    [
+      "SluicePanel5.001",
+      [
+        7.800000190734863,
+        4.75,
+        -8
+      ]
+    ]
+  ],
+  "walkable_contact_pairs": {
+    "M03_CONVOY": [],
+    "M06_UNDERBELLY": [
+      {
+        "a": "COL_Walk0",
+        "b": "COL_Walk1",
+        "overlap_xy_m": [
+          3.4,
+          0.0
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk1",
+        "b": "COL_Walk2",
+        "overlap_xy_m": [
+          3.4,
+          0.0
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk2",
+        "b": "COL_Walk3",
+        "overlap_xy_m": [
+          3.4,
+          -0.0
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk3",
+        "b": "COL_Walk4",
+        "overlap_xy_m": [
+          3.4,
+          0.0
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk4",
+        "b": "COL_Walk5",
+        "overlap_xy_m": [
+          3.4,
+          0.0
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk1",
+        "b": "COL_RescueSpur0",
+        "overlap_xy_m": [
+          1.35,
+          4.4
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_RescueSpur0",
+        "b": "COL_Refuge0",
+        "overlap_xy_m": [
+          0.9,
+          3.45
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk3",
+        "b": "COL_RescueSpur1",
+        "overlap_xy_m": [
+          1.35,
+          4.4
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_RescueSpur1",
+        "b": "COL_Refuge1",
+        "overlap_xy_m": [
+          0.9,
+          3.45
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_Walk5",
+        "b": "COL_RescueSpur2",
+        "overlap_xy_m": [
+          1.35,
+          4.4
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_RescueSpur2",
+        "b": "COL_Refuge2",
+        "overlap_xy_m": [
+          0.9,
+          3.45
+        ],
+        "rise_m": 0.0
+      }
+    ],
+    "M12_DAM_DRY": [
+      {
+        "a": "COL_OperatorDeck0",
+        "b": "COL_WalkBridge0",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": 0.076
+      },
+      {
+        "a": "COL_WalkBridge0",
+        "b": "COL_OperatorDeck1",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": -0.076
+      },
+      {
+        "a": "COL_OperatorDeck1",
+        "b": "COL_WalkBridge1",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": 0.076
+      },
+      {
+        "a": "COL_WalkBridge1",
+        "b": "COL_OperatorDeck2",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": -0.076
+      }
+    ],
+    "M12_DAM_WET": [
+      {
+        "a": "COL_OperatorDeck0.001",
+        "b": "COL_WalkBridge0.001",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": 0.076
+      },
+      {
+        "a": "COL_WalkBridge0.001",
+        "b": "COL_OperatorDeck1.001",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": -0.076
+      },
+      {
+        "a": "COL_OperatorDeck1.001",
+        "b": "COL_WalkBridge1.001",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": 0.076
+      },
+      {
+        "a": "COL_WalkBridge1.001",
+        "b": "COL_OperatorDeck2.001",
+        "overlap_xy_m": [
+          0.65,
+          4.4
+        ],
+        "rise_m": -0.076
+      }
+    ],
+    "M15_RESTORED_COMMUNITY": [
+      {
+        "a": "COL_CommunityTerrace",
+        "b": "COL_CommunityLink",
+        "overlap_xy_m": [
+          4.55,
+          0.78
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_CommunityLink",
+        "b": "COL_BridgeLandingRight",
+        "overlap_xy_m": [
+          4.3,
+          0.67
+        ],
+        "rise_m": 0.0
+      },
+      {
+        "a": "COL_BridgeLandingRight",
+        "b": "COL_RestoredBridge",
+        "overlap_xy_m": [
+          0.175,
+          3.12
+        ],
+        "rise_m": 0.07
+      },
+      {
+        "a": "COL_RestoredBridge",
+        "b": "COL_BridgeLandingLeft",
+        "overlap_xy_m": [
+          0.725,
+          3.12
+        ],
+        "rise_m": -0.07
+      },
+      {
+        "a": "COL_BridgeLandingLeft",
+        "b": "COL_GardenTerrace",
+        "overlap_xy_m": [
+          5.05,
+          5.85
+        ],
+        "rise_m": 0.0
+      }
+    ]
+  },
+  "limits": "Container/index/finite geometry/triangle and primitive parity plus authored proxy contact QA. Actual collision physics, Android FPS, mission playtest not asserted."
+}

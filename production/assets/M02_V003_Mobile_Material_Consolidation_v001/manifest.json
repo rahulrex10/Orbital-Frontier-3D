@@ -1,0 +1,10 @@
+{
+  "source_visual_sha256": {
+    "m02_sunstone_scene_v003.glb": "6cd13ea84c01f7ccef638179485399fb37e40db5035aab29fdfe103f41a64f2f",
+    "m02_glider_extension_visual_v003.glb": "0ffd6b9c51aa2112fceeaa6ab3e5831e188ab96116ad11c34be2970c7d55d069"
+  },
+  "source_archive_sha256": "89bcfcff3b6f551c0fa7b959a1b3cf7b2182c031e81f9de30fe162af73d6d99f",
+  "status": "3 tests passed; independent actual GLTFLoader CPU proof",
+  "no_live_changes": true,
+  "actual_device_tested": false
+}

@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "name": "Run",
+      "speed": 4.2,
+      "period": 0.6,
+      "contacts": 158,
+      "maxSlip": 0.004294523449536847,
+      "maxGap": 0.005875646481702773,
+      "maxPen": 0.004875660729404676,
+      "maxHeight": 1.7170623771056448,
+      "maxX": 0.38246425106351734,
+      "maxSoleFloat": 0.005139955279481201,
+      "maxSolePenetration": 0.004875660729404676,
+      "worstSole": {
+        "t": 1.0999999999999985,
+        "phase": 0.19999999999999876,
+        "side": "R"
+      }
+    },
+    {
+      "name": "WalkForward",
+      "speed": 2.1,
+      "period": 0.96,
+      "contacts": 288,
+      "maxSlip": 0.0009821119760311525,
+      "maxGap": 0.0019425972848628181,
+      "maxPen": 0.0009425778397282323,
+      "maxHeight": 1.721765942846095,
+      "maxX": 0.3936294241291367,
+      "maxSoleFloat": 0.000769708229124047,
+      "maxSolePenetration": 0.0009425778397282323,
+      "worstSole": {
+        "t": 0.5000000000000007,
+        "phase": 0.02000000000000057,
+        "side": "R"
+      }
+    },
+    {
+      "name": "Backpedal",
+      "speed": 2.1,
+      "period": 0.96,
+      "contacts": 288,
+      "maxSlip": 0.0009820938391351675,
+      "maxGap": 0.0019418551845587217,
+      "maxPen": 0.0009418439067133469,
+      "maxHeight": 1.716325890664107,
+      "maxX": 0.4031748299792174,
+      "maxSoleFloat": 0.0007600673960975351,
+      "maxSolePenetration": 0.0009418439067133469,
+      "worstSole": {
+        "t": 0.5000000000000007,
+        "phase": 0.02000000000000057,
+        "side": "R"
+      }
+    }
+  ],
+  "scope": "actual loaded skin/foot bones, 120Hz samples over 3 cycles, literal ground root travel; no device proof"
+}

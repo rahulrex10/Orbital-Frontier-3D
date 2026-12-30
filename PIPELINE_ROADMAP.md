@@ -1,0 +1,79 @@
+# Shattered Orbit — living production roadmap
+**[Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### Main integration
+
+Main now combines the sector palettes and exploration work with the native campaign, combat skills and early mission routes. The local checks cover the web build, selected Chromium scenes and three signed Android test variants. At 480×270 the M03 flight target marker overlaps the rings readout. A HUD spacing fix, device playthroughs and performance checks remain open. See the integration checkpoint for exact coverage.
+
+### Missions 1–6
+
+The first six chapters now request their native maps on an ordinary launch. Each has a separate entry, camera bearing and route through the level. Existing story encounters still take precedence over the standard combat and flight modes.
+
+| Mission | Ground entry | Standard flight |
+|---|---|---|
+| M01 | Archive forecourt with the original teaching duel | Dock Three launch channel |
+| M02 | West irrigation bank, looking across the terraces | Sunstone canyon slalom |
+| M03 | Switchback overlook toward the relay | Low Atlas freight line |
+| M04 | South landing on the Prism Gate causeway | No flight phase |
+| M05 | West market street with split sentries | Meridian tower climb |
+| M06 | West transfer bridge toward the rescue area | No flight phase |
+
+**Verified in the simulation** — all four routes can be cleared at 30 and 60 Hz. Checkpoint tests restore the six ground starts and camera bearings. Physical Android, human playthroughs with the optional chapter encounters, and difficulty tuning remain open. Shared enemy classes and free-flight training still use existing assets.
+
+### Resonance combat
+
+| Combat work | State | Acceptance still needed |
+|---|---|---|
+| Verrin's arm swing, sight alignment, drawn sabre and shield stance | Implemented. GLB transform tests cover walk, reverse, run, strafe, pistols and sword. | Check the optional animated skin and real device input. |
+| Ember Ward, parry, charging dome, Cyclone and Overdrive | Playable in ordinary wave, defend and boss combat. | Balance energy costs and crowd control against late waves. |
+| Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Review clipping on stairs, near walls and in tight interiors. |
+| Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
+| S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
+
+This source update keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
+
+## Previous integration
+
+The production-assets branch incorporates main through PR #14. Arena Explore, shards, NPCs, district gates and the exploration pack coexist with the v063 mission selector and native geography. Local verification covers the web build, game and exploration tests, 69 targeted tests and seven shipping checks. Deployment and device acceptance remain separate. The private preview and original regression counts below refer to the published v063 baseline.
+
+## Previously published baseline
+
+**Checkpoint: v063 · 29 December 2026 · production-assets**  
+**Read this first before changing the game or assigning another AI worker.** [Current machine-readable state](production/checkpoints/CURRENT.json) · [Immutable v063 checkpoint](production/checkpoints/v063.md) · [Complete Bible v3](production/design/README.md) · [49 source phases (historical v061)](production/design/v061_phase_status.csv)
+
+## At a glance
+
+| Status | Work | Evidence / next gate |
+|---|---|---|
+| **Verified and live** | v063 private web preview, revision 31; all 18 native geographical worlds | 1046/1046 local and independent regression, 189 candidate test files; all 18 actual shipping asset requests passed. This verifies source and web packaging, not every objective completed manually. |
+| **Verified in repository** | v063 runtime and unchanged project documentation/asset library | Expected transport parent `2b4abc27c2dee0783d26bc0a6455ffbac216faac`, verified source tree `44fdb5541197a24d16fa5932871d5344dc996a95`. Main is not the production preview baseline. |
+| **Verified historically** | v060 real browser visual evidence | Codex captured 18/18 native chapter visuals. Do not label this as v061/v062/v063 or physical-device visual acceptance. |
+| **Retained in v063** | v062 Group E/F and HUD | Exact joint candidate, terminal local and independent checks, final package readback and private revision 30 confirmed. M15 cabin remains explicit QA-only; newer visual/device acceptance still required. |
+| **Blocked (tool quota)** | v063 actual browser and APK compile verification | Independent v063 QA verified ordinary build, compiled Android launch boundary and shipping tests; actual signed APK compilation and v063 browser visual retest are still pending. Resume when authorized tool capacity returns. |
+| **Verified and live** | M13 native four-wheel grav-car C01 | Original model/physical track, three scouts and four gates, recoverable slow route; genuine finish advances to chart and binary-moon survey instead of the repeated stock flight. Explicit production and QA profiles; 1046/1046 combined regression. |
+| **Queued** | M01 physical boarding/docking | Exact corrected v062 composition 78/78 + 48/48 independently verified, v064 owner integration ready. Not live yet; historical Antigravity signed-out branch is not duplicated. |
+| **Unverified** | Full 49-phase human campaign, physical Android and GPU performance | No final human completion, device acceptance or measured production GPU frame-time guarantee. |
+
+## Systems and milestones
+
+- **Foundation — verified:** Three.js, existing original GLBs, native source phase/reward/save authority, distinct section geometry, isolated QA mission/phase selector (18 missions / 49 phases). Preserve fallback and production/QA profile separation. Do not bypass source receipts or auto-award progress.
+- **Worlds and assets — verified bounded scope:** 18 distinct native chapter ground geographies shipped; runtime flight/vehicle owners may display other geometry. Preserve editable/source asset library and provenance ([manifest](production/asset_manifest.csv)). Remaining: richer traversal, chapter landmarks, environmental consequences, visuals and asset performance.
+- **Mission variety — partial:** v061 contains M03 physical ground convoy, M10 physical airlift, M11 Prism Relay / Masswright, M13 binary moon survey and previously integrated distinct objectives. v062 adds M14 worker rescue and timed relay, M16 mirror pursuit/Choir, M17 core stabilization, and HUD clearance. M15 cabin remains explicit QA-only. v063 integrates the native M13 C01 four-wheel race, preserving original chart and binary-moon survey handoff. Read [historical phase matrix](production/design/v061_phase_status.csv) and [chapter detail](production/design/Implementation_Addendum_v061.md); a source test or visual capture is not mission acceptance.
+- **Human movement and camera — partial:** reusable human movement/rig adapters, verified bounded poses and normal/QA input safety; alien motion remains separate. Remaining: all-character anatomy/expressions/contact, camera obstruction, human animation feel and real touch/gamepad confirmation.
+- **Rendering and package — partial:** current web shipping verified; historical real-browser visuals v060 only. Remaining: v063 actual browser retest, APK compile, newer visual routes, portrait/landscape, real mobile device acceptance, loading/frame-time/resource growth measurement, cinematic/HUD polish.
+- **Final gate — pending:** complete every real source objective, branch, fail/retry/pause and handoff continuously through ordinary campaign; compare QA entries without writing to normal storage; record versioned screenshots/video, device conditions and measured performance.
+
+## Mission groups and priority
+
+| Group | Current bounded implementation | Remaining / owner |
+|---|---|---|
+| M01–M04 | Opening dock/extraction, terrace/glider, ground convoy, Lumen calibration | M01 physical boarding/docking independently corrected and queued for canonical integration; confirm seamless chapter travel, route choices and native guardian feel. |
+| M05–M08 | Witness/archive, shelter rescue, channel restraint, station access/hoverbike | Richer story context, medical/rescue consequences, distinct encounters and boarding polish; source acceptance still required. |
+| M09–M13 | Survey/map, rover/airlift, Prism/Masswright, restoration/farewell, binary-moon survey | M13 C01 dedicated car is now integrated in v063; native route continuity, water and gravity spectacle, render acceptance. |
+| M14–M18 | Vault, restored community, mirror gate, Vale escape, nonlethal finale | Group E/F verified in v062: M14 worker + timed relay, M15 QA-only cabin closure, M16 pursuit/Choir, M17 core stabilization; HUD verified, actual campaign acceptance pending. Preserve M18 hopeful nonlethal canon. |
+
+**Execution order:** separate implementation, independent verification and deployment; one owner per change, continue unaffected parallel work. Verify newer browser/app package (Codex) when available, integrate the independently corrected M01 boarding/docking next; continue unaffected visual and gameplay QA in parallel. Maintain distinct objective design and actual world interactions rather than repeat combat with changed colors.
+
+## Mandatory checkpoint rule for every future push
+
+Every production transport, code, or documentation update **must commit the updated roadmap and `production/checkpoints/CURRENT.json` in the same GitHub update**, including a new immutable checkpoint entry. Never rewrite previous checkpoint entries. Name a unique release/checkpoint ID (for example `v062.md`, or `v062-docs-02.md` for a follow-up), record the expected remote parent commit and exact source/game tree, selected profile, changes, owners, verified test counts and conditions, visual and device evidence, incomplete work, blockers and next steps. Update the links above to the latest immutable entry and phase evidence. Keep actual site, repo runtime and candidate versions separate. Mark evidence **verified**, **partial**, **in progress**, **paused/blocked**, or **untested**; do not fabricate results. Do not include self-referential new commit SHA in its own content. After push, verify the actual remote head/tree separately; never force-push or bypass CI safeguards. Preserve main, original Bible and source authority.

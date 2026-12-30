@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_mission_count": 18,
+  "source_phase_count": 49,
+  "proposed_shots": 61,
+  "integrated_mission_count": 17,
+  "runtime_paths_exist": true,
+  "runtime_flags_exist": true,
+  "candidate_archive_sha_matches": true,
+  "candidate_manifest_commit_matches": true,
+  "browser_android_verified": false
+}

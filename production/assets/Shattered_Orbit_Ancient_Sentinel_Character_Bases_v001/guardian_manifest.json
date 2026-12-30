@@ -1,0 +1,279 @@
+{
+  "mode": "guardian",
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "source_path": "game/src/story.js",
+  "source_names": [
+    "M04 RELAY WARDEN (brute)",
+    "M07 GATE SENTINEL (brute)"
+  ],
+  "proposed_visual_id": "Ancient Relay Warden + Gate Sentinel slate variant",
+  "reference_panels": [
+    "S02_3.jpg",
+    "M04_0.jpg",
+    "M04_1.jpg",
+    "M07_0.jpg"
+  ],
+  "coordinate": "Blender metres Z-up +Y forward; GLTF Y-up -Z forward; ground at 0m",
+  "height_m": 3.129284620285034,
+  "joint_map": [
+    {
+      "name": "Foundation",
+      "parent": null,
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "parent": "Foundation",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        1.3799999952316284
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        1.3799999952316284,
+        -0.0
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Pelvis",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        1.7599999904632568
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        1.7599999904632568,
+        -0.0
+      ]
+    },
+    {
+      "name": "Crest",
+      "parent": "Chest",
+      "rest_xyz_blender": [
+        0.0,
+        0.0,
+        2.440000057220459
+      ],
+      "rest_xyz_gltf": [
+        0.0,
+        2.440000057220459,
+        -0.0
+      ]
+    },
+    {
+      "name": "ShoulderL",
+      "parent": "Chest",
+      "rest_xyz_blender": [
+        -0.6100000143051147,
+        0.0,
+        2.2300000190734863
+      ],
+      "rest_xyz_gltf": [
+        -0.6100000143051147,
+        2.2300000190734863,
+        -0.0
+      ]
+    },
+    {
+      "name": "ElbowL",
+      "parent": "ShoulderL",
+      "rest_xyz_blender": [
+        -0.8100000023841858,
+        0.019999999552965164,
+        1.7599999904632568
+      ],
+      "rest_xyz_gltf": [
+        -0.8100000023841858,
+        1.7599999904632568,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "PalmL",
+      "parent": "ElbowL",
+      "rest_xyz_blender": [
+        -0.8600000143051147,
+        0.019999999552965164,
+        1.340000033378601
+      ],
+      "rest_xyz_gltf": [
+        -0.8600000143051147,
+        1.340000033378601,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "HipL",
+      "parent": "Pelvis",
+      "rest_xyz_blender": [
+        -0.3199999928474426,
+        0.0,
+        1.399999976158142
+      ],
+      "rest_xyz_gltf": [
+        -0.3199999928474426,
+        1.399999976158142,
+        -0.0
+      ]
+    },
+    {
+      "name": "KneeL",
+      "parent": "HipL",
+      "rest_xyz_blender": [
+        -0.3499999940395355,
+        0.019999999552965164,
+        0.7799999713897705
+      ],
+      "rest_xyz_gltf": [
+        -0.3499999940395355,
+        0.7799999713897705,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "AnkleL",
+      "parent": "KneeL",
+      "rest_xyz_blender": [
+        -0.3700000047683716,
+        0.029999999329447746,
+        0.2199999988079071
+      ],
+      "rest_xyz_gltf": [
+        -0.3700000047683716,
+        0.2199999988079071,
+        -0.029999999329447746
+      ]
+    },
+    {
+      "name": "ShoulderR",
+      "parent": "Chest",
+      "rest_xyz_blender": [
+        0.6100000143051147,
+        0.0,
+        2.2300000190734863
+      ],
+      "rest_xyz_gltf": [
+        0.6100000143051147,
+        2.2300000190734863,
+        -0.0
+      ]
+    },
+    {
+      "name": "ElbowR",
+      "parent": "ShoulderR",
+      "rest_xyz_blender": [
+        0.8100000023841858,
+        0.019999999552965164,
+        1.7599999904632568
+      ],
+      "rest_xyz_gltf": [
+        0.8100000023841858,
+        1.7599999904632568,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "PalmR",
+      "parent": "ElbowR",
+      "rest_xyz_blender": [
+        0.8600000143051147,
+        0.019999999552965164,
+        1.340000033378601
+      ],
+      "rest_xyz_gltf": [
+        0.8600000143051147,
+        1.340000033378601,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "HipR",
+      "parent": "Pelvis",
+      "rest_xyz_blender": [
+        0.3199999928474426,
+        0.0,
+        1.399999976158142
+      ],
+      "rest_xyz_gltf": [
+        0.3199999928474426,
+        1.399999976158142,
+        -0.0
+      ]
+    },
+    {
+      "name": "KneeR",
+      "parent": "HipR",
+      "rest_xyz_blender": [
+        0.3499999940395355,
+        0.019999999552965164,
+        0.7799999713897705
+      ],
+      "rest_xyz_gltf": [
+        0.3499999940395355,
+        0.7799999713897705,
+        -0.019999999552965164
+      ]
+    },
+    {
+      "name": "AnkleR",
+      "parent": "KneeR",
+      "rest_xyz_blender": [
+        0.3700000047683716,
+        0.029999999329447746,
+        0.2199999988079071
+      ],
+      "rest_xyz_gltf": [
+        0.3700000047683716,
+        0.2199999988079071,
+        -0.029999999329447746
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "Idle",
+      "frames": [
+        1,
+        60
+      ],
+      "fps": 30
+    },
+    {
+      "name": "Tell",
+      "frames": [
+        1,
+        60
+      ],
+      "fps": 30
+    }
+  ],
+  "collision": "separate coarse bounding proxy; approximates only rest body, controller/hitbox not integrated",
+  "rig": "Custom rigid skin mechanical joints (not Vanguard animation drop-in)",
+  "qa": {
+    "status": "PASS",
+    "moved_vertices_gt_5mm": 1009,
+    "max_move_m": 0.7376461880269752,
+    "static_group": "AnkleL",
+    "static_group_max_m": 0.0,
+    "vertices": 1727,
+    "triangles": 3214,
+    "bone_count": 16,
+    "material_count": 8,
+    "weights_range": [
+      1.0,
+      1.0
+    ]
+  }
+}

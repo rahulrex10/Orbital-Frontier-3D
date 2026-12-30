@@ -1,0 +1,4121 @@
+{
+  "name": "Basin_Civilian",
+  "source": "Vanguard.blend @ cb443892, 59-bone reference rig; original meshes adapted and new garments weighted to rig",
+  "bones": [
+    {
+      "name": "Hips",
+      "parent": null,
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.9390000104904175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.0260000228881836
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Spine1",
+      "parent": "Spine",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.014000000432133675
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.149999976158142
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine1",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.2799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.5010000467300415
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.023000000044703484
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.5759999752044678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "FringeL",
+      "parent": "Head",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.0729999989271164
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.06100000441074371
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.7599999904632568
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "FringeR",
+      "parent": "Head",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.06100000441074371
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.7599999904632568
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ClavicleL",
+      "parent": "Chest",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.05999999865889549
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.4529999494552612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "UpperArmL",
+      "parent": "ClavicleL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.22499999403953552
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.4329999685287476
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ForearmL",
+      "parent": "UpperArmL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.2939999997615814
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1230000257492065
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "HandL",
+      "parent": "ForearmL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.017000000923871994
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8679999709129333
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb1L",
+      "parent": "HandL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8379999995231628
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb2L",
+      "parent": "Thumb1L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8220000267028809
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb3L",
+      "parent": "Thumb2L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8059999942779541
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index1L",
+      "parent": "HandL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index2L",
+      "parent": "Index1L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index3L",
+      "parent": "Index2L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle1L",
+      "parent": "HandL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle2L",
+      "parent": "Middle1L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle3L",
+      "parent": "Middle2L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring1L",
+      "parent": "HandL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring2L",
+      "parent": "Ring1L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring3L",
+      "parent": "Ring2L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little1L",
+      "parent": "HandL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little2L",
+      "parent": "Little1L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little3L",
+      "parent": "Little2L",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ClavicleR",
+      "parent": "Chest",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.05999999865889549
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.4529999494552612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "UpperArmR",
+      "parent": "ClavicleR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.22499999403953552
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.4329999685287476
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ForearmR",
+      "parent": "UpperArmR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.2939999997615814
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.1230000257492065
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "HandR",
+      "parent": "ForearmR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.017000000923871994
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8679999709129333
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb1R",
+      "parent": "HandR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8379999995231628
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb2R",
+      "parent": "Thumb1R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8220000267028809
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Thumb3R",
+      "parent": "Thumb2R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.27799999713897705
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0729999989271164
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8059999942779541
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index1R",
+      "parent": "HandR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index2R",
+      "parent": "Index1R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Index3R",
+      "parent": "Index2R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.052000001072883606
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle1R",
+      "parent": "HandR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle2R",
+      "parent": "Middle1R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Middle3R",
+      "parent": "Middle2R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.03099999949336052
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring1R",
+      "parent": "HandR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring2R",
+      "parent": "Ring1R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Ring3R",
+      "parent": "Ring2R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.009999999776482582
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little1R",
+      "parent": "HandR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3230000138282776
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8190000057220459
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little2R",
+      "parent": "Little1R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.3100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.8029999732971191
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Little3R",
+      "parent": "Little2R",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.296999990940094
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.7870000004768372
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Silk0",
+      "parent": "Chest",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.08100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.14900000393390656
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.531999945640564
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Silk1",
+      "parent": "Silk0",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.08100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.3199999928474426
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.531999945640564
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Silk2",
+      "parent": "Silk1",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.08100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.4909999966621399
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.531999945640564
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Silk3",
+      "parent": "Silk2",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.08100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.6620000004768372
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.531999945640564
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "Silk4",
+      "parent": "Silk3",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.08100000023841858
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          -0.8330000042915344
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          1.531999945640564
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ThighL",
+      "parent": "Hips",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.09799999743700027
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.9390000104904175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ShinL",
+      "parent": "ThighL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10499999672174454
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5040000081062317
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "FootL",
+      "parent": "ShinL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.09399998188018799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ToeL",
+      "parent": "FootL",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.10999999940395355
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.11800000071525574
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04500000178813934
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ThighR",
+      "parent": "Hips",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.09799999743700027
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.9390000104904175
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ShinR",
+      "parent": "ThighR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10499999672174454
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.010999999940395355
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5040000081062317
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "FootR",
+      "parent": "ShinR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10999999940395355
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.09399998188018799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "name": "ToeR",
+      "parent": "FootR",
+      "rest_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.10999999940395355
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0,
+          0.11800000071525574
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.04500000178813934
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Backpack",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Chest"
+      ]
+    },
+    {
+      "name": "Beard_Chin",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Belt",
+      "vertices": 32,
+      "triangles": 32,
+      "groups": [
+        "Hips"
+      ]
+    },
+    {
+      "name": "Boot_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "FootL"
+      ]
+    },
+    {
+      "name": "Boot_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "FootR"
+      ]
+    },
+    {
+      "name": "BootShaft_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ShinL"
+      ]
+    },
+    {
+      "name": "BootShaft_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ShinR"
+      ]
+    },
+    {
+      "name": "Buckle",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Hips"
+      ]
+    },
+    {
+      "name": "Coat_Hem",
+      "vertices": 48,
+      "triangles": 46,
+      "groups": [
+        "Hips",
+        "ThighL",
+        "ThighR"
+      ]
+    },
+    {
+      "name": "Collar",
+      "vertices": 32,
+      "triangles": 32,
+      "groups": [
+        "Chest"
+      ]
+    },
+    {
+      "name": "Cuff_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ForearmL"
+      ]
+    },
+    {
+      "name": "Cuff_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ForearmR"
+      ]
+    },
+    {
+      "name": "FlightSuit",
+      "vertices": 5902,
+      "triangles": 11800,
+      "groups": [
+        "HandL",
+        "ForearmL",
+        "ShinL",
+        "ThighL",
+        "Hips",
+        "FootL",
+        "ThighR",
+        "UpperArmL",
+        "ClavicleL",
+        "Spine1",
+        "Chest",
+        "Spine",
+        "Neck",
+        "Head",
+        "ShinR",
+        "FootR",
+        "HandR",
+        "ForearmR",
+        "ClavicleR",
+        "UpperArmR"
+      ]
+    },
+    {
+      "name": "HairLock_0",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "HairLock_1",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "HairLock_2",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "HairLock_3",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "HairLock_4",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "HairShort",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Satchel",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Hips"
+      ]
+    },
+    {
+      "name": "SideBurn_-1",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "SideBurn_1",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Sleeve_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "UpperArmL"
+      ]
+    },
+    {
+      "name": "Sleeve_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "UpperArmR"
+      ]
+    },
+    {
+      "name": "Split_Coat",
+      "vertices": 72,
+      "triangles": 92,
+      "groups": [
+        "Hips",
+        "ThighL",
+        "ThighR"
+      ]
+    },
+    {
+      "name": "Toolstrap",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Chest"
+      ]
+    },
+    {
+      "name": "Tunic_Torso",
+      "vertices": 80,
+      "triangles": 128,
+      "groups": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Chest"
+      ]
+    },
+    {
+      "name": "Unmasked",
+      "vertices": 1814,
+      "triangles": 3460,
+      "groups": [
+        "Head"
+      ]
+    },
+    {
+      "name": "Utility_Pouch_-1",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Hips"
+      ]
+    },
+    {
+      "name": "Utility_Pouch_1",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "Hips"
+      ]
+    },
+    {
+      "name": "Vest_Seam_L",
+      "vertices": 4,
+      "triangles": 2,
+      "groups": [
+        "Chest",
+        "Hips",
+        "Spine"
+      ]
+    },
+    {
+      "name": "Vest_Seam_R",
+      "vertices": 4,
+      "triangles": 2,
+      "groups": [
+        "Chest",
+        "Hips",
+        "Spine"
+      ]
+    },
+    {
+      "name": "Work_Trouser_Calf_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ShinL"
+      ]
+    },
+    {
+      "name": "Work_Trouser_Calf_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ShinR"
+      ]
+    },
+    {
+      "name": "Work_Trouser_Thigh_L",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ThighL"
+      ]
+    },
+    {
+      "name": "Work_Trouser_Thigh_R",
+      "vertices": 86,
+      "triangles": 168,
+      "groups": [
+        "ThighR"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 1,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.0
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 9,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.00156
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 17,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.00444
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Idle",
+      "frame": 25,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.006
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.01892
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.01529
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.14126
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.21162
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.13239
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.188
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.0367
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.01519
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.0414
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.05157
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.21128
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.01844
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.01844
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.01844
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.01844
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.01844
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.021
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.01727
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.01727
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.0299
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.03385
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.03649
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.01095
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.01562
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.01972
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.12061
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.15754
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.1032
+    },
+    {
+      "clip": "Walk",
+      "frame": 1,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.10331
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 9,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.01115
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.01778
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.21162
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.14126
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.188
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.13239
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.0367
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.01666
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.04122
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.05214
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.21128
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.02073
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.02073
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.02073
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.02073
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.02073
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.0204
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.01847
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.01847
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.03014
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.03408
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.03649
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.01797
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.01629
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.02023
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.012
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.01684
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.01684
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.15754
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.12061
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.10331
+    },
+    {
+      "clip": "Walk",
+      "frame": 17,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.1032
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Backpack",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Beard_Chin",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Belt",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Boot_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Boot_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "BootShaft_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "BootShaft_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Buckle",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Coat_Hem",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Collar",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Cuff_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Cuff_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "FlightSuit",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairLock_0",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairLock_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairLock_2",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairLock_3",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairLock_4",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "HairShort",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Satchel",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "SideBurn_-1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "SideBurn_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Sleeve_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Sleeve_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Split_Coat",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Toolstrap",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Tunic_Torso",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Unmasked",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Utility_Pouch_-1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Utility_Pouch_1",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Vest_Seam_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Vest_Seam_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Work_Trouser_Calf_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Work_Trouser_Calf_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Work_Trouser_Thigh_L",
+      "finite": true,
+      "max_displacement_m": 0.002
+    },
+    {
+      "clip": "Walk",
+      "frame": 25,
+      "mesh": "Work_Trouser_Thigh_R",
+      "finite": true,
+      "max_displacement_m": 0.002
+    }
+  ],
+  "collision": {
+    "format": "separate GLB; visual proxy ellipsoid, approximate",
+    "height": 1.86,
+    "radius": 0.315
+  },
+  "reference": "S02_2",
+  "notes": "No equipment/weapon meshes; animations demonstration only, in-place and no foot lock or runtime integration."
+}

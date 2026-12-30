@@ -1,0 +1,176 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "method": "Actual GLTFLoader parse, shared browser visual binding, simulation-driven pivot quaternion updates and exact reset.",
+  "result": [
+    {
+      "mode": "bike",
+      "bytes": 272072,
+      "triangles": 6420,
+      "primitiveInstances": 20,
+      "actualBoundPivots": [
+        {
+          "node": "BikeFrontRotor",
+          "angleRad": 2.7114071634185994
+        },
+        {
+          "node": "BikeRearRotor",
+          "angleRad": 2.7114071634185994
+        },
+        {
+          "node": "BikeSteering",
+          "angleRad": 0.05594893460993196
+        }
+      ],
+      "reset": "pass",
+      "simulatedState": {
+        "mode": "bike",
+        "mission": "M08",
+        "state": "running",
+        "paused": false,
+        "progress": 5.041666666666665,
+        "trackLength": 133.6991118430775,
+        "lateral": 0.5240536715070557,
+        "speed": 10.000000000000002,
+        "vlat": 0.9018026511112154,
+        "elapsed": 0.9999999999999989,
+        "checkpoint": 0,
+        "branch": "auto",
+        "branchPassed": null,
+        "recoveries": 0,
+        "score": 0,
+        "rescueReward": false,
+        "driftTime": 0,
+        "wheel": 2.7114071634185994,
+        "steerVisual": -0.05594893460992894,
+        "lean": -0.06202047766529366,
+        "slip": -0.029081435372161322,
+        "x": 0.5240536715070557,
+        "z": -5.041666666666665,
+        "y": 0.36,
+        "heading": 0
+      }
+    },
+    {
+      "mode": "car",
+      "bytes": 825956,
+      "triangles": 19060,
+      "primitiveInstances": 30,
+      "actualBoundPivots": [
+        {
+          "node": "CarFrontL_Spin",
+          "angleRad": 2.8431563286448984
+        },
+        {
+          "node": "CarFrontR_Spin",
+          "angleRad": 2.8431563286448984
+        },
+        {
+          "node": "CarRearL_Spin",
+          "angleRad": 2.8431563286448984
+        },
+        {
+          "node": "CarRearR_Spin",
+          "angleRad": 2.8431563286448984
+        },
+        {
+          "node": "CarFrontL_Steer",
+          "angleRad": 0.05594893460993196
+        },
+        {
+          "node": "CarFrontR_Steer",
+          "angleRad": 0.05594893460993196
+        }
+      ],
+      "reset": "pass",
+      "simulatedState": {
+        "mode": "car",
+        "mission": "M13",
+        "state": "running",
+        "paused": false,
+        "progress": 4.083749999999995,
+        "trackLength": 133.6991118430775,
+        "lateral": 0.3497472586317996,
+        "speed": 8.09999999999999,
+        "vlat": 0.7456849863047266,
+        "elapsed": 0.9999999999999989,
+        "checkpoint": 0,
+        "branch": "auto",
+        "branchPassed": null,
+        "recoveries": 0,
+        "score": 0,
+        "rescueReward": false,
+        "driftTime": 0.3833333333333337,
+        "wheel": 3.440028978534688,
+        "steerVisual": -0.05594893460992894,
+        "lean": -0.005581842989876424,
+        "slip": -0.03931786819358699,
+        "x": 0.3497472586317996,
+        "z": -4.083749999999995,
+        "y": 0.36,
+        "heading": 0
+      }
+    },
+    {
+      "mode": "rover",
+      "bytes": 856184,
+      "triangles": 20372,
+      "primitiveInstances": 33,
+      "actualBoundPivots": [
+        {
+          "node": "RoverFrontL_Spin",
+          "angleRad": 0.4183893888122384
+        },
+        {
+          "node": "RoverFrontR_Spin",
+          "angleRad": 0.4183893888122384
+        },
+        {
+          "node": "RoverRearL_Spin",
+          "angleRad": 0.4183893888122384
+        },
+        {
+          "node": "RoverRearR_Spin",
+          "angleRad": 0.4183893888122384
+        },
+        {
+          "node": "RoverFrontL_Steer",
+          "angleRad": 0.05594893460993196
+        },
+        {
+          "node": "RoverFrontR_Steer",
+          "angleRad": 0.05594893460993196
+        }
+      ],
+      "reset": "pass",
+      "simulatedState": {
+        "mode": "rover",
+        "mission": "M10",
+        "state": "running",
+        "paused": false,
+        "progress": 2.873750000000001,
+        "trackLength": 133.6991118430775,
+        "lateral": 0.1651216753463496,
+        "speed": 5.700000000000008,
+        "vlat": 0.37814632912816554,
+        "elapsed": 0.9999999999999989,
+        "checkpoint": 0,
+        "branch": "auto",
+        "branchPassed": null,
+        "recoveries": 0,
+        "score": 0,
+        "rescueReward": false,
+        "driftTime": 0,
+        "wheel": 5.864795918367348,
+        "steerVisual": -0.05594893460992894,
+        "lean": -0.001963981792734302,
+        "slip": -0.010467305673282443,
+        "x": 0.1651216753463496,
+        "z": -2.873750000000001,
+        "y": 0.36,
+        "heading": 0
+      }
+    }
+  ],
+  "scope": "Node scene-graph proof; no WebGL rendering or Android device verification."
+}

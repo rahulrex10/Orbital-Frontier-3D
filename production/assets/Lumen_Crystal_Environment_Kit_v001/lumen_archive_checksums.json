@@ -1,0 +1,26 @@
+{
+  "file_hashes": {
+    "README.md": "74edc60331495b3d156224c17dc32b55df54e6f7cce7401be05f7ead7265e224",
+    "lumen_environment.blend": "d6a3d2a4f0f9351b92ac19f12b60398e4eb168f63e0481ef95572f9486b61efa",
+    "generate_lumen.py": "dcd06770bcda4ee9b2520a32d0fa81cd392c4677254c2f6320d2c9081a95ac8b",
+    "validate_and_batch.py": "0a84dd741beaecbbe9a56c0925c499b213a54a9beb78225264eccda71189c5b5",
+    "lumen_modular_kit.glb": "b1407d38f24eb40122ce3da8716bb0eff4a2d7447a222a1ff741d0a99afb246a",
+    "lumen_asset_manifest.json": "cf98a90b5fb67f17f6a4af698024e1fb35954cc4b0363245a750921c9a4929f1",
+    "lumen_environment_catalog.json": "5af9226279b2b9e1f62c59216ea539666afca58305846716b75d0b08584e7af3",
+    "lumen_validation.json": "4e0f817f54100b0d6f69de996cd503ddbaff1c4e2a82b71da63a521c4d4864a0",
+    "Lumen_Environment_Preview_v001.png": "102f9258de0719ab3a162b4523abca18d19affe4d413ab4c426f2a0745dc2d5a",
+    "m09_lumen_observatory_scene.glb": "70c07e0e322f2ba6e07066e77ca8306a230b825b303df6893206c4ce9d3e7f18",
+    "m09_lumen_observatory_batched.glb": "d0ce4f950f8c5d2bd55cde98b90164c2dd527f487581eeb8c8b3ee85f4b01c42",
+    "m09_lumen_observatory_collisions.glb": "2c75138e483d76d07588f9c6328b402729cb4530ac2e1453f5b0393e22d96a45",
+    "m09_lumen_observatory_preview.png": "58d9d37ba017a000cf496b36a184a05043d9c2f521c9a311fc88833f852a2221",
+    "m04_prism_gate_scene.glb": "c1bf6f72c8431f4a299bad3b943f1164993bff18521a6313f23cd3d2ee78145c",
+    "m04_prism_gate_batched.glb": "fee5592b96568ac1b224c84df48603dca4d0dc57dc3f3788b3322e1a757d7d10",
+    "m04_prism_gate_collisions.glb": "c2506eab2e696a98e6f8e3e133d20070bbcfbbbfe5d6c4725bac9dc32bb5b589",
+    "m04_prism_gate_preview.png": "6f26ddacbeb360122903379ed1f1e6acf189402d9775f2fa97a9f8465d4b4ae4",
+    "m13_m16_orbital_crystals_scene.glb": "072733c6381ddd56af16ed1aef81fadfc4f20033f87e7d17cde4965f68261644",
+    "m13_m16_orbital_crystals_batched.glb": "05fc943b6e11f59241a70b2614f9a2e2260ec144e229a3c15e5a6f2db36a1bd6",
+    "m13_m16_orbital_crystals_collisions.glb": "7ba72fac578f5e583d8da3d6af40f9d8cfd1b0a87fdbea3022d0c9a8d06561af",
+    "m13_m16_orbital_crystals_preview.png": "bba960d3c1fca2774f1f930003c056b11491c98eee858cb91ace37a2055ec5c6"
+  },
+  "file_count": 21
+}

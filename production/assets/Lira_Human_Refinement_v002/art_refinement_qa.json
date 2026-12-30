@@ -1,0 +1,20 @@
+{
+  "source_asset": "Lira_base_v001, exact archived Blender rig",
+  "candidate": "Lira_human_v002",
+  "vertices": 7328,
+  "triangles": 14106,
+  "changed_vertex_positions": 4882,
+  "topology_exact": true,
+  "vertex_weights_exact": true,
+  "rig_rest_and_parent_exact": true,
+  "original_actions_fcurves_exact": true,
+  "joint_count": 23,
+  "hand_boot_contact_vertices": 1272,
+  "contact_delta_idle_m": 0.0,
+  "contact_delta_gesture_m": 0.0,
+  "max_rest_surface_delta_m": 0.0621119766964536,
+  "max_idle_surface_delta_m": 0.06211197742859477,
+  "max_gesture_surface_delta_m": 0.06211197742859477,
+  "max_rest_return_m": 0.0,
+  "finite_sampled_deformation": true
+}

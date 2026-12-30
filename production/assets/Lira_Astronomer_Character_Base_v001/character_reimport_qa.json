@@ -1,0 +1,60 @@
+{
+  "Lira": {
+    "joint_count": 23,
+    "imported_mesh": "Lira_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 7976,
+        "changed_vertices": 6482,
+        "max_displacement_m": 0.013413876120253226,
+        "finite": true
+      },
+      "Gesture": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 7976,
+        "changed_vertices": 5193,
+        "max_displacement_m": 0.24986577283957614,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  },
+  "AlienAstronomer": {
+    "joint_count": 23,
+    "imported_mesh": "AlienAstronomer_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 6532,
+        "changed_vertices": 5128,
+        "max_displacement_m": 0.014752480876940227,
+        "finite": true
+      },
+      "Gesture": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 6532,
+        "changed_vertices": 3335,
+        "max_displacement_m": 0.29534310927779167,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  }
+}

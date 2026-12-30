@@ -1,0 +1,60 @@
+{
+  "TaroVance": {
+    "joint_count": 23,
+    "imported_mesh": "TaroVance_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 5805,
+        "changed_vertices": 4253,
+        "max_displacement_m": 0.01971464161913853,
+        "finite": true
+      },
+      "Wave": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 5805,
+        "changed_vertices": 479,
+        "max_displacement_m": 0.8440336765960998,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  },
+  "GliderChild": {
+    "joint_count": 23,
+    "imported_mesh": "GliderChild_Skinned",
+    "actions": {
+      "Idle": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 16.0,
+        "imported_vertices": 4612,
+        "changed_vertices": 3488,
+        "max_displacement_m": 0.01620152112602588,
+        "finite": true
+      },
+      "Wave": {
+        "sample_frame_range": [
+          1.0,
+          61.0
+        ],
+        "sample_frame": 31.0,
+        "imported_vertices": 4612,
+        "changed_vertices": 443,
+        "max_displacement_m": 0.5341658553929512,
+        "finite": true
+      }
+    },
+    "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+  }
+}

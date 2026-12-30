@@ -1,0 +1,38 @@
+{
+  "streets": 3,
+  "bridges": 4,
+  "sourceAnchors": 3,
+  "spots": 178,
+  "boxes": 59,
+  "merged": 34,
+  "triangles": 34344,
+  "renderPrimitives": 50,
+  "uniqueGeometries": 50,
+  "uniqueMaterials": 45,
+  "marks": [
+    [
+      -34,
+      -30
+    ],
+    [
+      30,
+      34
+    ],
+    [
+      30,
+      -34
+    ],
+    [
+      -30,
+      30
+    ],
+    [
+      18,
+      -2
+    ],
+    [
+      -2,
+      -34
+    ]
+  ]
+}

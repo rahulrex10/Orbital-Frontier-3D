@@ -3,6 +3,7 @@ import {ArcadeVehicle,MODES,MERIDIAN,FIXED_STEP,InputLatch,PIVOTS} from './vehic
 import {applyVehicleVisuals,bindVehicleVisuals} from './vehicle-visual.mjs';
 import {HASHES} from './asset-hashes.mjs';
 import {seamFrames,boundedSeamSupport} from './seam-support.mjs';
+import {makeNativeScoutRace,nativeCarRaceEnabled} from '../../m13CarRace.js';
 import {selectArtRevision} from '../../artRevision.js';
 export const SOURCE=Object.freeze({mission:'M13',missionIdx:12,phaseIdx:0,type:'crossing',mode:'race',label:'CRYSTAL GRAND PRIX',proposal:'M13 optional grav-car orbital approach',stockPhaseComplete:false});
 export function eligible(g){return new URLSearchParams(g?.search).get('gravCarRoute')==='1'&&g.missionIdx===12&&g.phaseIdx===0&&g.type==='crossing'&&g.mode==='race'&&typeof g.runId==='string'&&g.runId.length>0;}
@@ -44,7 +45,7 @@ export class GravCarAdapter {
    if(this.camera){const p=this.camera.position.clone(),q=this.camera.quaternion.clone();restore=()=>{this.camera.position.copy(p);this.camera.quaternion.copy(q);};}
    lease=await this.host.claimExclusive({source:SOURCE,runId:g.runId,noLegacyRewards:true,hideLegacyActorVisual:true,stopLegacyUpdates:true});
    if(!lease?.release)throw Error('exclusive host declined');if(gen!==this.generation)throw Error('cancelled');
-   this.scene.add(group);this.group=group;this.loaded=loaded;this.seen=seen;this.lease=lease;this.restore=restore;this.runId=g.runId;this.visualRevision=a.visualRevision;this.sim=new ArcadeVehicle('car',this.track,{reducedMotion:this.reducedMotion});this.active=true;this.loading=false;this.neutralRequired=true;this.lastFault=null;this.ticket=null;this.acked=false;this.events=[];this.contacts=0;this.latch.clear();cleanInput(this.input);if(!this.render())throw Error('initial wheel contact absent');
+   this.scene.add(group);this.group=group;this.loaded=loaded;this.seen=seen;this.lease=lease;this.restore=restore;this.runId=g.runId;this.visualRevision=a.visualRevision;this.sim=new ArcadeVehicle('car',this.track,{reducedMotion:this.reducedMotion});this.nativeRace=nativeCarRaceEnabled(g.search)?makeNativeScoutRace({group,car,kit,track:this.track,support:(x,z)=>this.support(x,z)}):null;this.orbitYaw=0;this.orbitPitch=0;this.active=true;this.loading=false;this.neutralRequired=true;this.lastFault=null;this.ticket=null;this.acked=false;this.events=[];this.contacts=0;this.latch.clear();cleanInput(this.input);if(!this.render())throw Error('initial wheel contact absent');
    return{active:true,visualRevision:this.visualRevision,roadRays:map.length,modules:this.modules.length,roadHeightRange:[Math.min(...map),Math.max(...map)]};
   }catch(e){expired=true;ctl.abort();cleanup();if(lease)try{lease.release({legacyUnchanged:true,reason:e.message});}catch{}else try{this.host.rollbackFailedClaim?.();}catch{}try{restore?.();}catch{}try{cleanInput(this.input);}catch{}if(gen===this.generation){this.active=false;this.loading=false;this.group=null;this.lease=null;}return{active:false,fallback:'legacy-unchanged',reason:e.message};}finally{clearTimeout(timer);}
  }
@@ -54,22 +55,23 @@ export class GravCarAdapter {
   const foot=this.pivots.spin.map(o=>o.getWorldPosition(new T.Vector3())).map(p=>({p,y:this.support(p.x,p.z)}));
   if(foot.some(f=>f.y===null||Math.abs(f.p.y-MODES.car.wheelRadius-f.y)>.16))return false;
   this.contacts+=4;this.wheelContact=foot.map(f=>({position:f.p.toArray(),roadY:f.y,error:f.p.y-MODES.car.wheelRadius-f.y}));
-  if(this.camera){const p=this.track.pose(s.progress,s.lateral);this.camera.position.set(p.x-9*Math.sin(p.heading),p.y+4.7,p.z+9*Math.cos(p.heading));this.camera.lookAt(p.x+7*Math.sin(p.heading),p.y+1,p.z-7*Math.cos(p.heading));}
+  if(this.camera){const p=this.track.pose(s.progress,s.lateral);const yaw=p.heading+(this.nativeRace?this.orbitYaw:0),height=4.7+(this.nativeRace?this.orbitPitch:0);this.camera.position.set(p.x-9*Math.sin(yaw),p.y+height,p.z+9*Math.cos(yaw));this.camera.lookAt(p.x+7*Math.sin(p.heading),p.y+1,p.z-7*Math.cos(p.heading));}
   return true;
  }
  emit(e){const r={...e,source:SOURCE,localOnly:true,currencyDelta:0};this.events.push(r);try{this.onEvent(r);}catch{}}
  step(dt,i){if(!this.active)return null;const raw=i??(this.input?{steer:this.input.moveX||0,throttle:Math.max(0,this.input.moveY||0),brake:Math.max(0,-(this.input.moveY||0)),drift:!!(this.input.sprint||this.input.padSprint||this.input.keys?.has('Space'))}:this.latch.sample());if(this.neutralRequired){if(neutral(raw))this.neutralRequired=false;i=zero;}else i=raw;
   try{this.sim.setInput(i);this.sim.advance(dt);for(const e of this.sim.takeEvents()){if(e.type==='recovered'||e.type==='recovering'){this.neutralRequired=true;this.latch.clear();cleanInput(this.input);}this.emit(e);}
-   if(this.sim.state!=='recovering'){if(!this.render()){if(this.lastFault===this.sim.checkpoint.next)throw Error('persistent unsupported checkpoint');this.lastFault=this.sim.checkpoint.next;this.sim.requestRecovery('wheel-contact-lost');this.neutralRequired=true;}else this.lastFault=null;}
-   const s=this.sim.snapshot();if(s.state==='complete'&&!this.ticket)this.ticket=Object.freeze({id:this.runId+':M13:grav-car-prelude',source:SOURCE,currencyDelta:0,completeSourcePhase:false,resumeOriginalPhase:true,localLane:s.branchPassed});return this.snapshot();
+   if(this.sim.state!=='recovering'){if(!this.render()){if(this.nativeRace&&this.sim.state==='complete')throw Error('M13 native finish wheel contact lost');if(this.lastFault===this.sim.checkpoint.next)throw Error('persistent unsupported checkpoint');this.lastFault=this.sim.checkpoint.next;this.sim.requestRecovery('wheel-contact-lost');this.neutralRequired=true;}else this.lastFault=null;}
+   let s=this.sim.snapshot();if(this.nativeRace){const race=this.nativeRace.step(s);if(race.blocked&&this.sim.requestRecovery('scout-contact')){this.neutralRequired=true;this.latch.clear();cleanInput(this.input);s=this.sim.snapshot();}}if(s.state==='complete'&&!this.ticket)this.ticket=Object.freeze({id:this.runId+':M13:grav-car-prelude',source:SOURCE,currencyDelta:0,completeSourcePhase:false,resumeOriginalPhase:true,localLane:s.branchPassed});return this.snapshot();
   }catch(e){this.stop('runtime fallback');return{active:false,reason:e.message,fallback:'legacy-unchanged'};}
  }
+ look(dx,dy){if(!this.nativeRace||this.neutralRequired)return;this.orbitYaw=clamp(this.orbitYaw-(Number.isFinite(dx)?dx:0),-.75,.75);this.orbitPitch=clamp(this.orbitPitch+(Number.isFinite(dy)?dy*3:0),-1.0,2.2);}
  pause(v=true){if(!this.active)return;this.sim.setPaused(v);this.neutralRequired=true;this.latch.clear();cleanInput(this.input);}
  setReducedMotion(v){this.reducedMotion=!!v;this.sim?.setReducedMotion(v);}
  chooseLane(b){return this.active&&this.sim.selectBranch(b);}
  recover(){if(!this.active)return false;this.neutralRequired=true;this.latch.clear();cleanInput(this.input);return this.sim.requestRecovery('manual');}
  peekHandoff(){return !this.acked?this.ticket:null;}
  acknowledge(id){if(this.acked||!this.ticket||this.ticket.id!==id)return false;this.acked=true;return true;}
- snapshot(){return this.active?{active:true,localOnly:true,car:this.sim.snapshot(),wheelContact:this.wheelContact,contactSamples:this.contacts,seamBrackets:this.seamStats?.bridged??0,visualRevision:this.visualRevision}: {active:false};}
- stop(reason='exit'){++this.generation;this.active=false;this.loading=false;this.controller?.abort();this.latch.clear();cleanInput(this.input);const seen=this.seen||new Set();dispose(this.group,seen);this.loaded?.forEach(x=>dispose(x,seen));try{this.restore?.();}catch{}try{this.lease?.release({legacyUnchanged:true,reason});}catch{}this.group=null;this.lease=null;this.restore=null;this.loaded=[];return {active:false,legacyUnchanged:true};}
+ snapshot(){return this.active?{active:true,localOnly:true,car:this.sim.snapshot(),wheelContact:this.wheelContact,contactSamples:this.contacts,seamBrackets:this.seamStats?.bridged??0,visualRevision:this.visualRevision,...(this.nativeRace?{race:this.nativeRace.snapshot()}: {})}: {active:false};}
+ stop(reason='exit'){this.nativeRace?.invalidate();this.nativeRace=null;++this.generation;this.active=false;this.loading=false;this.controller?.abort();this.latch.clear();cleanInput(this.input);const seen=this.seen||new Set();dispose(this.group,seen);this.loaded?.forEach(x=>dispose(x,seen));try{this.restore?.();}catch{}try{this.lease?.release({legacyUnchanged:true,reason});}catch{}this.group=null;this.lease=null;this.restore=null;this.loaded=[];return {active:false,legacyUnchanged:true};}
 }

@@ -1,0 +1,112 @@
+{
+  "kit": {
+    "bytes": 468936,
+    "mesh_nodes": 22,
+    "unique_mesh_definitions": 22,
+    "material_count": 17,
+    "primitive_definitions": 102,
+    "renderable_primitive_instances": 102,
+    "triangles": 8456,
+    "triangles_by_material": {
+      "amber": 684,
+      "amber_dim": 940,
+      "blue": 10,
+      "bronze": 1984,
+      "cloth": 4,
+      "copper": 288,
+      "cyan": 216,
+      "cyan_dim": 164,
+      "dark": 892,
+      "dust": 64,
+      "earth": 28,
+      "gold": 260,
+      "iron": 1364,
+      "pale": 4,
+      "slate": 972,
+      "steel": 478,
+      "stone": 104
+    }
+  },
+  "scene": {
+    "bytes": 510524,
+    "mesh_nodes": 201,
+    "unique_mesh_definitions": 22,
+    "material_count": 17,
+    "primitive_definitions": 102,
+    "renderable_primitive_instances": 743,
+    "triangles": 58768,
+    "triangles_by_material": {
+      "amber": 1440,
+      "amber_dim": 10396,
+      "blue": 40,
+      "bronze": 17968,
+      "cloth": 8,
+      "copper": 288,
+      "cyan": 1392,
+      "cyan_dim": 216,
+      "dark": 2988,
+      "dust": 608,
+      "earth": 896,
+      "gold": 1240,
+      "iron": 10912,
+      "pale": 8,
+      "slate": 5860,
+      "steel": 3228,
+      "stone": 1280
+    }
+  },
+  "mobile_batched": {
+    "bytes": 2891044,
+    "mesh_nodes": 76,
+    "unique_mesh_definitions": 71,
+    "material_count": 17,
+    "primitive_definitions": 83,
+    "renderable_primitive_instances": 103,
+    "triangles": 58768,
+    "triangles_by_material": {
+      "amber": 1440,
+      "amber_dim": 10396,
+      "blue": 40,
+      "bronze": 17968,
+      "cloth": 8,
+      "copper": 288,
+      "cyan": 1392,
+      "cyan_dim": 216,
+      "dark": 2988,
+      "dust": 608,
+      "earth": 896,
+      "gold": 1240,
+      "iron": 10912,
+      "pale": 8,
+      "slate": 5860,
+      "steel": 3228,
+      "stone": 1280
+    }
+  },
+  "collisions": {
+    "bytes": 147804,
+    "mesh_nodes": 105,
+    "unique_mesh_definitions": 105,
+    "material_count": 1,
+    "primitive_definitions": 105,
+    "renderable_primitive_instances": 105,
+    "triangles": 1620,
+    "triangles_by_material": {
+      "proxy": 1620
+    }
+  },
+  "batch_reduction": {
+    "source_primitive_instances": 743,
+    "batched_primitive_instances": 103,
+    "reduction_percent": 86.14,
+    "triangle_material_parity": true,
+    "note": "primitive instance count is a structural draw-call proxy, not measured Android frame rate"
+  },
+  "contact_checks": {
+    "floor_samples": 300,
+    "floor_pass": 300,
+    "route_clear_samples": 204,
+    "route_clear_pass": 204
+  },
+  "limitations": "Validated GLB structure, indexed triangles, material parity, unique IDs, sampled floor geometry and overhead rays. Not integrated, not capsule-swept or playtested, not an APK or certified mobile FPS."
+}

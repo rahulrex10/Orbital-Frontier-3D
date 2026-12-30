@@ -1,0 +1,771 @@
+{
+  "schema": 1,
+  "coordinate": "Blender +X nose, +Z up, metres; standard glTF +X nose, +Y up. Source foundry +X orientation retained.",
+  "source": "tools/foundry.py, docs/manifest.json at cb443892f4c947bdf0bbefca613dbf1e9610ee4e, read-only",
+  "art": [
+    "171741.png (fleet reference)",
+    "171742.png (Kestrel reference)",
+    "S03_0_reference.jpg"
+  ],
+  "status": "proposed original stylized vehicle art base only; no game integration, physics, performance claim or functional weapon design",
+  "assets": {
+    "Kestrel": {
+      "asset_id": "VEH.KESTREL@v001",
+      "model": "Kestrel_base_v001.glb",
+      "collision": "Kestrel_collision_v001.glb",
+      "stock_current": {
+        "triangle_count": 9848,
+        "gltf_size_xyz_m": [
+          5.9808,
+          1.271,
+          6.64
+        ]
+      },
+      "bounds_blender_m": [
+        [
+          -2.901279926300049,
+          3.0999999046325684
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ],
+        [
+          -0.5176500082015991,
+          0.7639827132225037
+        ]
+      ],
+      "dimensions_blender_m": [
+        6.001279830932617,
+        6.519999980926514,
+        1.2816327214241028
+      ],
+      "source_triangles": 868,
+      "source_materials": 9,
+      "collision_triangles": 108,
+      "anchors_blender": [
+        {
+          "name": "Kestrel_Anchor_Cockpit_or_Lens",
+          "position": [
+            0.11999999731779099,
+            0.0,
+            0.550000011920929
+          ]
+        },
+        {
+          "name": "Kestrel_Anchor_EngineEffect_1",
+          "position": [
+            -2.9100000858306885,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Kestrel_Anchor_RootPivot",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Kestrel_Anchor_Nav_L",
+          "position": [
+            -2.200000047683716,
+            -3.0643999576568604,
+            0.019999999552965164
+          ]
+        },
+        {
+          "name": "Kestrel_Anchor_Nav_R",
+          "position": [
+            -2.200000047683716,
+            3.0643999576568604,
+            0.019999999552965164
+          ]
+        }
+      ],
+      "notes": "collision approximate coarse geometry; not physics-validated; anchors are for game visual effects only",
+      "export_qa": {
+        "model": {
+          "bytes": 44844,
+          "triangles": 868,
+          "vertices_across_primitives": 1306,
+          "mesh_nodes": 2,
+          "material_primitives": 9,
+          "unique_materials": 9,
+          "node_names": [
+            "Kestrel_Anchor_Cockpit_or_Lens",
+            "Kestrel_Anchor_EngineEffect_1",
+            "Kestrel_Anchor_Nav_L",
+            "Kestrel_Anchor_Nav_R",
+            "Kestrel_Anchor_RootPivot",
+            "Kestrel_Canopy",
+            "Kestrel_Hull",
+            "Kestrel_Root"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -2.901279926300049,
+              3.0999999046325684
+            ],
+            [
+              -0.5176500082015991,
+              0.7639827132225037
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        },
+        "collision": {
+          "bytes": 6700,
+          "triangles": 108,
+          "vertices_across_primitives": 204,
+          "mesh_nodes": 1,
+          "material_primitives": 1,
+          "unique_materials": 1,
+          "node_names": [
+            "Kestrel_CollisionProxy",
+            "Kestrel_CollisionRoot"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -0.5699999928474426,
+              0.6299999952316284
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        }
+      },
+      "reimport_qa": {
+        "model": {
+          "triangles": 868,
+          "mesh_count": 2,
+          "blender_world_bounds_m": [
+            [
+              -2.901279926300049,
+              3.0999999046325684
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ],
+            [
+              -0.5176500082015991,
+              0.7639827132225037
+            ]
+          ],
+          "node_count": 8,
+          "loaded": true
+        },
+        "collision": {
+          "triangles": 108,
+          "mesh_count": 1,
+          "blender_world_bounds_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ],
+            [
+              -0.5699999928474426,
+              0.6299999952316284
+            ]
+          ],
+          "node_count": 2,
+          "loaded": true
+        }
+      },
+      "collision_note": "Simple coarse polygon proxy, separately exported; not an exact hull, not runtime checked. Integration must choose appropriately scaled collision shapes and test actual contact."
+    },
+    "Firewing": {
+      "asset_id": "VEH.FIREWING@v001",
+      "model": "Firewing_base_v001.glb",
+      "collision": "Firewing_collision_v001.glb",
+      "stock_current": {
+        "triangle_count": 11008,
+        "gltf_size_xyz_m": [
+          5.9808,
+          1.8313,
+          6.64
+        ]
+      },
+      "bounds_blender_m": [
+        [
+          -2.736639976501465,
+          3.0399999618530273
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ],
+        [
+          -0.38395431637763977,
+          1.159999966621399
+        ]
+      ],
+      "dimensions_blender_m": [
+        5.776639938354492,
+        6.519999980926514,
+        1.5439542829990387
+      ],
+      "source_triangles": 1238,
+      "source_materials": 8,
+      "collision_triangles": 132,
+      "anchors_blender": [
+        {
+          "name": "Firewing_Anchor_Cockpit_or_Lens",
+          "position": [
+            0.11999999731779099,
+            0.0,
+            0.5
+          ]
+        },
+        {
+          "name": "Firewing_Anchor_EngineEffect_1",
+          "position": [
+            -2.75,
+            -0.6299999952316284,
+            0.029999999329447746
+          ]
+        },
+        {
+          "name": "Firewing_Anchor_EngineEffect_2",
+          "position": [
+            -2.75,
+            0.6299999952316284,
+            0.029999999329447746
+          ]
+        },
+        {
+          "name": "Firewing_Anchor_RootPivot",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Firewing_Anchor_Nav_L",
+          "position": [
+            -2.200000047683716,
+            -3.0643999576568604,
+            0.019999999552965164
+          ]
+        },
+        {
+          "name": "Firewing_Anchor_Nav_R",
+          "position": [
+            -2.200000047683716,
+            3.0643999576568604,
+            0.019999999552965164
+          ]
+        }
+      ],
+      "notes": "collision approximate coarse geometry; not physics-validated; anchors are for game visual effects only",
+      "export_qa": {
+        "model": {
+          "bytes": 60612,
+          "triangles": 1238,
+          "vertices_across_primitives": 1900,
+          "mesh_nodes": 2,
+          "material_primitives": 8,
+          "unique_materials": 8,
+          "node_names": [
+            "Firewing_Anchor_Cockpit_or_Lens",
+            "Firewing_Anchor_EngineEffect_1",
+            "Firewing_Anchor_EngineEffect_2",
+            "Firewing_Anchor_Nav_L",
+            "Firewing_Anchor_Nav_R",
+            "Firewing_Anchor_RootPivot",
+            "Firewing_Canopy",
+            "Firewing_Hull",
+            "Firewing_Root"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -2.736639976501465,
+              3.0399999618530273
+            ],
+            [
+              -0.38395431637763977,
+              1.159999966621399
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        },
+        "collision": {
+          "bytes": 7996,
+          "triangles": 132,
+          "vertices_across_primitives": 252,
+          "mesh_nodes": 1,
+          "material_primitives": 1,
+          "unique_materials": 1,
+          "node_names": [
+            "Firewing_CollisionProxy",
+            "Firewing_CollisionRoot"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -0.5699999928474426,
+              1.1399999856948853
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        }
+      },
+      "reimport_qa": {
+        "model": {
+          "triangles": 1238,
+          "mesh_count": 2,
+          "blender_world_bounds_m": [
+            [
+              -2.736639976501465,
+              3.0399999618530273
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ],
+            [
+              -0.38395431637763977,
+              1.159999966621399
+            ]
+          ],
+          "node_count": 9,
+          "loaded": true
+        },
+        "collision": {
+          "triangles": 132,
+          "mesh_count": 1,
+          "blender_world_bounds_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ],
+            [
+              -0.5699999928474426,
+              1.1399999856948853
+            ]
+          ],
+          "node_count": 2,
+          "loaded": true
+        }
+      },
+      "collision_note": "Simple coarse polygon proxy, separately exported; not an exact hull, not runtime checked. Integration must choose appropriately scaled collision shapes and test actual contact."
+    },
+    "Nightjar": {
+      "asset_id": "VEH.NIGHTJAR@v001",
+      "model": "Nightjar_base_v001.glb",
+      "collision": "Nightjar_collision_v001.glb",
+      "stock_current": {
+        "triangle_count": 11008,
+        "gltf_size_xyz_m": [
+          5.9808,
+          1.8313,
+          6.64
+        ]
+      },
+      "bounds_blender_m": [
+        [
+          -2.866640090942383,
+          3.140000104904175
+        ],
+        [
+          -3.259999990463257,
+          3.259999990463257
+        ],
+        [
+          -0.39944374561309814,
+          0.9927307963371277
+        ]
+      ],
+      "dimensions_blender_m": [
+        6.006640195846558,
+        6.519999980926514,
+        1.3921745419502258
+      ],
+      "source_triangles": 1246,
+      "source_materials": 9,
+      "collision_triangles": 132,
+      "anchors_blender": [
+        {
+          "name": "Nightjar_Anchor_Cockpit_or_Lens",
+          "position": [
+            0.12999999523162842,
+            0.0,
+            0.3499999940395355
+          ]
+        },
+        {
+          "name": "Nightjar_Anchor_EngineEffect_1",
+          "position": [
+            -2.869999885559082,
+            -0.6700000166893005,
+            0.0
+          ]
+        },
+        {
+          "name": "Nightjar_Anchor_EngineEffect_2",
+          "position": [
+            -2.869999885559082,
+            0.6700000166893005,
+            0.0
+          ]
+        },
+        {
+          "name": "Nightjar_Anchor_RootPivot",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Nightjar_Anchor_Nav_L",
+          "position": [
+            -2.200000047683716,
+            -3.0643999576568604,
+            0.019999999552965164
+          ]
+        },
+        {
+          "name": "Nightjar_Anchor_Nav_R",
+          "position": [
+            -2.200000047683716,
+            3.0643999576568604,
+            0.019999999552965164
+          ]
+        }
+      ],
+      "notes": "collision approximate coarse geometry; not physics-validated; anchors are for game visual effects only",
+      "export_qa": {
+        "model": {
+          "bytes": 61820,
+          "triangles": 1246,
+          "vertices_across_primitives": 1914,
+          "mesh_nodes": 2,
+          "material_primitives": 9,
+          "unique_materials": 9,
+          "node_names": [
+            "Nightjar_Anchor_Cockpit_or_Lens",
+            "Nightjar_Anchor_EngineEffect_1",
+            "Nightjar_Anchor_EngineEffect_2",
+            "Nightjar_Anchor_Nav_L",
+            "Nightjar_Anchor_Nav_R",
+            "Nightjar_Anchor_RootPivot",
+            "Nightjar_Canopy",
+            "Nightjar_Hull",
+            "Nightjar_Root"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -2.866640090942383,
+              3.140000104904175
+            ],
+            [
+              -0.39944374561309814,
+              0.9927307963371277
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        },
+        "collision": {
+          "bytes": 7996,
+          "triangles": 132,
+          "vertices_across_primitives": 252,
+          "mesh_nodes": 1,
+          "material_primitives": 1,
+          "unique_materials": 1,
+          "node_names": [
+            "Nightjar_CollisionProxy",
+            "Nightjar_CollisionRoot"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -0.5699999928474426,
+              1.1399999856948853
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        }
+      },
+      "reimport_qa": {
+        "model": {
+          "triangles": 1246,
+          "mesh_count": 2,
+          "blender_world_bounds_m": [
+            [
+              -2.866640090942383,
+              3.140000104904175
+            ],
+            [
+              -3.259999990463257,
+              3.259999990463257
+            ],
+            [
+              -0.39944374561309814,
+              0.9927307963371277
+            ]
+          ],
+          "node_count": 9,
+          "loaded": true
+        },
+        "collision": {
+          "triangles": 132,
+          "mesh_count": 1,
+          "blender_world_bounds_m": [
+            [
+              -3.0,
+              3.1600000858306885
+            ],
+            [
+              -3.299999952316284,
+              3.299999952316284
+            ],
+            [
+              -0.5699999928474426,
+              1.1399999856948853
+            ]
+          ],
+          "node_count": 2,
+          "loaded": true
+        }
+      },
+      "collision_note": "Simple coarse polygon proxy, separately exported; not an exact hull, not runtime checked. Integration must choose appropriately scaled collision shapes and test actual contact."
+    },
+    "Wisp": {
+      "asset_id": "VEH.WISP@v001",
+      "model": "Wisp_base_v001.glb",
+      "collision": "Wisp_collision_v001.glb",
+      "stock_current": {
+        "triangle_count": 1396,
+        "gltf_size_xyz_m": [
+          1.484,
+          0.7891,
+          0.9979
+        ]
+      },
+      "bounds_blender_m": [
+        [
+          -0.6800000071525574,
+          0.628000020980835
+        ],
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.33000001311302185,
+          0.41499999165534973
+        ]
+      ],
+      "dimensions_blender_m": [
+        1.3080000281333923,
+        1.0,
+        0.7450000047683716
+      ],
+      "source_triangles": 560,
+      "source_materials": 7,
+      "collision_triangles": 68,
+      "anchors_blender": [
+        {
+          "name": "Wisp_Anchor_Cockpit_or_Lens",
+          "position": [
+            0.628000020980835,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Wisp_Anchor_EngineEffect_1",
+          "position": [
+            -0.5299999713897705,
+            -0.33000001311302185,
+            -0.03999999910593033
+          ]
+        },
+        {
+          "name": "Wisp_Anchor_EngineEffect_2",
+          "position": [
+            -0.5299999713897705,
+            0.33000001311302185,
+            -0.03999999910593033
+          ]
+        },
+        {
+          "name": "Wisp_Anchor_RootPivot",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "Wisp_Anchor_Nav_L",
+          "position": [
+            -0.20000000298023224,
+            -0.4699999988079071,
+            0.019999999552965164
+          ]
+        },
+        {
+          "name": "Wisp_Anchor_Nav_R",
+          "position": [
+            -0.20000000298023224,
+            0.4699999988079071,
+            0.019999999552965164
+          ]
+        }
+      ],
+      "notes": "collision approximate coarse geometry; not physics-validated; anchors are for game visual effects only",
+      "export_qa": {
+        "model": {
+          "bytes": 27584,
+          "triangles": 560,
+          "vertices_across_primitives": 728,
+          "mesh_nodes": 1,
+          "material_primitives": 7,
+          "unique_materials": 7,
+          "node_names": [
+            "Wisp_Anchor_Cockpit_or_Lens",
+            "Wisp_Anchor_EngineEffect_1",
+            "Wisp_Anchor_EngineEffect_2",
+            "Wisp_Anchor_Nav_L",
+            "Wisp_Anchor_Nav_R",
+            "Wisp_Anchor_RootPivot",
+            "Wisp_Hull",
+            "Wisp_Root"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -0.6800000071525574,
+              0.628000020980835
+            ],
+            [
+              -0.33000001311302185,
+              0.41499999165534973
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        },
+        "collision": {
+          "bytes": 4644,
+          "triangles": 68,
+          "vertices_across_primitives": 128,
+          "mesh_nodes": 1,
+          "material_primitives": 1,
+          "unique_materials": 1,
+          "node_names": [
+            "Wisp_CollisionProxy",
+            "Wisp_CollisionRoot"
+          ],
+          "gltf_local_bounds_xyz_m": [
+            [
+              -0.6899999976158142,
+              0.6449999809265137
+            ],
+            [
+              -0.4000000059604645,
+              0.4000000059604645
+            ],
+            [
+              -0.5099999904632568,
+              0.5099999904632568
+            ]
+          ],
+          "status": "GLB binary structure, finite position/normal values, indexed triangles, named nodes verified"
+        }
+      },
+      "reimport_qa": {
+        "model": {
+          "triangles": 560,
+          "mesh_count": 1,
+          "blender_world_bounds_m": [
+            [
+              -0.6800000071525574,
+              0.628000020980835
+            ],
+            [
+              -0.5,
+              0.5
+            ],
+            [
+              -0.33000001311302185,
+              0.41499999165534973
+            ]
+          ],
+          "node_count": 8,
+          "loaded": true
+        },
+        "collision": {
+          "triangles": 68,
+          "mesh_count": 1,
+          "blender_world_bounds_m": [
+            [
+              -0.6899999976158142,
+              0.6449999809265137
+            ],
+            [
+              -0.5099999904632568,
+              0.5099999904632568
+            ],
+            [
+              -0.4000000059604645,
+              0.4000000059604645
+            ]
+          ],
+          "node_count": 2,
+          "loaded": true
+        }
+      },
+      "collision_note": "Simple coarse polygon proxy, separately exported; not an exact hull, not runtime checked. Integration must choose appropriately scaled collision shapes and test actual contact."
+    }
+  }
+}

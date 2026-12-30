@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "completed_packs": [
+    "ENV.LUMEN_CRYSTAL@v001"
+  ],
+  "asset_count": 24,
+  "assets": [
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.SPIRE@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalSpire",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.11,
+        1.32,
+        3.429
+      ],
+      "triangles": 34,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static cylinder/hull",
+      "missions": [
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.CLUSTER@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalCluster",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.807,
+        1.873,
+        2.756
+      ],
+      "triangles": 204,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M09",
+        "M04",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.MIRROR_SPLINTER@v001",
+      "version": "v001",
+      "node": "P_LumenMirrorSplinter",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.529,
+        1.944,
+        5.917
+      ],
+      "triangles": 56,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "obstacle hull",
+      "missions": [
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.CLIFF_SPIRE@v001",
+      "version": "v001",
+      "node": "P_LumenCliffSpire",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.942,
+        6.193,
+        10.2
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.LEDGE_ROCK@v001",
+      "version": "v001",
+      "node": "P_LumenLedgeRock",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.829,
+        7.072,
+        4.1
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalTerrace",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        4.0,
+        0.509
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_STAIRS@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalStairs",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.6,
+        4.2,
+        1.687
+      ],
+      "triangles": 192,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "8 individual walkable steps",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.BRIDGE_DECK@v001",
+      "version": "v001",
+      "node": "P_LumenBridgeDeck",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        6.0,
+        0.461
+      ],
+      "triangles": 88,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.GUARDRAIL@v001",
+      "version": "v001",
+      "node": "P_LumenGuardrail",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.15,
+        0.23,
+        0.91
+      ],
+      "triangles": 112,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "barrier",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_DISK@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryDisk",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        10.0,
+        9.927,
+        0.484
+      ],
+      "triangles": 708,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.OBSERVATORY.ARMILLARY@v001",
+      "version": "v001",
+      "node": "P_LumenArmillary",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.32,
+        2.829,
+        5.46
+      ],
+      "triangles": 982,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static pedestal",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.MECHANISM.PRISM_GATE_RING@v001",
+      "version": "v001",
+      "node": "P_LumenPrismGateRing",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        10.21,
+        1.17,
+        10.26
+      ],
+      "triangles": 1504,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "annulus; colliders near frame, aperture clear",
+      "missions": [
+        "M04",
+        "M18"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.GATE_BUTTRESS@v001",
+      "version": "v001",
+      "node": "P_LumenGateButtress",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.4,
+        2.3,
+        5.4
+      ],
+      "triangles": 132,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static box",
+      "missions": [
+        "M04"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.PRISM_PYLON@v001",
+      "version": "v001",
+      "node": "P_LumenPrismPylon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.4,
+        1.4,
+        2.7
+      ],
+      "triangles": 186,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static base",
+      "missions": [
+        "M04",
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.LANDING_PAD@v001",
+      "version": "v001",
+      "node": "P_LumenLandingPad",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.0,
+        7.0,
+        0.481
+      ],
+      "triangles": 524,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable disk",
+      "missions": [
+        "M09",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.CRYSTAL_MOON_ROCK@v001",
+      "version": "v001",
+      "node": "P_LumenMoonRock",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.384,
+        2.718,
+        2.8
+      ],
+      "triangles": 66,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M09",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ORBIT.COLD_MOON@v001",
+      "version": "v001",
+      "node": "P_LumenColdMoon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.043,
+        3.906,
+        4
+      ],
+      "triangles": 440,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "far celestial scenery",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ORBIT.WARM_MOON@v001",
+      "version": "v001",
+      "node": "P_LumenWarmMoon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.978,
+        4.05,
+        4
+      ],
+      "triangles": 440,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "far celestial scenery",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.STAR_MAP@v001",
+      "version": "v001",
+      "node": "P_LumenStarMap",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.8,
+        1.8,
+        0.58
+      ],
+      "triangles": 342,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "interaction marker",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_APERTURE@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryAperture",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        5.13,
+        0.895,
+        5.71
+      ],
+      "triangles": 408,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "pillar/frame only",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_WALL@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryWall",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        1.2,
+        1.37
+      ],
+      "triangles": 124,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "barrier",
+      "missions": [
+        "M09",
+        "M04"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.ORBIT_RELAY@v001",
+      "version": "v001",
+      "node": "P_LumenOrbitRelay",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.0,
+        2.0,
+        3.448
+      ],
+      "triangles": 258,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.PRISM_CAUSEWAY@v001",
+      "version": "v001",
+      "node": "P_LumenPrismCauseway",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.9,
+        3.9,
+        0.31
+      ],
+      "triangles": 64,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M04",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.BRIDGE_SUPPORT@v001",
+      "version": "v001",
+      "node": "P_LumenBridgeSupport",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.4,
+        2.4,
+        4.56
+      ],
+      "triangles": 84,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    }
+  ]
+}

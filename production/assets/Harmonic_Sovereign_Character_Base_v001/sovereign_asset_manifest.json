@@ -1,0 +1,558 @@
+{
+  "schema": 1,
+  "asset_id": "CHAR.GUARDIAN.HARMONIC_SOVEREIGN@v001",
+  "title": "The Harmonic Sovereign",
+  "mission": "M18 proposed visual reinterpretation of existing Hollow Warden encounter; not extra implemented villain",
+  "identity_basis": "S02_4 original teal-gold elongated ancient figure, M18_0 bronze robed guardian, M18_1 nonhuman luminous wisps; original faceted expressive alien, cloth-sector articulated vestment, bronze inlay and independent voice shards. No Vayan or Masswright identity reuse.",
+  "sources": [
+    "game/src/story.js M18 Hollow Warden",
+    "game/src/enemies.js buildBrute source shared enemy convention",
+    "game/src/game.js boss spawn",
+    "game/src/tuning.js boss radius 2.0 height 5.0",
+    "docs/manifest.json no dedicated Sovereign GLB",
+    "Stitch/S02_4.jpg",
+    "Stitch/M18_0.jpg",
+    "Stitch/M18_1.jpg",
+    "Stitch/S01_9.jpg"
+  ],
+  "files": {
+    "editable": "Harmonic_Sovereign_Base.blend",
+    "model": "Harmonic_Sovereign_Base.glb",
+    "collision": "Harmonic_Sovereign_Collision.glb"
+  },
+  "axis": "Blender -Y forward Z up; glTF +Z forward +Y up; transform (x,y,z)->(x,z,-y); meter scale",
+  "bounds_body_rest_blender_xyz_m": [
+    [
+      -1.23,
+      -0.66574,
+      0.0
+    ],
+    [
+      1.23,
+      0.66272,
+      5.35
+    ]
+  ],
+  "bounds_body_gesture_blender_xyz_m": [
+    [
+      -2.20983,
+      -0.68123,
+      0.0
+    ],
+    [
+      2.2494,
+      0.73955,
+      5.35455
+    ]
+  ],
+  "counts": {
+    "Harmonic_Sovereign_Body": {
+      "triangles": 5164,
+      "vertices": 2938,
+      "materials": [
+        "DeepIndigo",
+        "Bronze",
+        "Slate",
+        "GoldTrim",
+        "TealStone",
+        "VoiceLight",
+        "PaleVoice",
+        "SkinJade",
+        "IvoryShadow",
+        "Ivory",
+        "Ink",
+        "TealCloth",
+        "InkCloth"
+      ]
+    },
+    "Harmonic_Sovereign_Optional_Voice_Fragments": {
+      "triangles": 560,
+      "vertices": 330,
+      "materials": [
+        "Bronze",
+        "GoldTrim",
+        "Slate",
+        "TealStone",
+        "VoiceLight",
+        "PaleVoice"
+      ]
+    },
+    "COL_Harmonic_Sovereign_Capsule": {
+      "triangles": 240,
+      "vertices": 122,
+      "materials": [
+        "Slate"
+      ]
+    }
+  },
+  "source_collision": {
+    "radius_m": 2.0,
+    "height_m": 5.0,
+    "note": "separate source-boss scale reference; not a change to runtime hitbox"
+  },
+  "joints": [
+    {
+      "name": "Root",
+      "parent": null,
+      "head_blender_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        0.25
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.15
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        2.45
+      ]
+    },
+    {
+      "name": "Torso",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.45
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.8
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        3.8
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        4.68
+      ]
+    },
+    {
+      "name": "Crown",
+      "parent": "Head",
+      "head_blender_xyz_m": [
+        0,
+        0.1,
+        4.55
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0.1,
+        5.1
+      ]
+    },
+    {
+      "name": "Heart",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        -0.32,
+        3.22
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        -0.32,
+        3.45
+      ]
+    },
+    {
+      "name": "ArmL_Sh",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        -0.65,
+        0,
+        3.63
+      ],
+      "tail_blender_xyz_m": [
+        -0.89,
+        -0.01,
+        2.96
+      ]
+    },
+    {
+      "name": "ArmL_El",
+      "parent": "ArmL_Sh",
+      "head_blender_xyz_m": [
+        -0.89,
+        -0.01,
+        2.96
+      ],
+      "tail_blender_xyz_m": [
+        -1.04,
+        -0.07,
+        2.3
+      ]
+    },
+    {
+      "name": "HandL",
+      "parent": "ArmL_El",
+      "head_blender_xyz_m": [
+        -1.04,
+        -0.07,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -1.1,
+        -0.12,
+        2.0
+      ]
+    },
+    {
+      "name": "LegL_Hip",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.24,
+        0,
+        2.15
+      ],
+      "tail_blender_xyz_m": [
+        -0.26,
+        0,
+        1.16
+      ]
+    },
+    {
+      "name": "LegL_Knee",
+      "parent": "LegL_Hip",
+      "head_blender_xyz_m": [
+        -0.26,
+        0,
+        1.16
+      ],
+      "tail_blender_xyz_m": [
+        -0.3,
+        0,
+        0.22
+      ]
+    },
+    {
+      "name": "FootL",
+      "parent": "LegL_Knee",
+      "head_blender_xyz_m": [
+        -0.3,
+        0,
+        0.22
+      ],
+      "tail_blender_xyz_m": [
+        -0.3,
+        -0.34,
+        0.08
+      ]
+    },
+    {
+      "name": "MantleL",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        -0.48,
+        0.1,
+        3.65
+      ],
+      "tail_blender_xyz_m": [
+        -0.7,
+        0.1,
+        2.22
+      ]
+    },
+    {
+      "name": "RobeFrontL",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.2,
+        -0.27,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.4,
+        -0.6,
+        0.1
+      ]
+    },
+    {
+      "name": "RobeSideL",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.45,
+        0,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.95,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "name": "RobeBackL",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        -0.22,
+        0.3,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.54,
+        0.68,
+        0.1
+      ]
+    },
+    {
+      "name": "ArmR_Sh",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0.65,
+        0,
+        3.63
+      ],
+      "tail_blender_xyz_m": [
+        0.89,
+        -0.01,
+        2.96
+      ]
+    },
+    {
+      "name": "ArmR_El",
+      "parent": "ArmR_Sh",
+      "head_blender_xyz_m": [
+        0.89,
+        -0.01,
+        2.96
+      ],
+      "tail_blender_xyz_m": [
+        1.04,
+        -0.07,
+        2.3
+      ]
+    },
+    {
+      "name": "HandR",
+      "parent": "ArmR_El",
+      "head_blender_xyz_m": [
+        1.04,
+        -0.07,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        1.1,
+        -0.12,
+        2.0
+      ]
+    },
+    {
+      "name": "LegR_Hip",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.24,
+        0,
+        2.15
+      ],
+      "tail_blender_xyz_m": [
+        0.26,
+        0,
+        1.16
+      ]
+    },
+    {
+      "name": "LegR_Knee",
+      "parent": "LegR_Hip",
+      "head_blender_xyz_m": [
+        0.26,
+        0,
+        1.16
+      ],
+      "tail_blender_xyz_m": [
+        0.3,
+        0,
+        0.22
+      ]
+    },
+    {
+      "name": "FootR",
+      "parent": "LegR_Knee",
+      "head_blender_xyz_m": [
+        0.3,
+        0,
+        0.22
+      ],
+      "tail_blender_xyz_m": [
+        0.3,
+        -0.34,
+        0.08
+      ]
+    },
+    {
+      "name": "MantleR",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0.48,
+        0.1,
+        3.65
+      ],
+      "tail_blender_xyz_m": [
+        0.7,
+        0.1,
+        2.22
+      ]
+    },
+    {
+      "name": "RobeFrontR",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.2,
+        -0.27,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.4,
+        -0.6,
+        0.1
+      ]
+    },
+    {
+      "name": "RobeSideR",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.45,
+        0,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.95,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "name": "RobeBackR",
+      "parent": "Hips",
+      "head_blender_xyz_m": [
+        0.22,
+        0.3,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.54,
+        0.68,
+        0.1
+      ]
+    },
+    {
+      "name": "Voice_01",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        -1.8,
+        0.2,
+        3.94
+      ],
+      "tail_blender_xyz_m": [
+        -1.8,
+        0.2,
+        4.16
+      ]
+    },
+    {
+      "name": "Voice_02",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        1.8,
+        0.2,
+        3.94
+      ],
+      "tail_blender_xyz_m": [
+        1.8,
+        0.2,
+        4.16
+      ]
+    },
+    {
+      "name": "Voice_03",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        -1.65,
+        -0.03,
+        2.75
+      ],
+      "tail_blender_xyz_m": [
+        -1.65,
+        -0.03,
+        2.97
+      ]
+    },
+    {
+      "name": "Voice_04",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        1.65,
+        -0.03,
+        2.75
+      ],
+      "tail_blender_xyz_m": [
+        1.65,
+        -0.03,
+        2.97
+      ]
+    },
+    {
+      "name": "Voice_05",
+      "parent": "Torso",
+      "head_blender_xyz_m": [
+        0,
+        0.64,
+        5.0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0.64,
+        5.22
+      ]
+    }
+  ],
+  "runtime_roles": {
+    "hips": "Hips",
+    "torso": "Torso",
+    "head": "Head",
+    "armL.sh": "ArmL_Sh",
+    "armL.el": "ArmL_El",
+    "armR.sh": "ArmR_Sh",
+    "armR.el": "ArmR_El",
+    "legL.hip": "LegL_Hip",
+    "legL.knee": "LegL_Knee",
+    "legR.hip": "LegR_Hip",
+    "legR.knee": "LegR_Knee",
+    "core": "Heart",
+    "note": "role mapping only, no runtime adapter; cloth sectors rigid-bone articulation not cloth physics."
+  },
+  "animation": {
+    "name": "Sovereign_Resonance_Base_3s",
+    "fps": 30,
+    "frames": [
+      1,
+      91
+    ],
+    "duration_sec": 3,
+    "rigid_plate_weight": 1.0,
+    "body_eval_max_mid_displacement_m": 1.596146,
+    "body_eval_loop_error_m": 0.0,
+    "finite_vertices": true
+  },
+  "status": "original base proposal, no APK / gameplay integration, motion capture, battle or animation-combat logic."
+}

@@ -1,0 +1,40 @@
+{
+  "testedProposedSharedCopy": true,
+  "originalSharedUnchanged": true,
+  "wrongAssetRejected": true,
+  "neutralGate": true,
+  "unsupportedRejected": true,
+  "idempotentDetach": true,
+  "reports": {
+    "30": {
+      "endpoint": [
+        9.65,
+        4.08,
+        13.5
+      ],
+      "heading": -1.570796326794897,
+      "mode": "Stop",
+      "contact": {
+        "node": "COL_Walkable_StartA",
+        "y": 4.08,
+        "edgeFallback": false
+      },
+      "done": true
+    },
+    "60": {
+      "endpoint": [
+        9.65,
+        4.08,
+        13.5
+      ],
+      "heading": -1.570796326794897,
+      "mode": "Stop",
+      "contact": {
+        "node": "COL_Walkable_StartA",
+        "y": 4.08,
+        "edgeFallback": false
+      },
+      "done": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "mission_rows": 18,
+  "unique_missions": 18,
+  "source_phase_aliases": 49,
+  "unique_cinematic_shot_hooks": 61,
+  "source_choice_groups": 4,
+  "mission_specific_verified_zip_references": 15,
+  "verified_private_archive_records": 28,
+  "new_mechanic_live_source_opt_in_in_local_candidate_count": 1,
+  "complete_redesigned_missions_certified": 0,
+  "android_verified": false,
+  "crosswalk_is_proposed_not_shipped": true,
+  "source_or_repo_writes": false
+}

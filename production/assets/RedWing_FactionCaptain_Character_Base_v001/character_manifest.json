@@ -1,0 +1,940 @@
+{
+  "schema": 1,
+  "coordinate": "Blender +Z up / +Y forward; exported glTF +Y up / \u2212Z forward; meters",
+  "source_art": [
+    "S02_2",
+    "S02_3"
+  ],
+  "repo_reference": "docs/VANGUARD.md, docs/manifest.json, tools/wayfinder.py @ cb443892f4c947bdf0bbefca613dbf1e9610ee4e, read-only",
+  "rig_note": "Custom labelled humanoid, not stock 59-bone Vanguard; Blender GLB exports with Idle/Gesture custom clips. Full retargeting not validated; separate finger articulation/cloth dynamics pending. Thorn is a distinct repo mechanism, deferred.",
+  "characters": {
+    "RedWingPilot": {
+      "asset_id": "CHAR.REDWINGPILOT@v001",
+      "file": "RedWingPilot_base_v001.glb",
+      "mesh": "RedWingPilot_Skinned",
+      "rig": "RedWingPilot_Rig",
+      "bone_count": 23,
+      "vertex_count": 5480,
+      "triangles": 10530,
+      "material_count": 23,
+      "bounds_xyz_m_blender": [
+        [
+          -0.421,
+          0.421
+        ],
+        [
+          -0.134,
+          0.215
+        ],
+        [
+          0.007,
+          1.881
+        ]
+      ],
+      "joints": [
+        {
+          "name": "Root",
+          "head": [
+            0,
+            0,
+            0
+          ],
+          "tail": [
+            0,
+            0,
+            0.12
+          ],
+          "parent": null
+        },
+        {
+          "name": "Hips",
+          "head": [
+            0,
+            0,
+            0.94
+          ],
+          "tail": [
+            0,
+            0,
+            1.07
+          ],
+          "parent": "Root"
+        },
+        {
+          "name": "Spine",
+          "head": [
+            0,
+            0,
+            1.07
+          ],
+          "tail": [
+            0,
+            0,
+            1.23
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "Spine1",
+          "head": [
+            0,
+            0,
+            1.23
+          ],
+          "tail": [
+            0,
+            0,
+            1.38
+          ],
+          "parent": "Spine"
+        },
+        {
+          "name": "Spine2",
+          "head": [
+            0,
+            0,
+            1.38
+          ],
+          "tail": [
+            0,
+            0,
+            1.48
+          ],
+          "parent": "Spine1"
+        },
+        {
+          "name": "Neck",
+          "head": [
+            0,
+            0,
+            1.48
+          ],
+          "tail": [
+            0,
+            0,
+            1.57
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "Head",
+          "head": [
+            0,
+            0,
+            1.57
+          ],
+          "tail": [
+            0,
+            0,
+            1.88
+          ],
+          "parent": "Neck"
+        },
+        {
+          "name": "LeftShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "LeftArm",
+          "head": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "LeftShoulder"
+        },
+        {
+          "name": "LeftForeArm",
+          "head": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "LeftArm"
+        },
+        {
+          "name": "LeftHand",
+          "head": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            -0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "LeftForeArm"
+        },
+        {
+          "name": "LeftUpLeg",
+          "head": [
+            -0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "LeftLeg",
+          "head": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "parent": "LeftUpLeg"
+        },
+        {
+          "name": "LeftFoot",
+          "head": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "LeftLeg"
+        },
+        {
+          "name": "LeftToeBase",
+          "head": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            -0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "LeftFoot"
+        },
+        {
+          "name": "RightShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "RightArm",
+          "head": [
+            0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "RightShoulder"
+        },
+        {
+          "name": "RightForeArm",
+          "head": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "RightArm"
+        },
+        {
+          "name": "RightHand",
+          "head": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "RightForeArm"
+        },
+        {
+          "name": "RightUpLeg",
+          "head": [
+            0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "RightLeg",
+          "head": [
+            0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            0.122,
+            0,
+            0.15
+          ],
+          "parent": "RightUpLeg"
+        },
+        {
+          "name": "RightFoot",
+          "head": [
+            0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "RightLeg"
+        },
+        {
+          "name": "RightToeBase",
+          "head": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "RightFoot"
+        }
+      ],
+      "animations": [
+        "Idle",
+        "Gesture"
+      ],
+      "validation": {
+        "vertex_weight_count": 5480,
+        "fully_weighted": true,
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "bind_deformation_max_m": 1.6895741925311934e-07,
+        "pose_displaced_vertices": 3448,
+        "max_pose_displacement_m": 0.14597225054316496,
+        "rest_return_max_error_m": 0.0,
+        "finite_pose": true,
+        "bone_count": 23,
+        "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+      },
+      "role": "Red-Wing opposing faction human pilot (S02_2)",
+      "status": "base asset generated and pose tested; further art fidelity, runtime integration and Android playtest pending",
+      "export_qa": {
+        "glb_bytes": 408188,
+        "mesh_nodes": 1,
+        "mesh_definitions": 1,
+        "material_primitives": 23,
+        "triangles": 10530,
+        "gltf_vertex_count_total": 6212,
+        "skin_count": 1,
+        "joint_names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "LeftHand",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand",
+          "LeftUpLeg",
+          "LeftLeg",
+          "LeftFoot",
+          "LeftToeBase",
+          "RightUpLeg",
+          "RightLeg",
+          "RightFoot",
+          "RightToeBase"
+        ],
+        "joint_count": 23,
+        "weights_max_error": 2.9802322387695312e-08,
+        "joint_max_index": 21,
+        "animations": [
+          {
+            "name": "Idle",
+            "channels": 69,
+            "duration_s": 2.5,
+            "varying_channels": 2
+          },
+          {
+            "name": "Gesture",
+            "channels": 69,
+            "duration_s": 2.5,
+            "varying_channels": 4
+          }
+        ],
+        "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+      },
+      "reimport_qa": {
+        "joint_count": 23,
+        "imported_mesh": "RedWingPilot_Skinned",
+        "actions": {
+          "Idle": {
+            "sample_frame_range": [
+              1.0,
+              61.0
+            ],
+            "sample_frame": 16.0,
+            "imported_vertices": 6212,
+            "changed_vertices": 5120,
+            "max_displacement_m": 0.012768899025044094,
+            "finite": true
+          },
+          "Gesture": {
+            "sample_frame_range": [
+              1.0,
+              61.0
+            ],
+            "sample_frame": 31.0,
+            "imported_vertices": 6212,
+            "changed_vertices": 3913,
+            "max_displacement_m": 0.24986577283957614,
+            "finite": true
+          }
+        },
+        "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+      },
+      "proposed_collision_capsule": {
+        "height_m": 1.881,
+        "radius_m": 0.3,
+        "ground_origin_z_m": 0,
+        "note": "runtime capsule suggestion, not integrated or collision-tested; arm/extremity contact requires separate checks"
+      }
+    },
+    "FactionCaptain": {
+      "asset_id": "CHAR.FACTIONCAPTAIN@v001",
+      "file": "FactionCaptain_base_v001.glb",
+      "mesh": "FactionCaptain_Skinned",
+      "rig": "FactionCaptain_Rig",
+      "bone_count": 23,
+      "vertex_count": 5202,
+      "triangles": 9974,
+      "material_count": 18,
+      "bounds_xyz_m_blender": [
+        [
+          -0.421,
+          0.421
+        ],
+        [
+          -0.138,
+          0.215
+        ],
+        [
+          0.007,
+          1.905
+        ]
+      ],
+      "joints": [
+        {
+          "name": "Root",
+          "head": [
+            0,
+            0,
+            0
+          ],
+          "tail": [
+            0,
+            0,
+            0.12
+          ],
+          "parent": null
+        },
+        {
+          "name": "Hips",
+          "head": [
+            0,
+            0,
+            0.94
+          ],
+          "tail": [
+            0,
+            0,
+            1.07
+          ],
+          "parent": "Root"
+        },
+        {
+          "name": "Spine",
+          "head": [
+            0,
+            0,
+            1.07
+          ],
+          "tail": [
+            0,
+            0,
+            1.23
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "Spine1",
+          "head": [
+            0,
+            0,
+            1.23
+          ],
+          "tail": [
+            0,
+            0,
+            1.38
+          ],
+          "parent": "Spine"
+        },
+        {
+          "name": "Spine2",
+          "head": [
+            0,
+            0,
+            1.38
+          ],
+          "tail": [
+            0,
+            0,
+            1.48
+          ],
+          "parent": "Spine1"
+        },
+        {
+          "name": "Neck",
+          "head": [
+            0,
+            0,
+            1.48
+          ],
+          "tail": [
+            0,
+            0,
+            1.57
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "Head",
+          "head": [
+            0,
+            0,
+            1.57
+          ],
+          "tail": [
+            0,
+            0,
+            1.88
+          ],
+          "parent": "Neck"
+        },
+        {
+          "name": "LeftShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "LeftArm",
+          "head": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "LeftShoulder"
+        },
+        {
+          "name": "LeftForeArm",
+          "head": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "LeftArm"
+        },
+        {
+          "name": "LeftHand",
+          "head": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            -0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "LeftForeArm"
+        },
+        {
+          "name": "LeftUpLeg",
+          "head": [
+            -0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "LeftLeg",
+          "head": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "parent": "LeftUpLeg"
+        },
+        {
+          "name": "LeftFoot",
+          "head": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "LeftLeg"
+        },
+        {
+          "name": "LeftToeBase",
+          "head": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            -0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "LeftFoot"
+        },
+        {
+          "name": "RightShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "RightArm",
+          "head": [
+            0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "RightShoulder"
+        },
+        {
+          "name": "RightForeArm",
+          "head": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "RightArm"
+        },
+        {
+          "name": "RightHand",
+          "head": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "RightForeArm"
+        },
+        {
+          "name": "RightUpLeg",
+          "head": [
+            0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "RightLeg",
+          "head": [
+            0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            0.122,
+            0,
+            0.15
+          ],
+          "parent": "RightUpLeg"
+        },
+        {
+          "name": "RightFoot",
+          "head": [
+            0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "RightLeg"
+        },
+        {
+          "name": "RightToeBase",
+          "head": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "RightFoot"
+        }
+      ],
+      "animations": [
+        "Idle",
+        "Gesture"
+      ],
+      "validation": {
+        "vertex_weight_count": 5202,
+        "fully_weighted": true,
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "bind_deformation_max_m": 1.6895741925311934e-07,
+        "pose_displaced_vertices": 2946,
+        "max_pose_displacement_m": 0.14597225054316496,
+        "rest_return_max_error_m": 0.0,
+        "finite_pose": true,
+        "bone_count": 23,
+        "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+      },
+      "role": "proposed original human faction captain variant; not Thorn",
+      "status": "base asset generated and pose tested; further art fidelity, runtime integration and Android playtest pending",
+      "export_qa": {
+        "glb_bytes": 447344,
+        "mesh_nodes": 1,
+        "mesh_definitions": 1,
+        "material_primitives": 18,
+        "triangles": 9974,
+        "gltf_vertex_count_total": 7306,
+        "skin_count": 1,
+        "joint_names": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Spine1",
+          "Spine2",
+          "Neck",
+          "Head",
+          "LeftShoulder",
+          "LeftArm",
+          "LeftForeArm",
+          "LeftHand",
+          "RightShoulder",
+          "RightArm",
+          "RightForeArm",
+          "RightHand",
+          "LeftUpLeg",
+          "LeftLeg",
+          "LeftFoot",
+          "LeftToeBase",
+          "RightUpLeg",
+          "RightLeg",
+          "RightFoot",
+          "RightToeBase"
+        ],
+        "joint_count": 23,
+        "weights_max_error": 2.9802322387695312e-08,
+        "joint_max_index": 21,
+        "animations": [
+          {
+            "name": "Idle",
+            "channels": 69,
+            "duration_s": 2.5,
+            "varying_channels": 2
+          },
+          {
+            "name": "Gesture",
+            "channels": 69,
+            "duration_s": 2.5,
+            "varying_channels": 4
+          }
+        ],
+        "status": "binary GLB structure, weight indices, inverse binds and varying action tracks verified"
+      },
+      "reimport_qa": {
+        "joint_count": 23,
+        "imported_mesh": "FactionCaptain_Skinned",
+        "actions": {
+          "Idle": {
+            "sample_frame_range": [
+              1.0,
+              61.0
+            ],
+            "sample_frame": 16.0,
+            "imported_vertices": 7306,
+            "changed_vertices": 5614,
+            "max_displacement_m": 0.012768899025044094,
+            "finite": true
+          },
+          "Gesture": {
+            "sample_frame_range": [
+              1.0,
+              61.0
+            ],
+            "sample_frame": 31.0,
+            "imported_vertices": 7306,
+            "changed_vertices": 3741,
+            "max_displacement_m": 0.2475978018017069,
+            "finite": true
+          }
+        },
+        "status": "Blender exported GLB re-imported with rig/skin; both action samples move mesh. Runtime and artistic full-motion review still pending."
+      },
+      "proposed_collision_capsule": {
+        "height_m": 1.905,
+        "radius_m": 0.34,
+        "ground_origin_z_m": 0,
+        "note": "runtime capsule suggestion, not integrated or collision-tested; arm/extremity contact requires separate checks"
+      }
+    }
+  },
+  "source_classification": {
+    "Thorn": {
+      "file": "Thorn.glb",
+      "class": "fictional radial proximity mechanism (not humanoid)",
+      "source": "tools/wayfinder.py lines 242\u2013260, docs/manifest.json at cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+      "triangle_count_current": 35420,
+      "boundsXYZ_m_current": [
+        1.9073,
+        2.62,
+        1.9073
+      ],
+      "action": "deferred to future game-only art mechanism inventory, no weapon functionality supplied"
+    },
+    "RedWingPilot": {
+      "class": "human opposing faction pilot in exact S02_2 reference",
+      "status": "original proposed humanoid implementation asset; no claim of existing repo mesh name"
+    },
+    "FactionCaptain": {
+      "class": "original proposed human antagonist variant, mature face and restrained bronze armor",
+      "status": "not a canon roster name, not any boss in S02_3"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "threeRevision": "180",
+  "method": "real GLTFLoader.parseAsync and AnimationMixer + actual SkinnedMesh.getVertexPosition",
+  "characters": [
+    {
+      "name": "Jora",
+      "file": "jora_character_base.glb",
+      "bytes": 666152,
+      "bones": 22,
+      "skinnedPrimitiveInstances": 20,
+      "verticesAfterMaterialSplit": 11525,
+      "triangles": 18570,
+      "maxWeightSumError": 2.9802322387695312e-8,
+      "maxJointIndex": 20,
+      "idle": {
+        "name": "Idle",
+        "duration": 2.0333333015441895,
+        "tracks": 66,
+        "movedVertices": 9867,
+        "maxMidpointDeformationM": 0.019270304892026094,
+        "closureErrorM": 6.938893903907228e-18
+      },
+      "heightM": 1.7340068798911767,
+      "collision": {
+        "bytes": 9952,
+        "dimsXYZM": [
+          0.4099999964237213,
+          1.7400000095367432,
+          0.4099999964237213
+        ]
+      }
+    }
+  ],
+  "limitations": "Asset-only load and skeletal deformation, not actual in-game shot/retarget, locomotion, face rig, physics, Android rendering or device FPS"
+}

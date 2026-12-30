@@ -1,0 +1,10 @@
+import * as T from './vendor/package/build/three.module.js';import {GLTFLoader} from './vendor/package/examples/jsm/loaders/GLTFLoader.js';import {MasswrightEngineAdapter} from './masswright-engine-adapter.mjs';import fs from 'node:fs/promises';import assert from 'node:assert/strict';
+const loader=new GLTFLoader();loader.register(()=>({name:'NODE_TEXTURE_DECODE_STUB',loadTexture(){return Promise.resolve(new T.DataTexture(new Uint8Array([128,128,128,255]),1,1));}}));
+const scene=new T.Scene(),hero={pos:new T.Vector3(2,7,8),vel:new T.Vector3(1,0,0),yaw:0,grounded:false};let released=0;
+const e=new MasswrightEngineAdapter({scene,hero,input:{keys:new Set(),pressed:new Set()},host:{claimExclusive(){return {release(){released++;}};}}});
+const a=await e.start({search:'?masswrightRoute=1',missionIdx:10,phaseIdx:1,phaseType:'boss'},{loader,fetchAsset:n=>fs.readFile(new URL('assets/'+n,import.meta.url))});assert(a.active,JSON.stringify(a));
+e.bundle.probe.floor=()=>null;const first=e.tick(1/60,{});assert(first.active);assert.equal(e.sim.state,'recovering');
+let last;for(let i=0;i<100&&e.active;i++)last=e.tick(1/60,{});
+assert(!e.active);assert.equal(last.fallback,'legacy-unchanged');assert.equal(scene.children.length,0);assert.equal(released,1);assert.deepEqual(hero.pos.toArray(),[2,7,8]);
+await fs.writeFile(new URL('masswright-fallback.test.json',import.meta.url),JSON.stringify({status:'pass',forcedUnsupportedCheckpoint:'one recovery then fail closed to untouched host',released,restoredHero:hero.pos.toArray(),reason:last.reason},null,2)+'\n');
+console.log('PASS unsupported recovered checkpoint fail-closed rollback');

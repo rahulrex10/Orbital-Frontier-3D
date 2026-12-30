@@ -1,0 +1,352 @@
+{
+  "asset_id": "ART.PROPOSED.NULL_VEIL_CARRIER@v001",
+  "classification": "S02_3 concept dark-robed nonhumanoid floating apparition; not a ship",
+  "source_art": "Stitch/S02_3.jpg; master bible v3 atlas S02-04. No exact code mission assignment verified.",
+  "source_status": "proposed original visual, no existing named source model or new implemented foe",
+  "axis": "Blender -Y forward Z up; glTF +Z forward +Y up; meter scale",
+  "files": {
+    "model": "Null_Veil_Carrier_Base.glb",
+    "editable": "Null_Veil_Carrier_Base.blend",
+    "collision": "Null_Veil_Carrier_Collision.glb"
+  },
+  "counts": {
+    "Null_Veil_Carrier_Body": {
+      "triangles": 1038,
+      "vertices": 551,
+      "materials": [
+        "Void",
+        "Indigo",
+        "DuskGem",
+        "VioletEdge",
+        "VioletCloth",
+        "PaleRune"
+      ]
+    },
+    "Null_Veil_Carrier_Optional_Fragments": {
+      "triangles": 192,
+      "vertices": 132,
+      "materials": [
+        "Indigo",
+        "DuskGem",
+        "Periwinkle"
+      ]
+    },
+    "COL_Null_Veil_Carrier": {
+      "triangles": 240,
+      "vertices": 122,
+      "materials": [
+        "Collider"
+      ]
+    }
+  },
+  "joints": [
+    {
+      "name": "Root",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        0.25
+      ],
+      "parent": null
+    },
+    {
+      "name": "FloatCore",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        1.65
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        2.3
+      ],
+      "parent": "Root"
+    },
+    {
+      "name": "Hood",
+      "head_blender_xyz_m": [
+        0,
+        0,
+        2.37
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0,
+        3.23
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "InnerVeil",
+      "head_blender_xyz_m": [
+        0,
+        -0.2,
+        2.42
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        -0.2,
+        1.0
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector0",
+      "head_blender_xyz_m": [
+        0.44,
+        0.0,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.66,
+        0.0,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector1",
+      "head_blender_xyz_m": [
+        0.2743355128178428,
+        0.26582270403913016,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.41150326922676417,
+        0.3987340560586953,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector2",
+      "head_blender_xyz_m": [
+        -0.09790921094077831,
+        0.33147549014182004,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.14686381641116747,
+        0.4972132352127301,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector3",
+      "head_blender_xyz_m": [
+        -0.3964263018770644,
+        0.1475204712999698,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.5946394528155966,
+        0.22128070694995472,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector4",
+      "head_blender_xyz_m": [
+        -0.3964263018770644,
+        -0.14752047129996973,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.5946394528155966,
+        -0.2212807069499546,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector5",
+      "head_blender_xyz_m": [
+        -0.09790921094077842,
+        -0.33147549014182004,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.14686381641116764,
+        -0.4972132352127301,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "VeilSector6",
+      "head_blender_xyz_m": [
+        0.2743355128178427,
+        -0.26582270403913016,
+        2.3
+      ],
+      "tail_blender_xyz_m": [
+        0.41150326922676406,
+        -0.3987340560586953,
+        0.65
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment0",
+      "head_blender_xyz_m": [
+        -1.03,
+        0.06,
+        2.76
+      ],
+      "tail_blender_xyz_m": [
+        -1.03,
+        0.06,
+        2.96
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment1",
+      "head_blender_xyz_m": [
+        -1.19,
+        0.03,
+        1.84
+      ],
+      "tail_blender_xyz_m": [
+        -1.19,
+        0.03,
+        2.04
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment2",
+      "head_blender_xyz_m": [
+        0.99,
+        0.1,
+        2.85
+      ],
+      "tail_blender_xyz_m": [
+        0.99,
+        0.1,
+        3.0500000000000003
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment3",
+      "head_blender_xyz_m": [
+        1.28,
+        -0.03,
+        1.6
+      ],
+      "tail_blender_xyz_m": [
+        1.28,
+        -0.03,
+        1.8
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment4",
+      "head_blender_xyz_m": [
+        0,
+        0.42,
+        3.18
+      ],
+      "tail_blender_xyz_m": [
+        0,
+        0.42,
+        3.3800000000000003
+      ],
+      "parent": "FloatCore"
+    },
+    {
+      "name": "Fragment5",
+      "head_blender_xyz_m": [
+        -0.57,
+        0.72,
+        1.3
+      ],
+      "tail_blender_xyz_m": [
+        -0.57,
+        0.72,
+        1.5
+      ],
+      "parent": "FloatCore"
+    }
+  ],
+  "animation": {
+    "name": "NullVeil_Suspend_Tell_2s",
+    "duration_sec": 2,
+    "fps": 30,
+    "pose_statistics": {
+      "Null_Veil_Carrier_Body": {
+        "maxMidDisplacementM": 0.3049904832960011,
+        "loopErrorM": 0.0,
+        "boundsRestBlenderM": [
+          [
+            -0.92494,
+            -0.71494,
+            0.4
+          ],
+          [
+            0.91947,
+            0.71494,
+            3.35
+          ]
+        ],
+        "boundsMidBlenderM": [
+          [
+            -1.13123,
+            -0.92033,
+            0.55447
+          ],
+          [
+            1.14745,
+            0.88773,
+            3.48
+          ]
+        ]
+      },
+      "Null_Veil_Carrier_Optional_Fragments": {
+        "maxMidDisplacementM": 0.26737186204916036,
+        "loopErrorM": 0.0,
+        "boundsRestBlenderM": [
+          [
+            -1.39,
+            -0.18,
+            0.99
+          ],
+          [
+            1.48,
+            0.825,
+            3.49
+          ]
+        ],
+        "boundsMidBlenderM": [
+          [
+            -1.43063,
+            -0.205,
+            1.21677
+          ],
+          [
+            1.52063,
+            0.8,
+            3.70323
+          ]
+        ]
+      }
+    }
+  },
+  "collider": {
+    "radius_m": 0.76,
+    "height_m": 2.96,
+    "base_y_m": 0.39,
+    "scope": "authored prototype envelope excluding external plate or floating fragments; not source hitbox"
+  },
+  "limitations": "rigid one-bone plate/robe sectors, not dynamic cloth, no game integration or Android performance claim"
+}

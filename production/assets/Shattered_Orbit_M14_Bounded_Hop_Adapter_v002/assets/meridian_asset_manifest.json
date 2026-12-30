@@ -1,0 +1,2660 @@
+{
+  "schema": 1,
+  "pack": "ENV.MERIDIAN@v001",
+  "status": "original modular environment prototype; no playable game or APK",
+  "units": "metres, +Z authoring / +Y glTF",
+  "assets": [
+    {
+      "id": "ENV.MERIDIAN.TRACK.STRAIGHT_8M@v001",
+      "version": "v001",
+      "node": "P_MeridianStraightTrack",
+      "file": "meridian_modular_kit.glb",
+      "description": "Eight-metre modular two-lane deck; bronze edge, twin teal inlays and panel seams",
+      "collision": "walkable rectangle, top z=.36 m",
+      "missions": [
+        "M01",
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.2,
+        8.0,
+        1.004
+      ],
+      "triangles": 628,
+      "material_slots": [
+        "iron",
+        "slate",
+        "steel",
+        "dust",
+        "bronze",
+        "cyan",
+        "dark",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.TRACK.CURVE_R24_A15@v001",
+      "version": "v001",
+      "node": "P_MeridianCurvedTrack15",
+      "file": "meridian_modular_kit.glb",
+      "description": "15-degree curved two-lane track, R24 m, 7.2 m wide; endpoints tessellated exactly",
+      "collision": "walkable sector, top z=.36 m",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.3745,
+        7.205,
+        1.13
+      ],
+      "triangles": 624,
+      "material_slots": [
+        "iron",
+        "slate",
+        "steel",
+        "bronze",
+        "cyan",
+        "dust"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.WALKWAY.CATWALK_4M@v001",
+      "version": "v001",
+      "node": "P_MeridianCatwalk4",
+      "file": "meridian_modular_kit.glb",
+      "description": "Four-metre industrial catwalk; narrow playable rescue and archive walkway",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.65,
+        4.0,
+        0.81
+      ],
+      "triangles": 144,
+      "material_slots": [
+        "iron",
+        "blue",
+        "steel",
+        "dark",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.SERVICE_BRIDGE@v001",
+      "version": "v001",
+      "node": "P_MeridianServiceBridge",
+      "file": "meridian_modular_kit.glb",
+      "description": "Service cross bridge, level top and clear walking space",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.3,
+        4.3,
+        0.928
+      ],
+      "triangles": 180,
+      "material_slots": [
+        "iron",
+        "steel",
+        "dark",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.WALKWAY.RESCUE_PAD@v001",
+      "version": "v001",
+      "node": "P_MeridianRescuePad",
+      "file": "meridian_modular_kit.glb",
+      "description": "Ten by eight metre passenger rescue/service deck with amber edge markers",
+      "collision": "walkable deck, top z=.36 m",
+      "missions": [
+        "M10",
+        "M17"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        10.0,
+        8.0,
+        1.215
+      ],
+      "triangles": 544,
+      "material_slots": [
+        "iron",
+        "steel",
+        "slate",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.BARRIER.RAIL_4M@v001",
+      "version": "v001",
+      "node": "P_MeridianRailing4",
+      "file": "meridian_modular_kit.glb",
+      "description": "Segmented railing with contrasting bronze top and support posts",
+      "collision": "barrier",
+      "missions": [
+        "M01",
+        "M05",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        0.27,
+        4.0,
+        1.15
+      ],
+      "triangles": 204,
+      "material_slots": [
+        "iron",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.STATION_RIB@v001",
+      "version": "v001",
+      "node": "P_MeridianStationRib",
+      "file": "meridian_modular_kit.glb",
+      "description": "Open gothic-industrial overhead rib; 8 m clear opening, mechanical bronze bands",
+      "collision": "static support outside deck",
+      "missions": [
+        "M01",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        9.1,
+        1.6,
+        7.15
+      ],
+      "triangles": 552,
+      "material_slots": [
+        "iron",
+        "slate",
+        "amber_dim",
+        "bronze",
+        "cyan"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.ARCHIVE_GATE@v001",
+      "version": "v001",
+      "node": "P_MeridianArchiveGate",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct arch gate with bronze seams and amber access bands; open portal",
+      "collision": "pillar proxies; no blocking in passage",
+      "missions": [
+        "M01",
+        "M05"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        5.1,
+        1.63,
+        5.75
+      ],
+      "triangles": 408,
+      "material_slots": [
+        "dark",
+        "bronze",
+        "amber",
+        "slate",
+        "gold"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.DOCK.COLLAR@v001",
+      "version": "v001",
+      "node": "P_MeridianDockingCollar",
+      "file": "meridian_modular_kit.glb",
+      "description": "Large 9.4 m inner opening dock collar; segmented industrial clamp bands",
+      "collision": "static ring, flight-mode aperture; separate trigger required",
+      "missions": [
+        "M01",
+        "M17"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        12.7194,
+        4.4,
+        12.5
+      ],
+      "triangles": 1536,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "dark",
+        "copper",
+        "amber",
+        "steel",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.DOCK.LATCH@v001",
+      "version": "v001",
+      "node": "P_MeridianDockLatch",
+      "file": "meridian_modular_kit.glb",
+      "description": "Individual articulated latch housing; separate mesh pivot near base",
+      "collision": "static or animated latch; logic pending",
+      "missions": [
+        "M01"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.8,
+        1.2,
+        1.36
+      ],
+      "triangles": 168,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "steel",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.WALL_PANEL@v001",
+      "version": "v001",
+      "node": "P_MeridianWallPanel",
+      "file": "meridian_modular_kit.glb",
+      "description": "Low-profile archive/service corridor wall with ribbed panels",
+      "collision": "static wall",
+      "missions": [
+        "M01",
+        "M05"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.6,
+        0.57,
+        2.85
+      ],
+      "triangles": 280,
+      "material_slots": [
+        "slate",
+        "bronze",
+        "dark",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.RELAY_CONSOLE@v001",
+      "version": "v001",
+      "node": "P_MeridianRelayConsole",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct small relay signal/evidence console with interactive screen area",
+      "collision": "solid console base; screen contact point pending",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.24,
+        0.96,
+        1.94
+      ],
+      "triangles": 336,
+      "material_slots": [
+        "dark",
+        "slate",
+        "bronze",
+        "amber",
+        "cyan_dim",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.CARGO_CRATE@v001",
+      "version": "v001",
+      "node": "P_MeridianCargoCrate",
+      "file": "meridian_modular_kit.glb",
+      "description": "Cargo case with copper binding bands and small label strip",
+      "collision": "box proxy",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.17,
+        0.945,
+        0.9
+      ],
+      "triangles": 180,
+      "material_slots": [
+        "slate",
+        "steel",
+        "bronze",
+        "dark",
+        "amber_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.LANTERN@v001",
+      "version": "v001",
+      "node": "P_MeridianLantern",
+      "file": "meridian_modular_kit.glb",
+      "description": "Localized warm directional lantern: age and warmth without bloom flood",
+      "collision": "dressing or post proxy",
+      "missions": [
+        "M01",
+        "M05",
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        0.49,
+        0.48,
+        2.77
+      ],
+      "triangles": 140,
+      "material_slots": [
+        "dark",
+        "bronze",
+        "iron",
+        "amber"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.MARKET_CANOPY@v001",
+      "version": "v001",
+      "node": "P_MeridianMarketCanopy",
+      "file": "meridian_modular_kit.glb",
+      "description": "Weathered market awning, roof panels and frame",
+      "collision": "posts/stand; walk beneath",
+      "missions": [
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        2.79,
+        2.6,
+        2.99
+      ],
+      "triangles": 208,
+      "material_slots": [
+        "bronze",
+        "iron",
+        "pale",
+        "cloth"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.STATION_SPIRE@v001",
+      "version": "v001",
+      "node": "P_MeridianCitySpire",
+      "file": "meridian_modular_kit.glb",
+      "description": "Gothic-industrial floating-city tower, striped bronze buttress and amber windows",
+      "collision": "building exterior static, not walkable",
+      "missions": [
+        "M01",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        4.6,
+        3.8,
+        10.3
+      ],
+      "triangles": 1112,
+      "material_slots": [
+        "stone",
+        "slate",
+        "bronze",
+        "amber_dim",
+        "iron",
+        "dark",
+        "gold"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.FLOATING_UNDERSPIRE@v001",
+      "version": "v001",
+      "node": "P_MeridianCityUnderspire",
+      "file": "meridian_modular_kit.glb",
+      "description": "Floating city lower structural tapered stone/metal buttress; module top at base zero",
+      "collision": "distant structural dressing",
+      "missions": [
+        "M01",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        5.0,
+        4.7118,
+        6.3929
+      ],
+      "triangles": 116,
+      "material_slots": [
+        "bronze",
+        "earth",
+        "slate"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.CITY.HALL@v001",
+      "version": "v001",
+      "node": "P_MeridianCityHall",
+      "file": "meridian_modular_kit.glb",
+      "description": "Wide residential/service hall with repeated lit windows and low polygon roof",
+      "collision": "building exterior static",
+      "missions": [
+        "M01",
+        "M05",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        6.3,
+        5.4,
+        4.1
+      ],
+      "triangles": 392,
+      "material_slots": [
+        "stone",
+        "slate",
+        "amber_dim",
+        "bronze",
+        "iron"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.PROP.RESCUE_BEACON@v001",
+      "version": "v001",
+      "node": "P_MeridianRescueBeacon",
+      "file": "meridian_modular_kit.glb",
+      "description": "Distinct amber rescue service beacon and objective marker housing",
+      "collision": "solid base",
+      "missions": [
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.25,
+        0.78,
+        1.72
+      ],
+      "triangles": 196,
+      "material_slots": [
+        "iron",
+        "slate",
+        "amber_dim",
+        "amber",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.BARRIER.LANE_DIVIDER@v001",
+      "version": "v001",
+      "node": "P_MeridianLaneBarrier",
+      "file": "meridian_modular_kit.glb",
+      "description": "Small lane-divider obstacle with readable silhouette",
+      "collision": "barrier; optional route, never block exits",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        1.78,
+        1.35,
+        1.65
+      ],
+      "triangles": 132,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "steel",
+        "cyan_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.TRACK_SUPPORT@v001",
+      "version": "v001",
+      "node": "P_MeridianTrackSupport",
+      "file": "meridian_modular_kit.glb",
+      "description": "Broad underside track mount and tapering open support",
+      "collision": "structural under-deck, dressing",
+      "missions": [
+        "M08",
+        "M10",
+        "M13"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        4.7,
+        4.8,
+        4.9791
+      ],
+      "triangles": 88,
+      "material_slots": [
+        "iron",
+        "bronze"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    },
+    {
+      "id": "ENV.MERIDIAN.ARCH.OVERHEAD_TRUSS_8M@v001",
+      "version": "v001",
+      "node": "P_MeridianSkywayTruss",
+      "file": "meridian_modular_kit.glb",
+      "description": "Open 8 metre longitudinal station truss, high roof beams and subtle light strip",
+      "collision": "overhead static; walking clearance above 4.3 m",
+      "missions": [
+        "M08",
+        "M10"
+      ],
+      "source": "Original procedural geometry; approved Stitch environment references",
+      "status": "exported prototype; gameplay integration pending",
+      "dimensions_xyz_m": [
+        7.36,
+        8.061,
+        1.92
+      ],
+      "triangles": 288,
+      "material_slots": [
+        "iron",
+        "bronze",
+        "cyan_dim"
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; metres",
+      "origin": "base centre, except curve tangent midpoint / underspire top; reset kit grid transform"
+    }
+  ],
+  "object_count": 201,
+  "scene_triangles": 58768,
+  "modular_triangles": 8456,
+  "mobile_variant": {
+    "file": "meridian_mobile_batched.glb",
+    "static_batches": 68,
+    "interactive_nodes": 8,
+    "triangles": 58768,
+    "groups": [
+      {
+        "node": "B_ArchiveMarket_amber",
+        "chunk": "ArchiveMarket",
+        "material": "amber",
+        "triangles": 392
+      },
+      {
+        "node": "B_ArchiveMarket_amber_dim",
+        "chunk": "ArchiveMarket",
+        "material": "amber_dim",
+        "triangles": 36
+      },
+      {
+        "node": "B_ArchiveMarket_blue",
+        "chunk": "ArchiveMarket",
+        "material": "blue",
+        "triangles": 40
+      },
+      {
+        "node": "B_ArchiveMarket_bronze",
+        "chunk": "ArchiveMarket",
+        "material": "bronze",
+        "triangles": 1656
+      },
+      {
+        "node": "B_ArchiveMarket_cloth",
+        "chunk": "ArchiveMarket",
+        "material": "cloth",
+        "triangles": 8
+      },
+      {
+        "node": "B_ArchiveMarket_dark",
+        "chunk": "ArchiveMarket",
+        "material": "dark",
+        "triangles": 808
+      },
+      {
+        "node": "B_ArchiveMarket_gold",
+        "chunk": "ArchiveMarket",
+        "material": "gold",
+        "triangles": 120
+      },
+      {
+        "node": "B_ArchiveMarket_iron",
+        "chunk": "ArchiveMarket",
+        "material": "iron",
+        "triangles": 784
+      },
+      {
+        "node": "B_ArchiveMarket_pale",
+        "chunk": "ArchiveMarket",
+        "material": "pale",
+        "triangles": 8
+      },
+      {
+        "node": "B_ArchiveMarket_slate",
+        "chunk": "ArchiveMarket",
+        "material": "slate",
+        "triangles": 494
+      },
+      {
+        "node": "B_ArchiveMarket_steel",
+        "chunk": "ArchiveMarket",
+        "material": "steel",
+        "triangles": 50
+      },
+      {
+        "node": "B_Arrival_amber",
+        "chunk": "Arrival",
+        "material": "amber",
+        "triangles": 84
+      },
+      {
+        "node": "B_Arrival_amber_dim",
+        "chunk": "Arrival",
+        "material": "amber_dim",
+        "triangles": 144
+      },
+      {
+        "node": "B_Arrival_bronze",
+        "chunk": "Arrival",
+        "material": "bronze",
+        "triangles": 1840
+      },
+      {
+        "node": "B_Arrival_cyan",
+        "chunk": "Arrival",
+        "material": "cyan",
+        "triangles": 96
+      },
+      {
+        "node": "B_Arrival_dark",
+        "chunk": "Arrival",
+        "material": "dark",
+        "triangles": 180
+      },
+      {
+        "node": "B_Arrival_dust",
+        "chunk": "Arrival",
+        "material": "dust",
+        "triangles": 224
+      },
+      {
+        "node": "B_Arrival_iron",
+        "chunk": "Arrival",
+        "material": "iron",
+        "triangles": 1344
+      },
+      {
+        "node": "B_Arrival_slate",
+        "chunk": "Arrival",
+        "material": "slate",
+        "triangles": 600
+      },
+      {
+        "node": "B_Arrival_steel",
+        "chunk": "Arrival",
+        "material": "steel",
+        "triangles": 1016
+      },
+      {
+        "node": "B_CityFar_amber_dim",
+        "chunk": "CityFar",
+        "material": "amber_dim",
+        "triangles": 4984
+      },
+      {
+        "node": "B_CityFar_bronze",
+        "chunk": "CityFar",
+        "material": "bronze",
+        "triangles": 2536
+      },
+      {
+        "node": "B_CityFar_dark",
+        "chunk": "CityFar",
+        "material": "dark",
+        "triangles": 672
+      },
+      {
+        "node": "B_CityFar_earth",
+        "chunk": "CityFar",
+        "material": "earth",
+        "triangles": 476
+      },
+      {
+        "node": "B_CityFar_gold",
+        "chunk": "CityFar",
+        "material": "gold",
+        "triangles": 560
+      },
+      {
+        "node": "B_CityFar_iron",
+        "chunk": "CityFar",
+        "material": "iron",
+        "triangles": 668
+      },
+      {
+        "node": "B_CityFar_slate",
+        "chunk": "CityFar",
+        "material": "slate",
+        "triangles": 952
+      },
+      {
+        "node": "B_CityFar_stone",
+        "chunk": "CityFar",
+        "material": "stone",
+        "triangles": 668
+      },
+      {
+        "node": "B_CityNear_amber_dim",
+        "chunk": "CityNear",
+        "material": "amber_dim",
+        "triangles": 4424
+      },
+      {
+        "node": "B_CityNear_bronze",
+        "chunk": "CityNear",
+        "material": "bronze",
+        "triangles": 2360
+      },
+      {
+        "node": "B_CityNear_dark",
+        "chunk": "CityNear",
+        "material": "dark",
+        "triangles": 672
+      },
+      {
+        "node": "B_CityNear_earth",
+        "chunk": "CityNear",
+        "material": "earth",
+        "triangles": 420
+      },
+      {
+        "node": "B_CityNear_gold",
+        "chunk": "CityNear",
+        "material": "gold",
+        "triangles": 560
+      },
+      {
+        "node": "B_CityNear_iron",
+        "chunk": "CityNear",
+        "material": "iron",
+        "triangles": 612
+      },
+      {
+        "node": "B_CityNear_slate",
+        "chunk": "CityNear",
+        "material": "slate",
+        "triangles": 840
+      },
+      {
+        "node": "B_CityNear_stone",
+        "chunk": "CityNear",
+        "material": "stone",
+        "triangles": 612
+      },
+      {
+        "node": "B_CurvedExit_amber_dim",
+        "chunk": "CurvedExit",
+        "material": "amber_dim",
+        "triangles": 276
+      },
+      {
+        "node": "B_CurvedExit_bronze",
+        "chunk": "CurvedExit",
+        "material": "bronze",
+        "triangles": 6048
+      },
+      {
+        "node": "B_CurvedExit_cyan",
+        "chunk": "CurvedExit",
+        "material": "cyan",
+        "triangles": 1080
+      },
+      {
+        "node": "B_CurvedExit_dark",
+        "chunk": "CurvedExit",
+        "material": "dark",
+        "triangles": 72
+      },
+      {
+        "node": "B_CurvedExit_dust",
+        "chunk": "CurvedExit",
+        "material": "dust",
+        "triangles": 216
+      },
+      {
+        "node": "B_CurvedExit_iron",
+        "chunk": "CurvedExit",
+        "material": "iron",
+        "triangles": 4548
+      },
+      {
+        "node": "B_CurvedExit_slate",
+        "chunk": "CurvedExit",
+        "material": "slate",
+        "triangles": 2010
+      },
+      {
+        "node": "B_CurvedExit_steel",
+        "chunk": "CurvedExit",
+        "material": "steel",
+        "triangles": 906
+      },
+      {
+        "node": "B_Dock_amber",
+        "chunk": "Dock",
+        "material": "amber",
+        "triangles": 96
+      },
+      {
+        "node": "B_Dock_amber_dim",
+        "chunk": "Dock",
+        "material": "amber_dim",
+        "triangles": 192
+      },
+      {
+        "node": "B_Dock_bronze",
+        "chunk": "Dock",
+        "material": "bronze",
+        "triangles": 288
+      },
+      {
+        "node": "B_Dock_copper",
+        "chunk": "Dock",
+        "material": "copper",
+        "triangles": 288
+      },
+      {
+        "node": "B_Dock_dark",
+        "chunk": "Dock",
+        "material": "dark",
+        "triangles": 288
+      },
+      {
+        "node": "B_Dock_iron",
+        "chunk": "Dock",
+        "material": "iron",
+        "triangles": 288
+      },
+      {
+        "node": "B_Dock_steel",
+        "chunk": "Dock",
+        "material": "steel",
+        "triangles": 96
+      },
+      {
+        "node": "B_RescuePad_amber",
+        "chunk": "RescuePad",
+        "material": "amber",
+        "triangles": 308
+      },
+      {
+        "node": "B_RescuePad_amber_dim",
+        "chunk": "RescuePad",
+        "material": "amber_dim",
+        "triangles": 36
+      },
+      {
+        "node": "B_RescuePad_bronze",
+        "chunk": "RescuePad",
+        "material": "bronze",
+        "triangles": 632
+      },
+      {
+        "node": "B_RescuePad_dark",
+        "chunk": "RescuePad",
+        "material": "dark",
+        "triangles": 112
+      },
+      {
+        "node": "B_RescuePad_iron",
+        "chunk": "RescuePad",
+        "material": "iron",
+        "triangles": 224
+      },
+      {
+        "node": "B_RescuePad_slate",
+        "chunk": "RescuePad",
+        "material": "slate",
+        "triangles": 290
+      },
+      {
+        "node": "B_RescuePad_steel",
+        "chunk": "RescuePad",
+        "material": "steel",
+        "triangles": 30
+      },
+      {
+        "node": "B_RibSkyway_amber",
+        "chunk": "RibSkyway",
+        "material": "amber",
+        "triangles": 56
+      },
+      {
+        "node": "B_RibSkyway_amber_dim",
+        "chunk": "RibSkyway",
+        "material": "amber_dim",
+        "triangles": 276
+      },
+      {
+        "node": "B_RibSkyway_bronze",
+        "chunk": "RibSkyway",
+        "material": "bronze",
+        "triangles": 2384
+      },
+      {
+        "node": "B_RibSkyway_cyan",
+        "chunk": "RibSkyway",
+        "material": "cyan",
+        "triangles": 216
+      },
+      {
+        "node": "B_RibSkyway_cyan_dim",
+        "chunk": "RibSkyway",
+        "material": "cyan_dim",
+        "triangles": 104
+      },
+      {
+        "node": "B_RibSkyway_dark",
+        "chunk": "RibSkyway",
+        "material": "dark",
+        "triangles": 128
+      },
+      {
+        "node": "B_RibSkyway_dust",
+        "chunk": "RibSkyway",
+        "material": "dust",
+        "triangles": 168
+      },
+      {
+        "node": "B_RibSkyway_iron",
+        "chunk": "RibSkyway",
+        "material": "iron",
+        "triangles": 2220
+      },
+      {
+        "node": "B_RibSkyway_slate",
+        "chunk": "RibSkyway",
+        "material": "slate",
+        "triangles": 618
+      },
+      {
+        "node": "B_RibSkyway_steel",
+        "chunk": "RibSkyway",
+        "material": "steel",
+        "triangles": 794
+      }
+    ],
+    "notes": "Static world geometry consolidated per material and spatial chunk; active latches, relay consoles and rescue beacons remain separate nodes. Preserve individual reusable kit and collision separately."
+  },
+  "collision_count": 105,
+  "collision_triangles": 1620,
+  "collision_proxies": [
+    {
+      "id": "C_MainDeck_0",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        -12,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_0_-1_-14",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        -14,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_0_1_-14",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        -14,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_0_1_-10",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        -10,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_1",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        -4,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_1_1_-6",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        -6,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_1_1_-2",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        -2,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_2",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        4,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_2_1_2",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        2,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_2_1_6",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        6,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_3",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        12,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_3_-1_10",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        10,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_3_-1_14",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        14,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_4",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        20,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_4_-1_18",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        18,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_4_-1_22",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        22,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_4_1_18",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        18,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_4_1_22",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        22,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_5",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        28,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_5_-1_26",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        26,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_5_-1_30",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        30,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_5_1_26",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        26,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_5_1_30",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        30,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainDeck_6",
+      "role": "walkable",
+      "origin_m": [
+        0,
+        36,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_6_-1_34",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        34,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_6_-1_38",
+      "role": "barrier",
+      "origin_m": [
+        -3.52,
+        38,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_6_1_34",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        34,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MainRail_6_1_38",
+      "role": "barrier",
+      "origin_m": [
+        3.52,
+        38,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_19_-1",
+      "role": "static",
+      "origin_m": [
+        -4.08,
+        19,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_19_1",
+      "role": "static",
+      "origin_m": [
+        4.08,
+        19,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_27_-1",
+      "role": "static",
+      "origin_m": [
+        -4.08,
+        27,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_27_1",
+      "role": "static",
+      "origin_m": [
+        4.08,
+        27,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_35_-1",
+      "role": "static",
+      "origin_m": [
+        -4.08,
+        35,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Rib_35_1",
+      "role": "static",
+      "origin_m": [
+        4.08,
+        35,
+        0
+      ],
+      "size_m": [
+        0.83,
+        1.6,
+        2.8
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_CurveDeck_0",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        0.20532332702855172,
+        43.13262861328124,
+        0
+      ],
+      "rotation_z_rad": -0.1308996938995747
+    },
+    {
+      "id": "C_CurveRail_0_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        -3.5127057430229534,
+        42.08900040637423,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.1308996938995747
+    },
+    {
+      "id": "C_CurveRail_0_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        -3.1159061186739963,
+        45.102992784950615,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.1308996938995747
+    },
+    {
+      "id": "C_CurveRail_0_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        3.5265527727310997,
+        41.16226444161187,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.1308996938995747
+    },
+    {
+      "id": "C_CurveRail_0_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        3.923352397080057,
+        44.17625682018825,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.1308996938995747
+    },
+    {
+      "id": "C_CurveDeck_1",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        1.82689121972912,
+        49.18440237676215,
+        0
+      ],
+      "rotation_z_rad": -0.39269908169872414
+    },
+    {
+      "id": "C_CurveRail_1_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        -2.034559937880884,
+        49.13863167224106,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.39269908169872414
+    },
+    {
+      "id": "C_CurveRail_1_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        -0.8712023034910112,
+        51.947225451075376,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.39269908169872414
+    },
+    {
+      "id": "C_CurveRail_1_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        4.524984742949251,
+        46.421579302448926,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.39269908169872414
+    },
+    {
+      "id": "C_CurveRail_1_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        5.688342377339124,
+        49.23017308128324,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.39269908169872414
+    },
+    {
+      "id": "C_CurveDeck_2",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        4.959519833010354,
+        54.6102742962093,
+        0
+      ],
+      "rotation_z_rad": -0.6544984694978736
+    },
+    {
+      "id": "C_CurveRail_2_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        1.217798102883214,
+        55.56548029194758,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.6544984694978736
+    },
+    {
+      "id": "C_CurveRail_2_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        3.068432847069725,
+        57.977274446432936,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.6544984694978736
+    },
+    {
+      "id": "C_CurveRail_2_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        6.8506068189509834,
+        51.24327414598566,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.6544984694978736
+    },
+    {
+      "id": "C_CurveRail_2_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        8.701241563137494,
+        53.655068300471015,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.6544984694978736
+    },
+    {
+      "id": "C_CurveDeck_3",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        9.389725703790704,
+        59.040480166989646,
+        0
+      ],
+      "rotation_z_rad": -0.916297857297023
+    },
+    {
+      "id": "C_CurveRail_3_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        6.022725553567069,
+        60.93156715293028,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.916297857297023
+    },
+    {
+      "id": "C_CurveRail_3_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        8.434519708052424,
+        62.782201897116785,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.916297857297023
+    },
+    {
+      "id": "C_CurveRail_3_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        10.344931699528985,
+        55.29875843686251,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.916297857297023
+    },
+    {
+      "id": "C_CurveRail_3_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        12.75672585401434,
+        57.149393181049014,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -0.916297857297023
+    },
+    {
+      "id": "C_CurveDeck_4",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        14.815597623237844,
+        62.17310878027088,
+        0
+      ],
+      "rotation_z_rad": -1.1780972450961724
+    },
+    {
+      "id": "C_CurveRail_4_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        12.052774548924619,
+        64.87120230349102,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.1780972450961724
+    },
+    {
+      "id": "C_CurveRail_4_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        14.861368327758932,
+        66.03455993788089,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.1780972450961724
+    },
+    {
+      "id": "C_CurveRail_4_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        14.769826918716756,
+        58.311657622660874,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.1780972450961724
+    },
+    {
+      "id": "C_CurveRail_4_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        17.578420697551067,
+        59.47501525705075,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.1780972450961724
+    },
+    {
+      "id": "C_CurveDeck_5",
+      "role": "walkable",
+      "arc_r_m": 24,
+      "width_m": 7.2,
+      "angle_deg": 15,
+      "origin_m": [
+        20.86737138671876,
+        63.79467667297145,
+        0
+      ],
+      "rotation_z_rad": -1.4398966328953218
+    },
+    {
+      "id": "C_CurveRail_5_-1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        18.897007215049385,
+        67.11590611867399,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.4398966328953218
+    },
+    {
+      "id": "C_CurveRail_5_-1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        21.910999593625768,
+        67.51270574302295,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.4398966328953218
+    },
+    {
+      "id": "C_CurveRail_5_1_-1.52",
+      "role": "barrier",
+      "origin_m": [
+        19.82374317981175,
+        60.07664760291994,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.4398966328953218
+    },
+    {
+      "id": "C_CurveRail_5_1_1.52",
+      "role": "barrier",
+      "origin_m": [
+        22.837735558388133,
+        60.4734472272689,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        2.88,
+        1.15
+      ],
+      "rotation_z_rad": -1.4398966328953218
+    },
+    {
+      "id": "C_ExitTrack_0",
+      "role": "walkable",
+      "origin_m": [
+        28,
+        64,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_0_-1_26",
+      "role": "barrier",
+      "origin_m": [
+        26,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_0_-1_30",
+      "role": "barrier",
+      "origin_m": [
+        30,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_0_1_26",
+      "role": "barrier",
+      "origin_m": [
+        26,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_0_1_30",
+      "role": "barrier",
+      "origin_m": [
+        30,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitTrack_1",
+      "role": "walkable",
+      "origin_m": [
+        36,
+        64,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_1_-1_34",
+      "role": "barrier",
+      "origin_m": [
+        34,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_1_-1_38",
+      "role": "barrier",
+      "origin_m": [
+        38,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_1_1_34",
+      "role": "barrier",
+      "origin_m": [
+        34,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_1_1_38",
+      "role": "barrier",
+      "origin_m": [
+        38,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitTrack_2",
+      "role": "walkable",
+      "origin_m": [
+        44,
+        64,
+        0.1
+      ],
+      "size_m": [
+        7.2,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_2_-1_42",
+      "role": "barrier",
+      "origin_m": [
+        42,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_2_-1_46",
+      "role": "barrier",
+      "origin_m": [
+        46,
+        60.48,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_2_1_42",
+      "role": "barrier",
+      "origin_m": [
+        42,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ExitRail_2_1_46",
+      "role": "barrier",
+      "origin_m": [
+        46,
+        67.52,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_ArchiveDeck_0",
+      "role": "walkable",
+      "origin_m": [
+        -8.7,
+        -8,
+        0.1
+      ],
+      "size_m": [
+        2.65,
+        4,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveRail_0",
+      "role": "barrier",
+      "origin_m": [
+        -10.02,
+        -8,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveDeck_1",
+      "role": "walkable",
+      "origin_m": [
+        -8.7,
+        -4,
+        0.1
+      ],
+      "size_m": [
+        2.65,
+        4,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveRail_1",
+      "role": "barrier",
+      "origin_m": [
+        -10.02,
+        -4,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveDeck_2",
+      "role": "walkable",
+      "origin_m": [
+        -8.7,
+        0,
+        0.1
+      ],
+      "size_m": [
+        2.65,
+        4,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveDeck_3",
+      "role": "walkable",
+      "origin_m": [
+        -8.7,
+        4,
+        0.1
+      ],
+      "size_m": [
+        2.65,
+        4,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveRail_3",
+      "role": "barrier",
+      "origin_m": [
+        -10.02,
+        4,
+        0.46
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveBridge",
+      "role": "walkable",
+      "origin_m": [
+        -7.25,
+        0,
+        0.1
+      ],
+      "size_m": [
+        7.3,
+        4.3,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveGate_-1",
+      "role": "static",
+      "origin_m": [
+        -10.75,
+        4.7,
+        0.36
+      ],
+      "size_m": [
+        0.72,
+        1.5,
+        3.45
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_ArchiveGate_1",
+      "role": "static",
+      "origin_m": [
+        -6.6499999999999995,
+        4.7,
+        0.36
+      ],
+      "size_m": [
+        0.72,
+        1.5,
+        3.45
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MarketPad",
+      "role": "walkable",
+      "origin_m": [
+        -12.9,
+        -8,
+        0.1
+      ],
+      "size_m": [
+        10,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MarketStand_-10",
+      "role": "static",
+      "origin_m": [
+        -15.8,
+        -10,
+        0.38
+      ],
+      "size_m": [
+        2.5,
+        2.2,
+        0.2
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_MarketStand_-6",
+      "role": "static",
+      "origin_m": [
+        -15.8,
+        -6,
+        0.38
+      ],
+      "size_m": [
+        2.5,
+        2.2,
+        0.2
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_RelayConsole",
+      "role": "static",
+      "origin_m": [
+        -9.75,
+        2.5,
+        0.38
+      ],
+      "size_m": [
+        0.64,
+        0.6,
+        1.36
+      ],
+      "rotation_z_rad": -1.5707963267948966
+    },
+    {
+      "id": "C_Crate_-12.8_-10",
+      "role": "static",
+      "origin_m": [
+        -12.8,
+        -10,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Crate_-12.5_-9",
+      "role": "static",
+      "origin_m": [
+        -12.5,
+        -9,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Crate_-13.9_-5.9",
+      "role": "static",
+      "origin_m": [
+        -13.9,
+        -5.9,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Crate_5.4_17.6",
+      "role": "static",
+      "origin_m": [
+        5.4,
+        17.6,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Crate_6.8_17.6",
+      "role": "static",
+      "origin_m": [
+        6.8,
+        17.6,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_Crate_11.8_10.2",
+      "role": "static",
+      "origin_m": [
+        11.8,
+        10.2,
+        0.38
+      ],
+      "size_m": [
+        1.1,
+        0.84,
+        0.78
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_RescuePad",
+      "role": "walkable",
+      "origin_m": [
+        8.6,
+        12,
+        0.1
+      ],
+      "size_m": [
+        10,
+        8,
+        0.26
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_RescueBeacon",
+      "role": "static",
+      "origin_m": [
+        11.65,
+        12,
+        0.39
+      ],
+      "size_m": [
+        1.2,
+        0.75,
+        1.7
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_RescueOuterRail_10",
+      "role": "barrier",
+      "origin_m": [
+        13.48,
+        10,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_RescueOuterRail_14",
+      "role": "barrier",
+      "origin_m": [
+        13.48,
+        14,
+        0.47
+      ],
+      "size_m": [
+        0.18,
+        4,
+        1.15
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_TrainingBarrier_33.4",
+      "role": "barrier",
+      "origin_m": [
+        1.52,
+        33.4,
+        0.38
+      ],
+      "size_m": [
+        1.8,
+        1.32,
+        1.35
+      ],
+      "rotation_z_rad": 0
+    },
+    {
+      "id": "C_TrainingBarrier_24.4",
+      "role": "barrier",
+      "origin_m": [
+        -1.7,
+        24.4,
+        0.38
+      ],
+      "size_m": [
+        1.8,
+        1.32,
+        1.35
+      ],
+      "rotation_z_rad": 0
+    }
+  ],
+  "sample_missions": [
+    "M01 exterior docking and station walk",
+    "M05 archive/relay",
+    "M08 orbital skyway",
+    "M10 rescue platform"
+  ],
+  "route_notes": {
+    "primary": "straight x=0,y=-16..40, 90deg R24 curve toward east, exit x=24..48,y=64; top z=.36",
+    "archive": "branch at y=0, catwalk x=-8.7, -10..6; market pad",
+    "rescue": "pad centre(8.6,12), connects x=3.6 edge",
+    "dock": "collar x=-22,y=-3, z center=6.5; flight aperture"
+  },
+  "source_refs": [
+    "Stitch/M01_0.jpg",
+    "Stitch/M05_2.jpg",
+    "Stitch/M08_0.jpg",
+    "Stitch/M10_0.jpg",
+    "Stitch/S01_0.jpg",
+    "Stitch/M01_DOCKING_1.jpg",
+    "Stitch/TRACK_0.jpg",
+    "Stitch/TRACK_1.jpg"
+  ]
+}

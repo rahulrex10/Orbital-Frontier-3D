@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MISSIONS} from '../src/story.js';
+import {recordM07Source,m07Gate,mountM07Distribution,acceptM07Ticket,START,TARGET,m07Input,FINAL_DIALOGUE_SECONDS} from '../src/m07Distribution.js';
+const search='?m07Resonance=1&m07Distribution=1', token=12, phase=MISSIONS[6].phases[1],receipt=recordM07Source(6,0,MISSIONS[6].phases[0],token),gate=m07Gate(search,6,1,phase,token,receipt,false);
+const loader=()=>{const l=new GLTFLoader();l.register(()=>({name:'NODE_TEXTURE_DECODE_STUB',loadTexture(){return Promise.resolve(new T.DataTexture(new Uint8Array([128,128,128,255]),1,1));}}));return l;},fetchAsset=n=>fs.readFile(new URL('../../web/'+n,import.meta.url));
+const neutral={x:0,z:0,lookX:0,lookY:0,action:false,skip:false,assist:false,held:false,pause:false};
+async function mount(opts={}){return mountM07Distribution({gate,loader:loader(),fetchAsset,timeoutMs:30000,...opts});}
+test('explicit typed source token/phase gate, unbranded receipt/result rejected',async()=>{
+ assert(gate);assert(!m07Gate('?m07Distribution=1',6,1,phase,token,receipt,false));assert(!m07Gate(search,6,1,phase,token+1,receipt,false));assert(!m07Gate(search,6,1,phase,token,{...receipt},false));assert(!m07Gate(search,6,1,phase,token,receipt,true));assert(!recordM07Source(6,0,{type:'wave',text:'wrong'},token));assert(!acceptM07Ticket(gate,{gate},token));
+ let calls=0;const m=await mount({gate:{...gate},fetchAsset:async()=>{calls++;}});assert(!m.active);assert.equal(calls,0);
+});
+function step(r,hz,c={}){return r.tick(1/hz,{...neutral,...c},token);}
+function reach(r,hz){for(let j=0;j<2000&&!r.near;j++){const [x,z]=r.goal(),d=V(x-r.pos.x,z-r.pos.z);step(r,hz,{x:d.x,z:-d.z});}assert(r.near,JSON.stringify(r.status));}
+function V(x,z){const l=Math.hypot(x,z);return{x:x/l,z:z/l};}
+function lock(r,hz){step(r,hz);reach(r,hz);step(r,hz,{action:true});step(r,hz);assert.equal(r.mode,'align');step(r,hz,{action:true});assert.equal(r.mode,'align');while(r.values[r.locked]!==TARGET[r.locked]){const dir=(TARGET[r.locked]-r.values[r.locked]+24)%24<=12?1:-1;step(r,hz,{x:dir});step(r,hz);}step(r,hz,{action:true});step(r,hz);}
+test('real six floor meshes, three rings, 59 bones; manually walk and align at 30/60 Hz, neutral-release award unique',async()=>{
+ const results=[];for(const hz of [30,60]){const m=await mount();assert(m.active,m.reason);try{const r=m.runtime;assert.equal(m.stats.bones,59);assert.equal(m.stats.floors,6);step(r,hz);step(r,hz,{action:true});assert.equal(r.mode,'walk');for(let i=0;i<3;i++)lock(r,hz);assert.deepEqual(r.status.values,TARGET);reach(r,hz);step(r,hz,{action:true});assert(r.done);assert(!step(r,hz,{action:true}));assert(!step(r,hz));assert(!step(r,hz,{action:true}));const before=r.finalRead;assert(before>1.6);r.pause();assert(!r.tick(1,neutral,token));assert.equal(r.finalRead,before);r.resume();step(r,hz);let h,frames=0;for(;frames<Math.ceil(hz*(FINAL_DIALOGUE_SECONDS+.2))&&!h;frames++)h=step(r,hz);assert(h?.ticket);assert(frames/hz>=before-1/hz);assert(acceptM07Ticket(gate,h.ticket,token));assert(!acceptM07Ticket(gate,h.ticket,token));assert(!step(r,hz));results.push(r.pos.toArray());console.log('M07 physical',hz,r.status.elapsed,r.pos.toArray(),m.stats);}finally{m.detach();assert(!m.runtime.actor.scene.parent);}}
+ assert(results[0].every((v,i)=>Math.abs(v-results[1][i])<.09));
+});
+test('physical retry preserves first ring, paused clock, wrong token, early skip no receipt',async()=>{const m=await mount({human:true});assert(m.active,m.reason);try{const r=m.runtime;step(r,60);lock(r,60);assert.equal(r.locked,1);reach(r,60);step(r,60,{action:true});step(r,60);step(r,60,{x:1});assert.notEqual(r.values[1],START[1]);r.pause();let time=r.elapsed;r.tick(1,{...neutral,z:1},token);assert.equal(r.elapsed,time);r.retry();assert.equal(r.locked,1);assert.deepEqual(r.values,[TARGET[0],START[1],START[2]]);assert(r.pos.equals(r.checkpoint));assert.equal(r.tick(.1,{...neutral,skip:true},token+1),null);step(r,60);assert(step(r,60,{skip:true})?.fallback);assert(!step(r,60));}finally{m.detach();}});
+test('corrupt peer, stalled deadline, cancelled late actor decoded resources disposed',async()=>{for(const opts of [{fetchAsset:async n=>n.includes('PosePreview')?new Uint8Array(0):fetchAsset(n)},{fetchAsset:()=>new Promise(()=>{}),timeoutMs:10}])assert(!(await mount(opts)).active);const l=loader(),parse=l.parseAsync.bind(l),ac=new AbortController();let release,disposed=0,started=false;const work=mount({signal:ac.signal,loader:{parseAsync:async(bytes,path)=>{const g=await parse(bytes,path);if(g.animations.some(a=>a.name==='Walk')){g.scene.traverse(o=>{if(o.geometry)o.geometry.addEventListener('dispose',()=>disposed++);});started=true;await new Promise(r=>release=r);}return g;}}});for(let i=0;i<2000&&!started;i++)await new Promise(r=>setTimeout(r,5));assert(started);ac.abort();assert(!(await work).active);release();for(let i=0;i<1000&&!disposed;i++)await new Promise(r=>setTimeout(r,5));assert(disposed>0);});

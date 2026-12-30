@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { flightArchitecture } from './flightArchitecture.js';
 import { Crossing } from './crossing.js';
 import { mulberry, clamp } from './tuning.js';
 
@@ -58,7 +59,8 @@ export function skyway(assets, env, route = 0, opts = {}) {
   const sim = new Crossing(route, opts);
   const scene = new T.Scene();
   const cam = new T.PerspectiveCamera(58, 16 / 9, 0.1, 1500);
-  const bio = BIOMES[sim.biome % BIOMES.length];
+  const base = BIOMES[sim.biome % BIOMES.length];
+  const bio = sim.sector ? { ...base, name:sim.sector.name, horizon:sim.sector.horizon, zenith:sim.sector.zenith } : base;
   const random = mulberry(314 + route * 17 + sim.biome * 43);
   scene.environment = env;
 
@@ -171,11 +173,12 @@ export function skyway(assets, env, route = 0, opts = {}) {
   const exhaust = mesh(keep(new T.ConeGeometry(0.28, 1, 16).rotateX(Math.PI / 2).translate(0, 0, 0.5)), plain(0xffcc73, { transparent: true, opacity: 0.88, blending: T.AdditiveBlending }), 0, 0, 0);
 
   // Sector landmarks — 5 distinct biome architectural silhouettes (shared geo/mats)
-  const landmarks = [];
+  const landmarks = flightArchitecture(sim,opts.sectorNodes);
+  for (const part of landmarks) scene.add(part);
   const lmSpinners = [];
   const lmFloaters = [];
   const span = sim.courseLen + 120;
-  const lmCount = Math.min(14, Math.ceil(span / 85));
+  const lmCount = landmarks.length ? 0 : Math.min(14, Math.ceil(span / 85));
   const lmBodyMat = keep(new T.MeshToonMaterial({
     color: bio.landmarkColor,
     gradientMap: toonGrad,

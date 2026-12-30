@@ -1,0 +1,251 @@
+{
+  "status": "pass",
+  "models": {
+    "Aegis_One": {
+      "base": {
+        "sha256": "c4c627a9f59b8a0973c86541a59118b8d9ac6c0dbc64a593bbd1370cf16a4006",
+        "bytes": 180968,
+        "triangles": 1644,
+        "primitives": 10,
+        "materials": 5,
+        "joints": 17,
+        "meshes": {
+          "Aegis_One_Body": {
+            "triangles": 1480,
+            "primitives": 5
+          },
+          "Aegis_One_Optional_Slab": {
+            "triangles": 164,
+            "primitives": 5
+          }
+        }
+      },
+      "collider": {
+        "sha256": "2479779d831682bd04d3aacbb00acd38f1b7d02282253741bce79c1f52035bde",
+        "bytes": 14640,
+        "triangles": 240,
+        "primitives": 1,
+        "materials": 1,
+        "joints": 0,
+        "meshes": {
+          "COL_Aegis_One": {
+            "triangles": 240,
+            "primitives": 1
+          }
+        }
+      },
+      "deformation": {
+        "name": "Aegis_Guard_Idle_2s",
+        "duration_sec": 2,
+        "fps": 30,
+        "pose_statistics": {
+          "Aegis_One_Body": {
+            "maxMidDisplacementM": 0.22859587591586183,
+            "loopErrorM": 0.0,
+            "boundsRestBlenderM": [
+              [
+                -1.22,
+                -0.58,
+                -0.0
+              ],
+              [
+                1.22,
+                0.415,
+                3.09
+              ]
+            ],
+            "boundsMidBlenderM": [
+              [
+                -1.20999,
+                -0.58,
+                -0.0
+              ],
+              [
+                1.20907,
+                0.43584,
+                3.09
+              ]
+            ]
+          },
+          "Aegis_One_Optional_Slab": {
+            "maxMidDisplacementM": 0.4046547453007807,
+            "loopErrorM": 0.0,
+            "boundsRestBlenderM": [
+              [
+                0.78,
+                -0.765,
+                0.1
+              ],
+              [
+                1.48,
+                -0.365,
+                2.65
+              ]
+            ],
+            "boundsMidBlenderM": [
+              [
+                0.60195,
+                -0.89404,
+                0.18325
+              ],
+              [
+                1.55039,
+                -0.03588,
+                2.72686
+              ]
+            ]
+          }
+        }
+      },
+      "three": {
+        "status": "pass",
+        "triangles": 1644,
+        "skinnedPrimitives": 10,
+        "joints": 17,
+        "clip": "Aegis_Guard_Idle_2s",
+        "seconds": 2,
+        "stats": {
+          "body": {
+            "vertices": 2816,
+            "maxMidDisplacementM": 0.22859606216179623,
+            "loopErrorM": 0
+          },
+          "optional": {
+            "vertices": 312,
+            "maxMidDisplacementM": 0.4046547365989937,
+            "loopErrorM": 0
+          }
+        },
+        "colliderBoundsM": [
+          2,
+          3.0999999046325684,
+          2
+        ],
+        "colliderMinY": 0
+      }
+    },
+    "Null_Veil_Carrier": {
+      "base": {
+        "sha256": "773503a4a8d4a1a8df56d15e1c1a140c7a5959f5d3633c2c325550bdcde2c41f",
+        "bytes": 162388,
+        "triangles": 1230,
+        "primitives": 9,
+        "materials": 7,
+        "joints": 17,
+        "meshes": {
+          "Null_Veil_Carrier_Body": {
+            "triangles": 1038,
+            "primitives": 6
+          },
+          "Null_Veil_Carrier_Optional_Fragments": {
+            "triangles": 192,
+            "primitives": 3
+          }
+        }
+      },
+      "collider": {
+        "sha256": "8ca4263c1236ee1c2c012432e15dfd563fa753bbacaea52fb21b31afcf66423d",
+        "bytes": 14744,
+        "triangles": 240,
+        "primitives": 1,
+        "materials": 1,
+        "joints": 0,
+        "meshes": {
+          "COL_Null_Veil_Carrier": {
+            "triangles": 240,
+            "primitives": 1
+          }
+        }
+      },
+      "deformation": {
+        "name": "NullVeil_Suspend_Tell_2s",
+        "duration_sec": 2,
+        "fps": 30,
+        "pose_statistics": {
+          "Null_Veil_Carrier_Body": {
+            "maxMidDisplacementM": 0.3049904832960011,
+            "loopErrorM": 0.0,
+            "boundsRestBlenderM": [
+              [
+                -0.92494,
+                -0.71494,
+                0.4
+              ],
+              [
+                0.91947,
+                0.71494,
+                3.35
+              ]
+            ],
+            "boundsMidBlenderM": [
+              [
+                -1.13123,
+                -0.92033,
+                0.55447
+              ],
+              [
+                1.14745,
+                0.88773,
+                3.48
+              ]
+            ]
+          },
+          "Null_Veil_Carrier_Optional_Fragments": {
+            "maxMidDisplacementM": 0.26737186204916036,
+            "loopErrorM": 0.0,
+            "boundsRestBlenderM": [
+              [
+                -1.39,
+                -0.18,
+                0.99
+              ],
+              [
+                1.48,
+                0.825,
+                3.49
+              ]
+            ],
+            "boundsMidBlenderM": [
+              [
+                -1.43063,
+                -0.205,
+                1.21677
+              ],
+              [
+                1.52063,
+                0.8,
+                3.70323
+              ]
+            ]
+          }
+        }
+      },
+      "three": {
+        "status": "pass",
+        "triangles": 1230,
+        "skinnedPrimitives": 9,
+        "joints": 17,
+        "clip": "NullVeil_Suspend_Tell_2s",
+        "seconds": 2,
+        "stats": {
+          "body": {
+            "vertices": 2016,
+            "maxMidDisplacementM": 0.30498961107539324,
+            "loopErrorM": 0
+          },
+          "optional": {
+            "vertices": 468,
+            "maxMidDisplacementM": 0.26737187867494944,
+            "loopErrorM": 0
+          }
+        },
+        "colliderBoundsM": [
+          1.5199999809265137,
+          2.959999918937683,
+          1.5199999809265137
+        ],
+        "colliderMinY": 0.38999998569488525
+      }
+    }
+  }
+}

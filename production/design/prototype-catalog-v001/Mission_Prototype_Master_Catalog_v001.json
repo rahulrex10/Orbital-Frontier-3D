@@ -1,0 +1,1922 @@
+{
+  "name": "Shattered Orbit Mission Prototype Master Catalog v001",
+  "source_commit": "cb443892f4c947bdf0bbefca613dbf1e9610ee4e",
+  "source_phase_count": 49,
+  "proposed_shot_count": 61,
+  "missions_with_local_prototypes": 18,
+  "complete_redesigned_missions_certified": 0,
+  "verified_archive_records": 28,
+  "cross_references": [
+    {
+      "title": "Unified_Candidate_Independent_QA_Evidence_v002.json",
+      "id": "1YQ1CyAgRIGPKI5U-ohJ8CS_hY6wFNXl7",
+      "url": "[private archive reference omitted]",
+      "size": 1506,
+      "sha256": "1b16b73fbad77c81afe6fa92856cd8f04932d20877a670953d024bc87ff14d5d",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "local_relative_source": "../independent_unified_qa/Unified_Candidate_Independent_QA_Evidence_v002.json",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Unified_Integration_Candidate_v002.zip",
+      "id": "1EJ7Am-ufXQ8WXgywrChUNKK5pmwlg0YK",
+      "url": "[private archive reference omitted]",
+      "size": 13242811,
+      "sha256": "32c3a556c61ff28582d0da732540c05d4440a4fa2cae6010ed638b859d52ac6d",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 12,
+      "local_relative_source": "../unified_integration_candidate/release_v002/Shattered_Orbit_Unified_Integration_Candidate_v002.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Local_Dev_Web_Lab_v002.zip",
+      "id": "1KZlpTFI8XPVz0HQe1Xx2hKbywqnaTQgR",
+      "url": "[private archive reference omitted]",
+      "size": 19547700,
+      "sha256": "a6a17d40ce058ec50de9589839b9fdb997b60d51fb8941879649bae376c610d4",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 70,
+      "local_relative_source": "../unified_integration_candidate/release_v002/Shattered_Orbit_Local_Dev_Web_Lab_v002.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Unified_Integration_Candidate_v001.zip",
+      "id": "15vSbeFRkbDMIek5T9oVw57X9HUf-8gFg",
+      "url": "[private archive reference omitted]",
+      "size": 6070623,
+      "sha256": "da387f9c07edf6df6534b2611ce565a922f5c409636f8bc037a4baa211035de1",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 29,
+      "local_relative_source": "../unified_integration_candidate/release_v001/Shattered_Orbit_Unified_Integration_Candidate_v001.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Mission_State_Contract_Prototype_v002.zip",
+      "id": "1vPrCzsE8NF-ih7GFId_TwDPNXoJ5IAg3",
+      "url": "[private archive reference omitted]",
+      "size": 19831,
+      "sha256": "7a6dc9b0e996b55b66fc379d87a71ec4156977c897a369a6417b67f6e486cbeb",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 8,
+      "local_relative_source": "../mission_state_contract_prototype/Mission_State_Contract_Prototype_v002.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Playable_Cinematic_Design_v001.zip",
+      "id": "1orX1L7eJB7LUYnW5tdXMmhq4xBbqbd87",
+      "url": "[private archive reference omitted]",
+      "size": 77468,
+      "sha256": "3e4d4e4e8c5e6a0f2decdba439948ce66e83ec711679536bca50d0581c3b2ade",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 11,
+      "local_relative_source": "../cinematic_scene_design/Shattered_Orbit_Playable_Cinematic_Design_v001.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Mission_State_Contract_Corrected_v002.zip",
+      "id": "1sVY9e6YSkHr3_76u-BUNTWhAMnoQ0PT4",
+      "url": "[private archive reference omitted]",
+      "size": 22028,
+      "sha256": "3f9509841fd3911290898dc0baff66474d57b3c59b09e2e0f9cc6c48bb35a231",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 7,
+      "local_relative_source": "../mission_state_contract_corrected_v002/Mission_State_Contract_Corrected_v002.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Character_Vehicle_Master_Catalog_v002.zip",
+      "id": "1g8NeDOt7z5Ie2e64qwuEO3WRqL5Wis33",
+      "url": "[private archive reference omitted]",
+      "size": 200433,
+      "sha256": "8fe7f65440d591cc70cf45a464a0926cc26d08c765c4ff93356ff7c063c3d4c0",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 11,
+      "local_relative_source": "../character_vehicle_master_catalog/Shattered_Orbit_Character_Vehicle_Master_Catalog_v002.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Environment_Catalog_Story_Props_Addendum_v001.zip",
+      "id": "1YaNu_Qp0hHALfHgK_o5MeFad56rYW35d",
+      "url": "[private archive reference omitted]",
+      "size": 3412,
+      "sha256": "7cba8b21b0bcb5bffcb84c0a122cb6e5caf9d2ae149ec95ad6394508a1862b0a",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 2,
+      "local_relative_source": "../story_props_base/Shattered_Orbit_Environment_Catalog_Story_Props_Addendum_v001.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Environment_Master_Catalog_v001.zip",
+      "id": "1co65Dp1otCZs8ki-WQytqX6uUiv04ctK",
+      "url": "[private archive reference omitted]",
+      "size": 77979,
+      "sha256": "1249f7c2c067b7c35680c5a9744b100c1976389802f7c8887c0ed963e5013c1d",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 8,
+      "local_relative_source": "../environment_master_catalog/Shattered_Orbit_Environment_Master_Catalog_v001.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Unified_Integration_Candidate_v003.zip",
+      "id": "1LRmV1YR6B2YlAHXqAp2XSegoz1b6wVQa",
+      "url": "[private archive reference omitted]",
+      "size": 9822444,
+      "sha256": "2f1b8d4a797bae3003e079fe2bf36e9ad0b5506c8030a0d9e537a762cd29e748",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 13,
+      "local_relative_source": "../unified_integration_candidate/release_v003/Shattered_Orbit_Unified_Integration_Candidate_v003.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Shattered_Orbit_Local_Dev_Web_Lab_v003.zip",
+      "id": "1x9S9WPVSFBGukm8ZX-KrreMvH6DezA7P",
+      "url": "[private archive reference omitted]",
+      "size": 19605526,
+      "sha256": "e1e35b418125bcd2885f7e55990e56e7194936cfae9b6fbea6399d3465cf8dba",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "zip_entries": 73,
+      "local_relative_source": "../unified_integration_candidate/release_v003/Shattered_Orbit_Local_Dev_Web_Lab_v003.zip",
+      "size_hash_local_drive_match": true
+    },
+    {
+      "title": "Unified_Candidate_Independent_QA_v003.md",
+      "id": "1eb_Evy7DNcKeglg9B88TcGDmTsBfzBpx",
+      "url": "[private archive reference omitted]",
+      "size": 3111,
+      "sha256": "4d181c9b309c4ff2383f5846cff5825c47e2a07122d5e747a3613cf196c86c69",
+      "owner_only": true,
+      "parent_ids": [
+        "1HC2EojJhlirfsC9uoHACzzSUN4drPYKB"
+      ],
+      "local_relative_source": "../independent_unified_qa/Unified_Candidate_Independent_QA_v003.md",
+      "size_hash_local_drive_match": true
+    }
+  ],
+  "global_notes": [
+    "All 18 missions have local tested prototype preparation. This is NOT 18 completed playable redesigned missions; zero new campaign replacements are certified. 49 current source phases and 61 proposed cinematic hooks mapped.",
+    "All source reward, choices and campaign authority remain stock; fixture receipts are not real victory. v002 independently checked stock plus 109/109 additional tests, ordinary/lab build, seven HTTP pages, six compiled modules, 18 exact asset hashes; ordinary build excludes lab.",
+    "v003 frozen local exact commit 04952a0e08d048f137723ac4038b4edf271fbb13; private archive checked. Stock + 126/126 additional tests independently confirmed; new actual optional source M02 glider path only under dual flags. Bounded 8-second optional preload deadline and fallback. Existing-contact feel opt-in does not change damage/reward. Other proposals are lab-only/staged or separate, not actual campaign changes. Independent v003 QA additionally verified 1,077,870-byte ordinary bundle and source V1 save-only; seven HTTP pages/six entries/18 exact lab assets. Open defensive case: dispose partial optional M02 scene if construction throws after initial attachment.",
+    "Corrected separate mission-state contract v002 passes 36/36: default no-write shadow, explicit V1/V2 authority reconciliation and 30 canonical stock upgrade price cases. Authority remains disabled in current v003; do not activate old copied prototype state storage or assume save conflict corrected inside runtime. Independent malformed-inner-record and interleaved two-writer checks still require strict quarantine and cross-tab exclusive lock/transaction before authority activation.",
+    "M17 candidate order corrected to post-Vayan evacuation (historical local contract aliases listed as identifiers, not runtime ordering); M13 grav-car test vs M15 proposal external car-chase context still requires editorial decision.",
+    "Browser unavailable (Chromium wrapper without binary); actual local static HTTP and GLTFLoader checks are not WebGL/device tests. No new APK, no full campaign, nor source/runtime main push. Candidate local JDK21 present but Gradle executable/cache and Android SDK35 not identified; no network install. Actual Blender renders and route plots are not game screenshots.",
+    "Next order: real browser/Android toolchain and stock route; narrow M02 canyon/glider and existing contact-feedback opt-ins with camera/controls/fallback/pause/rewards; one mission adapter at a time with true source receipt ownership and collision fitting before activation; authoritative persistence only following corrected contract integration/independent QA; camera shot hooks with accessibility; all 18 end-to-end and measured device performance before publishing."
+  ],
+  "missions": [
+    {
+      "mission_id": "M01",
+      "source_title": "The Last Order",
+      "source_reward": 120,
+      "current_source_phases": [
+        {
+          "phase_alias": "M01.P00",
+          "legacy_adapter_alias": "M01.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the observatory terrace patrols"
+        },
+        {
+          "phase_alias": "M01.P01",
+          "legacy_adapter_alias": "M01.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach extraction at the north gate"
+        },
+        {
+          "phase_alias": "M01.P02",
+          "legacy_adapter_alias": "M01.C03",
+          "phase_index": 2,
+          "type": "crossing",
+          "mode": "transit",
+          "text": "Fly the Kestrel out through three rings"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M01-S01",
+          "source_phase_alias": "M01.P00",
+          "event_id": "M01.meridian_escape_begin",
+          "hook": "cinematic:cue:M01.meridian_escape_begin",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M01-S02",
+          "source_phase_alias": "M01.P01",
+          "event_id": "M01.dock_alignment_enter",
+          "hook": "cinematic:cue:M01.dock_alignment_enter",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M01-S03",
+          "source_phase_alias": "M01.P02",
+          "event_id": "M01.dock_capture_stable",
+          "hook": "cinematic:cue:M01.dock_capture_stable",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M01-S04",
+          "source_phase_alias": "M01.P02",
+          "event_id": "M01.prior_welcome_recollection",
+          "hook": "cinematic:cue:M01.prior_welcome_recollection",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M01.P_OBSERVATORY_ESCAPE",
+        "M01.P_DOCKING",
+        "M01.P_RING_TRANSIT"
+      ],
+      "coverage_event": "Dock Three manual/assisted alignment, latch and brief archival recollection",
+      "source_anchor_mapping": "P00/P01 source receipts before docking; P02 transit still required.",
+      "test_evidence_summary": "14/14 deterministic reducer tests, manual/assist, overshoot, pause, memory view/skip, retry/save/ACK; 4 real GLBs, collar+six latches+Kestrel anchors; 9 HTTP responses.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "docking_tests.log",
+        "docking_asset_anchors.json",
+        "qa/server_validation.json",
+        "qa/browser_status.json"
+      ],
+      "delivery_level": "State + GLTFLoader + localhost preview source",
+      "local_candidate_status": "v003 docking lab and source-gated manual in-memory observer, not actual mission replacement.",
+      "remaining_implementation": "Runtime collar grouping, true input/contact/controls, source P02 and authoritative reward; browser/device tests.",
+      "reward_boundary": "Source 120 unchanged; local delta 0.",
+      "verified_archives": [
+        {
+          "name": "M01_Dock_Three_Gameplay_Prototype_v001.zip",
+          "drive_id": "1VVIROmBrc5Kmak8kKqlA_l9bio4KJFrE",
+          "url": "[private archive reference omitted]",
+          "sha256": "c528039b38dff0da7fd939b289cc329794985b2a1626ea6f62453c23374c9a42",
+          "zip_entries": 29,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M02",
+      "source_title": "The Paper Glider",
+      "source_reward": 150,
+      "current_source_phases": [
+        {
+          "phase_alias": "M02.P00",
+          "legacy_adapter_alias": "M02.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Beat the couriers through the canyon gravity wells"
+        },
+        {
+          "phase_alias": "M02.P01",
+          "legacy_adapter_alias": "M02.C02",
+          "phase_index": 1,
+          "type": "wave",
+          "mode": null,
+          "text": "Protect the survey crews — clear the terrace"
+        },
+        {
+          "phase_alias": "M02.P02",
+          "legacy_adapter_alias": "M02.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Deliver the beacon to the east terrace"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M02-S01",
+          "source_phase_alias": "M02.P00",
+          "event_id": "M02.arrive_sunstone_walk",
+          "hook": "cinematic:cue:M02.arrive_sunstone_walk",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M02-S02",
+          "source_phase_alias": "M02.P01",
+          "event_id": "M02.glider_retrieval",
+          "hook": "cinematic:cue:M02.glider_retrieval",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M02-S03",
+          "source_phase_alias": "M02.P02",
+          "event_id": "M02.compass_gift",
+          "hook": "cinematic:cue:M02.compass_gift",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M02.P_SUNSTONE_WALK",
+        "M02.P_GLIDER_RECOVERY",
+        "M02.P_BEACON_DELIVERY"
+      ],
+      "coverage_event": "Sunstone canyon exploration, optional Paper Glider collect/release/return with adult Taro, east beacon",
+      "source_anchor_mapping": "P02 final reach only; source race/wave P00/P01 unchanged.",
+      "test_evidence_summary": "v001 7 Node tests, 32 proxies/119771 tris, 2024→330 primitives; addendum 723/723 contact rays, max .01142m floor delta, six state tests; glider adapter 9 tests, six SHA-pinned assets, 58 proxies, 127059 tris/361 primitives, single dynamic prop, direct bypass and 30/60fps route parity.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "qa/m02-tests.log",
+        "integration_manifest.json",
+        "glider_geometry_qa.json",
+        "glider-tests.log",
+        "local m02_glider_integration_v002/test.log"
+      ],
+      "delivery_level": "True narrow opt-in stock runtime path in local candidate + physical geometry/ray and deterministic tests",
+      "local_candidate_status": "v003 true P02 runtime opt-in ?m02Canyon=1; both ?m02Canyon=1&m02Glider=1 for added route; source default unchanged, 8s load deadline/fallback.",
+      "remaining_implementation": "Actual browser/Android controller, character poses/capsule/camera, pickup/pause/retry/save and measured device frame-time; no APK.",
+      "reward_boundary": "Source 150 authoritative; optional glider 0.",
+      "verified_archives": [
+        {
+          "name": "M02_Canyon_OptIn_Integration_v001.zip",
+          "drive_id": "1MGCWlT1hFKmY1BlOjTXaggL0f5juPIrD",
+          "url": "[private archive reference omitted]",
+          "sha256": "36dd6f4a53584818a8501627b21418601d53e2e12b0b50c79f7ec4e80295b51e",
+          "zip_entries": 9,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "M02_Paper_Glider_Route_Addendum_v002.zip",
+          "drive_id": "17q9I2foW8L1u77R02dYQWFqjlBrlnW0A",
+          "url": "[private archive reference omitted]",
+          "sha256": "9ac4f8e4c62464d56ff4924897fe95ddd7d3088a0e3f77c3aa99fde599a523f0",
+          "zip_entries": 22,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "M02_Glider_Interaction_Integration_Adapter_v002.zip",
+          "drive_id": "13R5dm6mxbfCGIKZrTtSSOdi6e7UtWI_i",
+          "url": "[private archive reference omitted]",
+          "sha256": "ee769e0b2fbfda0e989772cdfa7ff9944dd76767debe7fdf1b1bff17f7461edd",
+          "zip_entries": 19,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": true
+    },
+    {
+      "mission_id": "M03",
+      "source_title": "Sunstone Pass",
+      "source_reward": 180,
+      "current_source_phases": [
+        {
+          "phase_alias": "M03.P00",
+          "legacy_adapter_alias": "M03.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Shield the Atlas freighter through the raider trench"
+        },
+        {
+          "phase_alias": "M03.P01",
+          "legacy_adapter_alias": "M03.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the relay while Atlas restores it"
+        }
+      ],
+      "source_choice": {
+        "id": "ch03_shuttle",
+        "legacyIndex": 1,
+        "proposed": "shuttle_decision",
+        "timeout": 15,
+        "A": [
+          "saved_shuttle",
+          75
+        ],
+        "B": [
+          "boosted_atlas",
+          90
+        ]
+      },
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M03-S01",
+          "source_phase_alias": "M03.P00",
+          "event_id": "M03.convoy_scale_reveal",
+          "hook": "cinematic:cue:M03.convoy_scale_reveal",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M03-S02",
+          "source_phase_alias": "M03.P01",
+          "event_id": "M03.ch03_shuttle_choice",
+          "hook": "cinematic:cue:M03.ch03_shuttle_choice",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M03-S03",
+          "source_phase_alias": "M03.P01",
+          "event_id": "M03.gravity_arc_or_safe_arch",
+          "hook": "cinematic:cue:M03.gravity_arc_or_safe_arch",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M03.P_CONVOY_ARRIVAL",
+        "M03.P_SHUTTLE_DECISION",
+        "M03.P_RELAY_RECOVERY"
+      ],
+      "coverage_event": "Atlas convoy two safe lanes, shuttle vs Atlas choice, relay sync",
+      "source_anchor_mapping": "P00 crossing escort; ch03_shuttle at P01 defend. Sync abstraction not source siege.",
+      "test_evidence_summary": "Combined M03/M16 nine 30/60fps scenarios: A/B/15s default A, near-zone spoof blocked, collision and stall recovery with flag persistence, one-time result; 7 real source GLB dependency parses.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "mission_variants_validation.json",
+        "existing_asset_validation.json",
+        "route_trace_samples.json"
+      ],
+      "delivery_level": "Pure route state + actual GLB dependencies",
+      "local_candidate_status": "v003 staged/test-only; no stock gameplay override.",
+      "remaining_implementation": "Align scenery/debris and relay, crew contact, source defend dispatcher, true controls/rewards.",
+      "reward_boundary": "Source 180 +75/+90; local proof 255/270, productionGrant=false.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M03_M16_Mission_Variety_Prototype_v001.zip",
+          "drive_id": "1iXKQ94xeTV-k4D94VhjLCINx6kJv9u06",
+          "url": "[private archive reference omitted]",
+          "sha256": "cf2e1985994f2bcf4b72d76799f3f9addf70d101c6a36e66145d65dd643a4fdc",
+          "zip_entries": 11,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M04",
+      "source_title": "The New Map",
+      "source_reward": 220,
+      "current_source_phases": [
+        {
+          "phase_alias": "M04.P00",
+          "legacy_adapter_alias": "M04.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Drive off the platform sentries"
+        },
+        {
+          "phase_alias": "M04.P01",
+          "legacy_adapter_alias": "M04.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the rogue Relay Warden"
+        }
+      ],
+      "source_choice": {
+        "id": "ch04_chart",
+        "legacyIndex": 0,
+        "proposed": "route_choice",
+        "timeout": 14,
+        "A": [
+          "kept_old_branch",
+          80
+        ],
+        "B": [
+          "locked_standard",
+          100
+        ]
+      },
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M04-S01",
+          "source_phase_alias": "M04.P00",
+          "event_id": "M04.lumen_gate_approach",
+          "hook": "cinematic:cue:M04.lumen_gate_approach",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M04-S02",
+          "source_phase_alias": "M04.P00",
+          "event_id": "M04.ch04_chart_commit",
+          "hook": "cinematic:cue:M04.ch04_chart_commit",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M04-S03",
+          "source_phase_alias": "M04.P01",
+          "event_id": "M04.guardian_barrier_read",
+          "hook": "cinematic:cue:M04.guardian_barrier_read",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M04.P_CHART_SURVEY",
+        "M04.P_ROUTE_CHOICE",
+        "M04.P_OBSERVATORY_EXIT"
+      ],
+      "coverage_event": "Compare both charts, old or standard route, three relay ring alignments",
+      "source_anchor_mapping": "P00 wave/ch04_chart; proposed chart and ring route hands off source P01 RELAY WARDEN.",
+      "test_evidence_summary": "Combined M04/M13 14 records, 30/60fps exact; inspect both before choice, 14s default A, both routes, retries preserve choice/ring IDs; 10 actual GLB deps including gate/Warden.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "map_chart_validation.json",
+        "existing_asset_validation.json",
+        "map_chart_trace_samples.json"
+      ],
+      "delivery_level": "Pure route state + actual GLB dependencies",
+      "local_candidate_status": "Separate archive; not v003 runtime.",
+      "remaining_implementation": "Actual ring lane/world/collision alignment, source wave/boss receipt, HUD/control and rewards.",
+      "reward_boundary": "Source 220 +80/+100 deferred; local 0.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M04_M13_Map_Chart_Prototype_v001.zip",
+          "drive_id": "1xWiMP62W2Ib9T5AQM2lTSAphgFTDC73y",
+          "url": "[private archive reference omitted]",
+          "sha256": "631557734bae3bc3f53b5f6d0f1e7f18e8fbcca80d9d321ff72c83ec3d17deda",
+          "zip_entries": 12,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M05",
+      "source_title": "Broken Relay",
+      "source_reward": 240,
+      "current_source_phases": [
+        {
+          "phase_alias": "M05.P00",
+          "legacy_adapter_alias": "M05.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Silence the archive sentries"
+        },
+        {
+          "phase_alias": "M05.P01",
+          "legacy_adapter_alias": "M05.C02",
+          "phase_index": 1,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Dogfight the interceptor wing & destroy their Ace"
+        },
+        {
+          "phase_alias": "M05.P02",
+          "legacy_adapter_alias": "M05.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Recover the original signal at the archive relay"
+        }
+      ],
+      "source_choice": {
+        "id": "ch05_timestamp",
+        "legacyIndex": 0,
+        "proposed": "timestamp_choice",
+        "timeout": 14,
+        "A": [
+          "broadcast_raw",
+          90
+        ],
+        "B": [
+          "sealed_vault",
+          85
+        ]
+      },
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M05-S01",
+          "source_phase_alias": "M05.P00",
+          "event_id": "M05.timestamp_evidence",
+          "hook": "cinematic:cue:M05.timestamp_evidence",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M05-S02",
+          "source_phase_alias": "M05.P01",
+          "event_id": "M05.transient_anomaly_warning",
+          "hook": "cinematic:cue:M05.transient_anomaly_warning",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M05-S03",
+          "source_phase_alias": "M05.P01",
+          "event_id": "M05.anomaly_rescue_exit",
+          "hook": "cinematic:cue:M05.anomaly_rescue_exit",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M05-S04",
+          "source_phase_alias": "M05.P02",
+          "event_id": "M05.council_evidence_heard",
+          "hook": "cinematic:cue:M05.council_evidence_heard",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M05.P_ARCHIVE_APPROACH",
+        "M05.P_TIMESTAMP_CHOICE",
+        "M05.P_SIGNAL_RECOVERY"
+      ],
+      "coverage_event": "Timestamp evidence pursuit or quiet alternative; localized fictional anomaly rescue or bypass",
+      "source_anchor_mapping": "P00 wave/ch05_timestamp; P01 source dogfight remains; P02 archive relay reach.",
+      "test_evidence_summary": "On-foot 30/60 state, witness fallback/evidence/recovery/dedup; combined 239 route rays/7 endpoints, explicit .10m raised bronze trim discrepancy. Flight 120Hz exact 30/60 safe paths, min radius >25.58, rescue/escort, forbidden/missed exit recovery, pause/dedup; 5 GLB loads, 12 HTTP files.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "onfoot-missions.test.json",
+        "scene-route.test.json",
+        "flight_validation.json",
+        "qa/asset_loader_validation.json",
+        "qa/server_validation.json"
+      ],
+      "delivery_level": "State + route/GLB ray + localhost preview source",
+      "local_candidate_status": "v003 anomaly lab and source-gated manual observer; on-foot separate not integrated.",
+      "remaining_implementation": "Fix .10m trim collider/step-up, witness placement/animation, localized anomaly actual scene fit, source flag/reward adapter. No physical black-hole traversal.",
+      "reward_boundary": "Source 240 +90/+85; anomaly 100+35+25 test currency only.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M05_M14_OnFoot_Prototype_v001.zip",
+          "drive_id": "1-dPunEYojjQr4JzzviwJFGhMa_yAWk_k",
+          "url": "[private archive reference omitted]",
+          "sha256": "b620bea77c2f6456a819e760f6f0d50542a11b8edfff5b7f3e7461f226c96fa6",
+          "zip_entries": 23,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "Shattered_Orbit_M05_Broken_Relay_Flight_Rescue_Prototype_v001.zip",
+          "drive_id": "1R4m4T-47gNaWKQpd_4iYk95OucLv-myT",
+          "url": "[private archive reference omitted]",
+          "sha256": "baa76b64f34e2900b544c94e44101f9470ccd0afa4d3129e08fc4fbe5cb2db36",
+          "zip_entries": 30,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M06",
+      "source_title": "The Unmarked Dead",
+      "source_reward": 260,
+      "current_source_phases": [
+        {
+          "phase_alias": "M06.P00",
+          "legacy_adapter_alias": "M06.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the terrace guards"
+        },
+        {
+          "phase_alias": "M06.P01",
+          "legacy_adapter_alias": "M06.C02",
+          "phase_index": 1,
+          "type": "rescue",
+          "mode": null,
+          "text": "Reach each survivor shelter"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M06-S01",
+          "source_phase_alias": "M06.P00",
+          "event_id": "M06.underbelly_gantry_enter",
+          "hook": "cinematic:cue:M06.underbelly_gantry_enter",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M06-S02",
+          "source_phase_alias": "M06.P01",
+          "event_id": "M06.pilot_rescue",
+          "hook": "cinematic:cue:M06.pilot_rescue",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M06-S03",
+          "source_phase_alias": "M06.P01",
+          "event_id": "M06.siphon_truth_verified",
+          "hook": "cinematic:cue:M06.siphon_truth_verified",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M06.P_INDUSTRIAL_DESCENT",
+        "M06.P_SHELTER_RESCUE",
+        "M06.P_RETURN_ROUTE"
+      ],
+      "coverage_event": "Underbelly route, guide/carry shelter survivors, remote evidence/defer and return",
+      "source_anchor_mapping": "P00 wave/P01 rescue source preserved; proposed shelter graph only.",
+      "test_evidence_summary": "13 shared M06/M12 tests, 3 distinct shelters, injured carry, optional remote report never fake rescue, no teleport, retry and ledger; exact Walk0–5, RescueSpur0–2, Refuge0–2, Signal0–2 refs.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "test_results.txt",
+        "asset_bindings.json",
+        "demo_trace.json",
+        "browser_qa.txt"
+      ],
+      "delivery_level": "Discrete state/graph + real prior collider anchors + reference art UI",
+      "local_candidate_status": "v003 discrete lab state schematic, not 3D.",
+      "remaining_implementation": "Actual crew/carry animation, source controller and rescue counts, real floor nav and device.",
+      "reward_boundary": "Source 260 unchanged; optional evidence not currency.",
+      "verified_archives": [
+        {
+          "name": "Shelter_Dam_Gameplay_Prototype_v001.zip",
+          "drive_id": "1qa26ELHlv0qnYTRrqddjEmDeJ9vxuzhQ",
+          "url": "[private archive reference omitted]",
+          "sha256": "f7c700beb3de7612ebdb70d0a2182938e45f2aef1c40f86ff192881b0e839204",
+          "zip_entries": 18,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M07",
+      "source_title": "The Hollow Gate",
+      "source_reward": 290,
+      "current_source_phases": [
+        {
+          "phase_alias": "M07.P00",
+          "legacy_adapter_alias": "M07.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Hold the copper chamber"
+        },
+        {
+          "phase_alias": "M07.P01",
+          "legacy_adapter_alias": "M07.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Gate Sentinel"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M07-S01",
+          "source_phase_alias": "M07.P00",
+          "event_id": "M07.nave_reveal",
+          "hook": "cinematic:cue:M07.nave_reveal",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M07-S02",
+          "source_phase_alias": "M07.P00",
+          "event_id": "M07.triple_ring_activation",
+          "hook": "cinematic:cue:M07.triple_ring_activation",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M07-S03",
+          "source_phase_alias": "M07.P01",
+          "event_id": "M07.channel_release_confirm",
+          "hook": "cinematic:cue:M07.channel_release_confirm",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M07-S04",
+          "source_phase_alias": "M07.P01",
+          "event_id": "M07.quiet_pulse_after_release",
+          "hook": "cinematic:cue:M07.quiet_pulse_after_release",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M07.P_COPPER_CHAMBER",
+        "M07.P_GATE_ENCOUNTER",
+        "M07.P_GATE_DEPARTURE"
+      ],
+      "coverage_event": "Triple-ring resonance alignment, unlock and exit",
+      "source_anchor_mapping": "P00 chamber wave/P01 GATE SENTINEL require real source receipt; proposed PX after boss.",
+      "test_evidence_summary": "16 combined M07/M17 tests, confirmed 3 rings, failed lock/assist/retry, ACK and dedup; 6 actual GLB refs, 13 ring nodes and 6 contiguous floor references.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "state_test.log",
+        "anchor_map.json",
+        "manifest.json"
+      ],
+      "delivery_level": "Pure state + GLB anchors + lab schematic",
+      "local_candidate_status": "v003 interactive schematic, not source mission replacement.",
+      "remaining_implementation": "Bind 3 actual ring rotations and markers, place camera/control, source boss and gate exit interaction.",
+      "reward_boundary": "Source 290; local delta 0.",
+      "verified_archives": [
+        {
+          "name": "M07_M17_Gameplay_State_Prototypes_v001.zip",
+          "drive_id": "1uEwtNTvDK1pv81TUGPhWgJwHjw26duOc",
+          "url": "[private archive reference omitted]",
+          "sha256": "7a997441f796c29fa2e18ac40505d726c666a02cd6af2d7294930c5e02ede3aa",
+          "zip_entries": 10,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M08",
+      "source_title": "The Price of Loyalty",
+      "source_reward": 340,
+      "current_source_phases": [
+        {
+          "phase_alias": "M08.P00",
+          "legacy_adapter_alias": "M08.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Break through the observatory deck guards"
+        },
+        {
+          "phase_alias": "M08.P01",
+          "legacy_adapter_alias": "M08.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Defeat Cael\\'s Warden Prime"
+        },
+        {
+          "phase_alias": "M08.P02",
+          "legacy_adapter_alias": "M08.C03",
+          "phase_index": 2,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Outrun the pursuit squad through the gravity wells"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M08-S01",
+          "source_phase_alias": "M08.P00",
+          "event_id": "M08.hangar_demand",
+          "hook": "cinematic:cue:M08.hangar_demand",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M08-S02",
+          "source_phase_alias": "M08.P01",
+          "event_id": "M08.bike_chase_start",
+          "hook": "cinematic:cue:M08.bike_chase_start",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M08-S03",
+          "source_phase_alias": "M08.P01",
+          "event_id": "M08.bike_track_fork",
+          "hook": "cinematic:cue:M08.bike_track_fork",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M08-S04",
+          "source_phase_alias": "M08.P02",
+          "event_id": "M08.kestrel_departure",
+          "hook": "cinematic:cue:M08.kestrel_departure",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M08.P_OBSERVATORY_DECK",
+        "M08.P_ORBITAL_BIKE_CHASE",
+        "M08.P_ESCAPE_ROUTE"
+      ],
+      "coverage_event": "Brief M01 recollection and fixed refusal, hoverbike fork, boarding and dawn",
+      "source_anchor_mapping": "P00/P01 WARDEN PRIME external receipt (test fixture only); short phase2 prep then source NOCTURNE BREAKOUT race.",
+      "test_evidence_summary": "Shared 120Hz bike test and actual 3 pivots; six M08 records exact 30/60 left/right/auto, missed-turn/offtrack, stopped dismount, near-only boarding, deck/departure recovery, fresh neutral latch; 7 GLB loads, Verrin textured structure only.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "vehicle-controls.test.json",
+        "visual-pivots.test.json",
+        "loyalty_validation.json",
+        "asset_anchor_validation.json"
+      ],
+      "delivery_level": "Pure route + actual shared vehicle controller and GLB anchors",
+      "local_candidate_status": "v003 bike lab only; loyalty complete adapter separate.",
+      "remaining_implementation": "Authoritative source wave/boss receipt, rider/dismount animation, track fitting, physical boarding hatch/deck, dawn camera and actual source race.",
+      "reward_boundary": "Source 340 deferred, local 0.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip",
+          "drive_id": "1Eo-Gq1fEuGuyjTRx4Jk807NjpS0NxPA7",
+          "url": "[private archive reference omitted]",
+          "sha256": "ef8a2badd8aea549f9aa2f44c183e0d5469eb108575313b37ba32ee85088cef0",
+          "zip_entries": 21,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "Shattered_Orbit_M08_Loyalty_Transition_Prototype_v001.zip",
+          "drive_id": "1L30rrv1wcqcuGoFF-wm6tI4MC5a3bOu6",
+          "url": "[private archive reference omitted]",
+          "sha256": "e225874cfe74b04c0aedbe2804d6470bf7cf6aa4ac7d3af7abb7f1b2ca2adc34",
+          "zip_entries": 12,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M09",
+      "source_title": "Beyond the Known Sky",
+      "source_reward": 380,
+      "current_source_phases": [
+        {
+          "phase_alias": "M09.P00",
+          "legacy_adapter_alias": "M09.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the observatory approach"
+        },
+        {
+          "phase_alias": "M09.P01",
+          "legacy_adapter_alias": "M09.C02",
+          "phase_index": 1,
+          "type": "crossing",
+          "mode": "transit",
+          "text": "Chart a passage around the moons"
+        },
+        {
+          "phase_alias": "M09.P02",
+          "legacy_adapter_alias": "M09.C03",
+          "phase_index": 2,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the crystal observatory"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M09-S01",
+          "source_phase_alias": "M09.P01",
+          "event_id": "M09.crystal_moon_survey",
+          "hook": "cinematic:cue:M09.crystal_moon_survey",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M09-S02",
+          "source_phase_alias": "M09.P02",
+          "event_id": "M09.landing_walk_explore",
+          "hook": "cinematic:cue:M09.landing_walk_explore",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M09-S03",
+          "source_phase_alias": "M09.P02",
+          "event_id": "M09.astronomer_star_map",
+          "hook": "cinematic:cue:M09.astronomer_star_map",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M09.P_MOON_EXPLORATION",
+        "M09.P_GRAVITY_PASSAGE",
+        "M09.P_CRYSTAL_OBSERVATORY"
+      ],
+      "coverage_event": "Quiet moon survey/abstract arrival, crystal observatory, optional star map and Astronomer",
+      "source_anchor_mapping": "P00/P01 source preserved; source-bridge needs real prior receipts and P02 reach, quiet alternate not fabricated.",
+      "test_evidence_summary": "16 shared M09/M18 state tests, landing miss/assist/retry, 7 named points, optional star map, pause/save/ACK; actual 11 GLBs total and 15 M09 contiguous floor refs.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "story_tests.log",
+        "story_asset_anchors.json",
+        "manifest.json"
+      ],
+      "delivery_level": "Pure state + actual GLB anchor checks",
+      "local_candidate_status": "Separate archive, not v003 lab/runtime.",
+      "remaining_implementation": "No actual touchdown or placed landing pad; place actors/dialogue and free movement, decide alternate vs bridge, preserve source reward.",
+      "reward_boundary": "Source 380 unchanged; local delta 0.",
+      "verified_archives": [
+        {
+          "name": "M09_Observatory_M18_Finale_Story_Prototypes_v001.zip",
+          "drive_id": "1fceU3-jZCpnMjxZtL4aqcZoUY-VWwPSd",
+          "url": "[private archive reference omitted]",
+          "sha256": "911b23e8ced6d46366c3627fc1c8fe3494dac7b83341a6d939e22ae73430dec7",
+          "zip_entries": 10,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M10",
+      "source_title": "A City on Loan",
+      "source_reward": 420,
+      "current_source_phases": [
+        {
+          "phase_alias": "M10.P00",
+          "legacy_adapter_alias": "M10.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Guard the evac freighter through the minefield"
+        },
+        {
+          "phase_alias": "M10.P01",
+          "legacy_adapter_alias": "M10.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Defend Shelter Alpha"
+        },
+        {
+          "phase_alias": "M10.P02",
+          "legacy_adapter_alias": "M10.C03",
+          "phase_index": 2,
+          "type": "defend",
+          "mode": null,
+          "text": "Defend Shelter Bravo"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M10-S01",
+          "source_phase_alias": "M10.P01",
+          "event_id": "M10.rover_rescue_drive",
+          "hook": "cinematic:cue:M10.rover_rescue_drive",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M10-S02",
+          "source_phase_alias": "M10.P02",
+          "event_id": "M10.shelter_route_switch",
+          "hook": "cinematic:cue:M10.shelter_route_switch",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M10-S03",
+          "source_phase_alias": "M10.P00",
+          "event_id": "M10.escort_freighter_handoff",
+          "hook": "cinematic:cue:M10.escort_freighter_handoff",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M10.P_EVACUATION_ARRIVAL",
+        "M10.P_SHELTER_ALPHA",
+        "M10.P_SHELTER_BRAVO"
+      ],
+      "coverage_event": "Rover loading/passengers, alternate logical shelter stage, freighter escort handoff",
+      "source_anchor_mapping": "P00 escort/P01 defend Alpha/P02 defend Bravo remain. External M10.C01 receipt required.",
+      "test_evidence_summary": "Shared rover controls/pivots; 16 shared M10/M15 tests: 6 seat anchors/five passenger capacity, ramp interlock, reroute/defer, no fake rescue, prior ch03 context, unloading and external token retry/stale rejection.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "vehicle-controls.test.json",
+        "visual-pivots.test.json",
+        "test_results.txt",
+        "asset_bindings.json"
+      ],
+      "delivery_level": "Pure graph + shared vehicle controls + GLB anchor references",
+      "local_candidate_status": "v003 rover lab only, passenger/workshop state separate.",
+      "remaining_implementation": "Three logical states on one pad, not three separate shelters; actual routes/loading contacts/animation and source escort/defend receipts.",
+      "reward_boundary": "Source 420 unchanged; no simulated source victory grant.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip",
+          "drive_id": "1Eo-Gq1fEuGuyjTRx4Jk807NjpS0NxPA7",
+          "url": "[private archive reference omitted]",
+          "sha256": "ef8a2badd8aea549f9aa2f44c183e0d5469eb108575313b37ba32ee85088cef0",
+          "zip_entries": 21,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "Rover_Workshop_Gameplay_Prototype_v001.zip",
+          "drive_id": "1gJC6mRyjyb7TwAW0U5CqUoAFb_C8S8st",
+          "url": "[private archive reference omitted]",
+          "sha256": "c5e4b8a3fd08d3e82fbe7d34b7af7475bb7c92bd89c703afca08a2a5bded86e4",
+          "zip_entries": 16,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M11",
+      "source_title": "Three Roads",
+      "source_reward": 480,
+      "current_source_phases": [
+        {
+          "phase_alias": "M11.P00",
+          "legacy_adapter_alias": "M11.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Clear the raider wing locking down the crystal road"
+        },
+        {
+          "phase_alias": "M11.P01",
+          "legacy_adapter_alias": "M11.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Convergence Warden"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M11-S01",
+          "source_phase_alias": "M11.P00",
+          "event_id": "M11.broken_ring_navigate",
+          "hook": "cinematic:cue:M11.broken_ring_navigate",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M11-S02",
+          "source_phase_alias": "M11.P01",
+          "event_id": "M11.masswright_disembark",
+          "hook": "cinematic:cue:M11.masswright_disembark",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M11-S03",
+          "source_phase_alias": "M11.P01",
+          "event_id": "M11.masswright_hop_and_release",
+          "hook": "cinematic:cue:M11.masswright_hop_and_release",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M11-S04",
+          "source_phase_alias": "M11.P01",
+          "event_id": "M11.relay_open_after_restraint",
+          "hook": "cinematic:cue:M11.relay_open_after_restraint",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M11.P_PRISM_APPROACH",
+        "M11.P_FLOATING_ROCK_TRAVERSAL",
+        "M11.P_MASSWRIGHT_ENCOUNTER"
+      ],
+      "coverage_event": "Masswright floating-ledge traversal, two anchors and restraint",
+      "source_anchor_mapping": "P00 dogfight/P01 CONVERGENCE WARDEN source unchanged; proposed noncombat alternative for P01, not finale.",
+      "test_evidence_summary": "120Hz 30/60 exact hops, one correction, safe footprint/recovery/backtrack, anchors, pause/reduced-motion/dedup; 4 proxy ledges, 20 contact rays, 59-bone guardian gesture and Verrin LandContact with two Node texture stubs.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "masswright-traversal.test.json",
+        "scene-assets.test.json",
+        "qa/browser_status.json"
+      ],
+      "delivery_level": "Pure route + GLB contact/skin/clip checks + standalone preview source",
+      "local_candidate_status": "v003 Masswright lab preview source, no source boss replacement.",
+      "remaining_implementation": "Actual airborne pose/capsule/camera, bridge-removal decision, source encounter integration, 309 visible primitive profile.",
+      "reward_boundary": "Source 480 unchanged; two 100-point anchors/250 resonance prototype only.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M11_Masswright_Traversal_Prototype_v001.zip",
+          "drive_id": "1eWBmuYKH1hkfdU2Evk1Odq-jbCdD7gxd",
+          "url": "[private archive reference omitted]",
+          "sha256": "e2062cee05a954edeb4edfcb9cbca052e8c9f667a50584459311822ebafd529e",
+          "zip_entries": 24,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M12",
+      "source_title": "The Open Horizon",
+      "source_reward": 600,
+      "current_source_phases": [
+        {
+          "phase_alias": "M12.P00",
+          "legacy_adapter_alias": "M12.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the rebuilt terrace"
+        },
+        {
+          "phase_alias": "M12.P01",
+          "legacy_adapter_alias": "M12.C02",
+          "phase_index": 1,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Hollow Warden"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M12-S01",
+          "source_phase_alias": "M12.P00",
+          "event_id": "M12.dry_ring_dam_approach",
+          "hook": "cinematic:cue:M12.dry_ring_dam_approach",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M12-S02",
+          "source_phase_alias": "M12.P01",
+          "event_id": "M12.dam_three_channel_sync",
+          "hook": "cinematic:cue:M12.dam_three_channel_sync",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M12-S03",
+          "source_phase_alias": "M12.P01",
+          "event_id": "M12.farewell_restored_water",
+          "hook": "cinematic:cue:M12.farewell_restored_water",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M12.P_RING_DAM_DRY",
+        "M12.P_WATER_RESTORATION",
+        "M12.P_WARDEN_RESOLUTION"
+      ],
+      "coverage_event": "Dry ring dam, 3 independent channel restores, farewell glider; source Warden pending",
+      "source_anchor_mapping": "P00 terrace wave/P01 Hollow Warden remain; proposed M12.P_WARDEN_RESOLUTION only.",
+      "test_evidence_summary": "13 shared tests, any console order, dry/partial/wet, actual panel +4.09m, five matched collision transforms, retry/reward dedup and art fallback.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "test_results.txt",
+        "asset_bindings.json",
+        "demo_trace.json"
+      ],
+      "delivery_level": "Discrete state graph + actual source asset state transforms/reference art",
+      "local_candidate_status": "v003 discrete lab UI, not 3D controller.",
+      "remaining_implementation": "Bind selected panel overlays/water and collision switch, actual source Warden, glider/actor animation and device test.",
+      "reward_boundary": "Source 600 unchanged.",
+      "verified_archives": [
+        {
+          "name": "Shelter_Dam_Gameplay_Prototype_v001.zip",
+          "drive_id": "1qa26ELHlv0qnYTRrqddjEmDeJ9vxuzhQ",
+          "url": "[private archive reference omitted]",
+          "sha256": "f7c700beb3de7612ebdb70d0a2182938e45f2aef1c40f86ff192881b0e839204",
+          "zip_entries": 18,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M13",
+      "source_title": "Blank Spots on the Chart",
+      "source_reward": 660,
+      "current_source_phases": [
+        {
+          "phase_alias": "M13.P00",
+          "legacy_adapter_alias": "M13.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "race",
+          "text": "Slingshot around the Lumen wells and place first"
+        },
+        {
+          "phase_alias": "M13.P01",
+          "legacy_adapter_alias": "M13.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the spur observatory and plant the chart beacon"
+        },
+        {
+          "phase_alias": "M13.P02",
+          "legacy_adapter_alias": "M13.C03",
+          "phase_index": 2,
+          "type": "wave",
+          "mode": null,
+          "text": "Hold the spur while the chart uploads"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M13-S01",
+          "source_phase_alias": "M13.P00",
+          "event_id": "M13.grav_car_race_start",
+          "hook": "cinematic:cue:M13.grav_car_race_start",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M13-S02",
+          "source_phase_alias": "M13.P01",
+          "event_id": "M13.moving_beacon_branch",
+          "hook": "cinematic:cue:M13.moving_beacon_branch",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M13-S03",
+          "source_phase_alias": "M13.P02",
+          "event_id": "M13.binary_moon_assist",
+          "hook": "cinematic:cue:M13.binary_moon_assist",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M13.P_CRYSTAL_RACE",
+        "M13.P_OBSERVATORY_SPUR",
+        "M13.P_CHART_UPLOAD"
+      ],
+      "coverage_event": "Actual car receipt, optional false beacon, chart retrieval, optional binary-moon assist/bypass",
+      "source_anchor_mapping": "P00 source race; car proposed; P01 Observatory [0,-42] plus proposed flight; P02 upload wave pending.",
+      "test_evidence_summary": "Actual separate car-controller snapshot exact 30/60; 14 combined M04/M13 records, reject wrong receipt, optional detour, grounded chart dwell, two assists or bypass/8s timeout, safe bypass after assist select, exclusion retry/assist dedup; 10 real asset loads.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "vehicle-controls.test.json",
+        "map_chart_validation.json",
+        "existing_asset_validation.json",
+        "map_chart_trace_samples.json"
+      ],
+      "delivery_level": "Pure route + shared actual car controller + GLB deps",
+      "local_candidate_status": "v003 car lab only, chart adapter separate.",
+      "remaining_implementation": "Resolve M13 race vs M15 car editorial context, actual car/track/chart/moon placements, fictional arcade markers, authentic upload wave and rewards.",
+      "reward_boundary": "Source 660 deferred; local 0; car score is not salvage.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip",
+          "drive_id": "1Eo-Gq1fEuGuyjTRx4Jk807NjpS0NxPA7",
+          "url": "[private archive reference omitted]",
+          "sha256": "ef8a2badd8aea549f9aa2f44c183e0d5469eb108575313b37ba32ee85088cef0",
+          "zip_entries": 21,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "Shattered_Orbit_M04_M13_Map_Chart_Prototype_v001.zip",
+          "drive_id": "1xWiMP62W2Ib9T5AQM2lTSAphgFTDC73y",
+          "url": "[private archive reference omitted]",
+          "sha256": "631557734bae3bc3f53b5f6d0f1e7f18e8fbcca80d9d321ff72c83ec3d17deda",
+          "zip_entries": 12,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M14",
+      "source_title": "The Choir Below",
+      "source_reward": 720,
+      "current_source_phases": [
+        {
+          "phase_alias": "M14.P00",
+          "legacy_adapter_alias": "M14.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Silence the vault sentries"
+        },
+        {
+          "phase_alias": "M14.P01",
+          "legacy_adapter_alias": "M14.C02",
+          "phase_index": 1,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the archive relay while Lira records the Choir"
+        },
+        {
+          "phase_alias": "M14.P02",
+          "legacy_adapter_alias": "M14.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Break the Choir Warden guarding the vault"
+        }
+      ],
+      "source_choice": {
+        "id": "ch14_choir",
+        "legacyIndex": 1,
+        "proposed": "choir_choice",
+        "timeout": 15,
+        "A": [
+          "broadcast_choir",
+          120
+        ],
+        "B": [
+          "archived_choir",
+          140
+        ]
+      },
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M14-S01",
+          "source_phase_alias": "M14.P00",
+          "event_id": "M14.inverted_vault_traverse",
+          "hook": "cinematic:cue:M14.inverted_vault_traverse",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M14-S02",
+          "source_phase_alias": "M14.P01",
+          "event_id": "M14.choir_worker_rescue",
+          "hook": "cinematic:cue:M14.choir_worker_rescue",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M14-S03",
+          "source_phase_alias": "M14.P02",
+          "event_id": "M14.sentinel_rhythm_passage",
+          "hook": "cinematic:cue:M14.sentinel_rhythm_passage",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M14.P_VAULT_TRAVERSAL",
+        "M14.P_CHOIR_CHOICE",
+        "M14.P_RESCUE_EXIT"
+      ],
+      "coverage_event": "Upper Choir vault route, optional worker assistance, rhythm gate and source broadcast/archive choice",
+      "source_anchor_mapping": "P00 wave/P01 defend ch14_choir/P02 Choir Warden source remains; upper route only.",
+      "test_evidence_summary": "Combined M05/M14 state/ray checks 30/60, failed vault→upper bypass, worker assist, timed gate wait/assist, flags/ledger. 6 actual same-height COL_Choir_Walk supports; 7 shared endpoints, no lower climb route.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "onfoot-missions.test.json",
+        "scene-route.test.json",
+        "M05_M14_Verified_Route_Contracts.png"
+      ],
+      "delivery_level": "Pure route + actual GLB support rays",
+      "local_candidate_status": "Separate archive, not v003 runtime.",
+      "remaining_implementation": "Author real lower/vertical geometry or retain upper bypass, worker contact, sentinel rhythm/boss, actual source reward and controller.",
+      "reward_boundary": "Source 720 +120 broadcast_choir/+140 archived_choir; local proof only.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M05_M14_OnFoot_Prototype_v001.zip",
+          "drive_id": "1-dPunEYojjQr4JzzviwJFGhMa_yAWk_k",
+          "url": "[private archive reference omitted]",
+          "sha256": "b620bea77c2f6456a819e760f6f0d50542a11b8edfff5b7f3e7461f226c96fa6",
+          "zip_entries": 23,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M15",
+      "source_title": "Three Roads, Rebuilt",
+      "source_reward": 820,
+      "current_source_phases": [
+        {
+          "phase_alias": "M15.P00",
+          "legacy_adapter_alias": "M15.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "escort",
+          "text": "Protect the returning settlement freighter"
+        },
+        {
+          "phase_alias": "M15.P01",
+          "legacy_adapter_alias": "M15.C02",
+          "phase_index": 1,
+          "type": "rescue",
+          "mode": null,
+          "text": "Guide each shelter home"
+        },
+        {
+          "phase_alias": "M15.P02",
+          "legacy_adapter_alias": "M15.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Roadkeeper blocking the middle road"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M15-S01",
+          "source_phase_alias": "M15.P01",
+          "event_id": "M15.homecoming_bridge_arrive",
+          "hook": "cinematic:cue:M15.homecoming_bridge_arrive",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M15-S02",
+          "source_phase_alias": "M15.P02",
+          "event_id": "M15.workshop_refit_preview",
+          "hook": "cinematic:cue:M15.workshop_refit_preview",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M15-S03",
+          "source_phase_alias": "M15.P00",
+          "event_id": "M15.community_departure",
+          "hook": "cinematic:cue:M15.community_departure",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M15.P_MARKET_HOMECOMING",
+        "M15.P_ORBITAL_CAR_CHASE",
+        "M15.P_WORKSHOP_RESOLUTION"
+      ],
+      "coverage_event": "Community market, external proposed car chase, workshop repair/visual refit preview",
+      "source_anchor_mapping": "P00 escort/P01 rescue/P02 Roadkeeper source preserved; P_ORBITAL_CAR_CHASE external handoff.",
+      "test_evidence_summary": "16 shared M10/M15 tests, external success fixture/stale callback reject, market repair, missing art record-only, one cosmetic voucher, no required purchase, six actual visual-only module previews. M13 car controller separately tested.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "test_results.txt",
+        "asset_bindings.json",
+        "demo_trace.json",
+        "integration.md"
+      ],
+      "delivery_level": "Pure state + actual asset anchors, reference renders",
+      "local_candidate_status": "Separate workshop; M13 car lab does not implement M15 pursuit.",
+      "remaining_implementation": "Resolve narrative car alias, actual market/repair/camera and car receipt, source Roadkeeper, authoritative reward, cosmetics visual only.",
+      "reward_boundary": "Source 820 unchanged; cosmetic voucher isolated, not salvage.",
+      "verified_archives": [
+        {
+          "name": "Rover_Workshop_Gameplay_Prototype_v001.zip",
+          "drive_id": "1gJC6mRyjyb7TwAW0U5CqUoAFb_C8S8st",
+          "url": "[private archive reference omitted]",
+          "sha256": "c5e4b8a3fd08d3e82fbe7d34b7af7475bb7c92bd89c703afca08a2a5bded86e4",
+          "zip_entries": 16,
+          "verified_owner_only_and_exact_bytes": true
+        },
+        {
+          "name": "Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip",
+          "drive_id": "1Eo-Gq1fEuGuyjTRx4Jk807NjpS0NxPA7",
+          "url": "[private archive reference omitted]",
+          "sha256": "ef8a2badd8aea549f9aa2f44c183e0d5469eb108575313b37ba32ee85088cef0",
+          "zip_entries": 21,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M16",
+      "source_title": "The Last Blank Spot",
+      "source_reward": 1000,
+      "current_source_phases": [
+        {
+          "phase_alias": "M16.P00",
+          "legacy_adapter_alias": "M16.C01",
+          "phase_index": 0,
+          "type": "crossing",
+          "mode": "dogfight",
+          "text": "Break the crimson rift squadron & their Ace"
+        },
+        {
+          "phase_alias": "M16.P01",
+          "legacy_adapter_alias": "M16.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Step through the last gate"
+        },
+        {
+          "phase_alias": "M16.P02",
+          "legacy_adapter_alias": "M16.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Face the Hollow Choir — set every voice free"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M16-S01",
+          "source_phase_alias": "M16.P00",
+          "event_id": "M16.mirror_crystal_approach",
+          "hook": "cinematic:cue:M16.mirror_crystal_approach",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M16-S02",
+          "source_phase_alias": "M16.P01",
+          "event_id": "M16.crew_protection_gate",
+          "hook": "cinematic:cue:M16.crew_protection_gate",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M16-S03",
+          "source_phase_alias": "M16.P02",
+          "event_id": "M16.breach_open",
+          "hook": "cinematic:cue:M16.breach_open",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M16.P_RIFT_ARRIVAL",
+        "M16.P_LAST_GATE",
+        "M16.P_CHOIR_REVELATION"
+      ],
+      "coverage_event": "Mirror Ace spatial pursuit, three true beacons, crew-protection and Last Gate",
+      "source_anchor_mapping": "P00 source dogfight; proposed noncombat route; P01 reach [-30,-30]; source P02 THE HOLLOW CHOIR still needed.",
+      "test_evidence_summary": "Combined M03/M16 nine 30/60 deterministic states, visual delayed echo, false/missed gate retry preserving unique IDs, modest assist, crew count and phase2 handoff, actual 7 GLB refs.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "mission_variants_validation.json",
+        "existing_asset_validation.json",
+        "route_trace_samples.json"
+      ],
+      "delivery_level": "Pure route + GLB deps",
+      "local_candidate_status": "v003 staged/test-only, no source dogfight override.",
+      "remaining_implementation": "Actual echo and route marker/collider fit, true source phase receipts and Choir boss, browser/mobile controls.",
+      "reward_boundary": "Source 1000 deferred; local 0.",
+      "verified_archives": [
+        {
+          "name": "Shattered_Orbit_M03_M16_Mission_Variety_Prototype_v001.zip",
+          "drive_id": "1iXKQ94xeTV-k4D94VhjLCINx6kJv9u06",
+          "url": "[private archive reference omitted]",
+          "sha256": "cf2e1985994f2bcf4b72d76799f3f9addf70d101c6a36e66145d65dd643a4fdc",
+          "zip_entries": 11,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M17",
+      "source_title": "When the Sky Falls In",
+      "source_reward": 1200,
+      "current_source_phases": [
+        {
+          "phase_alias": "M17.P00",
+          "legacy_adapter_alias": "M17.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Fight through the infalling wreckage above Vale Prime"
+        },
+        {
+          "phase_alias": "M17.P01",
+          "legacy_adapter_alias": "M17.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Reach the Shield Core console and restart it"
+        },
+        {
+          "phase_alias": "M17.P02",
+          "legacy_adapter_alias": "M17.C03",
+          "phase_index": 2,
+          "type": "defend",
+          "mode": null,
+          "text": "Hold the Shield Core while the magnetosphere re-inflates"
+        },
+        {
+          "phase_alias": "M17.P03",
+          "legacy_adapter_alias": "M17.C04",
+          "phase_index": 3,
+          "type": "boss",
+          "mode": null,
+          "text": "Break S-9 Vayan — the machine holding Vale Prime\\'s sky hostage"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M17-S01",
+          "source_phase_alias": "M17.P00",
+          "event_id": "M17.vale_incursion_reveal",
+          "hook": "cinematic:cue:M17.vale_incursion_reveal",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M17-S02",
+          "source_phase_alias": "M17.P01",
+          "event_id": "M17.vale_core_console",
+          "hook": "cinematic:cue:M17.vale_core_console",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M17-S03",
+          "source_phase_alias": "M17.P02",
+          "event_id": "M17.skyshackle_defense",
+          "hook": "cinematic:cue:M17.skyshackle_defense",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M17-S04",
+          "source_phase_alias": "M17.P03",
+          "event_id": "M17.shaft_escape_after_vayan",
+          "hook": "cinematic:cue:M17.shaft_escape_after_vayan",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M17.P_VALE_INCURSION",
+        "M17.P_SHIELD_CONSOLE",
+        "M17.P_EVACUATION_ESCAPE",
+        "M17.P_VAYAN_RESOLUTION"
+      ],
+      "coverage_event": "Vale incursion, post-Vayan markers, optional rescue, collapse and exit",
+      "source_anchor_mapping": "P00 wreckage wave/P01 core reach/P02 defend/P03 S-9 VAYAN — THE SKYSHACKLE real source first; PX after.",
+      "test_evidence_summary": "16 shared M07/M17 tests, eight collapse offsets, optional rescue/skip, pause/retry/ACK, corruption guard. 6 GLB deps, 6 core sectors, 8 matching walk segments, 5 beacons, visual exit arch.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "state_test.log",
+        "anchor_map.json",
+        "demo_trace.json",
+        "manifest.json"
+      ],
+      "delivery_level": "Pure state + GLB boxes + interactive lab schematic",
+      "local_candidate_status": "v003 state lab; post-Vayan order corrected in candidate",
+      "remaining_implementation": "No separate real alternate path or named console. Use same-route safe fallback; visual arch beyond last support not walkable. Author closure/escape geometry and source receipt.",
+      "reward_boundary": "Source 1200 unchanged; local delta 0.",
+      "verified_archives": [
+        {
+          "name": "M07_M17_Gameplay_State_Prototypes_v001.zip",
+          "drive_id": "1uEwtNTvDK1pv81TUGPhWgJwHjw26duOc",
+          "url": "[private archive reference omitted]",
+          "sha256": "7a997441f796c29fa2e18ac40505d726c666a02cd6af2d7294930c5e02ede3aa",
+          "zip_entries": 10,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    },
+    {
+      "mission_id": "M18",
+      "source_title": "The Last Road",
+      "source_reward": 1500,
+      "current_source_phases": [
+        {
+          "phase_alias": "M18.P00",
+          "legacy_adapter_alias": "M18.C01",
+          "phase_index": 0,
+          "type": "wave",
+          "mode": null,
+          "text": "Clear the gate-wardens from the rebuilt terrace"
+        },
+        {
+          "phase_alias": "M18.P01",
+          "legacy_adapter_alias": "M18.C02",
+          "phase_index": 1,
+          "type": "reach",
+          "mode": null,
+          "text": "Stand before the Hollow Gate"
+        },
+        {
+          "phase_alias": "M18.P02",
+          "legacy_adapter_alias": "M18.C03",
+          "phase_index": 2,
+          "type": "boss",
+          "mode": null,
+          "text": "Destroy the Hollow Warden — the last guard of the choice"
+        }
+      ],
+      "source_choice": null,
+      "cinematic_proposed_shots": [
+        {
+          "shot_id": "M18-S01",
+          "source_phase_alias": "M18.P01",
+          "event_id": "M18.wayfinder_approach",
+          "hook": "cinematic:cue:M18.wayfinder_approach",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M18-S02",
+          "source_phase_alias": "M18.P02",
+          "event_id": "M18.harmonic_sovereign_alignment",
+          "hook": "cinematic:cue:M18.harmonic_sovereign_alignment",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M18-S03",
+          "source_phase_alias": "M18.P02",
+          "event_id": "M18.accountability_confirmed",
+          "hook": "cinematic:cue:M18.accountability_confirmed",
+          "mode": "CUTSCENE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        },
+        {
+          "shot_id": "M18-S04",
+          "source_phase_alias": "M18.P02",
+          "event_id": "M18.epilogue_glider_launch",
+          "hook": "cinematic:cue:M18.epilogue_glider_launch",
+          "mode": "INTERACTIVE",
+          "status": "PROPOSED_NOT_IMPLEMENTED"
+        }
+      ],
+      "mission_contract_proposed_aliases": [
+        "M18.P_REBUILT_TERRACE",
+        "M18.P_HOLLOW_GATE",
+        "M18.P_HOPEFUL_RESOLUTION"
+      ],
+      "coverage_event": "Wayfinder three open channels, release voices, optional glider epilogue, free departure",
+      "source_anchor_mapping": "P00 terrace wave/P01 Hollow Gate reach; proposed nonlethal resolution never fabricates P02 THE HOLLOW WARDEN victory.",
+      "test_evidence_summary": "16 shared M09/M18 state tests, all 16 flag combinations and absent/conflicting nonblocking, independent locks, retry/dedup, epilogue skip/free heading. 5 floor and 6 sector refs, Sovereign and Glider Child rigs.",
+      "evidence_files_within_archives_or_local_as_labelled": [
+        "story_tests.log",
+        "story_asset_anchors.json",
+        "manifest.json"
+      ],
+      "delivery_level": "Pure state + GLB anchor/rig checks",
+      "local_candidate_status": "Separate story archive, not v003 runtime/lab.",
+      "remaining_implementation": "Approve legitimate alternate completion preserving source P02 until adapter; actual gate, actor/epilogue/child/glider and camera, reward authority/device.",
+      "reward_boundary": "Source 1500 unchanged, delta 0.",
+      "verified_archives": [
+        {
+          "name": "M09_Observatory_M18_Finale_Story_Prototypes_v001.zip",
+          "drive_id": "1fceU3-jZCpnMjxZtL4aqcZoUY-VWwPSd",
+          "url": "[private archive reference omitted]",
+          "sha256": "911b23e8ced6d46366c3627fc1c8fe3494dac7b83341a6d939e22ae73430dec7",
+          "zip_entries": 10,
+          "verified_owner_only_and_exact_bytes": true
+        }
+      ],
+      "production_replacement_complete": false,
+      "android_verified": false,
+      "runtime_new_mechanic_opt_in": false
+    }
+  ]
+}

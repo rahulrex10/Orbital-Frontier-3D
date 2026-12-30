@@ -1,0 +1,362 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "fps": 30,
+      "st": {
+        "active": true,
+        "roadRays": 1023,
+        "modules": 25,
+        "roadHeightRange": [
+          0.36000001430511475,
+          0.3770000040531156
+        ]
+      },
+      "s": {
+        "active": true,
+        "localOnly": true,
+        "car": {
+          "mode": "car",
+          "mission": "M13",
+          "state": "complete",
+          "paused": false,
+          "progress": 170.2654824574367,
+          "trackLength": 170.2654824574367,
+          "lateral": 0,
+          "speed": 0,
+          "vlat": 0,
+          "elapsed": 9.200000000000118,
+          "checkpoint": 4,
+          "branch": "auto",
+          "branchPassed": "left",
+          "recoveries": 0,
+          "score": 500,
+          "rescueReward": false,
+          "driftTime": 0,
+          "wheel": 3.626388356379759,
+          "steerVisual": 0,
+          "lean": 0,
+          "slip": 0,
+          "x": 3.999999999999999,
+          "z": -158.35382907247958,
+          "y": 0.36,
+          "heading": 0
+        },
+        "wheelContact": [
+          {
+            "position": [
+              3.060000002384185,
+              0.7714999868869781,
+              -159.7338290677112
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              4.939999997615813,
+              0.7714999868869781,
+              -159.7338290677112
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              3.060000002384185,
+              0.7714999868869781,
+              -156.9638290867847
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              4.939999997615813,
+              0.7714999868869781,
+              -156.9638290867847
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          }
+        ],
+        "contactSamples": 1108
+      },
+      "maxError": 0.022500025987625405,
+      "ticket": {
+        "id": "local-fixture:M13:grav-car-prelude",
+        "source": {
+          "mission": "M13",
+          "missionIdx": 12,
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "race",
+          "label": "CRYSTAL GRAND PRIX",
+          "proposal": "M13 optional grav-car orbital approach",
+          "stockPhaseComplete": false
+        },
+        "currencyDelta": 0,
+        "completeSourcePhase": false,
+        "resumeOriginalPhase": true,
+        "localLane": "left"
+      }
+    },
+    {
+      "fps": 60,
+      "st": {
+        "active": true,
+        "roadRays": 1023,
+        "modules": 25,
+        "roadHeightRange": [
+          0.36000001430511475,
+          0.3770000040531156
+        ]
+      },
+      "s": {
+        "active": true,
+        "localOnly": true,
+        "car": {
+          "mode": "car",
+          "mission": "M13",
+          "state": "complete",
+          "paused": false,
+          "progress": 170.2654824574367,
+          "trackLength": 170.2654824574367,
+          "lateral": 0,
+          "speed": 0,
+          "vlat": 0,
+          "elapsed": 9.200000000000118,
+          "checkpoint": 4,
+          "branch": "auto",
+          "branchPassed": "left",
+          "recoveries": 0,
+          "score": 500,
+          "rescueReward": false,
+          "driftTime": 0,
+          "wheel": 3.626388356379759,
+          "steerVisual": 0,
+          "lean": 0,
+          "slip": 0,
+          "x": 3.999999999999999,
+          "z": -158.35382907247958,
+          "y": 0.36,
+          "heading": 0
+        },
+        "wheelContact": [
+          {
+            "position": [
+              3.060000002384185,
+              0.7714999868869781,
+              -159.7338290677112
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              4.939999997615813,
+              0.7714999868869781,
+              -159.7338290677112
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              3.060000002384185,
+              0.7714999868869781,
+              -156.9638290867847
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          },
+          {
+            "position": [
+              4.939999997615813,
+              0.7714999868869781,
+              -156.9638290867847
+            ],
+            "roadY": 0.37400001287460327,
+            "error": -0.022500025987625183
+          }
+        ],
+        "contactSamples": 2212
+      },
+      "maxError": 0.022500025987625405,
+      "ticket": {
+        "id": "local-fixture:M13:grav-car-prelude",
+        "source": {
+          "mission": "M13",
+          "missionIdx": 12,
+          "phaseIdx": 0,
+          "type": "crossing",
+          "mode": "race",
+          "label": "CRYSTAL GRAND PRIX",
+          "proposal": "M13 optional grav-car orbital approach",
+          "stockPhaseComplete": false
+        },
+        "currencyDelta": 0,
+        "completeSourcePhase": false,
+        "resumeOriginalPhase": true,
+        "localLane": "left"
+      }
+    }
+  ],
+  "recovery": {
+    "active": true,
+    "localOnly": true,
+    "car": {
+      "mode": "car",
+      "mission": "M13",
+      "state": "running",
+      "paused": false,
+      "progress": 20,
+      "trackLength": 170.2654824574367,
+      "lateral": 0.2433446677782726,
+      "speed": 0,
+      "vlat": 0,
+      "elapsed": 3.716666666666656,
+      "checkpoint": 1,
+      "branch": "auto",
+      "branchPassed": null,
+      "recoveries": 1,
+      "score": 100,
+      "rescueReward": false,
+      "driftTime": 0.6666666666666667,
+      "wheel": 0,
+      "steerVisual": 0,
+      "lean": 0,
+      "slip": 0,
+      "x": 0.2433446677782726,
+      "z": -20,
+      "y": 0.36,
+      "heading": 0
+    },
+    "wheelContact": [
+      {
+        "position": [
+          -0.6966553298375416,
+          0.7714999868869781,
+          -21.37999999523163
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          1.183344665394087,
+          0.7714999868869781,
+          -21.37999999523163
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          -0.6966553298375416,
+          0.7714999868869781,
+          -18.610000014305115
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          1.183344665394087,
+          0.7714999868869781,
+          -18.610000014305115
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      }
+    ],
+    "contactSamples": 980
+  },
+  "laneRecovery": {
+    "active": true,
+    "localOnly": true,
+    "car": {
+      "mode": "car",
+      "mission": "M13",
+      "state": "complete",
+      "paused": false,
+      "progress": 170.2654824574367,
+      "trackLength": 170.2654824574367,
+      "lateral": 0,
+      "speed": 0,
+      "vlat": 0,
+      "elapsed": 13.658333333333198,
+      "checkpoint": 4,
+      "branch": "auto",
+      "branchPassed": "left",
+      "recoveries": 1,
+      "score": 500,
+      "rescueReward": false,
+      "driftTime": 0,
+      "wheel": 0.02932042727176576,
+      "steerVisual": 0,
+      "lean": 0,
+      "slip": 0,
+      "x": 3.999999999999999,
+      "z": -158.35382907247958,
+      "y": 0.36,
+      "heading": 0
+    },
+    "wheelContact": [
+      {
+        "position": [
+          3.060000002384185,
+          0.7714999868869781,
+          -159.7338290677112
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          4.939999997615813,
+          0.7714999868869781,
+          -159.7338290677112
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          3.060000002384185,
+          0.7714999868869781,
+          -156.9638290867847
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      },
+      {
+        "position": [
+          4.939999997615813,
+          0.7714999868869781,
+          -156.9638290867847
+        ],
+        "roadY": 0.37400001287460327,
+        "error": -0.022500025987625183
+      }
+    ],
+    "contactSamples": 3128
+  },
+  "fallback": {
+    "hash": "asset hash orbital_vehicle_manifest.json",
+    "attach": "forced attach",
+    "timeout": "asset timeout",
+    "lateCancellation": "cancelled"
+  },
+  "source": {
+    "mission": "M13",
+    "missionIdx": 12,
+    "phaseIdx": 0,
+    "type": "crossing",
+    "mode": "race",
+    "label": "CRYSTAL GRAND PRIX",
+    "proposal": "M13 optional grav-car orbital approach",
+    "stockPhaseComplete": false
+  },
+  "scope": "actual GLTFLoader road and wheel contact, mock exclusive host only; no production or Android runtime"
+}

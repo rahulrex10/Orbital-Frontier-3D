@@ -1,0 +1,24 @@
+✔ exact source 6 rover seats, 5 passenger seats, 3 floor-tested stages on one actual pad, and module refs (2.817605ms)
+✔ rover boarding exact anchor, ramp interlock, seat mapping and duplicate load (9.713548ms)
+✔ optional overflow loss vs progression capacity: five passenger seats, one deferred, no compulsory rescue loss (17.323602ms)
+✔ prior saved-shuttle flag yields optional alternate manifest rather than fabricated rover seat (3.728083ms)
+✔ obstruction cannot strand occupied bay; reroute pending groups to existing open stage without teleport (6.353278ms)
+✔ mandatory pickup cannot be deferred and transfer must unload every boarded passenger (4.168011ms)
+✔ pause/reopen checkpoint restores exact passenger seats and driver, retry does not duplicate (4.716971ms)
+✔ escort request retries use new ID, old callbacks cannot progress, source controller success explicit (7.371657ms)
+✔ M15 market then explicit external car handoff, retry and no fabricated completion (1.963167ms)
+✔ M15 repair grants one cosmetic-only token, free baseline remains viable, no compulsory purchase (3.794002ms)
+✔ M15 preview nonfunctional module, invalid purchase, duplicate purchase and unavailable loadout fallback (2.266308ms)
+✔ asset missing rover record-only repair and baseline finish, no optional purchase needed (1.147824ms)
+✔ workshop retry/save reload preserves repair, cosmetic ownership and no repeated token reward (2.435017ms)
+✔ required missing scene blocks then safely resumes or abandons, no unearned progress (0.655067ms)
+✔ cosmetic receipt persisted before checkpoint failure does not duplicate token spend on retry (2.221563ms)
+✔ optional art fallback cannot auto-complete external car handoff (3.714684ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.028702

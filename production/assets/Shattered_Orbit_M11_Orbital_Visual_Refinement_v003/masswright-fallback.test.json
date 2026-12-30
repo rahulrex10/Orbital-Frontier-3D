@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "forcedUnsupportedCheckpoint": "one recovery then fail closed to untouched host",
+  "released": 1,
+  "restoredHero": [
+    2,
+    7,
+    8
+  ],
+  "reason": "M11 recovered checkpoint remains unsupported: 0"
+}

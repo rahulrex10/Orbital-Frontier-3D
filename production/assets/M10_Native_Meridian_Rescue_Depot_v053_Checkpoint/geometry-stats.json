@@ -1,0 +1,37 @@
+{
+  "spots": 187,
+  "boxes": 57,
+  "merged": 21,
+  "persistentShelters": 2,
+  "roverArrival": true,
+  "triangles": 36528,
+  "renderPrimitives": 39,
+  "uniqueGeometries": 39,
+  "uniqueMaterials": 35,
+  "marks": [
+    [
+      -32,
+      -32
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      -32
+    ],
+    [
+      -32,
+      32
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      -20,
+      0
+    ]
+  ]
+}

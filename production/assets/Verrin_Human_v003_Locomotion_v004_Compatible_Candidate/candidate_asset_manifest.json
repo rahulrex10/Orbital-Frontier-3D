@@ -1,0 +1,336 @@
+{
+  "asset": "Verrin_v003_Visual_Locomotion_v004.glb",
+  "bytes": 4893536,
+  "sha256": "c07832e071ba27a1248d2fb6069ec70b69e4d1a7fd616726e8dcaa4e7a62b94c",
+  "contact_table": "fixture/locomotion-contact-tables.mjs",
+  "select_explicit_visual_flag_only": true,
+  "original_defaults_unchanged": true,
+  "native_actions": [
+    "Idle",
+    "LandContact",
+    "Turn",
+    "Walk",
+    "HopAir",
+    "Run",
+    "Backpedal",
+    "WalkForward"
+  ],
+  "run_display_offset_adjustment_m": 0.0018,
+  "gait": {
+    "results": [
+      {
+        "name": "Run",
+        "speed": 4.2,
+        "period": 0.6,
+        "contacts": 158,
+        "maxSlip": 0.004294523449536847,
+        "maxGap": 0.005875646481702773,
+        "maxPen": 0.004875660729404676,
+        "maxHeight": 1.7170623771056448,
+        "maxX": 0.38246425106351734,
+        "maxSoleFloat": 0.005139955279481201,
+        "maxSolePenetration": 0.004875660729404676,
+        "worstSole": {
+          "t": 1.0999999999999985,
+          "phase": 0.19999999999999876,
+          "side": "R"
+        }
+      },
+      {
+        "name": "WalkForward",
+        "speed": 2.1,
+        "period": 0.96,
+        "contacts": 288,
+        "maxSlip": 0.0009821119760311525,
+        "maxGap": 0.0019425972848628181,
+        "maxPen": 0.0009425778397282323,
+        "maxHeight": 1.721765942846095,
+        "maxX": 0.3936294241291367,
+        "maxSoleFloat": 0.000769708229124047,
+        "maxSolePenetration": 0.0009425778397282323,
+        "worstSole": {
+          "t": 0.5000000000000007,
+          "phase": 0.02000000000000057,
+          "side": "R"
+        }
+      },
+      {
+        "name": "Backpedal",
+        "speed": 2.1,
+        "period": 0.96,
+        "contacts": 288,
+        "maxSlip": 0.0009820938391351675,
+        "maxGap": 0.0019418551845587217,
+        "maxPen": 0.0009418439067133469,
+        "maxHeight": 1.716325890664107,
+        "maxX": 0.4031748299792174,
+        "maxSoleFloat": 0.0007600673960975351,
+        "maxSolePenetration": 0.0009418439067133469,
+        "worstSole": {
+          "t": 0.5000000000000007,
+          "phase": 0.02000000000000057,
+          "side": "R"
+        }
+      }
+    ],
+    "scope": "actual loaded skin/foot bones, 120Hz samples over 3 cycles, literal ground root travel; no device proof"
+  },
+  "hop": {
+    "status": "PASS",
+    "worstPen": 4.163336342344337e-17,
+    "maxHeight": 1.8827357671813165,
+    "maxX": 0.42051665804478827,
+    "maxFront": 0.5932377305741119,
+    "maxRear": 1.0651461352049294,
+    "samples": 1856,
+    "results": [
+      {
+        "name": "Idle",
+        "phase": 0,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.125,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.25,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.375,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.5,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.625,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.75,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Idle",
+        "phase": 0.875,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.125,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.25,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.375,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.5,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.625,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.75,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Run",
+        "phase": 0.875,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.125,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.25,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.375,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.5,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.625,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.75,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "WalkForward",
+        "phase": 0.875,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.125,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.25,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.375,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.5,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.625,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.75,
+        "min": -4.163336342344337e-17
+      },
+      {
+        "name": "Backpedal",
+        "phase": 0.875,
+        "min": -4.163336342344337e-17
+      }
+    ]
+  },
+  "hop_only": {
+    "status": "PASS",
+    "maxPenetration": 4.163336342344337e-17,
+    "maxX": 0.42051665804478827,
+    "maxFront": 0.5029526220008018,
+    "maxRear": 1.0627563302171603,
+    "maxHeight": 1.8827357671813165,
+    "variants": [
+      {
+        "clip": "Idle",
+        "t": 0.2,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0.171875,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0.34375,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0.515625,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0.6875,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 0.859375,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 1.03125,
+        "minWorldY": -4.163336342344337e-17
+      },
+      {
+        "clip": "Walk",
+        "t": 1.203125,
+        "minWorldY": -4.163336342344337e-17
+      }
+    ],
+    "sampleCount": 522,
+    "scope": "actual loaded 59-bone rig and crossfade, Node texture decode stub; not game runtime"
+  },
+  "stairs": {
+    "down": {
+      "samples": 288,
+      "missing": 0,
+      "first": [],
+      "maxStance": 3.580361673049448e-15,
+      "maxSwing": 3.552713678800501e-15,
+      "maxClamp": 0,
+      "contacts": 24,
+      "soleSamples": 5568,
+      "maxStancePenetration": 0.003999879275448759,
+      "maxSwingPenetration": 0,
+      "maxStanceGap": 0.0010000181673097686,
+      "worstSwing": null
+    },
+    "up": {
+      "samples": 288,
+      "missing": 0,
+      "first": [],
+      "maxStance": 3.5596458096434965e-15,
+      "maxSwing": 3.552713678800501e-15,
+      "maxClamp": 0,
+      "contacts": 24,
+      "soleSamples": 5568,
+      "maxStancePenetration": 0.003999879275448537,
+      "maxSwingPenetration": 0,
+      "maxStanceGap": 0.0010000181673097686,
+      "worstSwing": null
+    }
+  }
+}

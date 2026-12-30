@@ -1,0 +1,1100 @@
+{
+  "schema": 1,
+  "world": "SUNSTONE",
+  "asset_count": 50,
+  "base_assets": 17,
+  "new_assets": 33,
+  "assets": [
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.CLIFF_A@v001",
+      "version": "v001",
+      "node": "P_CanyonCliff_A",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.069,
+        4.355,
+        6.104
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.CLIFF_B@v001",
+      "version": "v001",
+      "node": "P_CanyonCliff_B",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        8.238,
+        5.898,
+        10.075
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.TERRACE_BLOCK@v001",
+      "version": "v001",
+      "node": "P_TerraceBlock",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.586,
+        4.223,
+        2.13
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "walkable top",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.CANAL_EDGE@v001",
+      "version": "v001",
+      "node": "P_CanalEdge",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.687,
+        5.292,
+        0.913
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.TERRACE_BRIDGE@v001",
+      "version": "v001",
+      "node": "P_TerraceBridge",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.8,
+        2.41,
+        4.85
+      ],
+      "triangles": 880,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "walkable deck",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.CANYON_ARCH@v001",
+      "version": "v001",
+      "node": "P_CanyonArch",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.04,
+        1.4,
+        4.905
+      ],
+      "triangles": 348,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "pillar proxies",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.STAIR_FLIGHT@v001",
+      "version": "v001",
+      "node": "P_StairFlight",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.5,
+        4.4,
+        2.0
+      ],
+      "triangles": 224,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "step proxies",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.STONE_PARAPET@v001",
+      "version": "v001",
+      "node": "P_StoneParapet",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.04,
+        0.48,
+        0.79
+      ],
+      "triangles": 420,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RAIL_SEGMENT@v001",
+      "version": "v001",
+      "node": "P_RailSegment",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.89,
+        0.14,
+        1.05
+      ],
+      "triangles": 108,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.RUBBLE_SCATTER@v001",
+      "version": "v001",
+      "node": "P_RubbleScatter",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.297,
+        1.16,
+        0.196
+      ],
+      "triangles": 880,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.SHRUB@v001",
+      "version": "v001",
+      "node": "P_Shrub",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.262,
+        1.249,
+        0.854
+      ],
+      "triangles": 320,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.TERRACE_LANTERN@v001",
+      "version": "v001",
+      "node": "P_TerraceLantern",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        0.45,
+        0.41,
+        2.3
+      ],
+      "triangles": 140,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.MARKET_CANOPY@v001",
+      "version": "v001",
+      "node": "P_MarketCanopy",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.46,
+        1.8,
+        2.5
+      ],
+      "triangles": 84,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.TERRACE_DOOR@v001",
+      "version": "v001",
+      "node": "P_TerraceDoor",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.52,
+        1.05,
+        3.33
+      ],
+      "triangles": 112,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RETAINING_WALL@v001",
+      "version": "v001",
+      "node": "P_RetainingWall",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.95,
+        0.6,
+        1.815
+      ],
+      "triangles": 336,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.CANAL_WATER_STRIP@v001",
+      "version": "v001",
+      "node": "P_CanalWaterStrip",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        5.0,
+        6.0,
+        0.04
+      ],
+      "triangles": 44,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "nonwalkable",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001",
+      "version": "v001",
+      "node": "P_PaperGlider",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        0.58,
+        0.57,
+        0.1
+      ],
+      "triangles": 3,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "interaction",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending",
+      "pack": "SUNSTONE_M02_BASE",
+      "dependency": "M02_Sunstone_Environment_Kit_v001.zip"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.CONVOYCANYONGATE@v001",
+      "node": "P_ConvoyCanyonGate",
+      "category": "ARCH",
+      "description": "Convoy landmark: weathered sandstone portal with large readable open lane",
+      "collision_hint": "pillars",
+      "pivot": "base center",
+      "triangles": 1756,
+      "dimensions_xyz_m": [
+        14.036,
+        4.023,
+        12.049
+      ],
+      "materials": [
+        "shade",
+        "buff",
+        "ochre",
+        "sienna",
+        "russet",
+        "strata",
+        "pale"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.CONVOYSERVICEDECK@v001",
+      "node": "P_ConvoyServiceDeck",
+      "category": "ARCH",
+      "description": "Large sandstone-backed cargo/service landing pad",
+      "collision_hint": "walkable deck",
+      "pivot": "base center",
+      "triangles": 336,
+      "dimensions_xyz_m": [
+        9.8,
+        8.0,
+        1.04
+      ],
+      "materials": [
+        "ochre",
+        "buff",
+        "ink",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.CONVOYRELAYTOWER@v001",
+      "node": "P_ConvoyRelayTower",
+      "category": "PROP",
+      "description": "Tall service relay beacon and physical maintenance lattice",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 272,
+      "dimensions_xyz_m": [
+        2.5,
+        2.5,
+        5.96
+      ],
+      "materials": [
+        "shade",
+        "darkmetal",
+        "rust",
+        "iron",
+        "bronze",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.RELAYTERMINAL@v001",
+      "node": "P_RelayTerminal",
+      "category": "INTERACT",
+      "description": "Low service terminal with restrained teal panel",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 112,
+      "dimensions_xyz_m": [
+        1.25,
+        1.2,
+        1.44
+      ],
+      "materials": [
+        "shade",
+        "rust",
+        "iron",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.FREIGHTBUNDLE@v001",
+      "node": "P_FreightBundle",
+      "category": "PROP",
+      "description": "Repair freight cases with visible reusable lash bands",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.65,
+        1.68,
+        0.33
+      ],
+      "materials": [
+        "cargo",
+        "darkmetal",
+        "rust",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001",
+      "node": "P_ManifestLedger",
+      "category": "INTERACT",
+      "description": "Durable paper manifest board with blank original linework",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        0.38,
+        0.1,
+        0.26
+      ],
+      "materials": [
+        "wood",
+        "guidecream",
+        "speck"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.UNDERBELLYCATWALK@v001",
+      "node": "P_UnderbellyCatwalk",
+      "category": "ARCH",
+      "description": "Five-point-nine metre wet-looking metal catwalk bay",
+      "collision_hint": "walkable deck",
+      "pivot": "floor level",
+      "triangles": 308,
+      "dimensions_xyz_m": [
+        3.4,
+        5.9,
+        0.351
+      ],
+      "materials": [
+        "darkmetal",
+        "iron",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.INDUSTRIALTRUSSBAY@v001",
+      "node": "P_IndustrialTrussBay",
+      "category": "ARCH",
+      "description": "Rusted lattice substructure below traversable platforms",
+      "collision_hint": "static structure",
+      "pivot": "base center",
+      "triangles": 360,
+      "dimensions_xyz_m": [
+        4.48,
+        6.18,
+        5.86
+      ],
+      "materials": [
+        "darkmetal",
+        "rust",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.INDUSTRIALRAILBAY@v001",
+      "node": "P_IndustrialRailBay",
+      "category": "ARCH",
+      "description": "Twin metal catwalk barriers, 2.8m modules",
+      "collision_hint": "barrier",
+      "pivot": "base center",
+      "triangles": 128,
+      "dimensions_xyz_m": [
+        2.007,
+        2.905,
+        1.05
+      ],
+      "materials": [
+        "rust",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.UNDERBELLYSPUR@v001",
+      "node": "P_UnderbellySpur",
+      "category": "ARCH",
+      "description": "Side spur bridge leading to refuge shelter",
+      "collision_hint": "walkable deck",
+      "pivot": "floor level",
+      "triangles": 276,
+      "dimensions_xyz_m": [
+        5.6,
+        2.9,
+        1.13
+      ],
+      "materials": [
+        "iron",
+        "dampstone",
+        "rust",
+        "darkmetal"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.SERVICEPIPERUN@v001",
+      "node": "P_ServicePipeRun",
+      "category": "ARCH",
+      "description": "Three connected large industrial pipe segments and collars",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 648,
+      "dimensions_xyz_m": [
+        1.78,
+        4.44,
+        3.088
+      ],
+      "materials": [
+        "iron",
+        "rust",
+        "darkmetal"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REFUGESHELTER@v001",
+      "node": "P_RefugeShelter",
+      "category": "ARCH",
+      "description": "Open rescue refuge with metal roof, recessed walls and bench",
+      "collision_hint": "walkable shelter",
+      "pivot": "floor level",
+      "triangles": 228,
+      "dimensions_xyz_m": [
+        4.7,
+        4.0,
+        3.36
+      ],
+      "materials": [
+        "darkmetal",
+        "dampstone",
+        "rust",
+        "shelterblue",
+        "iron",
+        "dampink",
+        "cargo"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.SHELTERSIGNAL@v001",
+      "node": "P_ShelterSignal",
+      "category": "INTERACT",
+      "description": "Refuge identifier with small mint light",
+      "collision_hint": "interact/marker",
+      "pivot": "base center",
+      "triangles": 140,
+      "dimensions_xyz_m": [
+        1.06,
+        0.254,
+        1.84
+      ],
+      "materials": [
+        "darkmetal",
+        "iron",
+        "tealcore",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.SHELTERCARGOSTACK@v001",
+      "node": "P_ShelterCargoStack",
+      "category": "PROP",
+      "description": "Reusable supplies with corrosion-toned cladding",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.66,
+        1.24,
+        1.145
+      ],
+      "materials": [
+        "cargo",
+        "darkmetal",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.DAMAGEDGANTRYBEAM@v001",
+      "node": "P_DamagedGantryBeam",
+      "category": "PROP",
+      "description": "Bent nontraversable beam, no hidden moving mechanism",
+      "collision_hint": "static dressing",
+      "pivot": "base center",
+      "triangles": 92,
+      "dimensions_xyz_m": [
+        1.157,
+        3.71,
+        1.663
+      ],
+      "materials": [
+        "rust",
+        "darkmetal",
+        "rivets"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.UNDERBELLYUTILITYLIGHT@v001",
+      "node": "P_UnderbellyUtilityLight",
+      "category": "PROP",
+      "description": "Compact ambient amber guide light",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 152,
+      "dimensions_xyz_m": [
+        1.08,
+        0.29,
+        1.29
+      ],
+      "materials": [
+        "rust",
+        "iron",
+        "darkmetal",
+        "lantern"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMPIER@v001",
+      "node": "P_DamPier",
+      "category": "ARCH",
+      "description": "Tall masonry buttress with layered stone courses",
+      "collision_hint": "static pillar",
+      "pivot": "base center",
+      "triangles": 168,
+      "dimensions_xyz_m": [
+        3.2,
+        3.65,
+        6.02
+      ],
+      "materials": [
+        "sienna",
+        "buff",
+        "ochre",
+        "russet",
+        "shade"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMSLUICE@v001",
+      "node": "P_DamSluice",
+      "category": "ARCH",
+      "description": "Stone flood-control frame with independent movable shutter",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        4.95,
+        2.25,
+        5.83
+      ],
+      "materials": [
+        "russet",
+        "ochre",
+        "pale",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.DAMSLUICEPANEL@v001",
+      "node": "P_DamSluicePanel",
+      "category": "ARCH",
+      "description": "Independent raised/closed shutter component; local bottom origin",
+      "collision_hint": "static, animated later",
+      "pivot": "base center",
+      "triangles": 140,
+      "dimensions_xyz_m": [
+        3.46,
+        0.335,
+        4.48
+      ],
+      "materials": [
+        "darkmetal",
+        "rust"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ORBIT.DAMBROKENRINGSECTOR@v001",
+      "node": "P_DamBrokenRingSector",
+      "category": "ORBIT",
+      "description": "Weathered forty-five-degree annular stone-metal sector; compose seven sectors to leave broken gap",
+      "collision_hint": "nonwalkable structure",
+      "pivot": "ring center",
+      "triangles": 216,
+      "dimensions_xyz_m": [
+        2.51,
+        1.42,
+        4.204
+      ],
+      "materials": [
+        "ochre",
+        "shade",
+        "bronze",
+        "strata",
+        "darkmetal",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.RESONANCECONSOLE@v001",
+      "node": "P_ResonanceConsole",
+      "category": "INTERACT",
+      "description": "Independent three-route restoration control",
+      "collision_hint": "interaction",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        1.45,
+        1.42,
+        1.38
+      ],
+      "materials": [
+        "shade",
+        "bronze",
+        "iron",
+        "tealcore",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RESONANCECONDUIT@v001",
+      "node": "P_ResonanceConduit",
+      "category": "ARCH",
+      "description": "Visible enclosed fictional conduit with repeated signal collars",
+      "collision_hint": "static",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        1.61,
+        4.05,
+        0.55
+      ],
+      "materials": [
+        "shade",
+        "rust",
+        "bronze",
+        "tealcore"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.STEPPEDSPILLWAY@v001",
+      "node": "P_SteppedSpillway",
+      "category": "WATER",
+      "description": "Channelbed gradient as actual stepped terrain",
+      "collision_hint": "nonwalkable channel",
+      "pivot": "base center",
+      "triangles": 280,
+      "dimensions_xyz_m": [
+        4.03,
+        5.85,
+        1.67
+      ],
+      "materials": [
+        "sienna",
+        "drybed",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.RESTOREDWATERCASCADE@v001",
+      "node": "P_RestoredWaterCascade",
+      "category": "WATER",
+      "description": "Opaque turquoise restored water surface, geometric falling bands",
+      "collision_hint": "nonwalkable; wet state only",
+      "pivot": "base center",
+      "triangles": 144,
+      "dimensions_xyz_m": [
+        3.16,
+        4.55,
+        5.305
+      ],
+      "materials": [
+        "shallow",
+        "water",
+        "deep",
+        "foam"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.DRYCANALBED@v001",
+      "node": "P_DryCanalBed",
+      "category": "WATER",
+      "description": "Dry cracked bed strip matching restored canal width",
+      "collision_hint": "nonwalkable",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        3.45,
+        6.0,
+        0.4
+      ],
+      "materials": [
+        "sienna",
+        "drybed",
+        "strata"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.WORKSHOPCANOPY@v001",
+      "node": "P_WorkshopCanopy",
+      "category": "ARCH",
+      "description": "Wide open repair shelter with warm cloth gable and timber frame",
+      "collision_hint": "static posts",
+      "pivot": "base center",
+      "triangles": 276,
+      "dimensions_xyz_m": [
+        5.32,
+        5.2,
+        4.152
+      ],
+      "materials": [
+        "wood",
+        "cloth"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.WORKSHOPBENCH@v001",
+      "node": "P_WorkshopBench",
+      "category": "PROP",
+      "description": "Original workbench and abstract repair components",
+      "collision_hint": "barrier/dressing",
+      "pivot": "base center",
+      "triangles": 224,
+      "dimensions_xyz_m": [
+        3.0,
+        1.45,
+        1.21
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "rust",
+        "iron",
+        "cargo"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.WORKSHOPRACK@v001",
+      "node": "P_WorkshopRack",
+      "category": "PROP",
+      "description": "Open shelves for salvaged repair parts",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 280,
+      "dimensions_xyz_m": [
+        2.45,
+        0.6,
+        2.12
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "cargo",
+        "iron"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REPAIRLIFTPLATFORM@v001",
+      "node": "P_RepairLiftPlatform",
+      "category": "ARCH",
+      "description": "Grounded vehicle maintenance plate, no implemented lift motion",
+      "collision_hint": "static plate",
+      "pivot": "base center",
+      "triangles": 196,
+      "dimensions_xyz_m": [
+        3.9,
+        5.9,
+        0.46
+      ],
+      "materials": [
+        "shade",
+        "iron",
+        "rust",
+        "markivory"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.MARKETPRODUCECOUNTER@v001",
+      "node": "P_MarketProduceCounter",
+      "category": "PROP",
+      "description": "Community market table with original baskets and simple produce shapes",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 2336,
+      "dimensions_xyz_m": [
+        2.78,
+        1.43,
+        1.272
+      ],
+      "materials": [
+        "wood",
+        "buff",
+        "cargo",
+        "shade",
+        "sienna",
+        "ochre",
+        "russet",
+        "strata"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.REBUILTBRIDGEDECK@v001",
+      "node": "P_RebuiltBridgeDeck",
+      "category": "ARCH",
+      "description": "Locally repaired timber bridge deck and replacement rails",
+      "collision_hint": "walkable",
+      "pivot": "floor level",
+      "triangles": 612,
+      "dimensions_xyz_m": [
+        6.3,
+        2.8,
+        1.35
+      ],
+      "materials": [
+        "wood",
+        "buff"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.RESTOREDGARDENPLOT@v001",
+      "node": "P_RestoredGardenPlot",
+      "category": "FOLIAGE",
+      "description": "Small irrigation-backed green agricultural terrace bed",
+      "collision_hint": "ground dressing",
+      "pivot": "base center",
+      "triangles": 252,
+      "dimensions_xyz_m": [
+        4.45,
+        3.0,
+        0.35
+      ],
+      "materials": [
+        "fielddark",
+        "grass",
+        "sienna",
+        "fieldjade"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.RESTORATIONBLOSSOMTREE@v001",
+      "node": "P_RestorationBlossomTree",
+      "category": "FOLIAGE",
+      "description": "Original flowering community tree variant, faceted silhouette",
+      "collision_hint": "dressing",
+      "pivot": "base center",
+      "triangles": 264,
+      "dimensions_xyz_m": [
+        3.043,
+        3.155,
+        4.111
+      ],
+      "materials": [
+        "wood",
+        "bloom",
+        "bloomlight",
+        "sage",
+        "olive"
+      ],
+      "status": "original exported geometry; playability not asserted",
+      "pack": "SUNSTONE_EXPANSION",
+      "file": "sunstone_expansion_modular_kit.glb"
+    }
+  ],
+  "future_namespaces": [
+    "ENV.MERIDIAN",
+    "ENV.LUMEN_CRYSTAL",
+    "ENV.SHATTERED_RING",
+    "ENV.VALE_WAYFINDER",
+    "ENV.SHARED"
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "completed_packs": [
+    "ENV.SHATTERED_RING@v001"
+  ],
+  "future_packs": [
+    "ENV.MERIDIAN",
+    "ENV.LUMEN_CRYSTAL",
+    "ENV.VALE_WAYFINDER",
+    "ENV.SHARED"
+  ],
+  "asset_count": 20,
+  "assets": [
+    {
+      "id": "ENV.SHATTERED_RING.TERRAIN.LEDGE_A@v001",
+      "node": "P_OrbitalLedge_A",
+      "version": "v001",
+      "description": "Broad asteroid landing ledge, exact planar upper surface and faceted strata",
+      "collision": "walkable central top",
+      "origin": "local centre of flat landing top",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        7.504,
+        6.931,
+        3.517
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TERRAIN.LEDGE_B@v001",
+      "node": "P_OrbitalLedge_B",
+      "version": "v001",
+      "description": "Broad asteroid landing ledge, exact planar upper surface and faceted strata",
+      "collision": "walkable central top",
+      "origin": "local centre of flat landing top",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        8.707,
+        6.653,
+        4.635
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TERRAIN.LEDGE_C@v001",
+      "node": "P_OrbitalLedge_C",
+      "version": "v001",
+      "description": "Broad asteroid landing ledge, exact planar upper surface and faceted strata",
+      "collision": "walkable central top",
+      "origin": "local centre of flat landing top",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        10.691,
+        9.251,
+        4.74
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TERRAIN.ROCK_SMALL@v001",
+      "node": "P_FloatingRock",
+      "version": "v001",
+      "description": "Detached faceted rubble fragment",
+      "collision": "dressing",
+      "origin": "local top centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        3.452,
+        2.24,
+        2.181
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TERRAIN.ROCK_LARGE@v001",
+      "node": "P_FloatingRock_B",
+      "version": "v001",
+      "description": "Large irregular suspended asteroid chunk",
+      "collision": "dressing",
+      "origin": "local top centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 124,
+      "dimensions_xyz_m": [
+        5.169,
+        3.135,
+        3.751
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.ARCH.BRIDGE@v001",
+      "node": "P_OrbitalBridge",
+      "version": "v001",
+      "description": "Modular 8.2 m service bridge, safety rails and visible bracing",
+      "collision": "walkable deck and rail barriers",
+      "origin": "centre of deck top; local X span",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 1356,
+      "dimensions_xyz_m": [
+        8.985,
+        3.65,
+        2.162
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.RELAY.ANCHOR@v001",
+      "node": "P_RelayAnchor",
+      "version": "v001",
+      "description": "Low bronze relay anchor socket and stone base",
+      "collision": "static",
+      "origin": "local base centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 212,
+      "dimensions_xyz_m": [
+        2.2,
+        2.092,
+        0.95
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.RELAY.BEACON@v001",
+      "node": "P_RelayBeacon",
+      "version": "v001",
+      "description": "Tall patinated bronze relay column with restrained teal signal slit",
+      "collision": "static",
+      "origin": "local base centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 368,
+      "dimensions_xyz_m": [
+        1.64,
+        1.56,
+        3.92
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.PROP.PATH_MARKER@v001",
+      "node": "P_PathMarker",
+      "version": "v001",
+      "description": "Low directional landing marker, teal lens",
+      "collision": "dressing",
+      "origin": "local base centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 84,
+      "dimensions_xyz_m": [
+        0.92,
+        0.92,
+        0.29
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.MECHANISM.RING_FRAGMENT_A@v001",
+      "node": "P_RingFragment_A",
+      "version": "v001",
+      "description": "Broken bronze/stone curved ring section, 86 degrees",
+      "collision": "dressing",
+      "origin": "ring centre pivot",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 228,
+      "dimensions_xyz_m": [
+        2.729,
+        1.5,
+        7.671
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.MECHANISM.RING_FRAGMENT_B@v001",
+      "node": "P_RingFragment_B",
+      "version": "v001",
+      "description": "Distorted fractured ring section with exposed ribs",
+      "collision": "dressing",
+      "origin": "ring centre pivot",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 240,
+      "dimensions_xyz_m": [
+        5.573,
+        1.68,
+        5.23
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.ARCH.RING_TRUSS@v001",
+      "node": "P_RingTruss",
+      "version": "v001",
+      "description": "Open broken orbital truss and structural bracing",
+      "collision": "dressing",
+      "origin": "centre pivot",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 384,
+      "dimensions_xyz_m": [
+        6.17,
+        1.62,
+        1.32
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.PROP.HULL_DEBRIS@v001",
+      "node": "P_HullDebris",
+      "version": "v001",
+      "description": "Scuffed hull plate with copper ribs and steel edges",
+      "collision": "dressing",
+      "origin": "centre pivot",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 140,
+      "dimensions_xyz_m": [
+        3.1,
+        2.15,
+        0.33
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.PROP.MIRROR_SHARD@v001",
+      "node": "P_MirrorShard",
+      "version": "v001",
+      "description": "Angular mineral/metal mirror shards, non-emissive",
+      "collision": "dressing",
+      "origin": "local base centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 36,
+      "dimensions_xyz_m": [
+        1.345,
+        1.472,
+        2.86
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TRACK.STRAIGHT@v001",
+      "node": "P_OrbitalTrackStraight",
+      "version": "v001",
+      "description": "8m racing/transfer track foundation with two lane boundaries",
+      "collision": "walkable deck",
+      "origin": "centre deck top, local X span",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 420,
+      "dimensions_xyz_m": [
+        8.0,
+        5.84,
+        0.7
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TRACK.CURVE_45@v001",
+      "node": "P_OrbitalTrackCurve",
+      "version": "v001",
+      "description": "45 degree local XY track curve, mean radius 12m, 5.7m width",
+      "collision": "deck sector",
+      "origin": "curve centre pivot; deck top z=0",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 384,
+      "dimensions_xyz_m": [
+        8.4,
+        10.501,
+        0.5
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.TRACK.SUPPORT@v001",
+      "node": "P_TrackSupport",
+      "version": "v001",
+      "description": "Y-shaped reinforced five-meter orbital road support",
+      "collision": "static",
+      "origin": "centre at support top",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 192,
+      "dimensions_xyz_m": [
+        5.8,
+        1.1,
+        4.77
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.MECHANISM.WAYFINDER_GATE@v001",
+      "node": "P_WayfinderGate",
+      "version": "v001",
+      "description": "Ancient split bronze and stone Wayfinder Gate, 8.48m diameter clear portal",
+      "collision": "static side/foot proxies; opening clear",
+      "origin": "base centre, upright XZ",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 920,
+      "dimensions_xyz_m": [
+        12.01,
+        2.95,
+        11.297
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.ARCH.GATE_THRESHOLD@v001",
+      "node": "P_GateThreshold",
+      "version": "v001",
+      "description": "Stone portal threshold with planar central walking surface",
+      "collision": "walkable deck",
+      "origin": "centre deck top",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 168,
+      "dimensions_xyz_m": [
+        6.8,
+        3.3,
+        0.5
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SHATTERED_RING.RELAY.TERMINAL@v001",
+      "node": "P_RelayTerminal",
+      "version": "v001",
+      "description": "Compact interaction console with physical socket and teal lens",
+      "collision": "static; interaction separately",
+      "origin": "local base centre",
+      "file": "orbital_modular_kit.glb",
+      "triangles": 84,
+      "dimensions_xyz_m": [
+        1.6,
+        1.6,
+        1.32
+      ],
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "source": "Original procedural geometry; Shattered Orbit M11/M13/M16/M18 and S01 visual alignment",
+      "status": "exported; gameplay integration pending"
+    }
+  ]
+}

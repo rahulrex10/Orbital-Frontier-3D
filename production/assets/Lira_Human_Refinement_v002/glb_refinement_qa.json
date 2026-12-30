@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "actualThreeGLTFLoader": true,
+  "sourceSHA": "94a05675b70d5804b8e401661aea8c47f7ce4aab86b9c7c95af58d80e0302b5d",
+  "candidateSHA": "57a76de76d15b24c63bff8555562e4fe158c97f63282c3ec0e908533c14a3828",
+  "sourceBytes": 509548,
+  "candidateBytes": 509636,
+  "triangles": 14106,
+  "sourceMaterialPrimitives": 25,
+  "candidateMaterialPrimitives": 25,
+  "joints": 23,
+  "sourceExportVertices": 7976,
+  "candidateExportVertices": 7976,
+  "exactExportWeightLayouts": 25,
+  "changedExportWeightLayouts": [],
+  "restMaxDifference": 0,
+  "inverseBindMaxDifference": 0,
+  "sourceNormalizedMaxError": 2.9802322387695312e-8,
+  "candidateNormalizedMaxError": 2.9802322387695312e-8,
+  "clips": [
+    {
+      "name": "Idle",
+      "duration": 2.5416667461395264,
+      "tracks": 69
+    },
+    {
+      "name": "Gesture",
+      "duration": 2.5416667461395264,
+      "tracks": 69
+    }
+  ],
+  "jointPoseSamples": 230,
+  "maxWorldJointDeltaM": 0,
+  "fullRuntimeRetarget": false,
+  "androidTested": false
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "actual two independent rigs, shared orchestration only; no host/game changes, no generic retarget or alien profile",
+  "Verrin": {
+    "upper": [
+      {
+        "fps": 30,
+        "run": "Run",
+        "walk": "WalkForward",
+        "back": "Backpedal",
+        "hop": 1,
+        "score": 0,
+        "pos": [
+          0,
+          2,
+          9.947499999999993
+        ],
+        "grounded": true
+      },
+      {
+        "fps": 60,
+        "run": "Run",
+        "walk": "WalkForward",
+        "back": "Backpedal",
+        "hop": 1,
+        "score": 0,
+        "pos": [
+          0,
+          2,
+          9.947499999999993
+        ],
+        "grounded": true
+      }
+    ],
+    "lower": [
+      {
+        "fps": 30,
+        "firstStair": "COL_ADD_M14_Stair_00",
+        "grounded": true,
+        "recovered": true,
+        "score": 0
+      },
+      {
+        "fps": 60,
+        "firstStair": "COL_ADD_M14_Stair_00",
+        "grounded": true,
+        "recovered": true,
+        "score": 0
+      }
+    ],
+    "recovery": true
+  },
+  "Taro": {
+    "up": [
+      {
+        "fps": 30,
+        "position": [
+          9.899999618530273,
+          6.07,
+          -9.5
+        ],
+        "walkTime": 40.324999999998354,
+        "stairs": [
+          "COL_Stair1",
+          "COL_Stair2",
+          "COL_Stair3",
+          "COL_Stair4",
+          "COL_Stair5",
+          "COL_Stair6",
+          "COL_Stair7",
+          "COL_Stair8"
+        ],
+        "grounded": true,
+        "noMissionAuthority": true
+      },
+      {
+        "fps": 60,
+        "position": [
+          9.899999618530273,
+          6.07,
+          -9.5
+        ],
+        "walkTime": 40.324999999998354,
+        "stairs": [
+          "COL_Stair1",
+          "COL_Stair2",
+          "COL_Stair3",
+          "COL_Stair4",
+          "COL_Stair5",
+          "COL_Stair6",
+          "COL_Stair7",
+          "COL_Stair8"
+        ],
+        "grounded": true,
+        "noMissionAuthority": true
+      }
+    ],
+    "down": [
+      {
+        "fps": 30,
+        "position": [
+          9.649999618530273,
+          4.08,
+          13.899999618530273
+        ],
+        "walkTime": 40.324999999998354,
+        "stairs": [
+          "COL_Stair8",
+          "COL_Stair7",
+          "COL_Stair6",
+          "COL_Stair5",
+          "COL_Stair4",
+          "COL_Stair3",
+          "COL_Stair2",
+          "COL_Stair1"
+        ],
+        "grounded": true,
+        "noMissionAuthority": true
+      },
+      {
+        "fps": 60,
+        "position": [
+          9.649999618530273,
+          4.08,
+          13.899999618530273
+        ],
+        "walkTime": 40.324999999998354,
+        "stairs": [
+          "COL_Stair8",
+          "COL_Stair7",
+          "COL_Stair6",
+          "COL_Stair5",
+          "COL_Stair4",
+          "COL_Stair3",
+          "COL_Stair2",
+          "COL_Stair1"
+        ],
+        "grounded": true,
+        "noMissionAuthority": true
+      }
+    ],
+    "recovery": "safe hold and fresh plan required"
+  },
+  "unsupported": {
+    "alienRejected": true,
+    "wrongRigRejected": true,
+    "noHitReaction": true,
+    "noActionAuthority": true
+  }
+}

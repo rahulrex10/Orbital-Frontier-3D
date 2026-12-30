@@ -1,0 +1,28 @@
+{
+  "TaroVance": {
+    "vertices": 5709,
+    "fully_weighted": true,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bind_max_m": 1.3470736772892339e-07,
+    "wave_max_displacement_m": 0.8298492233838908,
+    "wave_moved_vertices": 475,
+    "wave_hand_above_shoulder_m": 0.19966161251068115,
+    "idle_max_displacement_m": 0.01971465308749982,
+    "return_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23
+  },
+  "GliderChild": {
+    "vertices": 4564,
+    "fully_weighted": true,
+    "max_weight_error": 2.9802322387695312e-08,
+    "bind_max_m": 1.1920928955078125e-07,
+    "wave_max_displacement_m": 0.5247542329792998,
+    "wave_moved_vertices": 439,
+    "wave_hand_above_shoulder_m": 0.13224440813064575,
+    "idle_max_displacement_m": 0.01620152696420806,
+    "return_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "Lira": {
+    "vertex_weight_count": 7328,
+    "fully_weighted": true,
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "bind_deformation_max_m": 1.6895741925311934e-07,
+    "pose_displaced_vertices": 4735,
+    "max_pose_displacement_m": 0.14597225054316496,
+    "rest_return_max_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23,
+    "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+  },
+  "AlienAstronomer": {
+    "vertex_weight_count": 5334,
+    "fully_weighted": true,
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "bind_deformation_max_m": 1.6895741925311934e-07,
+    "pose_displaced_vertices": 2819,
+    "max_pose_displacement_m": 0.17268428783856274,
+    "rest_return_max_error_m": 0.0,
+    "finite_pose": true,
+    "bone_count": 23,
+    "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+  }
+}

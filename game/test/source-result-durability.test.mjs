@@ -7,7 +7,7 @@ const actual=game.slice(game.indexOf('function missionComplete('),game.indexOf('
 function host(){
  let writes=[],ui=[],sounds=[],timers=[],els=new Map();
  const run={finished:false,startT:10,score:99,shots:4,hits:3,deaths:1,damageTaken:4,creditsEarned:60,kills:2,maxCombo:3,slingshots:0,choiceOutcome:null};const save={credits:60,ranks:{},unlocked:7,started:false,choices:{}};
- const ctx={shelterTrial:null,run,save,elapsed:42,missionIdx:6,runToken:31,MISSIONS:Array.from({length:18},(_,i)=>({title:'mission-'+i,reward:290,outro:[['JORA','...']]})),missionRank:()=> 'A',RANK_BONUS:{A:180},RANK_ORDER:{A:3},clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),missionLab:null,
+ const ctx={shelterTrial:null,workshopTrial:null,m02TerraceTrial:null,m07DistributionTrial:null,m07ResolvedToken:null,m07DistributionEnabled:()=>false,bikeTrial:null,run,save,elapsed:42,missionIdx:6,runToken:31,MISSIONS:Array.from({length:18},(_,i)=>({title:'mission-'+i,reward:290,outro:[['JORA','...']]})),missionRank:()=> 'A',RANK_BONUS:{A:180},RANK_ORDER:{A:3},clamp:(x,a,b)=>Math.min(b,Math.max(a,x)),missionLab:null,
  clearRadio(){},clearHitArcs(){},hideChoiceUI(){},show:(el,value)=>ui.push([el.id,value]),$:id=>{if(!els.has(id))els.set(id,{id,style:{}});return els.get(id);},persist:()=>writes.push(JSON.stringify(save)),audio:{sfx:id=>sounds.push(id)},input:{exitLock(){}},state:'playing',hero:{pos:{x:0,y:0,z:0}},pendingBooms:[],formatTime:x=>String(x),formatRankBonus:(a,b)=>a+' '+b,updateTouchVisibility(){},playCutscene(){},setTimeout:(fn,ms)=>timers.push([fn,ms])};
  vm.createContext(ctx);vm.runInContext(actual,ctx);return {ctx,run,save,writes,ui,sounds,timers};
 }

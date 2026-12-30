@@ -1,0 +1,2630 @@
+{
+  "schema": 1,
+  "pack": "ENV.LUMEN_CRYSTAL@v001",
+  "coordinate": "Blender Z-up, glTF +Y up; meters",
+  "assets": [
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.SPIRE@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalSpire",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.11,
+        1.32,
+        3.429
+      ],
+      "triangles": 34,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static cylinder/hull",
+      "missions": [
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.CLUSTER@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalCluster",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.807,
+        1.873,
+        2.756
+      ],
+      "triangles": 204,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M09",
+        "M04",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.CRYSTAL.MIRROR_SPLINTER@v001",
+      "version": "v001",
+      "node": "P_LumenMirrorSplinter",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.529,
+        1.944,
+        5.917
+      ],
+      "triangles": 56,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "obstacle hull",
+      "missions": [
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.CLIFF_SPIRE@v001",
+      "version": "v001",
+      "node": "P_LumenCliffSpire",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.942,
+        6.193,
+        10.2
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.LEDGE_ROCK@v001",
+      "version": "v001",
+      "node": "P_LumenLedgeRock",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.829,
+        7.072,
+        4.1
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_TERRACE@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalTerrace",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        4.0,
+        0.509
+      ],
+      "triangles": 76,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.CRYSTAL_STAIRS@v001",
+      "version": "v001",
+      "node": "P_LumenCrystalStairs",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.6,
+        4.2,
+        1.687
+      ],
+      "triangles": 192,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "8 individual walkable steps",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.BRIDGE_DECK@v001",
+      "version": "v001",
+      "node": "P_LumenBridgeDeck",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        6.0,
+        0.461
+      ],
+      "triangles": 88,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.GUARDRAIL@v001",
+      "version": "v001",
+      "node": "P_LumenGuardrail",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.15,
+        0.23,
+        0.91
+      ],
+      "triangles": 112,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "barrier",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_DISK@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryDisk",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        10.0,
+        9.927,
+        0.484
+      ],
+      "triangles": 708,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.OBSERVATORY.ARMILLARY@v001",
+      "version": "v001",
+      "node": "P_LumenArmillary",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.32,
+        2.829,
+        5.46
+      ],
+      "triangles": 982,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static pedestal",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.MECHANISM.PRISM_GATE_RING@v001",
+      "version": "v001",
+      "node": "P_LumenPrismGateRing",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        10.21,
+        1.17,
+        10.26
+      ],
+      "triangles": 1504,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "annulus; colliders near frame, aperture clear",
+      "missions": [
+        "M04",
+        "M18"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.GATE_BUTTRESS@v001",
+      "version": "v001",
+      "node": "P_LumenGateButtress",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.4,
+        2.3,
+        5.4
+      ],
+      "triangles": 132,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static box",
+      "missions": [
+        "M04"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.PRISM_PYLON@v001",
+      "version": "v001",
+      "node": "P_LumenPrismPylon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.4,
+        1.4,
+        2.7
+      ],
+      "triangles": 186,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static base",
+      "missions": [
+        "M04",
+        "M09",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.LANDING_PAD@v001",
+      "version": "v001",
+      "node": "P_LumenLandingPad",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.0,
+        7.0,
+        0.481
+      ],
+      "triangles": 524,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable disk",
+      "missions": [
+        "M09",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.TERRAIN.CRYSTAL_MOON_ROCK@v001",
+      "version": "v001",
+      "node": "P_LumenMoonRock",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.384,
+        2.718,
+        2.8
+      ],
+      "triangles": 66,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M09",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ORBIT.COLD_MOON@v001",
+      "version": "v001",
+      "node": "P_LumenColdMoon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.043,
+        3.906,
+        4
+      ],
+      "triangles": 440,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "far celestial scenery",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ORBIT.WARM_MOON@v001",
+      "version": "v001",
+      "node": "P_LumenWarmMoon",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.978,
+        4.05,
+        4
+      ],
+      "triangles": 440,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "far celestial scenery",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.STAR_MAP@v001",
+      "version": "v001",
+      "node": "P_LumenStarMap",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.8,
+        1.8,
+        0.58
+      ],
+      "triangles": 342,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "interaction marker",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_APERTURE@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryAperture",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        5.13,
+        0.895,
+        5.71
+      ],
+      "triangles": 408,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "pillar/frame only",
+      "missions": [
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.OBSERVATORY_WALL@v001",
+      "version": "v001",
+      "node": "P_LumenObservatoryWall",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        4.0,
+        1.2,
+        1.37
+      ],
+      "triangles": 124,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "barrier",
+      "missions": [
+        "M09",
+        "M04"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.PROP.ORBIT_RELAY@v001",
+      "version": "v001",
+      "node": "P_LumenOrbitRelay",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.0,
+        2.0,
+        3.448
+      ],
+      "triangles": 258,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M13",
+        "M16"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.PRISM_CAUSEWAY@v001",
+      "version": "v001",
+      "node": "P_LumenPrismCauseway",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.9,
+        3.9,
+        0.31
+      ],
+      "triangles": 64,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "walkable top",
+      "missions": [
+        "M04",
+        "M13"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    },
+    {
+      "id": "ENV.LUMEN_CRYSTAL.ARCH.BRIDGE_SUPPORT@v001",
+      "version": "v001",
+      "node": "P_LumenBridgeSupport",
+      "file": "lumen_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.4,
+        2.4,
+        4.56
+      ],
+      "triangles": 84,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center; kit grid translation reset when cloning",
+      "collision": "static hull",
+      "missions": [
+        "M04",
+        "M09"
+      ],
+      "source": "Original local procedural geometry; approved Lumen references",
+      "status": "exported/QA candidate; no game integration"
+    }
+  ],
+  "scenes": {
+    "M09_Observatory": {
+      "scene": "m09_lumen_observatory_scene.glb",
+      "collision": "m09_lumen_observatory_collisions.glb",
+      "render": "m09_lumen_observatory_preview.png",
+      "objects": 107,
+      "triangles": 12736,
+      "collision_nodes": 36,
+      "collision_proxies": [
+        {
+          "node": "COL_M09_Terrace_0",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -14,
+            1.95
+          ],
+          "blender_size_xyz": [
+            3.92,
+            4,
+            0.5
+          ],
+          "gltf_center": [
+            0,
+            1.95,
+            14
+          ],
+          "gltf_size_xyz": [
+            3.92,
+            0.5,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Terrace_1",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -10,
+            1.95
+          ],
+          "blender_size_xyz": [
+            3.92,
+            4,
+            0.5
+          ],
+          "gltf_center": [
+            0,
+            1.95,
+            10
+          ],
+          "gltf_size_xyz": [
+            3.92,
+            0.5,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Terrace_2",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -6,
+            1.95
+          ],
+          "blender_size_xyz": [
+            3.92,
+            4,
+            0.5
+          ],
+          "gltf_center": [
+            0,
+            1.95,
+            6
+          ],
+          "gltf_size_xyz": [
+            3.92,
+            0.5,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_0",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -3.7375,
+            2.305
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            0.21
+          ],
+          "gltf_center": [
+            0,
+            2.305,
+            3.7375
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            0.21,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_1",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -3.2125,
+            2.41
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            0.42
+          ],
+          "gltf_center": [
+            0,
+            2.41,
+            3.2125
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            0.42,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_2",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -2.6875,
+            2.515
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            0.63
+          ],
+          "gltf_center": [
+            0,
+            2.515,
+            2.6875
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            0.63,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_3",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -2.1624999999999996,
+            2.62
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            0.84
+          ],
+          "gltf_center": [
+            0,
+            2.62,
+            2.1624999999999996
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            0.84,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_4",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -1.6374999999999997,
+            2.725
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            1.05
+          ],
+          "gltf_center": [
+            0,
+            2.725,
+            1.6374999999999997
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            1.05,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_5",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -1.1124999999999998,
+            2.83
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            1.26
+          ],
+          "gltf_center": [
+            0,
+            2.83,
+            1.1124999999999998
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            1.26,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_6",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -0.5874999999999999,
+            2.935
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            1.47
+          ],
+          "gltf_center": [
+            0,
+            2.935,
+            0.5874999999999999
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            1.47,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Stair_7",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -0.0625,
+            3.04
+          ],
+          "blender_size_xyz": [
+            3.6,
+            0.525,
+            1.68
+          ],
+          "gltf_center": [
+            0,
+            3.04,
+            0.0625
+          ],
+          "gltf_size_xyz": [
+            3.6,
+            1.68,
+            0.525
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_UpperTerrace",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            2.2,
+            3.63
+          ],
+          "blender_size_xyz": [
+            3.92,
+            4,
+            0.5
+          ],
+          "gltf_center": [
+            0,
+            3.63,
+            -2.2
+          ],
+          "gltf_size_xyz": [
+            3.92,
+            0.5,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_DiskConnector",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            4.45,
+            3.63
+          ],
+          "blender_size_xyz": [
+            3.92,
+            1.0,
+            0.5
+          ],
+          "gltf_center": [
+            0,
+            3.63,
+            -4.45
+          ],
+          "gltf_size_xyz": [
+            3.92,
+            0.5,
+            1.0
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_DiskEntry",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            5.85,
+            3.655
+          ],
+          "blender_size_xyz": [
+            3.5,
+            3.45,
+            0.45
+          ],
+          "gltf_center": [
+            0,
+            3.655,
+            -5.85
+          ],
+          "gltf_size_xyz": [
+            3.5,
+            0.45,
+            3.45
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_DiskInner",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            9.3,
+            3.655
+          ],
+          "blender_size_xyz": [
+            6.25,
+            4.0,
+            0.45
+          ],
+          "gltf_center": [
+            0,
+            3.655,
+            -9.3
+          ],
+          "gltf_size_xyz": [
+            6.25,
+            0.45,
+            4.0
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Armillary",
+          "type": "static",
+          "blender_center": [
+            0,
+            10.05,
+            4.53
+          ],
+          "blender_size_xyz": [
+            2.08,
+            2.08,
+            1.3
+          ],
+          "gltf_center": [
+            0,
+            4.53,
+            -10.05
+          ],
+          "gltf_size_xyz": [
+            2.08,
+            1.3,
+            2.08
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_StarMap",
+          "type": "interact",
+          "blender_center": [
+            -2.2,
+            8.45,
+            4.12
+          ],
+          "blender_size_xyz": [
+            1.7,
+            1.7,
+            0.48
+          ],
+          "gltf_center": [
+            -2.2,
+            4.12,
+            -8.45
+          ],
+          "gltf_size_xyz": [
+            1.7,
+            0.48,
+            1.7
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_0_-2.25",
+          "type": "static",
+          "blender_center": [
+            -8.52,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            -8.52,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_0_2.25",
+          "type": "static",
+          "blender_center": [
+            -3.4799999999999995,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            -3.4799999999999995,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_1_-2.25",
+          "type": "static",
+          "blender_center": [
+            -2.5200000000000005,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            -2.5200000000000005,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_1_2.25",
+          "type": "static",
+          "blender_center": [
+            2.5200000000000005,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            2.5200000000000005,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_2_-2.25",
+          "type": "static",
+          "blender_center": [
+            3.4799999999999995,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            3.4799999999999995,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Aperture_2_2.25",
+          "type": "static",
+          "blender_center": [
+            8.52,
+            14.2,
+            5.5
+          ],
+          "blender_size_xyz": [
+            0.72,
+            0.98,
+            3.24
+          ],
+          "gltf_center": [
+            8.52,
+            5.5,
+            -14.2
+          ],
+          "gltf_size_xyz": [
+            0.72,
+            3.24,
+            0.98
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Wall_-5.2",
+          "type": "barrier",
+          "blender_center": [
+            -5.2,
+            10.3,
+            4.5
+          ],
+          "blender_size_xyz": [
+            1.1,
+            4,
+            1.24
+          ],
+          "gltf_center": [
+            -5.2,
+            4.5,
+            -10.3
+          ],
+          "gltf_size_xyz": [
+            1.1,
+            1.24,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Pylon_-5.2_6.7",
+          "type": "static",
+          "blender_center": [
+            -4.472,
+            6.7,
+            4.7
+          ],
+          "blender_size_xyz": [
+            1.35,
+            1.35,
+            1.65
+          ],
+          "gltf_center": [
+            -4.472,
+            4.7,
+            -6.7
+          ],
+          "gltf_size_xyz": [
+            1.35,
+            1.65,
+            1.35
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Pylon_-5.2_13.3",
+          "type": "static",
+          "blender_center": [
+            -4.472,
+            13.3,
+            4.7
+          ],
+          "blender_size_xyz": [
+            1.35,
+            1.35,
+            1.65
+          ],
+          "gltf_center": [
+            -4.472,
+            4.7,
+            -13.3
+          ],
+          "gltf_size_xyz": [
+            1.35,
+            1.65,
+            1.35
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Wall_5.2",
+          "type": "barrier",
+          "blender_center": [
+            5.2,
+            10.3,
+            4.5
+          ],
+          "blender_size_xyz": [
+            1.1,
+            4,
+            1.24
+          ],
+          "gltf_center": [
+            5.2,
+            4.5,
+            -10.3
+          ],
+          "gltf_size_xyz": [
+            1.1,
+            1.24,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Pylon_5.2_6.7",
+          "type": "static",
+          "blender_center": [
+            4.472,
+            6.7,
+            4.7
+          ],
+          "blender_size_xyz": [
+            1.35,
+            1.35,
+            1.65
+          ],
+          "gltf_center": [
+            4.472,
+            4.7,
+            -6.7
+          ],
+          "gltf_size_xyz": [
+            1.35,
+            1.65,
+            1.35
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Pylon_5.2_13.3",
+          "type": "static",
+          "blender_center": [
+            4.472,
+            13.3,
+            4.7
+          ],
+          "blender_size_xyz": [
+            1.35,
+            1.35,
+            1.65
+          ],
+          "gltf_center": [
+            4.472,
+            4.7,
+            -13.3
+          ],
+          "gltf_size_xyz": [
+            1.35,
+            1.65,
+            1.35
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_-1.95_-14",
+          "type": "barrier",
+          "blender_center": [
+            -1.95,
+            -14,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            -1.95,
+            2.63,
+            14
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_1.95_-14",
+          "type": "barrier",
+          "blender_center": [
+            1.95,
+            -14,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            1.95,
+            2.63,
+            14
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_-1.95_-10",
+          "type": "barrier",
+          "blender_center": [
+            -1.95,
+            -10,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            -1.95,
+            2.63,
+            10
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_1.95_-10",
+          "type": "barrier",
+          "blender_center": [
+            1.95,
+            -10,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            1.95,
+            2.63,
+            10
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_-1.95_-6",
+          "type": "barrier",
+          "blender_center": [
+            -1.95,
+            -6,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            -1.95,
+            2.63,
+            6
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_Rail_1.95_-6",
+          "type": "barrier",
+          "blender_center": [
+            1.95,
+            -6,
+            2.63
+          ],
+          "blender_size_xyz": [
+            0.22,
+            4,
+            0.86
+          ],
+          "gltf_center": [
+            1.95,
+            2.63,
+            6
+          ],
+          "gltf_size_xyz": [
+            0.22,
+            0.86,
+            4
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M09_ResetVolume",
+          "type": "reset_volume",
+          "blender_center": [
+            0,
+            1,
+            -6.0
+          ],
+          "blender_size_xyz": [
+            37,
+            50,
+            1.0
+          ],
+          "gltf_center": [
+            0,
+            -6.0,
+            -1
+          ],
+          "gltf_size_xyz": [
+            37,
+            1.0,
+            50
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        }
+      ],
+      "batched_scene": "m09_lumen_observatory_batched.glb",
+      "raw_stats": {
+        "bytes": 242448,
+        "mesh_nodes": 107,
+        "mesh_definitions": 15,
+        "materials": 16,
+        "unique_primitives": 67,
+        "node_primitives": 443,
+        "scene_triangles": 12736
+      },
+      "batched_stats": {
+        "bytes": 795408,
+        "mesh_nodes": 5,
+        "mesh_definitions": 5,
+        "materials": 16,
+        "unique_primitives": 56,
+        "node_primitives": 56,
+        "scene_triangles": 12736
+      },
+      "collision_stats": {
+        "bytes": 43852,
+        "mesh_nodes": 36,
+        "mesh_definitions": 36,
+        "materials": 1,
+        "unique_primitives": 36,
+        "node_primitives": 36,
+        "scene_triangles": 432
+      }
+    },
+    "M04_PrismGate": {
+      "scene": "m04_prism_gate_scene.glb",
+      "collision": "m04_prism_gate_collisions.glb",
+      "render": "m04_prism_gate_preview.png",
+      "objects": 66,
+      "triangles": 7800,
+      "collision_nodes": 22,
+      "collision_proxies": [
+        {
+          "node": "COL_M04_Causeway_0",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -14,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            14
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Causeway_1",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -10.1,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            10.1
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Causeway_2",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -6.2,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            6.2
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Causeway_3",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            -2.3,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            2.3
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Causeway_4",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            1.6,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            -1.6
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_-1_-10.1",
+          "type": "barrier",
+          "blender_center": [
+            -1.94,
+            -10.1,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            -1.94,
+            4.7,
+            10.1
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_1_-10.1",
+          "type": "barrier",
+          "blender_center": [
+            1.94,
+            -10.1,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            1.94,
+            4.7,
+            10.1
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_-1_-6.2",
+          "type": "barrier",
+          "blender_center": [
+            -1.94,
+            -6.2,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            -1.94,
+            4.7,
+            6.2
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_1_-6.2",
+          "type": "barrier",
+          "blender_center": [
+            1.94,
+            -6.2,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            1.94,
+            4.7,
+            6.2
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_-1_-2.3",
+          "type": "barrier",
+          "blender_center": [
+            -1.94,
+            -2.3,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            -1.94,
+            4.7,
+            2.3
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_1_-2.3",
+          "type": "barrier",
+          "blender_center": [
+            1.94,
+            -2.3,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            1.94,
+            4.7,
+            2.3
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_-1_1.6",
+          "type": "barrier",
+          "blender_center": [
+            -1.94,
+            1.6,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            -1.94,
+            4.7,
+            -1.6
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Rail_1_1.6",
+          "type": "barrier",
+          "blender_center": [
+            1.94,
+            1.6,
+            4.7
+          ],
+          "blender_size_xyz": [
+            0.2,
+            3.86,
+            0.8
+          ],
+          "gltf_center": [
+            1.94,
+            4.7,
+            -1.6
+          ],
+          "gltf_size_xyz": [
+            0.2,
+            0.8,
+            3.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Buttress_-5.15",
+          "type": "static",
+          "blender_center": [
+            -5.15,
+            2.2,
+            5.8
+          ],
+          "blender_size_xyz": [
+            2.8,
+            2.7,
+            6.0
+          ],
+          "gltf_center": [
+            -5.15,
+            5.8,
+            -2.2
+          ],
+          "gltf_size_xyz": [
+            2.8,
+            6.0,
+            2.7
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Buttress_5.15",
+          "type": "static",
+          "blender_center": [
+            5.15,
+            2.2,
+            5.8
+          ],
+          "blender_size_xyz": [
+            2.8,
+            2.7,
+            6.0
+          ],
+          "gltf_center": [
+            5.15,
+            5.8,
+            -2.2
+          ],
+          "gltf_size_xyz": [
+            2.8,
+            6.0,
+            2.7
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Gate_Left",
+          "type": "static",
+          "blender_center": [
+            -4.85,
+            2.0,
+            8.5
+          ],
+          "blender_size_xyz": [
+            1.1,
+            0.86,
+            5.0
+          ],
+          "gltf_center": [
+            -4.85,
+            8.5,
+            -2.0
+          ],
+          "gltf_size_xyz": [
+            1.1,
+            5.0,
+            0.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Gate_Right",
+          "type": "static",
+          "blender_center": [
+            4.85,
+            2.0,
+            8.5
+          ],
+          "blender_size_xyz": [
+            1.1,
+            0.86,
+            5.0
+          ],
+          "gltf_center": [
+            4.85,
+            8.5,
+            -2.0
+          ],
+          "gltf_size_xyz": [
+            1.1,
+            5.0,
+            0.86
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Gate_Upper",
+          "type": "static",
+          "blender_center": [
+            0,
+            2.0,
+            13.14
+          ],
+          "blender_size_xyz": [
+            5.0,
+            0.85,
+            0.95
+          ],
+          "gltf_center": [
+            0,
+            13.14,
+            -2.0
+          ],
+          "gltf_size_xyz": [
+            5.0,
+            0.95,
+            0.85
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_BeyondGate_0",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            5.5,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            -5.5
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_BeyondGate_1",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            9.4,
+            4.15
+          ],
+          "blender_size_xyz": [
+            3.8,
+            3.9,
+            0.3
+          ],
+          "gltf_center": [
+            0,
+            4.15,
+            -9.4
+          ],
+          "gltf_size_xyz": [
+            3.8,
+            0.3,
+            3.9
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_LandingPad",
+          "type": "walkable",
+          "blender_center": [
+            0,
+            13.25,
+            4.1
+          ],
+          "blender_size_xyz": [
+            3.5,
+            3.8,
+            0.4
+          ],
+          "gltf_center": [
+            0,
+            4.1,
+            -13.25
+          ],
+          "gltf_size_xyz": [
+            3.5,
+            0.4,
+            3.8
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_M04_Reset",
+          "type": "reset_volume",
+          "blender_center": [
+            0,
+            1,
+            -7.5
+          ],
+          "blender_size_xyz": [
+            38,
+            45,
+            1
+          ],
+          "gltf_center": [
+            0,
+            -7.5,
+            -1
+          ],
+          "gltf_size_xyz": [
+            38,
+            1,
+            45
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        }
+      ],
+      "batched_scene": "m04_prism_gate_batched.glb",
+      "raw_stats": {
+        "bytes": 197932,
+        "mesh_nodes": 66,
+        "mesh_definitions": 12,
+        "materials": 16,
+        "unique_primitives": 57,
+        "node_primitives": 272,
+        "scene_triangles": 7800
+      },
+      "batched_stats": {
+        "bytes": 471624,
+        "mesh_nodes": 3,
+        "mesh_definitions": 3,
+        "materials": 16,
+        "unique_primitives": 39,
+        "node_primitives": 39,
+        "scene_triangles": 7800
+      },
+      "collision_stats": {
+        "bytes": 27208,
+        "mesh_nodes": 22,
+        "mesh_definitions": 22,
+        "materials": 1,
+        "unique_primitives": 22,
+        "node_primitives": 22,
+        "scene_triangles": 264
+      }
+    },
+    "M13_M16_OrbitalCrystals": {
+      "scene": "m13_m16_orbital_crystals_scene.glb",
+      "collision": "m13_m16_orbital_crystals_collisions.glb",
+      "render": "m13_m16_orbital_crystals_preview.png",
+      "objects": 64,
+      "triangles": 9316,
+      "collision_nodes": 16,
+      "collision_proxies": [
+        {
+          "node": "COL_FLIGHT_Shard_-1_0",
+          "type": "obstacle",
+          "blender_center": [
+            -8.986422576040475,
+            -18,
+            0.6313271761740822
+          ],
+          "blender_size_xyz": [
+            4.842111745103594,
+            4.842111745103594,
+            9.146211074084565
+          ],
+          "gltf_center": [
+            -8.986422576040475,
+            0.6313271761740822,
+            18
+          ],
+          "gltf_size_xyz": [
+            4.842111745103594,
+            9.146211074084565,
+            4.842111745103594
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_1",
+          "type": "obstacle",
+          "blender_center": [
+            -9.843417600045537,
+            -11,
+            0.05525482661614012
+          ],
+          "blender_size_xyz": [
+            4.450667211376231,
+            4.450667211376231,
+            8.406815843710659
+          ],
+          "gltf_center": [
+            -9.843417600045537,
+            0.05525482661614012,
+            11
+          ],
+          "gltf_size_xyz": [
+            4.450667211376231,
+            8.406815843710659,
+            4.450667211376231
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_2",
+          "type": "obstacle",
+          "blender_center": [
+            -9.95408629339958,
+            -4,
+            -0.49037865050661567
+          ],
+          "blender_size_xyz": [
+            3.1950975688676007,
+            3.1950975688676007,
+            6.035184296749912
+          ],
+          "gltf_center": [
+            -9.95408629339958,
+            -0.49037865050661567,
+            4
+          ],
+          "gltf_size_xyz": [
+            3.1950975688676007,
+            6.035184296749912,
+            3.1950975688676007
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_3",
+          "type": "obstacle",
+          "blender_center": [
+            -8.189581716810654,
+            3,
+            3.9279820047977534
+          ],
+          "blender_size_xyz": [
+            2.527101316256349,
+            2.527101316256349,
+            4.773413597373104
+          ],
+          "gltf_center": [
+            -8.189581716810654,
+            3.9279820047977534,
+            -3
+          ],
+          "gltf_size_xyz": [
+            2.527101316256349,
+            4.773413597373104,
+            2.527101316256349
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_4",
+          "type": "obstacle",
+          "blender_center": [
+            -8.97953203871758,
+            10,
+            1.9792025606678343
+          ],
+          "blender_size_xyz": [
+            3.3864823794850203,
+            3.3864823794850203,
+            6.3966889390272605
+          ],
+          "gltf_center": [
+            -8.97953203871758,
+            1.9792025606678343,
+            -10
+          ],
+          "gltf_size_xyz": [
+            3.3864823794850203,
+            6.3966889390272605,
+            3.3864823794850203
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_5",
+          "type": "obstacle",
+          "blender_center": [
+            -8.070303400822027,
+            17,
+            0.8606827878164243
+          ],
+          "blender_size_xyz": [
+            2.846775339560644,
+            2.846775339560644,
+            5.377242308058994
+          ],
+          "gltf_center": [
+            -8.070303400822027,
+            0.8606827878164243,
+            -17
+          ],
+          "gltf_size_xyz": [
+            2.846775339560644,
+            5.377242308058994,
+            2.846775339560644
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_-1_6",
+          "type": "obstacle",
+          "blender_center": [
+            -12.109670163749804,
+            24,
+            4.20273334310868
+          ],
+          "blender_size_xyz": [
+            4.440970644850913,
+            4.440970644850913,
+            8.388500106940613
+          ],
+          "gltf_center": [
+            -12.109670163749804,
+            4.20273334310868,
+            -24
+          ],
+          "gltf_size_xyz": [
+            4.440970644850913,
+            8.388500106940613,
+            4.440970644850913
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_0",
+          "type": "obstacle",
+          "blender_center": [
+            12.444440396407057,
+            -18,
+            0.7262714548584852
+          ],
+          "blender_size_xyz": [
+            4.464421531162389,
+            4.464421531162389,
+            8.432796225528957
+          ],
+          "gltf_center": [
+            12.444440396407057,
+            0.7262714548584852,
+            18
+          ],
+          "gltf_size_xyz": [
+            4.464421531162389,
+            8.432796225528957,
+            4.464421531162389
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_1",
+          "type": "obstacle",
+          "blender_center": [
+            8.633811619861783,
+            -11,
+            0.4982906429965863
+          ],
+          "blender_size_xyz": [
+            3.777048487263715,
+            3.777048487263715,
+            7.134424920387017
+          ],
+          "gltf_center": [
+            8.633811619861783,
+            0.4982906429965863,
+            11
+          ],
+          "gltf_size_xyz": [
+            3.777048487263715,
+            7.134424920387017,
+            3.777048487263715
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_2",
+          "type": "obstacle",
+          "blender_center": [
+            9.656206626516857,
+            -4,
+            3.8957812407597254
+          ],
+          "blender_size_xyz": [
+            4.5046956501420885,
+            4.5046956501420885,
+            8.5088695613795
+          ],
+          "gltf_center": [
+            9.656206626516857,
+            3.8957812407597254,
+            4
+          ],
+          "gltf_size_xyz": [
+            4.5046956501420885,
+            8.5088695613795,
+            4.5046956501420885
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_3",
+          "type": "obstacle",
+          "blender_center": [
+            11.6863024553788,
+            3,
+            1.8696460059557167
+          ],
+          "blender_size_xyz": [
+            4.782129558417178,
+            4.782129558417178,
+            9.032911388121336
+          ],
+          "gltf_center": [
+            11.6863024553788,
+            1.8696460059557167,
+            -3
+          ],
+          "gltf_size_xyz": [
+            4.782129558417178,
+            9.032911388121336,
+            4.782129558417178
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_4",
+          "type": "obstacle",
+          "blender_center": [
+            9.917767817371617,
+            10,
+            0.6996435384222597
+          ],
+          "blender_size_xyz": [
+            4.91950206679962,
+            4.91950206679962,
+            9.292392792843726
+          ],
+          "gltf_center": [
+            9.917767817371617,
+            0.6996435384222597,
+            -10
+          ],
+          "gltf_size_xyz": [
+            4.91950206679962,
+            9.292392792843726,
+            4.91950206679962
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_5",
+          "type": "obstacle",
+          "blender_center": [
+            8.471336513250435,
+            17,
+            3.9544895043566424
+          ],
+          "blender_size_xyz": [
+            2.5720474483906504,
+            2.5720474483906504,
+            4.858311846960117
+          ],
+          "gltf_center": [
+            8.471336513250435,
+            3.9544895043566424,
+            -17
+          ],
+          "gltf_size_xyz": [
+            2.5720474483906504,
+            4.858311846960117,
+            2.5720474483906504
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Shard_1_6",
+          "type": "obstacle",
+          "blender_center": [
+            8.280840874047541,
+            24,
+            1.5684575935781684
+          ],
+          "blender_size_xyz": [
+            4.637367251108566,
+            4.637367251108566,
+            8.75947147431618
+          ],
+          "gltf_center": [
+            8.280840874047541,
+            1.5684575935781684,
+            -24
+          ],
+          "gltf_size_xyz": [
+            4.637367251108566,
+            8.75947147431618,
+            4.637367251108566
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Relay_0",
+          "type": "obstacle",
+          "blender_center": [
+            -10,
+            18,
+            -2
+          ],
+          "blender_size_xyz": [
+            3.2,
+            3.2,
+            3.5
+          ],
+          "gltf_center": [
+            -10,
+            -2,
+            -18
+          ],
+          "gltf_size_xyz": [
+            3.2,
+            3.5,
+            3.2
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        },
+        {
+          "node": "COL_FLIGHT_Relay_1",
+          "type": "obstacle",
+          "blender_center": [
+            12,
+            22,
+            0
+          ],
+          "blender_size_xyz": [
+            3.2,
+            3.2,
+            3.5
+          ],
+          "gltf_center": [
+            12,
+            0,
+            -22
+          ],
+          "gltf_size_xyz": [
+            3.2,
+            3.5,
+            3.2
+          ],
+          "rotation_about_y": 0,
+          "source": "authored conservative proxy"
+        }
+      ],
+      "batched_scene": "m13_m16_orbital_crystals_batched.glb",
+      "raw_stats": {
+        "bytes": 292532,
+        "mesh_nodes": 64,
+        "mesh_definitions": 9,
+        "materials": 22,
+        "unique_primitives": 38,
+        "node_primitives": 233,
+        "scene_triangles": 9316
+      },
+      "batched_stats": {
+        "bytes": 607988,
+        "mesh_nodes": 4,
+        "mesh_definitions": 4,
+        "materials": 22,
+        "unique_primitives": 50,
+        "node_primitives": 50,
+        "scene_triangles": 9316
+      },
+      "collision_stats": {
+        "bytes": 20028,
+        "mesh_nodes": 16,
+        "mesh_definitions": 16,
+        "materials": 1,
+        "unique_primitives": 16,
+        "node_primitives": 16,
+        "scene_triangles": 192
+      }
+    }
+  },
+  "source_art": [
+    "M04_0",
+    "M09_0",
+    "M09_2",
+    "M09_3",
+    "M13_3",
+    "M16_0",
+    "M16_1",
+    "M16_2",
+    "S01_4",
+    "S01_6"
+  ],
+  "routes": {
+    "M09_Observatory": {
+      "spawn_gltf": [
+        0,
+        2.2,
+        14
+      ],
+      "walk_target_gltf": [
+        -1.6,
+        3.88,
+        -9
+      ],
+      "stair_rise_m": 0.21,
+      "stair_run_m": 0.525,
+      "armillary_gltf": [
+        0,
+        3.88,
+        -10.05
+      ],
+      "star_map_gltf": [
+        -2.2,
+        3.88,
+        -8.45
+      ]
+    },
+    "M04_PrismGate": {
+      "spawn_gltf": [
+        0,
+        4.3,
+        14
+      ],
+      "flight_aperture_center_gltf": [
+        0,
+        8.5,
+        -2
+      ],
+      "clear_inner_radius_m": 4.4,
+      "walk_target_gltf": [
+        0,
+        4.3,
+        -13.4
+      ]
+    },
+    "M13_M16_OrbitalCrystals": {
+      "flight_spawn_gltf": [
+        0,
+        0,
+        18
+      ],
+      "flight_target_gltf": [
+        0,
+        0,
+        -32
+      ],
+      "lane_clear_half_width_m": 4.5
+    }
+  },
+  "notes": [
+    "Actual Blender-authored environment geometry, not user-supplied art planes.",
+    "M09 and M04 walkable centerline is a production blockout; full capsule/input/physics/device tests pending. M13/M16 corridor is flight-only scenery and proxy geometry.",
+    "Terrain dressing outside authored pathways is not walkable by design."
+  ],
+  "modular_kit_stats": {
+    "bytes": 436304,
+    "mesh_nodes": 24,
+    "mesh_definitions": 24,
+    "materials": 24,
+    "unique_primitives": 115,
+    "node_primitives": 115,
+    "scene_triangles": 7176
+  },
+  "status": "validated static geometry and export; runtime/device testing pending"
+}

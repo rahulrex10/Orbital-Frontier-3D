@@ -2,7 +2,7 @@ name: Build game + APK
 
 on:
   push:
-    branches: ['**']
+    branches-ignore: ['production-assets', 'production-assets/**']
   pull_request:
   workflow_dispatch:
 
@@ -23,6 +23,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-pil
       - run: npm run test:candidate
       - run: npm run build:game
+      - run: npm run test:shipping-geography
+      - run: npm run test:android-launch-built
       - uses: actions/upload-artifact@v7
         with:
           name: orbital-frontier-3d-web
@@ -42,6 +44,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts && npm run build:game
+      - run: npm run test:shipping-geography
+      - run: npm run test:android-launch-built
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

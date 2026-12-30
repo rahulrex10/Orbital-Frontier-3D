@@ -1,0 +1,97 @@
+{
+  "status": "base exported, game integration pending",
+  "missions": {
+    "M05": "Broken Relay: one localized fictional anomaly incident, never traverse core",
+    "M17": "Vale incursion echo only; same assembly with optional altered palette/scale later",
+    "M07": "The Hollow Gate: separate triple ring resonance crystal, unrelated to black hole event"
+  },
+  "coordinate": "Blender metres Z-up, glTF +Y up; all assemblies local pivot origin at center",
+  "reference_user_uploads": [
+    "171734.png",
+    "171731.png"
+  ],
+  "new_assets": [
+    "ENV.RELAY_ANOMALY.VISUAL.DARKCORE@v001",
+    "ENV.RELAY_ANOMALY.VISUAL.DISC_ASSEMBLY@v001",
+    "ENV.RELAY_ANOMALY.VISUAL.RIM@v001",
+    "ENV.RELAY_ANOMALY.VISUAL.DUSTSTREAM@v001",
+    "ENV.RELAY_ANOMALY.VISUAL.DEBRIS_LAYOUT@v001",
+    "ENV.RELAY_ANOMALY.VISUAL.RESONANCE_CORE@v001"
+  ],
+  "reused_catalog_nodes": [
+    {
+      "node": "P_RingFragment_A",
+      "source_asset_id": "ENV.SHATTERED_RING.MECHANISM.RING_FRAGMENT_A@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_RingFragment_B",
+      "source_asset_id": "ENV.SHATTERED_RING.MECHANISM.RING_FRAGMENT_B@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_HullDebris",
+      "source_asset_id": "ENV.SHATTERED_RING.PROP.HULL_DEBRIS@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_FloatingRock",
+      "source_asset_id": "ENV.SHATTERED_RING.TERRAIN.ROCK_SMALL@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_FloatingRock_B",
+      "source_asset_id": "ENV.SHATTERED_RING.TERRAIN.ROCK_LARGE@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_RingTruss",
+      "source_asset_id": "ENV.SHATTERED_RING.ARCH.RING_TRUSS@v001",
+      "file": "../orbital_prototype/orbital_modular_kit.glb"
+    },
+    {
+      "node": "P_LumenPrismGateRing",
+      "source_asset_id": "ENV.LUMEN_CRYSTAL.MECHANISM.PRISM_GATE_RING@v001",
+      "file": "../lumen_prototype/lumen_modular_kit.glb"
+    },
+    {
+      "node": "P_LumenCrystalSpire",
+      "source_asset_id": "ENV.LUMEN_CRYSTAL.CRYSTAL.SPIRE@v001",
+      "file": "../lumen_prototype/lumen_modular_kit.glb"
+    }
+  ],
+  "files": {
+    "relay_anomaly_visual.glb": {
+      "triangles": 11954,
+      "primitives": 151,
+      "objects": 41
+    },
+    "resonance_crystal_assembly.glb": {
+      "triangles": 4592,
+      "primitives": 29,
+      "objects": 13
+    },
+    "anomaly_forbidden_volume_proxy.glb": {
+      "shape": "sphere",
+      "radius_m": 16,
+      "render": false
+    },
+    "anomaly_safe_boundary_markers.glb": {
+      "radii_m": [
+        16,
+        21
+      ],
+      "render": "optional navigation presentation only"
+    }
+  },
+  "visual_params": {
+    "dark_core_radius_m": 4.15,
+    "disc_outer_radius_approx_m": 16,
+    "forbidden_visual_guard_radius_m": 16,
+    "caution_radius_m": 21,
+    "preview_clip_seconds": 4,
+    "suggested_playback_speed": 0.08,
+    "notes": "arbitrary fictional visualization units, no force law, no gravitational trajectory, no capture/escape implementation; visual loop can be slowed, stopped, faded by engine; not scientific/rendered lensing."
+  },
+  "reused_ring_note": "P_LumenPrismGateRing imported from archived GLB; source mesh transformed to centered pivot, scaled/rotated as separate instances; no recreated geometry. Reused P_LumenCrystalSpire integrated with new faceted luminous prism, as separate nodes."
+}

@@ -1,0 +1,12 @@
+{
+  "total": 378,
+  "passed": 378,
+  "failed": [],
+  "sample_spacing_m": 0.33,
+  "lateral_offsets_m": [
+    0,
+    -0.55,
+    0.55
+  ],
+  "criteria": "walkable visual and proxy ray hits within 0.045m on full route; does not validate runtime player controller"
+}

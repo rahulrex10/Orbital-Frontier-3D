@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "completed_packs": [
+    "ENV.SUNSTONE@v001"
+  ],
+  "future_packs": [
+    "ENV.MERIDIAN",
+    "ENV.LUMEN_CRYSTAL",
+    "ENV.SHATTERED_RING",
+    "ENV.VALE_WAYFINDER",
+    "ENV.SHARED"
+  ],
+  "asset_count": 17,
+  "assets": [
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.CLIFF_A@v001",
+      "version": "v001",
+      "node": "P_CanyonCliff_A",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.069,
+        4.355,
+        6.104
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.CLIFF_B@v001",
+      "version": "v001",
+      "node": "P_CanyonCliff_B",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        8.238,
+        5.898,
+        10.075
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.TERRACE_BLOCK@v001",
+      "version": "v001",
+      "node": "P_TerraceBlock",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        6.586,
+        4.223,
+        2.13
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "walkable top",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.CANAL_EDGE@v001",
+      "version": "v001",
+      "node": "P_CanalEdge",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.687,
+        5.292,
+        0.913
+      ],
+      "triangles": 176,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.TERRACE_BRIDGE@v001",
+      "version": "v001",
+      "node": "P_TerraceBridge",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.8,
+        2.41,
+        4.85
+      ],
+      "triangles": 880,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "walkable deck",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.CANYON_ARCH@v001",
+      "version": "v001",
+      "node": "P_CanyonArch",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        7.04,
+        1.4,
+        4.905
+      ],
+      "triangles": 348,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "pillar proxies",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.STAIR_FLIGHT@v001",
+      "version": "v001",
+      "node": "P_StairFlight",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.5,
+        4.4,
+        2.0
+      ],
+      "triangles": 224,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "step proxies",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.STONE_PARAPET@v001",
+      "version": "v001",
+      "node": "P_StoneParapet",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.04,
+        0.48,
+        0.79
+      ],
+      "triangles": 420,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RAIL_SEGMENT@v001",
+      "version": "v001",
+      "node": "P_RailSegment",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.89,
+        0.14,
+        1.05
+      ],
+      "triangles": 108,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.TERRAIN.RUBBLE_SCATTER@v001",
+      "version": "v001",
+      "node": "P_RubbleScatter",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.297,
+        1.16,
+        0.196
+      ],
+      "triangles": 880,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.FOLIAGE.SHRUB@v001",
+      "version": "v001",
+      "node": "P_Shrub",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        1.262,
+        1.249,
+        0.854
+      ],
+      "triangles": 320,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.PROP.TERRACE_LANTERN@v001",
+      "version": "v001",
+      "node": "P_TerraceLantern",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        0.45,
+        0.41,
+        2.3
+      ],
+      "triangles": 140,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.MARKET_CANOPY@v001",
+      "version": "v001",
+      "node": "P_MarketCanopy",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.46,
+        1.8,
+        2.5
+      ],
+      "triangles": 84,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "dressing",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.TERRACE_DOOR@v001",
+      "version": "v001",
+      "node": "P_TerraceDoor",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        3.52,
+        1.05,
+        3.33
+      ],
+      "triangles": 112,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "static",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.ARCH.RETAINING_WALL@v001",
+      "version": "v001",
+      "node": "P_RetainingWall",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        2.95,
+        0.6,
+        1.815
+      ],
+      "triangles": 336,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "barrier",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.WATER.CANAL_WATER_STRIP@v001",
+      "version": "v001",
+      "node": "P_CanalWaterStrip",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        5.0,
+        6.0,
+        0.04
+      ],
+      "triangles": 44,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "nonwalkable",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001",
+      "version": "v001",
+      "node": "P_PaperGlider",
+      "file": "m02_sunstone_modular_kit.glb",
+      "dimensions_xyz_m": [
+        0.58,
+        0.57,
+        0.1
+      ],
+      "triangles": 3,
+      "coordinate": "Blender Z-up authoring; glTF +Y up; meters",
+      "origin": "local base center (glider center); kit grid transform reset when cloning",
+      "collision": "interaction",
+      "source": "Original procedural geometry; M02 visual direction reference",
+      "status": "exported and structurally validated; gameplay integration pending"
+    }
+  ]
+}

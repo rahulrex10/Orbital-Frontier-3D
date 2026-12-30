@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "coordinate": "Blender +Z up / +Y forward; exported glTF +Y up / \u2212Z forward; meters",
+  "source_art": [
+    "S02_4 (Mirror Ace rival pilot caption)"
+  ],
+  "repo_reference": "docs/VANGUARD.md, docs/manifest.json, tools/wayfinder.py @ cb443892f4c947bdf0bbefca613dbf1e9610ee4e, read-only",
+  "rig_note": "Custom labelled humanoid, not stock 59-bone Vanguard; Blender GLB exports one custom idle clip. Full retargeting not validated; separate finger articulation/cloth dynamics pending. Mirror Ace is a proposed pilot visual, not a separate implemented enemy.",
+  "characters": {
+    "MirrorAce": {
+      "asset_id": "CHAR.MIRRORACE@v001",
+      "file": "MirrorAce_base_v001.glb",
+      "mesh": "MirrorAce_Skinned",
+      "rig": "MirrorAce_Rig",
+      "bone_count": 23,
+      "vertex_count": 2050,
+      "triangles": 3792,
+      "material_count": 11,
+      "bounds_xyz_m_blender": [
+        [
+          -0.421,
+          0.421
+        ],
+        [
+          -0.2215,
+          0.181
+        ],
+        [
+          0.012,
+          1.925
+        ]
+      ],
+      "joints": [
+        {
+          "name": "Root",
+          "head": [
+            0,
+            0,
+            0
+          ],
+          "tail": [
+            0,
+            0,
+            0.12
+          ],
+          "parent": null
+        },
+        {
+          "name": "Hips",
+          "head": [
+            0,
+            0,
+            0.94
+          ],
+          "tail": [
+            0,
+            0,
+            1.07
+          ],
+          "parent": "Root"
+        },
+        {
+          "name": "Spine",
+          "head": [
+            0,
+            0,
+            1.07
+          ],
+          "tail": [
+            0,
+            0,
+            1.23
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "Spine1",
+          "head": [
+            0,
+            0,
+            1.23
+          ],
+          "tail": [
+            0,
+            0,
+            1.38
+          ],
+          "parent": "Spine"
+        },
+        {
+          "name": "Spine2",
+          "head": [
+            0,
+            0,
+            1.38
+          ],
+          "tail": [
+            0,
+            0,
+            1.48
+          ],
+          "parent": "Spine1"
+        },
+        {
+          "name": "Neck",
+          "head": [
+            0,
+            0,
+            1.48
+          ],
+          "tail": [
+            0,
+            0,
+            1.57
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "Head",
+          "head": [
+            0,
+            0,
+            1.57
+          ],
+          "tail": [
+            0,
+            0,
+            1.88
+          ],
+          "parent": "Neck"
+        },
+        {
+          "name": "LeftShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "LeftArm",
+          "head": [
+            -0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "LeftShoulder"
+        },
+        {
+          "name": "LeftForeArm",
+          "head": [
+            -0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "LeftArm"
+        },
+        {
+          "name": "LeftHand",
+          "head": [
+            -0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            -0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "LeftForeArm"
+        },
+        {
+          "name": "LeftUpLeg",
+          "head": [
+            -0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "LeftLeg",
+          "head": [
+            -0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "parent": "LeftUpLeg"
+        },
+        {
+          "name": "LeftFoot",
+          "head": [
+            -0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "LeftLeg"
+        },
+        {
+          "name": "LeftToeBase",
+          "head": [
+            -0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            -0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "LeftFoot"
+        },
+        {
+          "name": "RightShoulder",
+          "head": [
+            0,
+            0,
+            1.45
+          ],
+          "tail": [
+            0.22,
+            0,
+            1.46
+          ],
+          "parent": "Spine2"
+        },
+        {
+          "name": "RightArm",
+          "head": [
+            0.22,
+            0,
+            1.46
+          ],
+          "tail": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "parent": "RightShoulder"
+        },
+        {
+          "name": "RightForeArm",
+          "head": [
+            0.315,
+            0.015,
+            1.255
+          ],
+          "tail": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "parent": "RightArm"
+        },
+        {
+          "name": "RightHand",
+          "head": [
+            0.375,
+            0.035,
+            1.06
+          ],
+          "tail": [
+            0.394,
+            0.052,
+            0.965
+          ],
+          "parent": "RightForeArm"
+        },
+        {
+          "name": "RightUpLeg",
+          "head": [
+            0.111,
+            0,
+            0.94
+          ],
+          "tail": [
+            0.118,
+            0,
+            0.53
+          ],
+          "parent": "Hips"
+        },
+        {
+          "name": "RightLeg",
+          "head": [
+            0.118,
+            0,
+            0.53
+          ],
+          "tail": [
+            0.122,
+            0,
+            0.15
+          ],
+          "parent": "RightUpLeg"
+        },
+        {
+          "name": "RightFoot",
+          "head": [
+            0.122,
+            0,
+            0.15
+          ],
+          "tail": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "parent": "RightLeg"
+        },
+        {
+          "name": "RightToeBase",
+          "head": [
+            0.126,
+            0.14,
+            0.07
+          ],
+          "tail": [
+            0.126,
+            0.21,
+            0.06
+          ],
+          "parent": "RightFoot"
+        }
+      ],
+      "animations": [
+        "Idle"
+      ],
+      "validation": {
+        "vertex_weight_count": 2050,
+        "fully_weighted": true,
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "bind_deformation_max_m": 1.6941881428434166e-07,
+        "pose_displaced_vertices": 804,
+        "max_pose_displacement_m": 0.14597225054316496,
+        "rest_return_max_error_m": 0.0,
+        "finite_pose": true,
+        "bone_count": 23,
+        "status": "static weight and sampled deformation only; runtime retarget/action/contact tests pending"
+      },
+      "role": "Proposed Mirror Ace humanoid pilot per S02_4, possible M05/M16 generic Ace portrait; association not established in code",
+      "status": "base asset generated and pose tested; further art fidelity, runtime integration and Android playtest pending"
+    }
+  }
+}

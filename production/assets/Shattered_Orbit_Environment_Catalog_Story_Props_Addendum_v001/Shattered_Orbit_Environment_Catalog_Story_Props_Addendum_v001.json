@@ -1,0 +1,228 @@
+{
+  "schema": "environment-master-catalog-story-prop-addendum-v001",
+  "base_revision": "v001 untouched",
+  "base_catalog_sha256": "e15de168abc9ef56aeaad27c0cfade3c8de38841682b43f7829195bf86159912",
+  "base_catalog_url": "https://drive.google.com/file/d/1co65Dp1otCZs8ki-WQytqX6uUiv04ctK/view?usp=drivesdk",
+  "summary": {
+    "prior_asset_count": 143,
+    "new_unique_prop_count": 4,
+    "combined_unique_asset_count": 147,
+    "prior_module_triangles": 52203,
+    "new_prop_triangles": 1974,
+    "combined_library_triangles": 54177,
+    "scene_layouts_unchanged": 15,
+    "mapped_missions_unchanged": 18
+  },
+  "pack_zip": {
+    "url": "https://drive.google.com/file/d/1uZI7GuuXsoMCnU1OR6xk5jmd7pektX6N/view?usp=drivesdk",
+    "sha256": "1c77129801a336495f582299b9138961498975d11eccdb561bfddeb533dd12ae",
+    "shared": false
+  },
+  "preview": {
+    "url": "https://drive.google.com/file/d/129d0H6r-Y8c02VnrYjiI7Gwc3N56Xn7g/view?usp=drivesdk",
+    "sha256": "cf82539293c86948f7423be1f1986170797f07050ef22c1c50c8bf4599db92b8",
+    "shared": false
+  },
+  "added_assets": [
+    {
+      "id": "PROP.STORY.COPPER_COMPASS@v001",
+      "node": "P_CopperCompass",
+      "file": "P_CopperCompass.glb",
+      "description": "Palm-size copper dial with three distinct rim recesses and crescent inlay; static needle; one lanyard eye.",
+      "missions": [
+        "M02",
+        "M03",
+        "M07",
+        "M11",
+        "M18"
+      ],
+      "pivot": "base center; dial +Z; keyed recesses at 60/180/300 degrees",
+      "dimensions_xyz_m": [
+        0.09781,
+        0.109,
+        0.021
+      ],
+      "blender_triangles": 1442,
+      "material_names": [
+        "Copper",
+        "Cream",
+        "Ink",
+        "CopperEdge",
+        "Patina",
+        "RustRed"
+      ],
+      "collision": "handheld interaction only; no static world collision",
+      "verified_gltf": {
+        "id": "PROP.STORY.COPPER_COMPASS@v001",
+        "file": "P_CopperCompass.glb",
+        "triangles": 1442,
+        "primitive_count": 6,
+        "materials": [
+          "Copper",
+          "Cream",
+          "Ink",
+          "CopperEdge",
+          "Patina",
+          "RustRed"
+        ],
+        "gltf_dimensions_xyz_m": [
+          0.09781,
+          0.021,
+          0.109
+        ],
+        "sha256": "87d9b613cd8a94eb1eb1416ebebf72fcfa7a0268cfb1965a66d06178ff8b2324",
+        "self_contained": true,
+        "actual_bezel_notches_degrees": [
+          60,
+          180,
+          300
+        ],
+        "notch_depth_m": 0.005
+      }
+    },
+    {
+      "id": "PROP.STORY.BROKEN_RING_HANDHELD@v001",
+      "node": "P_BrokenRingHandheld",
+      "file": "P_BrokenRingHandheld.glb",
+      "description": "Handheld faceted stone annulus with open fracture, warm mineral seam; distinct from monumental orbital fragments.",
+      "missions": [
+        "M03",
+        "M07",
+        "M11",
+        "M18"
+      ],
+      "pivot": "base center of original annulus",
+      "dimensions_xyz_m": [
+        0.11601,
+        0.11546,
+        0.02173
+      ],
+      "blender_triangles": 140,
+      "material_names": [
+        "StoneFace",
+        "Stone",
+        "StoneEdge",
+        "Copper"
+      ],
+      "collision": "handheld interaction only; no static world collision",
+      "verified_gltf": {
+        "id": "PROP.STORY.BROKEN_RING_HANDHELD@v001",
+        "file": "P_BrokenRingHandheld.glb",
+        "triangles": 140,
+        "primitive_count": 4,
+        "materials": [
+          "StoneFace",
+          "Stone",
+          "StoneEdge",
+          "Copper"
+        ],
+        "gltf_dimensions_xyz_m": [
+          0.11601,
+          0.02173,
+          0.11546
+        ],
+        "sha256": "7498e5892d2f046fe03cfeaf64ac2de0eb54253ddd452a8657700f57c6e70975",
+        "self_contained": true
+      }
+    },
+    {
+      "id": "PROP.STORY.THREE_ROADS_FLAG@v001",
+      "node": "P_ThreeRoadsFlag",
+      "file": "P_ThreeRoadsFlag.glb",
+      "description": "Original cloth faction banner concept; three open roads mark, subdued woven teal and thread edging; static cloth only.",
+      "missions": [
+        "M02",
+        "M06",
+        "M12",
+        "M18"
+      ],
+      "pivot": "hoist center, local X fly, local Y height when mounted",
+      "dimensions_xyz_m": [
+        0.671,
+        0.365,
+        0.03898
+      ],
+      "blender_triangles": 268,
+      "material_names": [
+        "Canvas",
+        "StoneEdge",
+        "Thread"
+      ],
+      "collision": "visual dressing; cloth not simulated",
+      "verified_gltf": {
+        "id": "PROP.STORY.THREE_ROADS_FLAG@v001",
+        "file": "P_ThreeRoadsFlag.glb",
+        "triangles": 268,
+        "primitive_count": 3,
+        "materials": [
+          "Canvas",
+          "StoneEdge",
+          "Thread"
+        ],
+        "gltf_dimensions_xyz_m": [
+          0.671,
+          0.03898,
+          0.365
+        ],
+        "sha256": "82468329a165da0f2e620a9c67d9035f493c3f3af268f7407d9a87ac5f0709d4",
+        "self_contained": true
+      }
+    },
+    {
+      "id": "PROP.STORY.ARCHIVE_DATA_SEAL@v001",
+      "node": "P_ArchiveDataSeal",
+      "file": "P_ArchiveDataSeal.glb",
+      "description": "Keyed palm-size archive evidence token, three witness bars; no actual electronic or security functionality.",
+      "missions": [
+        "M07",
+        "M09",
+        "M10",
+        "M18"
+      ],
+      "pivot": "base center; witness face +Z",
+      "dimensions_xyz_m": [
+        0.076,
+        0.05,
+        0.0155
+      ],
+      "blender_triangles": 124,
+      "material_names": [
+        "Steel",
+        "Patina",
+        "CopperEdge",
+        "Ink"
+      ],
+      "collision": "handheld interaction only; no static world collision",
+      "verified_gltf": {
+        "id": "PROP.STORY.ARCHIVE_DATA_SEAL@v001",
+        "file": "P_ArchiveDataSeal.glb",
+        "triangles": 124,
+        "primitive_count": 4,
+        "materials": [
+          "Steel",
+          "Patina",
+          "CopperEdge",
+          "Ink"
+        ],
+        "gltf_dimensions_xyz_m": [
+          0.076,
+          0.0155,
+          0.05
+        ],
+        "sha256": "26abf61606b4d8becfd82aa2d83b99ef46bfd7da4f77b0ad3567e87e906fe467",
+        "self_contained": true
+      }
+    }
+  ],
+  "reused_ids": [
+    {
+      "id": "ENV.SUNSTONE.INTERACT.PAPER_GLIDER@v001",
+      "reason": "existing approved paper glider, no duplicate"
+    },
+    {
+      "id": "ENV.SUNSTONE.INTERACT.MANIFESTLEDGER@v001",
+      "reason": "existing physical ledger; new data seal is separate"
+    }
+  ],
+  "scope": "Four proposed static base props, not integrated. No new scene layouts, character assets, gameplay or mobile performance claims. All prior catalog QA caveats unchanged."
+}

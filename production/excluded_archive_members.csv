@@ -1,0 +1,293 @@
+archive,member,bytes,reason
+Lira_Human_Refinement_v002.zip,glbqa.log,907,"non-asset log, patch, binary dependency, or credential-like file"
+Lira_Human_Refinement_v002.zip,inspect.log,17729,"non-asset log, patch, binary dependency, or credential-like file"
+Lira_Human_Refinement_v002.zip,pose_proof.log,5680,"non-asset log, patch, binary dependency, or credential-like file"
+Lira_Human_Refinement_v002.zip,refine.log,16261,"non-asset log, patch, binary dependency, or credential-like file"
+Lira_Human_Refinement_v002.zip,refine_final.log,16133,"non-asset log, patch, binary dependency, or credential-like file"
+M02_Sunstone_ArtRefinement_v003.zip,qa.log,1859,"non-asset log, patch, binary dependency, or credential-like file"
+M02_V003_Mobile_Material_Consolidation_v001.zip,qa.log,2378,"non-asset log, patch, binary dependency, or credential-like file"
+M04_PrismCauseway_Prelude_Adapter_v001.zip,test.log,707,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Jora_Anatomy_Refinement_v004.zip,attachment.log,1959,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Jora_Anatomy_Refinement_v004.zip,glbqa.log,965,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Jora_Anatomy_Refinement_v004.zip,old_render.log,14916,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Jora_Anatomy_Refinement_v004.zip,refine.log,16205,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Jora_Refinement_v003.zip,vendor/three/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_Jora_Refinement_v003.zip,vendor/three/build/three.core.min.js,381124,"generated cache, build, or private execution directory"
+Shattered_Orbit_Jora_Refinement_v003.zip,vendor/three/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_Jora_Refinement_v003.zip,vendor/three/build/three.module.min.js,338908,"generated cache, build, or private execution directory"
+Shattered_Orbit_Jora_Refinement_v003.zip,vendor/three/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_Lira_Native_Flat_Motion_Proof_v001.zip,inspect.log,6940,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Lira_Native_Flat_Motion_Proof_v001.zip,render.log,129355,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Lira_Native_Flat_Motion_Proof_v001.zip,shared-profile-proposal.patch,1839,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Lira_Native_Flat_Motion_Proof_v001.zip,shared-tests.log,389,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Lira_Native_Flat_Motion_Proof_v001.zip,tests.log,1259,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M01_Nocturne_Environment_Material_Refinement_v001.zip,nocturne-world.patch,13282,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M01_Nocturne_Environment_Material_Refinement_v001.zip,world-proof.log,1296,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M01_Nocturne_Environment_Material_Refinement_v001.zip,package-lock.json,6663,packaged dependency or generated bundle; canonical source/dependencies at repo root
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,package-lock.json,513,packaged dependency or generated bundle; canonical source/dependencies at repo root
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/package.json,4635,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/LICENSE,1081,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/examples/jsm/utils/BufferGeometryUtils.js,35539,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/three/examples/jsm/loaders/GLTFLoader.js,114739,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/jolt-physics/package.json,3016,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/jolt-physics/LICENSE,1074,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/jolt-physics/dist/jolt-physics.wasm-compat.js,3235858,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/jolt-physics/dist/jolt-physics.wasm-compat.d.ts,76,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Jolt_Cargo_Prop_Proof_v001.zip,node_modules/jolt-physics/dist/types.d.ts,207227,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/package.json,1446,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/index.d.ts,197,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/generate-tile-cache.d.ts,2850,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/merge-positions-and-indices.d.ts,166,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/generate-solo-nav-mesh.d.ts,3524,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/common.d.ts,507,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/generators/generate-tiled-nav-mesh.d.ts,4196,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/index.d.ts,30,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/types.d.ts,83,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/dist/index.mjs,43924,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/README.md,370,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/generators/LICENSE,1071,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/package.json,1631,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/dist/recast-navigation.wasm.js,560115,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/dist/recast-navigation.wasm.wasm,340097,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/dist/recast-navigation.wasm-compat.js,1013548,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/dist/recast-navigation.d.ts,77643,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/README.md,472,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/wasm/LICENSE,1071,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/package.json,1396,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/serdes/index.d.ts,52,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/serdes/export.d.ts,256,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/serdes/import.d.ts,604,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/recast.d.ts,14719,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/index.d.ts,333,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/utils.d.ts,856,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/nav-mesh-query.d.ts,17335,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/tile-cache.d.ts,4660,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/nav-mesh.d.ts,10227,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/arrays.d.ts,3425,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/detour.d.ts,5912,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/types.d.ts,83,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/index.mjs,102681,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/debug-drawer-utils.d.ts,2683,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/crowd.d.ts,8956,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/raw.d.ts,4502,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/dist/random.d.ts,110,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/README.md,268,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/@recast-navigation/core/LICENSE,1071,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/package.json,4635,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/LICENSE,1081,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/examples/jsm/utils/BufferGeometryUtils.js,35539,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/three/examples/jsm/loaders/GLTFLoader.js,114739,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/index.d.ts,41,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/package.json,2181,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/generators.d.ts,47,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/README.md,39841,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/generators.mjs,47,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/index.mjs,41,"generated cache, build, or private execution directory"
+Shattered_Orbit_M02_Taro_Civilian_Motion_Proof_v001.zip,node_modules/recast-navigation/LICENSE,1071,"generated cache, build, or private execution directory"
+Shattered_Orbit_M05_M14_Additive_Route_Extension_v001.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M05_M14_Additive_Route_Extension_v001.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M05_M14_Additive_Route_Extension_v001.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M05_M14_OnFoot_Prototype_v001.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M05_M14_OnFoot_Prototype_v001.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M05_M14_OnFoot_Prototype_v001.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M11_Orbital_Visual_Refinement_v003.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M11_Orbital_Visual_Refinement_v003.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M11_Orbital_Visual_Refinement_v003.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M11_Orbital_Visual_Refinement_v003.zip,render.log,19064,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M12_Physical_Restoration_Prototype.zip,host.log,114,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M12_Physical_Restoration_Prototype.zip,render2.log,23825,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M13_Luminous_Track_Refinement_v002.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M13_Luminous_Track_Refinement_v002.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M13_Luminous_Track_Refinement_v002.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M13_Luminous_Track_Refinement_v002.zip,render.log,17046,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M14_Bounded_Hop_Adapter_v002.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_Bounded_Hop_Adapter_v002.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_Bounded_Hop_Adapter_v002.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M14_Bounded_Hop_Adapter_v002.zip,onfoot-hop.patch,18392,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,adapter/vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,adapter/vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,adapter/vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,author.log,36849,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_M14_HopAir_Animation_v003.zip,land.log,11758,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip,vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip,vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_Orbital_Vehicle_Controls_Prototype_v001.zip,vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,adapter/choir-hop-locomotion.patch,11101,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,adapter/onfoot-locomotion.patch,18244,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,adapter/vendor/package/LICENSE,1081,not a supported project asset or authoring source format
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,adapter/vendor/package/build/three.core.js,1403455,"generated cache, build, or private execution directory"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,adapter/vendor/package/build/three.module.js,603113,"generated cache, build, or private execution directory"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,author.log,94920,"non-asset log, patch, binary dependency, or credential-like file"
+Shattered_Orbit_Verrin_Locomotion_M14_v004.zip,stair_render.log,24053,"non-asset log, patch, binary dependency, or credential-like file"
+Sunstone_Material_Authoring_Compatibility_Proof_v001.zip,procedural.log,68293,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_Silhouette_Refinement_v003.zip,build.log,2250,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,combined_rig.log,699,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,bake_tables.log,116,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,gait_contact.log,1263,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,hop_transition.log,180,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,stair_plan.log,672,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,locomotion_adapter.log,121,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,onfoot_adapter.log,130,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,adapter_extra.log,98,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,choir_hop.log,117,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,hop_only_transition.log,801,"non-asset log, patch, binary dependency, or credential-like file"
+Verrin_Human_v003_Locomotion_v004_Compatible_Candidate.zip,combined_hop_host.log,117,"non-asset log, patch, binary dependency, or credential-like file"
+M04_Native_Lumen_Gate_Geography_v052_Checkpoint.zip,M04_additive_geography.patch,43753,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M04_Native_Lumen_Gate_Geography_v052_Checkpoint.zip,M04_additive_geography.format.patch,44610,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M04_Native_Lumen_Gate_Geography_v052_Checkpoint.zip,M04_M03_M12_cumulative_v052_geography.patch,114481,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M04_Native_Lumen_Gate_Geography_v052_Checkpoint.zip,targeted.log,4473,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M04_Native_Lumen_Gate_Geography_v052_Checkpoint.zip,build.log,360,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M10_Native_Meridian_Rescue_Depot_v053_Checkpoint.zip,M10_additive_v053_geography.patch,51284,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M10_Native_Meridian_Rescue_Depot_v053_Checkpoint.zip,M10_additive_v053_geography.format.patch,52143,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M10_Native_Meridian_Rescue_Depot_v053_Checkpoint.zip,targeted.log,7947,"candidate code patch / test or build log; original archive retained, authoring assets only"
+M10_Native_Meridian_Rescue_Depot_v053_Checkpoint.zip,build.log,360,"candidate code patch / test or build log; original archive retained, authoring assets only"
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,M01_additive_geography.patch,38991,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,README_M01_Native_Nocturne_Escape.md,2411,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,SHA256SUMS.txt,904,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,targeted.log,7505,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,targeted.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,stock.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,build.log,358,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,build.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M01_Native_Nocturne_Escape_v053_Verified.zip,apply-tree.log,41,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,M02_Native_Sunstone_Terraces_FromV055.patch,71057,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,README.md,2873,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,SHA256SUMS,1419,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,affected-final.log,13249,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,bridge.log,258,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,build-lane-final.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,coexist.log,1067,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,export-final.log,141,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,native-lane-final.log,1065,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,render-lane-final.log,27804,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M02_Native_Sunstone_Terraces_FromV055_Verified.zip,stock-final.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,M05_Native_Meridian_FromV054.patch,47781,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,README.md,2784,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,SHA256SUMS,1273,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,affected.log,5557,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,bridge.log,343,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,build.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,export.log,96,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,native.log,916,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,render.log,23805,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M05_Native_Meridian_FromV054_Verified.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,M06_Native_Gantry_FromV054.patch,63794,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,README.md,3184,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,SHA256SUMS,1381,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,affected-final.log,6196,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,affected.log,9058,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,bridge.log,243,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,build-final.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,export.log,166,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,native-final.log,954,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,render-final.log,26980,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M06_Native_Gantry_FromV054_Verified.zip,stock-final.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,M08_Native_Observatory_FromV053_Corrected.patch,54806,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,M08_Overhead_Receipt_Correction_Additive.patch,34973,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,M08_Independent_Correction_QA.md,4063,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,affected.log,10667,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,build.log,358,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M08_Native_Observatory_FromV053_Independent_Corrected.zip,render.log,21023,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,README_M09_Native_Crater.md,2676,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,SHA256SUMS,407,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,M09_Native_Lunar_Crater_FromV055.patch,47706,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,render-final.log,22957,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,exact-replay.log,41,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-focused.log,1070,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,quiet-coexist.log,959,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-affected.log,8041,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-affected.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-stock.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-build.log,357,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M09_Native_Lunar_Crater_FromV055_Verified.zip,final-build.exit,2,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M11_Native_Fracture_Geography_FromV055_Verified.zip,VERIFY.txt,2548,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M11_Native_Fracture_Geography_FromV055_Verified.zip,M11_Native_Fracture_Geography_FromV055.patch,41969,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M11_Native_Fracture_Geography_FromV055_Verified.zip,affected.log,8949,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M11_Native_Fracture_Geography_FromV055_Verified.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M11_Native_Fracture_Geography_FromV055_Verified.zip,build.log,357,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,M13_Corrected_BinarySurvey_V055_Coexist_Only.patch,60089,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,M13_Native_Survey_Correction_Only.patch,37085,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,M13_Native_Survey_Independent_FromV055.patch,68890,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,README.md,4145,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,SHA256SUMS,1861,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,affected.log,7135,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,binary-native-coexist.log,419,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,bridge.log,285,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,build.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,export.log,172,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,independent-final.log,831,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,render.log,32937,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,scan-corrected.log,426,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,survey-overlay-build.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M13_Native_Survey_Independent_Correction.zip,survey-overlay.log,2964,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,README_M14_Geography.md,2688,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,SHA256SUMS.txt,1297,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,M14_additive_v053_geography.patch,61360,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,M14_additive_v053_geography.format.patch,72570,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,M14_derived_low_obstructions_final.json,6619,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,targeted.log,7301,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,build.log,360,non-asset candidate code/QA/log/instructions; original private archive retained
+M14_Native_Choir_Vault_Geography_v053_Checkpoint.zip,derive-m14-low.mjs,1531,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,M15_Native_Community_Correction_Only.patch,16642,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,M15_Native_Community_Independent_FromV053.patch,54186,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,README.md,3159,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,SHA256SUMS,1836,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,affected.log,6071,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,build.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,corrected-refit-build.log,377,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,corrected-refit-coexist.log,2404,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,corrected-refit-community-native-coexist.test.mjs,11429,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,independent.log,591,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,render-independent.log,22240,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,v054-build.log,366,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,v054-coexist.log,2178,non-asset candidate code/QA/log/instructions; original private archive retained
+M15_Geo_Independent.zip,v054-legacy-community-native-coexist.test.mjs,9138,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,VERIFY.txt,3715,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.patch,61162,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,M16_Native_Mirror_Correction_Additive.patch,11268,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,M16_Contiguous_Native_Labyrinth_Proof_Append.test.mjs,3813,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,export.log,145,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,affected.log,6263,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,build.log,355,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,compat.log,5910,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,compat-contiguous.log,262,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M16_Native_Mirror_Labyrinth_FromV055_Independent_Corrected.zip,correction-target.log,564,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,VERIFY.txt,3292,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,M17_Native_Vale_FromV055_Independent_Corrected.patch,60081,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,M17_Vale_Roof_Correction_Additive.patch,13286,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,M17_Contiguous_C01_C02_C03_Proof_Append.test.mjs,2585,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,Export_Actual_Native_Vale.mjs,1139,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,affected-final.log,7133,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,stock-final.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,build-final.log,358,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,compat-final.log,5871,non-asset candidate code/QA/log/instructions; original private archive retained
+Shattered_Orbit_M17_Native_Vale_FromV055_Independent_Corrected.zip,compat-contiguous.log,266,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,M18_compatibility_tested_against_corrected_v054.patch,36972,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,M18_corrected_native_wayfinder_FromV053.patch,61110,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,M18_geography_independent_correction.patch,31559,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,README.md,2921,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,SHA256SUMS,1895,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,export.log,97,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,independent-focused.log,2758,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,owner-plus.log,1206,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,render.log,20512,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,source-bridge-v053.log,388,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,source-bridge-v054.log,380,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,v053-build.log,361,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,v053-stock.log,1439,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,v053-targeted.log,7704,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,v054-build.log,366,non-asset candidate code/QA/log/instructions; original private archive retained
+M18_Geo_Independent.zip,v054-compat.log,5613,non-asset candidate code/QA/log/instructions; original private archive retained
