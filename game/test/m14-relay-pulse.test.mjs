@@ -64,3 +64,36 @@ for(const [hz,device,branch] of [[30,'keyboard','A'],[60,'touch','B']])test('gen
  assert.equal(worker.status(h.hero).state,'exit');assert(worker.status(h.hero).workerGrounded);walk(w,h,[0,-16.7],hz,device);walk(w,h,[EXIT[0],EXIT[2]],hz,device);tick(w,h,hz);tick(w,h,hz,true);tick(w,h,hz,false,true);assert.equal(h.run.phaseIdx,0);tick(w,h,hz);assert(!w.m14WorkerRescue);assert.equal(h.run.phaseIdx,1);assert.equal(h.save.credits,initial+30);assert(w.m14RelayPulse);assert.equal(w.m14RelayPulse.status(h.hero).entryZone,'A');tick(w,h,hz);assert(!h.run.choice.resolved);assert.equal(h.save.credits,initial+30);
  if(branch==='A'){walk(w,h,[-12.5,-18.1],hz,device);assert.equal(w.m14RelayPulse.status(h.hero).entryZone,null);walk(w,h,[-12.5,-16.7],hz,device);}else route(w,h,m.choice.zoneB,hz,device);assert.equal(h.save.choices.ch14_choir,m.choice['flag'+branch]);assert.equal(h.save.credits,initial+30+m.choice['reward'+branch]);
  for(const stand of STANDS){route(w,h,stand,hz,device);tick(w,h,hz);waitMode(w,h,'open',hz);tick(w,h,hz,true);}assert.equal(w.m14RelayPulse.status(h.hero).index,3);route(w,h,RETURN,hz,device);tick(w,h,hz);tick(w,h,hz,true);tick(w,h,hz);assert.equal(h.run.phaseIdx,2);assert.equal(h.save.credits,initial+60+m.choice['reward'+branch]);assert(!w.m14RelayPulse);assert.equal(h.run.bossRef.pos.z,-26);const prior=h.save.credits;h.run.bossRef.dead=true;h.run.bossRef.removeMe=true;h.update(1/hz);assert.equal(h.settlements,1);assert(h.run.finished);const rank=h.save.ranks[13];assert.equal(h.save.credits,prior+30+m.reward+RANK_BONUS[rank]);h.update(1/hz);assert.equal(h.settlements,1);assert.equal(h.writes.length,qa?0:2);if(!qa)assert.equal(h.writes.at(-1)[1].credits,h.save.credits);w.dispose();});
+
+test('the live relay marker skirts the west gravity pad without adding a required sync',()=>{
+ const w=world(),h=makeHost(w,{qa:true,lower:true});
+ try{
+  w.setGravPads(m.gravPads);
+  h.start(1);
+  h.choose('A');
+  route(w,h,STANDS[0],60,'keyboard');
+  tick(w,h);
+  waitMode(w,h,'open',60);
+  tick(w,h,60,true);
+  tick(w,h);
+  const d=w.m14RelayPulse,p=h.hero.pos;
+  let steps=0;
+  for(;steps<300;steps++){
+   const s=d.status(h.hero);
+   assert.equal(s.index,1);
+   if(s.near)break;
+   const [x,z]=s.point,dist=Math.hypot(x-p.x,z-p.z);
+   assert.ok(dist>0);
+   p.x+=.08*(x-p.x)/dist;
+   p.z+=.08*(z-p.z)/dist;
+   const q=p.clone();
+   w.resolveXZ(q,.45,p.y);
+   assert.ok(q.distanceTo(p)<.001,'marker leads through a wall');
+   for(const pad of w.gravPads)assert.ok(Math.hypot(p.x-pad.x,p.z-pad.z)>pad.radius+.35,'marker leads into slingshot');
+  }
+  assert.ok(steps>0 && steps<300);
+  assert.equal(d.status(h.hero).detour,false);
+  assert.deepEqual(d.status(h.hero).point,STANDS[1]);
+  assert.equal(h.run.relayHp,phase.hp);
+ }finally{w.dispose();}
+});

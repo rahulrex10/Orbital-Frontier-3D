@@ -609,7 +609,12 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
 #hud:has(#bossWrap:not(.hidden)) #targetWrap {display:none}
 #hud:has(#choiceHud:not(.hidden)) #banner {display:none}
 @media (orientation:landscape) and (max-height:540px) {
-  #hud :is(#topLeft,#bottomLeft) {width:clamp(163px,29vw,240px);padding:3px 7px}
+  #hud {--status-width:clamp(163px,29vw,240px)}
+  #hud :is(#topLeft,#bottomLeft) {width:var(--status-width);padding:3px 7px}
+  /* Account for the minimum status width and asymmetric screen cutouts. */
+  #hud #choiceHud {
+    left:max(50%, calc(var(--sa-left) + var(--status-width) + 6px + min(18vw,185px)));
+  }
   #hud #objTitle {font-size:13px;margin:1px 0}
   #hud :is(#objText,#objSub) {font-size:10px;line-height:1.12}
   #hud #missionTag {font-size:9px;padding:1px 5px;letter-spacing:1px}

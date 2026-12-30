@@ -7,6 +7,14 @@ export const FLAG='m14RelayPulse';
 export const STANDS=Object.freeze([[-18,-6],[-18,6],[-14,14]].map(Object.freeze));
 export const RETURN=Object.freeze([-18,6]);
 export const LABELS=Object.freeze(['NORTH ECHO','RELAY LISTENER','SOUTH RETURN']);
+// The straight line between the first two listening posts crosses a slingshot.
+// Keep the marker west of its trigger. Only the original posts can accept SYNC.
+function listenerDetour(hero){
+ const p=hero?.pos;
+ if(!p || p.z>=2.5 || (p.z>=0 && p.x<=-21+.8*p.z))return null;
+ if(p.z < -3.65 && p.x > -20)return [-18.7,-3.3];
+ return [-22,.5];
+}
 const GATES=new WeakSet(),ISSUED=new WeakMap(),SAFE=f=>{try{f()}catch{}};
 export const pulseRequested=search=>{const q=new URLSearchParams(search);return q.get(FLAG)==='1'&&q.get('chapterWorlds')!=='0';};
 export function pulseGate(search,mi,pi,phase,token,group,qa,finished,w){
@@ -40,7 +48,9 @@ export function mountRelayPulse(g,w,run,hero){
   choiceZones(dA,dB){if(entryZone==='A'&&dA>=3.55||entryZone==='B'&&dB>=3.55)entryZone=null;return {A:entryZone!=='A',B:entryZone!=='B'};},
   capture(i,touch=false){const edge=!!(i?.pressed?.has('lock')||i?.pressed?.has('confirm')),released=!touch&&!i?.padPrev?.[11]&&!i?.keys?.has('KeyQ')&&!i?.keys?.has('Tab')&&!i?.keys?.has('Enter')&&!i?.keys?.has('KeyF2')&&!i?.firing&&!i?.aim&&!i?.heavyHeld&&!i?.padHeavy&&Math.hypot(i?.moveX??0,i?.moveY??0)<.08&&!edge;i?.pressed?.delete('lock');i?.pressed?.delete('confirm');cmd={edge,released};},
   pause(){paused=true;neutral=true;cmd=null;},resume(){paused=false;neutral=true;cmd=null;},
-  status(h){const b=beat();return {index,state,point:[...point()],near:bodyReady(w,h,point()),neutral,paused,strikes,note,...b,label:LABELS[index]??'RELAY ACCESS',relayHp:run.relayHp,entryZone};},
+  status(h){
+    const detour=index===1?listenerDetour(h):null;
+    const b=beat();return {index,state,point:detour??[...point()],detour:!!detour,near:bodyReady(w,h,point()),neutral,paused,strikes,note,...b,label:LABELS[index]??'RELAY ACCESS',relayHp:run.relayHp,entryZone};},
   tick(h,dt,token,choiceResolved){if(closed||terminal||paused||token!==g.token)return null;if(!Number.isFinite(dt)||dt<0)throw Error('invalid pulse clock');clock+=Math.min(.1,dt);
     if(!w.relay?.group||w.relay.label!=='Archive Relay'||!Number.isFinite(run.relayHp))throw Error('lost native archive relay');
     const b=beat();for(let i=0;i<marks.length;i++){const mark=marks[i],mode=i<index?'done':i===index?b.mode:'closed';mark.material.color.setHex(PHASE_COLORS[mode]);}
