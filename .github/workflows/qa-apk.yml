@@ -2,6 +2,8 @@ name: Android QA APK
 run-name: Shattered Orbit QA · ${{ github.ref_name }} · build ${{ github.run_number }}
 
 on:
+  push:
+    branches: [development, main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +12,7 @@ permissions:
 jobs:
   qa:
     name: Build and verify Android QA
-    if: github.ref == 'refs/heads/main'
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development') && !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

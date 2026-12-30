@@ -85,18 +85,16 @@ def publish(branch, tag, link, repo_url):
     summary(f'### Public Android build\n[Download {APK}]({link}) · [Release]({repo_url}/releases/tag/{tag})')
 
 
-def review(pr, link, repo_url):
+def review(pr, repo_url):
     number = pr['number']
     live = api(f'pulls/{number}')
     if (live['state'] != 'open' or live['head']['sha'] != pr['head']['sha']
             or live['head']['repo']['full_name'] != os.environ['GH_REPO']):
         return
     body = (f'{MARKER}\n### Android preview\n'
-            f'[Download the latest successful branch APK]({link}) · '
-            f'[Build details]({repo_url}/actions/runs/{os.environ["GITHUB_RUN_ID"]})\n\n'
-            'The public link updates when the branch build passes. '
             f'For the tested merge of `{pr["head"]["sha"][:8]}`, '
-            f'[download the Actions artifact]({os.environ["APK_URL"]}) while signed in.')
+            f'[download the Actions artifact]({os.environ["APK_URL"]}) while signed in. '
+            f'[Build details]({repo_url}/actions/runs/{os.environ["GITHUB_RUN_ID"]})')
     comments = api(f'issues/{number}/comments?per_page=100', '--paginate', '--slurp')
     old = next((c for page in comments for c in page
                 if c['user']['login'] == 'github-actions[bot]' and c['body'].startswith(MARKER)), None)
@@ -113,6 +111,6 @@ if __name__ == '__main__':
     url = os.environ['GITHUB_SERVER_URL'] + '/' + os.environ['GH_REPO']
     link = f'{url}/releases/download/{tag}/{APK}'
     if pr:
-        review(pr, link, url)
+        review(pr, url)
     else:
         publish(branch, tag, link, url)

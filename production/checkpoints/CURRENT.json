@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-block-skills-01",
-  "checkpointPath": "production/checkpoints/v063-block-skills-01.md",
+  "checkpointId": "v063-later-routes-01",
+  "checkpointPath": "production/checkpoints/v063-later-routes-01.md",
   "recordedDate": "2026-12-30",
   "transportParent": {
-    "commit": "7f082d8f1e9b9ae84704763c547bdf7ea1ad2154",
-    "tree": "f3ed191c825e5ba4177040aa5c090f802aebf97a"
+    "commit": "e1c82095a52bca4182a3818779bf01fce3c5c967",
+    "tree": "d8bfe0a539d6d7dffeb96e26a811d2f6bf1e3986"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,30 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-later-routes-01",
+    "branch": "development",
+    "sourceCommit": "834725820338728f1aa9aa0c1c03ee3840f411cb",
+    "gameTree": "efe734439c3689ce6ec3735b26a1719fb79d8b3f",
+    "scope": [
+      "Campaign map selection and seven later arrivals",
+      "Flight sectors and guidance",
+      "Choir worker movement and floor checks",
+      "Automatic QA artifact on development and main pushes"
+    ],
+    "status": "development review",
+    "live": false,
+    "tests": {
+      "routes": 28,
+      "focused": 92,
+      "shippingGeography": 7,
+      "androidLaunchBuilt": 1,
+      "game": "passed",
+      "fullFinalRerun": false
+    },
+    "browser": "Chromium 156.0.8078.79 with SwiftShader, DPR 1 and 640 × 360 synthetic touch QA entry showed the seven changed chapters during development. The early flight views led to sky and HUD changes. The M14 follow test initially stalled at the landing. On retest, keyboard movement from the upper checkpoint, Assist and sustained forward input led the worker to safety and exposed the west ramp objective. The test stopped there. These were sampled WebGL frames with intermediate draws suppressed, direct phase entry, no forced progress and empty local storage at the observed points. No physical Android, GPU benchmark or uninterrupted campaign claim.",
+    "device": "untested"
+  },
+  "previousCandidate": {
     "version": "v063-block-skills-01",
     "gameTree": "6bf116ed271f97a0509c91c679f04ca41d926974",
     "scope": [
@@ -84,29 +108,12 @@
       "webFilesMatched": 124
     }
   },
-  "previousCandidate": {
-    "version": "v063-dock-three-01",
-    "gameTree": "a41e001714061b43a0a254ca7ff32a604ca76394",
-    "scope": [
-      "M01.C03 alignment camera, touch controls and preload order"
-    ],
-    "status": "local QA verified",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 61,
-      "shippingGeography": 7,
-      "fullFinalRerun": false
-    },
-    "browser": "Chromium 156 with SwiftShader and emulated touch, Android QA URL plus debug, M01.C03 direct entry at 480×270, 390×844 and 720×405. Pause, restart, Assist, manual latch confirmation, archive and departure returned to the crossing.",
-    "device": "untested",
-    "localQA": {
-      "sha256": "74c6349083afc9aa73534387b3048bffb217df8ac529a29939e78b607622773c",
-      "webFilesMatched": 124,
-      "signature": "v2"
-    }
-  },
   "remaining": [
+    {
+      "owner": "campaign QA",
+      "scope": "Play the M07–M18 campaign continuously, including native and alternate activities. Check M09 score and rank balance, real touch escort pacing, loading and stage retries.",
+      "status": "pending"
+    },
     {
       "owner": "combat QA",
       "scope": "Test rapid block, skill selection and charge cancellation during a full boss fight on physical Android. Check a real controller and device performance.",

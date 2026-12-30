@@ -288,16 +288,14 @@ Missions now differ structurally, all procedurally from the mission seed:
 The Android shell in `mobile/` is a thin WebView host (secure local origin, no
 network) that now serves the new game from `game/dist`.
 
-[GitHub Releases](https://github.com/rahulrex10/Orbital-Frontier-3D/releases) hosts public APKs. The [main download](https://github.com/rahulrex10/Orbital-Frontier-3D/releases/download/apk-main/Orbital-Frontier-3D-debug.apk) keeps the same URL. For another branch, find **Android debug · branch name** and choose the APK under **Assets**. Each release shows its source commit, build log and SHA-256.
+[Build game + APK](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml) checks the web game and builds stock and preview debug APKs on pull requests and branch pushes, except for pushes to the production assets branches. Only a successful push to `main` can update the [public main APK](https://github.com/rahulrex10/Orbital-Frontier-3D/releases/download/apk-main/Orbital-Frontier-3D-debug.apk).
 
-[Build game + APK](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/build-game.yml) runs on branch pushes and pull requests. After the web tests and Android verification pass, the current branch head replaces its previous release. Branches other than `main` get prereleases. A branch needs this workflow on it. Use **Run workflow** to rebuild a branch manually.
-
-On same-repository pull requests, the bot updates one comment with the public branch link and the tested merge artifact. Fork pull requests only produce Actions artifacts. To download an older run, sign in and open **Actions → Build game + APK → run → Artifacts**. APK artifacts are retained for up to 90 days.
+[Android QA APK](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/qa-apk.yml) runs independently on pushes to `development` and `main`, including merges. You can also run it manually on those branches. Open the run matching your commit and download **Shattered-Orbit-QA.apk** under **Artifacts** while signed in. This package uses temporary QA saves. It stays in Actions for 30 days.
 
 These are debug builds. A fresh runner can use a different signing key. If Android reports a signature conflict, uninstalling the old build will erase its local saves.
 
 For a local build with JDK 17 and Android SDK 35, run `npm ci --ignore-scripts`, `npm run build:game` and `cd mobile && ./gradlew :app:assembleStockDebug :app:assemblePreviewDebug`. The outputs are:
-- Stock (`io.orbital.frontier`, launches `/index.html`): `mobile/app/build/outputs/apk/stock/debug/app-stock-debug.apk`
+- Stock (`io.orbital.frontier`, launches `?campaignProfile=production`): `mobile/app/build/outputs/apk/stock/debug/app-stock-debug.apk`
 - Preview (`io.orbital.frontier.preview`, side-by-side install, launches `?shatteredOrbitPreview=1&m17Escape=1`): `mobile/app/build/outputs/apk/preview/debug/app-preview-debug.apk`
 
 If Maven Central rate-limits Gradle with HTTP 429, pass `--init-script` pointing to the official Google Maven Central mirror (`https://maven-central.storage-download.googleapis.com/maven2/`).

@@ -1,6 +1,12 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Later mission routes and the Choir rescue](production/checkpoints/v063-later-routes-01.md)
+
+**Development review.** Ordinary campaign entry now requests all 18 native maps. M07, M09, M11, M12, M13, M14 and M17 have new approaches. Three flight routes have distinct gate layouts and chapter geometry. M14 lets the pilot hold forward to guide the archivist. The linked checkpoint separates simulation, browser coverage and remaining work by mission.
+
+After pushing development or merging to main, open the [Android QA run](https://github.com/rahulrex10/Orbital-Frontier-3D/actions/workflows/qa-apk.yml) for the commit. The temporary-save APK is an Actions artifact. The standard main build has a separate public debug APK job.
+
 ### [Block and combat skills](production/checkpoints/v063-block-skills-01.md)
 
 For a quick test, enter M01 P01 in the QA selector. Tap **Block** to parry. Hold until **Cyclone** appears and release with 45 energy. Open **Skills** to pause and choose a move. **Cast** executes it and **Equip** selects it for later.
