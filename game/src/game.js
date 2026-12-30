@@ -3289,7 +3289,18 @@ function tickM14RelayPulse(ph,dt){
   const choiceVerified=!!run.choice?.resolved&&restoredM14Choice(world,13,1,MISSIONS[13].choice,run.choiceOutcome,save.choices);
   try{if(runToken!==d.token)throw Error('stale M14 pulse owner');const h=d.tick(hero,dt,runToken,choiceVerified),s=d.status(hero),p=s.point;marker.position.set(p[0],world.groundHeight(...p,.15)+2.4,p[1]);marker.visible=true;
     setText('targetName','ARCHIVE RELAY  '+Math.max(0,Math.ceil(run.relayHp))+' / '+run.relayMax);$('targetBarFill').style.width=clamp(run.relayHp/run.relayMax*100,0,100)+'%';
-    setText('objSub',s.entryZone&&!run.choice?.resolved?'Leave initial choice circle, then choose · original timer continues':s.neutral?'Release controls':s.state==='confirmPending'?'Release to verify completed recording':s.index===3?s.near?'SYNC to verify relay access':'Return to Archive Relay access':s.near?(s.mode==='open'?'SYNC NOW · '+s.label:'WAIT · '+s.label+' · '+s.remaining.toFixed(1)+'s'):s.detour?'Follow the marker west around the blue launch pad · 1/3':'Walk to '+s.label+' · '+s.index+'/3');
+    let hint;
+    if(s.entryZone&&!run.choice?.resolved)hint='Leave initial choice circle, then choose · original timer continues';
+    else if(s.neutral)hint='Release controls';
+    else if(s.state==='confirmPending')hint='Release to verify completed recording';
+    else if(s.index===3){
+      if(!s.near)hint='Return to Archive Relay access';
+      else if(!choiceVerified)hint='Choose Broadcast or Archive, or wait for the timer before SYNC';
+      else hint='SYNC to verify relay access';
+    }else if(s.near)hint=s.mode==='open'?'SYNC NOW · '+s.label:'WAIT · '+s.label+' · '+s.remaining.toFixed(1)+'s';
+    else if(s.detour)hint='Follow the marker west around the blue launch pad · 1/3';
+    else hint='Walk to '+s.label+' · '+s.index+'/3';
+    setText('objSub',hint);
     if(s.note&&d.lastNote!==s.note){d.lastNote=s.note;radio('LIRA / RADIO',s.note,3.3);}
     if(!h)return true;
     if(h.failed){d.close();marker.visible=false;clearDockInput();groundHandoffGuard=true;banner('RELAY DESTROYED','Systems rebooting the phase…',2000,3);audio.sfx('defeat');run.relayRetry=.9;return true;}

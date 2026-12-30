@@ -97,3 +97,34 @@ test('the live relay marker skirts the west gravity pad without adding a require
   assert.equal(h.run.relayHp,phase.hp);
  }finally{w.dispose();}
 });
+
+test('final SYNC hint waits for the story decision and stays actionable after timeout',()=>{
+ const w=world(),h=makeHost(w,{qa:true,lower:true});
+ try{
+  h.start(1);
+  tick(w,h);
+  // Isolate the fast-arrival prompt by placing the fixture on each actual stand.
+  // The clock, station confirmations and choice timeout use the host implementation.
+  for(const [x,z] of STANDS){
+   h.hero.pos.set(x,.15,z);
+   tick(w,h);
+   waitMode(w,h,'open',60);
+   tick(w,h,60,true);
+   tick(w,h);
+  }
+  h.hero.pos.set(RETURN[0],.15,RETURN[1]);
+  tick(w,h);
+  assert.equal(w.m14RelayPulse.status(h.hero).index,3);
+  assert.ok(!h.run.choice.resolved);
+  assert.match(h.hud.objSub.textContent,/Choose Broadcast or Archive/);
+  tick(w,h,60,true);
+  assert.equal(h.run.phaseIdx,1);
+  for(let i=0;i<930&&!h.run.choice.resolved;i++)tick(w,h);
+  assert.equal(h.save.choices.ch14_choir,'broadcast_choir');
+  assert.equal(h.hud.objSub.textContent,'SYNC to verify relay access');
+  tick(w,h,60,true);
+  tick(w,h);
+  assert.equal(h.run.phaseIdx,2);
+  assert.equal(h.writes.length,0);
+ }finally{w.dispose();}
+});
