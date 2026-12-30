@@ -924,3 +924,14 @@ body.inDockThree #dockTrialHUD {
   #skillChoices span,#skillChoices small {font-size:11px}
   #skillMenu p {font-size:12px;margin-top:6px}
 }
+
+/* Separate telemetry and bearing columns. Keep the hint above the thumb zones. */
+@media (orientation:portrait) {
+  body.inOuterSector #routeTop {max-width:52vw}
+  body.inOuterSector #routeGuide {max-width:35vw;white-space:normal;font-size:clamp(12px,3.9vw,18px)}
+  body.inOuterSector #routePlace {font-size:clamp(22px,8vw,36px)}
+  body.inOuterSector #routeHUD #routeHint {
+    bottom:auto;top:max(calc(var(--sa-top) + 140px),21vh);width:86vw;max-width:86vw;
+    font-size:11px;line-height:1.2;text-wrap:balance;
+  }
+}

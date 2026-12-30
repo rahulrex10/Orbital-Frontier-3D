@@ -1,6 +1,10 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Portrait flight HUD](production/checkpoints/v063-flight-portrait-01.md)
+
+The M09, M11 and M13 standard crossings now keep the next gate and flight hints clear of the meter and touch controls at the three tested sizes. Local Android QA signature and asset checks passed. Physical device testing remains open.
+
 ### [Later mission routes and the Choir rescue](production/checkpoints/v063-later-routes-01.md)
 
 **Development review.** Ordinary campaign entry now requests all 18 native maps. M07, M09, M11, M12, M13, M14 and M17 have new approaches. Three flight routes have distinct gate layouts and chapter geometry. M14 lets the pilot hold forward to guide the archivist. The linked checkpoint separates simulation, browser coverage and remaining work by mission.

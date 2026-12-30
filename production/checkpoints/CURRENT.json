@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-later-routes-01",
-  "checkpointPath": "production/checkpoints/v063-later-routes-01.md",
+  "checkpointId": "v063-flight-portrait-01",
+  "checkpointPath": "production/checkpoints/v063-flight-portrait-01.md",
   "recordedDate": "2026-12-30",
   "transportParent": {
     "commit": "e1c82095a52bca4182a3818779bf01fce3c5c967",
@@ -62,6 +62,31 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-flight-portrait-01",
+    "branch": "development",
+    "baseCommit": "50a01f8e299c02cf0c5d67264f719d77e59c6fd7",
+    "gameTree": "345db029678628f2082a2604d59c553bb1d7b710",
+    "scope": [
+      "Portrait flight telemetry, next gate and control hints"
+    ],
+    "status": "local development build",
+    "live": false,
+    "tests": {
+      "flightLayouts": 9,
+      "shippingGeography": 7,
+      "androidLaunchBuilt": 1,
+      "fullFinalRerun": false
+    },
+    "localQA": {
+      "sha256": "aa979c0424519ff9bd4d07f31ec73847f938787f7bd821fc6c0451d988f09589",
+      "bytes": 65633048,
+      "webFilesMatched": 124,
+      "signature": "v2"
+    },
+    "browser": "Chromium 156 SwiftShader, DPR 1. Synthetic touch selector entries and keyboard steering in the standard M09, M11 and M13 crossings. The next-ring guide cleared the meter, count, badge, pause and placement at 640×360, 480×270 and 390×844. The portrait hint cleared the touch buttons in all three. Sampled WebGL frames with intermediate draws suppressed. Direct entry did not exercise the M13 grav-car or finish the missions.",
+    "device": "untested"
+  },
+  "previousCandidate": {
     "version": "v063-later-routes-01",
     "branch": "development",
     "sourceCommit": "834725820338728f1aa9aa0c1c03ee3840f411cb",
@@ -84,29 +109,6 @@
     },
     "browser": "Chromium 156.0.8078.79 with SwiftShader, DPR 1 and 640 × 360 synthetic touch QA entry showed the seven changed chapters during development. The early flight views led to sky and HUD changes. The M14 follow test initially stalled at the landing. On retest, keyboard movement from the upper checkpoint, Assist and sustained forward input led the worker to safety and exposed the west ramp objective. The test stopped there. These were sampled WebGL frames with intermediate draws suppressed, direct phase entry, no forced progress and empty local storage at the observed points. No physical Android, GPU benchmark or uninterrupted campaign claim.",
     "device": "untested"
-  },
-  "previousCandidate": {
-    "version": "v063-block-skills-01",
-    "gameTree": "6bf116ed271f97a0509c91c679f04ca41d926974",
-    "scope": [
-      "Combat HUD, quick block, touch skill selection, shield visibility, controller input"
-    ],
-    "status": "local QA build",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 62,
-      "shippingGeography": 7,
-      "fullFinalRerun": false
-    },
-    "browser": "Chromium 156.0.8078.79 used SwiftShader and synthetic touch at DPR 1 in the temporary QA profile. M01 P01 reproduced a missed tap on the old build. It now shows Block and guards. At 480×270 and 390×844 the Skills menu paused combat. Cinder Cleave consumed energy. M17 P01 at 720×405 exercised movement while guarding, shield charge, Cyclone on release, Polearm and pause/resume. Button centers were hittable and the combat strip targets were at least 44 CSS pixels in both dimensions. QA localStorage stayed empty at the sampled points. These were direct phase entries. The final run drew sampled WebGL frames, skipping intermediate draws. Under concurrent build load a separate run hit optional asset deadlines. An isolated rerun loaded both native chapters without those warnings.",
-    "device": "untested",
-    "localQA": {
-      "sha256": "d46fda2da1efea5f69f1fdf9bd9a58fe57dc20772caea3c126830a385eabe90e",
-      "bytes": 65630854,
-      "signature": "v2",
-      "webFilesMatched": 124
-    }
   },
   "remaining": [
     {
