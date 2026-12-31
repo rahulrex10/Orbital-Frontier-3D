@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-vayan-patrols-ci-01",
-  "checkpointPath": "production/checkpoints/v063-vayan-patrols-ci-01.md",
+  "checkpointId": "v063-systems-bulk-01",
+  "checkpointPath": "production/checkpoints/v063-systems-bulk-01.md",
   "recordedDate": "2026-12-31",
   "transportParent": {
-    "commit": "701d2ec7541b179b923f5f44cbdbc381e653a40e",
-    "tree": "19a83c76103616c8461b48681d694741eaccf499"
+    "commit": "8d43795f57f6e5ea3081ed7773155376282ece61",
+    "tree": "ecaeb95a2e70d4d01be54751c70902951ad49baf"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -54,7 +54,7 @@
     },
     "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
-    "currentApkCompilation": "verified on GitHub Actions development branch (runs 52976148495 and 52976148601)",
+    "currentApkCompilation": "verified locally (:app:assembleStockQa) and on GitHub Actions development branch (runs 52984937524 and 52984937615 for parent 8d43795)",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
@@ -62,19 +62,43 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-systems-bulk-01",
+    "branch": "development",
+    "gameTree": "6fa23aa4c1956ac9d30c737a6569add4cc37b86b",
+    "scope": [
+      "Deterministic procedural utilities (SplitMix64, childSeed, weightedPick, ShuffleBag, validateArenaLayout)",
+      "Navigation AI connected-component O(1) region rejection, per-frame A* budget, dynamic arrival radius, stuck recovery",
+      "Physics tuning (FIXED_DT 1/120, symmetric collision matrix, sweptSlabCheck, stepBodyFixed, terrain-backed debris floor)",
+      "Adaptive audio (ShuffleBag SFX variation, intensity hysteresis combat layer, suspend/resume, single music timer)",
+      "Local Android QA APK compilation & verification (no android CLI binary, /dev/kvm, or attached device on VM)"
+    ],
+    "status": "development branch update (pending post-push CI verification)",
+    "live": false,
+    "tests": {
+      "candidateNodeSuite": 1074,
+      "focusedSystemsAndActors": 19,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128,
+      "bundleSHA256": "f15626c283fe5f91f1d9f84576bf4842e0071b54b4778666430c438e1708f663"
+    },
+    "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, #btnContinue -> #btnStartMission + visibilitychange suspend/resume, has_scene=True, localStorage=0, 0 errors.",
+    "android": "Local :app:assembleStockQa succeeded (64,969,084 bytes, SHA-256 b320da8c17ba7273f19d5e4b8185ee077f39322057709cc37cd0902b0cb0d4d5, v2 signed, zipaligned, 128/128 assets byte-matched via verify-qa.py). No android CLI binary, emulator, /dev/kvm, or adb device available on this VM. Hosted CI triggered on push to development."
+  },
+  "previousCandidate": {
     "version": "v063-vayan-patrols-ci-01",
     "branch": "development",
+    "sourceCommit": "8d43795f57f6e5ea3081ed7773155376282ece61",
     "gameTree": "dd122e7f6f435019c560f16c4deb64184d3ecb7a",
     "scope": [
       "Authored S-9 Vayan — The Skyshackle GLB actor in M17 P4",
       "Distinct patrol rosters across all 15 ground-combat chapters",
       "CI cache upgrade to actions/cache@v5 (Node 24) and QA Gradle caching"
     ],
-    "status": "development branch update (pending post-push CI verification)",
+    "status": "verified on GitHub Actions (runs 52984937524 and 52984937615, 0 annotations)",
     "live": false,
     "tests": {
       "candidateNodeSuite": 1066,
-      "candidateNote": "1066/1066 passed prior to removing stray line in boot(); post-fix CI runs full suite",
       "targetedPostFix": 20,
       "shipping": 11,
       "androidLaunchBuilt": 1,
@@ -82,30 +106,7 @@
       "bundleSHA256": "e941ef9ad7f0f252150e3361f36d4d6a51c4e186c3328d65c8e8100735a79ad0"
     },
     "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, 0 errors, empty localStorage. Verified live Boss:S-9 Vayan in M17 P04 and new patrol roles in M17 P01 and M18 P01.",
-    "android": "Compiled launch check passed; hosted Android QA APK & Build game + APK triggered on push to development."
-  },
-  "previousCandidate": {
-    "version": "v063-camera-01",
-    "branch": "development",
-    "sourceCommit": "af42318f1ef729f586d352f06731e92f33b43469",
-    "gameTree": "6233bbf066106b8ccc049f1b6cd1dcd00456f193",
-    "scope": [
-      "Dialogue framing and reduced motion",
-      "M01 Dock Three guides, approach and latch",
-      "Compact combat HUD clearance"
-    ],
-    "status": "verified on GitHub Actions (runs 52976148495 and 52976148601)",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "candidateNodeSuite": 1064,
-      "focused": 39,
-      "shipping": 10,
-      "androidLaunchBuilt": 1,
-      "webFileReadback": 127
-    },
-    "browser": "Chromium 156.0.8078.79 SwiftShader. Temporary QA M04 HUD, M01 dialogue and Dock Three with Assist on and off. Synthetic touch, keyboard and mouse. No full mission clears.",
-    "android": "Hosted QA build #4 and Build game + APK succeeded at 701d2ec."
+    "android": "Hosted QA build #5 (64,967,512 B) and Build game + APK succeeded at 8d43795 (debug 64,966,948 B, preview-debug 64,966,972 B)."
   },
   "remaining": [
     {

@@ -2,6 +2,7 @@
 // Stem recipes ported from Peter Gostev's Night Shift (MIT, petergpt/cpp-3d-styles):
 // firing-pulse engine wavetable, speed-tracking tire bands, modal impacts,
 // front/rear-axle rumble timing, descending-whistle screech.
+import { ShuffleBag } from './procgen.js';
 export function firingPulse(u) {
   const smooth01 = (x) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
   const port = (t, rise, decay) => {
@@ -17,10 +18,13 @@ export class GameAudio {
     this.volume = .64; this.musicVol = .36; this.effectsVol = .73;
     this.recent = new Map(); this.muted = false;
     this._radioDuck = 1; this._radioDuckActive = false;
+    this._intensity = 0; this._intensityTarget = 0; this._suspended = false;
+    this._pitchBag = new ShuffleBag([0.94, 0.97, 1.0, 1.03, 1.06]);
+    this._gainBag = new ShuffleBag([0.87, 0.94, 1.0, 1.06, 1.12]);
     this.musicTimer = null; this.step = 0; this.nextStepTime = 0; this.mood = 0; this.playing = false;
   }
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state === 'suspended' && !this._suspended) this.ctx.resume?.(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     this.ctx = new AC();
@@ -80,6 +84,31 @@ export class GameAudio {
     const tc = on ? 0.08 : 0.35;
     this.fade(this.musicGain, this.musicVol, this._radioDuck, tc);
     this.fade(this.fxBus, this.effectsVol, this._radioDuck, tc);
+  }
+  setIntensity(level) {
+    const clamped = Number.isFinite(level) ? Math.max(0, Math.min(1, level)) : 0;
+    // Hysteresis prevents rapid pumping near combat thresholds.
+    if (Math.abs(clamped - this._intensityTarget) > 0.04 || clamped === 0 || clamped === 1) {
+      this._intensityTarget = clamped;
+    }
+    const rate = this._intensityTarget > this._intensity ? 0.25 : 0.08;
+    this._intensity += (this._intensityTarget - this._intensity) * rate;
+    return this._intensity;
+  }
+  suspend() {
+    this._suspended = true;
+    if (this.ctx && this.ctx.state === 'running') this.ctx.suspend?.();
+  }
+  resume() {
+    this._suspended = false;
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume?.();
+  }
+  getMixSnapshot() {
+    return {
+      volume: this.volume, musicVol: this.musicVol, effectsVol: this.effectsVol,
+      muted: this.muted, radioDuck: this._radioDuck, intensity: this._intensity,
+      playing: this.playing, mood: this.mood, suspended: this._suspended,
+    };
   }
 
   _osc(type, f0, f1, dur, vol, when = 0, dest) {
@@ -145,38 +174,44 @@ export class GameAudio {
     if (now - last < (name === 'shoot' ? .028 : .047)) return;
     this.recent.set(name, now);
     const v = (opt.v ?? 1) * (now - last < .095 ? .81 : 1);
+    const pj = () => this._pitchBag.next();
+    const gj = () => this._gainBag.next();
     switch (name) {
       case 'swap': this._noise(.07, .16 * v, 800, 'bandpass'); this._osc('sine', 330, 460, .08, .07 * v, .026); break;
       case 'shoot': {
-        const j = 0.96 + Math.random() * 0.08;
-        this._noise(.036, .16 * v, 2400 * j, 'bandpass', 0, 680, 1.1);
-        this._osc('triangle', 228 * j, 76, .092, .16 * v);
-        this._osc('sine', 590 * j, 124, .136, .25 * v);
-        this._osc('triangle', 1180 * j, 340, .052, .068 * v);
+        const j = pj(), gv = v * gj();
+        this._noise(.036, .16 * gv, 2400 * j, 'bandpass', 0, 680, 1.1);
+        this._osc('triangle', 228 * j, 76, .092, .16 * gv);
+        this._osc('sine', 590 * j, 124, .136, .25 * gv);
+        this._osc('triangle', 1180 * j, 340, .052, .068 * gv);
         break;
       }
-      case 'enemyShoot': this._osc('triangle', 420, 140, 0.12, 0.07 * v); break;
-      case 'hit':
-        this._noise(.058, .12 * v, 1650, 'bandpass', 0, 640, 1.3);
-        this._osc('triangle', 760, 420, .062, .09 * v);
-        this._osc('sine', 280, 130, .05, .07 * v);
+      case 'enemyShoot': { const j = pj(); this._osc('triangle', 420 * j, 140 * j, 0.12, 0.07 * v * gj()); break; }
+      case 'hit': {
+        const j = pj(), gv = v * gj();
+        this._noise(.058, .12 * gv, 1650 * j, 'bandpass', 0, 640, 1.3);
+        this._osc('triangle', 760 * j, 420 * j, .062, .09 * gv);
+        this._osc('sine', 280 * j, 130, .05, .07 * gv);
         break;
+      }
       case 'kill': this._noise(0.28, 0.3 * v, 2400, 'lowpass', 0, 180); this._osc('sine', 220, 40, 0.28, 0.35 * v); break;
       case 'explosion': this._noise(0.6, 0.38 * v, 1950, 'lowpass', 0, 90); this._osc('sine', 160, 32, 0.55, 0.38 * v); this._noise(.19, .11 * v, 1620, 'bandpass', 0, 510); break;
       case 'heavy': this._osc('triangle', 180, 1600, 0.35, 0.1 * v); break;
       case 'heavyFire': this._osc('sine', 300, 60, 0.3, 0.5 * v); this._noise(0.25, 0.3 * v, 1800, 'lowpass', 0, 200); break;
       case 'melee':
-      case 'sword':
-        this._noise(0.15, 0.22 * v, 780, 'bandpass', 0, 2650, 0.9);
-        this._osc('sawtooth', 260, 690, 0.105, 0.075 * v);
-        this._osc('triangle', 1180, 820, 0.135, 0.095 * v, 0.012);
-        this._osc('sine', 1840, 1290, 0.12, 0.055 * v, 0.015);
-        this.impact(0.45 * v, { metal: true });
+      case 'sword': {
+        const j = pj(), gv = v * gj();
+        this._noise(0.15, 0.22 * gv, 780 * j, 'bandpass', 0, 2650, 0.9);
+        this._osc('sawtooth', 260 * j, 690 * j, 0.105, 0.075 * gv);
+        this._osc('triangle', 1180 * j, 820 * j, 0.135, 0.095 * gv, 0.012);
+        this._osc('sine', 1840 * j, 1290 * j, 0.12, 0.055 * gv, 0.015);
+        this.impact(0.45 * gv, { metal: true });
         break;
-      case 'jump': this._noise(0.14, 0.1 * v, 900, 'bandpass', 0, 2400); break;
-      case 'jet': this._noise(0.22, 0.16 * v, 500, 'bandpass', 0, 1800); break;
-      case 'dash': this._noise(0.2, 0.18 * v, 700, 'bandpass', 0, 3200); break;
-      case 'land': this._noise(0.08, 0.14 * v, 400); this.impact(0.5 * v); break;
+      }
+      case 'jump': this._noise(0.14, 0.1 * v, 900 * pj(), 'bandpass', 0, 2400); break;
+      case 'jet': this._noise(0.22, 0.16 * v, 500 * pj(), 'bandpass', 0, 1800); break;
+      case 'dash': this._noise(0.2, 0.18 * v, 700 * pj(), 'bandpass', 0, 3200); break;
+      case 'land': this._noise(0.08, 0.14 * v * gj(), 400 * pj()); this.impact(0.5 * v); break;
       case 'hurt':
         this._osc('sine', 116, 38, 0.19, 0.34 * v);
         this._osc('triangle', 208, 72, 0.15, 0.22 * v);
@@ -210,7 +245,7 @@ export class GameAudio {
         this._noise(0.28, 0.13 * v, 1800, 'highpass', 0.02, 760);
         this._osc('triangle', 340, 92, 0.22, 0.1 * v);
         break;
-      case 'step': this._noise(0.04, 0.05 * v, 500); break;
+      case 'step': this._noise(0.04, 0.05 * v * gj(), 500 * pj()); break;
     }
   }
   // ---------- Night Shift stems: engine / surface / foley ----------
@@ -385,6 +420,7 @@ export class GameAudio {
     if (!this.ctx) return;
     this.mood = mood; this.step = 0; this.nextStepTime = this.ctx.currentTime + 0.06;
     if (this.playing) return;
+    if (this.musicTimer) { clearTimeout(this.musicTimer); this.musicTimer = null; }
     this.playing = true;
     const tick = () => {
       if (!this.playing) return;
@@ -461,8 +497,16 @@ export class GameAudio {
   _scheduleStep(step, t, spb = 60 / 116 / 4) {
     if (!this.ctx) return;
     const mood = this.mood;
+    const inten = this._intensity;
     const bar = Math.floor(step / 16), s16 = step % 16;
     const barDur = spb * 16;
+    // Adaptive vertical combat layer: subtle pulse & brighter off-beat shimmer when engaged.
+    if (inten > 0.35 && s16 % 4 === 2) {
+      this._musicPerc(t, 0.026, 4600 + inten * 1800, 'highpass', 0.018 + inten * 0.032, 1.1);
+    }
+    if (inten > 0.65 && (s16 === 0 || s16 === 8)) {
+      this._synth(65.41, t, 0.11, 'sine', 0.09 * inten, { cutoff: 210, attack: 0.005 });
+    }
 
     if (mood === 0) {
       // Mood 0 — Sunstone: warm canyon wind + warm brass swells + steady sub-bass

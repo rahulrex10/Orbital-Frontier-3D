@@ -16,10 +16,11 @@ export class GridNav {
     this.nx = Math.floor((bounds * 2) / cell) + 1;
     this.nz = this.nx;
     this._clearCache = null; // lazily built per-cell clearance (see walkable)
+    this._regionCache = new Map(); // lazily built connected-component region labels per radius bucket
   }
 
-  // Drop the clearance cache (call when obstacles change, e.g. a crate dies).
-  invalidate() { this._clearCache = null; }
+  // Drop the clearance & region caches (call when obstacles change, e.g. a crate dies).
+  invalidate() { this._clearCache = null; this._regionCache.clear(); }
 
   _buildCache() {
     const arr = new Float32Array(this.nx * this.nz);
@@ -92,6 +93,55 @@ export class GridNav {
     return true;
   }
 
+  _buildRegions(agentR) {
+    const key = Math.round(agentR * 20) / 20;
+    let regs = this._regionCache.get(key);
+    if (regs) return regs;
+    if (!this._clearCache) this._buildCache();
+    const { nx, nz } = this;
+    regs = new Int32Array(nx * nz); // 0 = blocked / unvisited
+    let label = 0;
+    const stack = [];
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+      const start = j * nx + i;
+      if (regs[start] || this._clearCache[start] < agentR) continue;
+      label++;
+      regs[start] = label;
+      stack.push(start);
+      while (stack.length) {
+        const cur = stack.pop();
+        const ci = cur % nx, cj = (cur / nx) | 0;
+        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const ni = ci + di, nj = cj + dj;
+          if (ni < 0 || nj < 0 || ni >= nx || nj >= nz) continue;
+          const nIdx = nj * nx + ni;
+          if (regs[nIdx] || this._clearCache[nIdx] < agentR) continue;
+          regs[nIdx] = label;
+          stack.push(nIdx);
+        }
+      }
+    }
+    this._regionCache.set(key, regs);
+    return regs;
+  }
+
+  regionOf(i, j, agentR = 0.6) {
+    if (i < 0 || j < 0 || i >= this.nx || j >= this.nz) return 0;
+    return this._buildRegions(agentR)[j * this.nx + i];
+  }
+
+  isReachable(sx, sz, tx, tz, agentR = 0.6) {
+    if (![sx, sz, tx, tz].every(Number.isFinite)) return false;
+    if (!Number.isFinite(agentR) || agentR < 0) agentR = 0.6;
+    const [si, sj] = this.worldToCell(sx, sz);
+    const [ti, tj] = this.worldToCell(tx, tz);
+    const sCell = this.nearestWalkable(si, sj, agentR);
+    const tCell = this.nearestWalkable(ti, tj, agentR);
+    if (!sCell || !tCell) return false;
+    const sr = this.regionOf(sCell[0], sCell[1], agentR);
+    return sr > 0 && sr === this.regionOf(tCell[0], tCell[1], agentR);
+  }
+
   findPath(sx, sz, tx, tz, agentR = 0.6, maxExpand = 2600) {
     if (![sx, sz, tx, tz].every(Number.isFinite)) return null; // caller falls back to direct steering
     if (!Number.isFinite(agentR) || agentR < 0) agentR = 0.6;
@@ -104,6 +154,10 @@ export class GridNav {
     [si, sj] = sCell; [ti, tj] = tCell;
     const start = sj * nx + si, goal = tj * nx + ti;
     if (start === goal) return [{ x: sx, z: sz }, { x: tx, z: tz }];
+    // O(1) connected-region pre-check avoids flooding 2,600 expansions on walled-off targets.
+    const sr = this.regionOf(si, sj, agentR);
+    const tr = this.regionOf(ti, tj, agentR);
+    if (sr && tr && sr !== tr) return null;
 
     const gScore = new Float32Array(nx * nz).fill(Infinity);
     const came = new Int32Array(nx * nz).fill(-1);

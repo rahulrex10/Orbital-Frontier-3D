@@ -335,7 +335,7 @@ export class Effects {
     return b;
   }
   // onMove(bolt, from, to) -> true if bolt consumed (hit something)
-  update(dt, onMove) {
+  update(dt, onMove, groundFn = null) {
     // particles
     for (let i = 0; i < CAP; i++) {
       if (this.life[i] <= 0) { this.alpha[i] = 0; continue; }
@@ -411,7 +411,8 @@ export class Effects {
         voxDirty = true;
         continue;
       }
-      stepBody(v.body, dt, 0);
+      const floorY = groundFn ? groundFn(v.body.x, v.body.z) : 0;
+      stepBody(v.body, dt, floorY);
       v.rx += v.wx * dt; v.ry += v.wy * dt; v.rz += v.wz * dt;
       const d = this._voxDummy, b = v.body;
       const sc = Math.max(0.001, v.size * (v.life < 0.3 ? v.life / 0.3 : 1));

@@ -4513,18 +4513,29 @@ function enemyFireBolt(e, targetPos, { dmg, speed, color = 0xff5040, spread = 0.
   }
   audio.sfx('enemyShoot', { v: 0.8 });
 }
-// Recast-style steering: follow the smoothed A* path (replans when the goal
-// moves or the path is finished); null = direct steering fallback.
+// Recast-style steering: smoothed A* path with per-frame search budget,
+// dynamic arrival radius, and stuck-progress recovery.
+let _navBudgetT = -1, _navBudgetLeft = 3;
 function navSteerDir(e, tx, tz, dt) {
   if (!world || !world.nav) return null;
+  if (elapsed !== _navBudgetT) { _navBudgetT = elapsed; _navBudgetLeft = 3; }
   e.navT -= dt;
+  const moveDist = Math.hypot(e.pos.x - (e.navProgX ?? e.pos.x), e.pos.z - (e.navProgZ ?? e.pos.z));
+  if (moveDist >= 0.5) { e.navProgX = e.pos.x; e.navProgZ = e.pos.z; e.navStallT = 0; }
+  else { e.navStallT = (e.navStallT || 0) + dt; }
+  const stalled = e.navStallT >= 1.8;
   const moved = Math.hypot(tx - e.navTX, tz - e.navTZ) > 3.5;
-  if (!e.navPath || (e.navT <= 0 && (moved || e.navIdx >= e.navPath.length - 1))) {
+  const needPlan = !e.navPath || stalled || (e.navT <= 0 && (moved || e.navIdx >= e.navPath.length - 1));
+  if (needPlan && (_navBudgetLeft > 0 || !e.navPath)) {
+    if (_navBudgetLeft > 0) _navBudgetLeft--;
     e.navPath = world.nav.findPath(e.pos.x, e.pos.z, tx, tz, e.radius * 0.8 + 0.3);
     e.navIdx = 0; e.navT = 0.55 + Math.random() * 0.3; e.navTX = tx; e.navTZ = tz;
+    if (stalled) { e.navStallT = 0; e.navStalls = (e.navStalls || 0) + 1; e.navProgX = e.pos.x; e.navProgZ = e.pos.z; }
+    else e.navStalls = 0;
   }
   if (!e.navPath || e.navPath.length < 2) return null;
-  while (e.navIdx < e.navPath.length - 1 && Math.hypot(e.navPath[e.navIdx].x - e.pos.x, e.navPath[e.navIdx].z - e.pos.z) < 1.6) e.navIdx++;
+  const arriveR = Math.max(1.6, (e.speed || 3) * dt * 2.5);
+  while (e.navIdx < e.navPath.length - 1 && Math.hypot(e.navPath[e.navIdx].x - e.pos.x, e.navPath[e.navIdx].z - e.pos.z) < arriveR) e.navIdx++;
   const wp = e.navPath[e.navIdx];
   const dx = wp.x - e.pos.x, dz = wp.z - e.pos.z, d = Math.hypot(dx, dz);
   return d < 0.05 ? null : { x: dx / d, z: dz / d };
@@ -5800,7 +5811,10 @@ function bindUI() {
     if (input.locked) input._wasLocked = true;
   });
   window.addEventListener("flightpause", openPause);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'playing') openPause(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { audio.suspend(); if (state === 'playing') openPause(); }
+    else audio.resume();
+  });
 }
 
 // ---------------- ambient flyby ships ----------------
@@ -5972,7 +5986,7 @@ function frame(timestamp) {
         if (!Number.isFinite(e.pos.x) || !Number.isFinite(e.pos.z)) e.pos.set(hero.pos.x + 5, e.pos.y, hero.pos.z + 5);
         if (!Number.isFinite(e.vel.x) || !Number.isFinite(e.vel.z)) e.vel.set(0, 0, 0);
       }
-      safeStep('effects', () => effects.update(gdt, onBoltMove));
+      safeStep('effects', () => effects.update(gdt, onBoltMove, world ? (x, z) => world.groundHeight(x, z, 999) : null));
       safeStep('pickups', () => updatePickups(gdt));
       safeStep('booms', () => updatePendingBooms(gdt));
       if (exploring) safeStep('npcs', () => updateNpcs(gdt));
@@ -5984,6 +5998,8 @@ function frame(timestamp) {
       if(typeof applyM15CabinView==='function')applyM15CabinView();
       updateDmgNumbers(gdt);
       updateRadio(gdt);
+      const liveInt = run.bossRef && !run.bossRef.dead ? 1 : Math.min(1, enemies.filter(e => !e.dead).length / 6 + (hero.hp < hero.stats.maxHp * 0.35 ? 0.35 : 0));
+      audio.setIntensity(exploring ? 0 : liveInt);
       if (world) world.update(gdt, elapsed);
     }
   } else if (state === 'cutscene') {
