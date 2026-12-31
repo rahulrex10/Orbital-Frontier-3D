@@ -3,9 +3,20 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {toCelMaterial,addInkOutlines} from './toon.js';
 
-const colors={iron:0x27304a,red:0xa52b38,gold:0xe7a55d,clay:0xf2dbc0,light:0xff5239};
+const standard={iron:0x27304a,red:0xa52b38,gold:0xe7a55d,clay:0xf2dbc0,light:0xff5239};
 
-export function dressEnemy(model,kind){
+// Armour and flight surfaces are baked into the existing joint batches.
+// The center lens stays visible and remains the damage and muzzle reference.
+const alloys={
+  dart:[0xb63b2d,0xffb247],sail:[0x147b91,0x8dfbff],
+  anchor:[0xe1c7a0,0xf98435],fork:[0x644eb2,0xe6baff],
+  vanguard:[0x9c3528,0xff853e],sentry:[0x377579,0xc3ffc6],
+  tracker:[0x62396e,0xffabdf],fan:[0x2b7392,0x92d8ff]
+};
+export function dressEnemy(model,kind,role){
+  const palette=alloys[role];
+  const colors=palette?{...standard,red:palette[0],gold:palette[1]}:standard;
+  if(role)model.group.name='Patrol:'+role;
   const {body,head,torso,armL,armR,legL,legR,legs}=model.parts;
   const groups=new Map();
   const extra=kind==='siege'||kind==='hunter'||kind==='boss';
@@ -36,6 +47,13 @@ export function dressEnemy(model,kind){
   }
   for(const k of [-1,1]){
     if(legs){
+      if(role==='sentry'){
+        panel(body,'red',[[0,-.14],[k*.06,.69],[k*.24,.88],[k*.26,.08]],.16,k*.29,.48,-.5,0,k*.34,-k*.12);
+        spar(body,'gold',[k*.31,.48,-.47],[k*.52,1.28,-.57],.031);
+      }else if(role==='vanguard'){
+        panel(head,'red',[[0,.32],[k*.31,.23],[k*.44,-.21],[k*.22,-.38],[0,-.13]],.11,k*.18,0,.33,0,k*.23);
+        spar(head,'gold',[k*.41,-.25,.49],[k*.52,-.12,.91],.074,.006);
+      }
       // Canted brow, swept ears, forked mandibles and overlapping spine vents.
       panel(head,'red',[[0,.08],[k*.24,.1],[k*.405,.31],[k*.34,.027],[k*.115,-.014]],.093,
         .009*k,.131,.41,0,k*.24,0);
@@ -56,6 +74,27 @@ export function dressEnemy(model,kind){
         for(const off of [-.068,.068])spar(knee,'clay',[off,-.617,.18],[off,-.731,.374],.05,.007);
       }
     }else if(body){
+      // Mirrored airfoils are part of the hull and bank with the rotors.
+      const foil=(paint,points,z,tilt=0)=>panel(body,paint,
+        points.map(([x,y])=>[k*x,y]),.074,0,0,z,tilt,k*.24);
+      if(role==='dart'){
+        foil('red',[[.28,.2],[.45,.49],[1.14,.93],[.82,.23],[.48,-.16]],-.22);
+        spar(body,'gold',[k*.43,.3,-.31],[k*1.09,.87,-.47],.042,.009);
+        spar(body,'red',[k*.39,-.08,.18],[k*.57,-.32,.94],.112,.01);
+      }else if(role==='sail'){
+        foil('red',[[.36,.23],[1.12,.25],[1.65,.56],[1.43,-.12],[.6,-.31]],-.12,.24);
+        foil('gold',[[.61,-.15],[1.45,.04],[1.39,-.08],[.65,-.24]],-.036,.24);
+        foil('iron',[[.68,-.19],[1.34,-.12],[1.14,-.34],[.73,-.39]],-.22,.24);
+      }else if(role==='anchor'){
+        foil('red',[[.33,.27],[.5,.51],[.9,.42],[.93,-.29],[.66,-.72],[.42,-.44]],.28);
+        foil('iron',[[.48,.26],[.8,.31],[.82,-.22],[.66,-.52],[.52,-.36]],.38);
+        for(let j=0;j<3;j++)spar(body,'gold',[k*.56,.14-j*.125,.35],[k*.76,.18-j*.125,.3],.025);
+      }else if(role==='fork'){
+        for(const dir of [-1,1]){
+          foil('red',[[.34,0],[.5,dir*.42],[.94,dir*1.03],[.87,dir*.39],[.56,0]],-.24);
+          spar(body,'gold',[k*.55,dir*.23,-.33],[k*.91,dir*.92,-.39],.041,.011);
+        }
+      }
       // Paired turbine shrouds, wing tips and striped cooling fins.
       rim(body,'red',k*.68,.297,0,.331,.043,Math.PI/2);
       rim(body,'gold',k*.68,.321,0,.31,.012,Math.PI/2);
@@ -86,6 +125,13 @@ export function dressEnemy(model,kind){
           [k*1.114*Math.sin(a),.26+1.114*Math.cos(a),-.21],.081,.007);
       }
     }else{
+      if(role==='fan'){
+        panel(head,'red',[[0,.2],[k*.52,.37],[k*.45,-.16],[0,-.29]],.18,k*.24,.02,-.07,0,k*.2);
+        spar(head,'gold',[k*.29,.2,.17],[k*.68,.32,.07],.033);
+      }else if(role==='tracker'){
+        spar(head,'red',[k*.24,.16,-.1],[k*.23,.79,-.28],.09,.036);
+        rim(head,'gold',k*.23,.67,-.21,.118,.022);
+      }
       panel(head,'red',[[-.119,.241],[.118,.137],[.17,-.246],[-.159,-.13]],.62,k*.327,.053,-.327,0,k*.091);
       for(const z of [.39,.55,.674])rim(head,'gold',k*.16,-.05,z,.061,.016);
       spar(head,'iron',[k*.236,.142,-.199],[k*.42,.576,-.377],.08,.007);

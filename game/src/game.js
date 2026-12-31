@@ -126,6 +126,7 @@ import { equipPilot, styleCast } from './wayfinder.js';
 import { buildHero } from './hero.js'; // procedural fallback pilot when vanguard.glb is unavailable
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
+import {patrolRole,droneSteering,walkerRange,turretShot} from './patrols.js';
 import {buildSentinel,loadSentinels} from './ancientSentinels.js';
 import {dressEnemy,react} from './sentinels.js';
 import { Effects } from './effects.js';
@@ -2132,7 +2133,7 @@ function disposeModel(group) {
     if (o.isMesh) { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => m.dispose()); }
   });
 }
-function spawnEnemy(kind, x, z) {
+function spawnEnemy(kind, x, z, slot) {
   const statKind = kind === 'hunter' ? 'drone' : kind === 'siege' ? 'walker' : kind; // variants reuse rigs/brains, override stats
   let model;
   if (statKind === 'drone') model = buildDrone();
@@ -2140,7 +2141,8 @@ function spawnEnemy(kind, x, z) {
   else if (statKind === 'turret') model = buildTurret();
   else if(statKind==='brute')model=buildSentinel(MISSIONS[missionIdx].phases[run.phaseIdx]?.name,sentinelPacks)??buildBrute();
   else model = buildBrute(statKind === 'boss');
-  if(!model.sentinel)dressEnemy(model,kind);
+  const role=patrolRole(missionIdx+1,run.phaseIdx,run.groupIdx,slot,statKind);
+  if(!model.sentinel)dressEnemy(model,kind,role);
   model.group.traverse((o) => {
     if (!o.isMesh) return;
     if (o.userData?.isOutline === true) { o.castShadow = false; return; }
@@ -2161,7 +2163,7 @@ function spawnEnemy(kind, x, z) {
   else if (kind === 'siege') model.group.scale.multiplyScalar(1.15);
   const gy = world.groundHeight(x, z);
   const e = {
-    kind: statKind, variant: kind !== statKind ? kind : null, model, mats: [], pos: V(x, gy, z), vel: V(), yaw: 0,
+    role, kind: statKind, variant: kind !== statKind ? kind : null, model, mats: [], pos: V(x, gy, z), vel: V(), yaw: 0,
     hp: Math.round(enemyHp(kind, missionIdx) * (elite ? 1.7 : 1)), maxHp: 0, radius: base.radius, height: base.height,
     elite, dmgMul,
     fireCd: randRange(Math.random, 1.2, 2.6) / threatNow.aggression, burstLeft: 0, burstT: 0,
@@ -3084,7 +3086,7 @@ function spawnGroup(groupIdx) {
   // A second defense wave can have the same size as the opening patrol.
   const pts=!groupIdx&&ph.type==='wave'&&world.approach?openingPatrol(world,m,hero.pos,defaults):defaults;
   pts.forEach(([x, z], i) => {
-    const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z);
+    const e = spawnEnemy(variantFor(m.district, kind, Math.random()), x, z, i);
     if (ph.type === 'defend' && kind !== 'turret' && i % 2 === 0) e.targetRelay = true;
   });
   if(!groupIdx&&ph.openingGuard){
@@ -4579,17 +4581,9 @@ function updateEnemy(e, dt) {
     faceToward(e,hero.pos.x,hero.pos.z,dt,18);
     if(paired)e.vel.set(0,0,0);
   }else if (e.kind === 'drone') {
-    // hover-strafe around goal at mid range
-    const want = e.targetRelay ? 11 : 12;
-    let tx = 0, tz = 0;
-    if (distGoal > want + 2) { tx = dx / distGoal; tz = dz / distGoal; }
-    else if (distGoal < want - 3) { tx = -dx / distGoal; tz = -dz / distGoal; }
-    // tangential strafe
-    tx += (-dz / (distGoal || 1)) * e.strafeDir * 0.7;
-    tz += (dx / (distGoal || 1)) * e.strafeDir * 0.7;
-    const tl = Math.hypot(tx, tz) || 1;
+    const steering=droneSteering(_v3,e,dx,dz,distGoal);
     speedNow = e.speed * enrageMul;
-    moveX = tx / tl; moveZ = tz / tl;
+    moveX=steering.x;moveZ=steering.z;
     faceToward(e, goalX, goalZ, dt, 8);
     // hover fire (paused during spawn grace)
     if (!grace && e.fireCd <= 0 && !e.targetRelay && dh < 36 && hero.deadT < 0) {
@@ -4608,7 +4602,7 @@ function updateEnemy(e, dt) {
       if (e.chargeWarn > 0) { e.chargeWarn -= dt; e.charging = true; if (e.chargeWarn <= 0) { e.chargeWarn = 0; e.fireCd = 2.2 / threatNow.aggression; enemyFireBolt(e, _v2.set(goalX, 3.3, goalZ), { dmg: 16 * e.dmgMul, speed: 26, spread: 0.03 }); } }
     }
   } else if (e.kind === 'walker') {
-    const want = e.targetRelay ? 9 : 8;
+    const want=walkerRange(e.role,e.targetRelay);
     if (distGoal > want) { const nd = navSteerDir(e, goalX, goalZ, dt); if (nd) { moveX = nd.x; moveZ = nd.z; } else { moveX = dx / distGoal; moveZ = dz / distGoal; } speedNow = e.speed * enrageMul; faceToward(e, goalX, goalZ, dt, 5); }
     else faceToward(e, goalX, goalZ, dt, 7);
     // lunge when hero close and hero is goal
@@ -4635,7 +4629,7 @@ function updateEnemy(e, dt) {
     }
   } else if (e.kind === 'turret') {
     faceToward(e, hero.pos.x, hero.pos.z, dt, 4);
-    if (!grace && e.fireCd <= 0 && dh < 38 && hero.deadT < 0) {
+    if (!grace && e.burstLeft===0 && e.fireCd <= 0 && dh < 38 && hero.deadT < 0) {
       if (!e.chargeWarn) e.chargeWarn = 0.65;
       if (e.chargeWarn > 0) {
         e.chargeWarn -= dt; e.charging = true;
@@ -4645,8 +4639,12 @@ function updateEnemy(e, dt) {
     if (!grace && e.burstLeft > 0) {
       e.burstT -= dt;
       if (e.burstT <= 0) {
-        e.burstT = 0.14; e.burstLeft--;
+        const shot=turretShot(e.role,--e.burstLeft);
+        e.burstT=shot.interval;
+        e.model.parts.muzzle=e.model.parts.muzzles[shot.barrel];
         _v2.set(hero.pos.x + hero.vel.x * 0.12, hero.pos.y + 1.2, hero.pos.z + hero.vel.z * 0.12);
+        _v2.x+=Math.cos(e.yaw)*dh*shot.offset;
+        _v2.z-=Math.sin(e.yaw)*dh*shot.offset;
         enemyFireBolt(e, _v2, { dmg: ENEMIES.turret.dmg * e.dmgMul, speed: 30, spread: 0.035 });
         if (e.burstLeft <= 0) e.fireCd = randRange(Math.random, 2.4, 3.2) / threatNow.aggression;
       }
@@ -6094,7 +6092,7 @@ async function boot() {
       energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
-        kind:e.kind,actor:e.model.sentinel??e.variant??e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
+        kind:e.kind,actor:e.model.sentinel??e.role??e.variant??e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
       }))
     });
   }
