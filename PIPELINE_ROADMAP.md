@@ -1,6 +1,10 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Enemy and drone variety](production/checkpoints/v063-encounter-variety-01.md)
+
+Local development review. The original Relay Warden, Gate Sentinel and Choir Warden GLBs now animate in their existing fights. M01, M03, M04, M05, M07, M13 and M14 use distinct patrol rosters. The new shipping check compares each packaged boss file with the production library. The M04 boss took damage in Chromium. At 432 × 243, radio text overlaps the left joystick and needs a HUD fix. Full fight balance, other enemy families, cinematics and Android testing remain open.
+
 ### [Verrin combat animation](production/checkpoints/v063-verrin-motion-01.md)
 
 Local development review. Animated Verrin now follows the combat pose during the polearm vault, block, aim and sabre cuts. The polearm retracts against obstacles. The checkpoint separates browser evidence, simulated clearance tests and pending device work.
@@ -54,7 +58,7 @@ The first six chapters now request their native maps on an ordinary launch. Each
 | M05 | West market street with split sentries | Meridian tower climb |
 | M06 | West transfer bridge toward the rescue area | No flight phase |
 
-**Verified in the simulation** — all four routes can be cleared at 30 and 60 Hz. Checkpoint tests restore the six ground starts and camera bearings. Physical Android, human playthroughs with the optional chapter encounters, and difficulty tuning remain open. Shared enemy classes and free-flight training still use existing assets.
+**Verified in the simulation** — all four routes can be cleared at 30 and 60 Hz. Checkpoint tests restore the six ground starts and camera bearings. Physical Android, human playthroughs with the optional chapter encounters, and difficulty tuning remain open. The enemy update above adds ground patrol roles. Free-flight training still uses existing assets.
 
 ### Resonance combat
 
