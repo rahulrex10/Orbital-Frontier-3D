@@ -505,9 +505,10 @@ function updateSkills(dt){
   const hints=pad?[input.device==='ps'?'□':'X','↓','↑']:input.isTouch?['Hold','Cast','Choose']:['B','V','K / G'];
   const storm=skills.at(-1),stormCD=resonance.cool.at(-1);
   const full=stormCD?stormCD.toFixed(1)+'s':hero.energy<storm.cost?'Need 45':'Release';
-  ward.firstChild.textContent=meter===1?'Cyclone':resonance.dome?'Dome':'Block';
+  ward.firstChild.textContent=resonance.lockout?'Broken':resonance.waitForRelease?'Release':
+    meter===1?'Cyclone':resonance.flash>0?resonance.feedback:resonance.dome?'Dome':'Block';
   ward.lastChild.textContent=resonance.lockout?resonance.lockout.toFixed(1)+'s':meter===1?full:
-    resonance.guarding?Math.floor(meter*100)+'%':hints[0]+' · '+Math.ceil(resonance.ward);
+    resonance.guarding?Math.floor(meter*100)+'% · '+Math.ceil(resonance.ward):hints[0]+' · '+Math.ceil(resonance.ward);
   if(ward.getAttribute('aria-pressed')!==String(resonance.guarding))ward.setAttribute('aria-pressed',String(resonance.guarding));
   cast.firstChild.textContent=selected.name;
   cast.lastChild.textContent=cool?cool.toFixed(1)+'s':hints[1]+' · '+selected.cost;
@@ -5690,6 +5691,7 @@ function openPause() {
   if(typeof m17CoreTrial!=='undefined')m17CoreTrial?.runtime?.pause();moonTrial?.runtime?.pause();m09QuietTrial?.runtime?.pause();dockTrial?.controller.pause();anomalyTrial?.controller.pause();finalEncounter?.interaction?.pause();bikeTrial?.runtime.pause();carTrial?.runtime.pause();variantTrial?.runtime.pause();masswrightTrial?.runtime.pause();shelterTrial?.runtime?.pause();workshopTrial?.runtime?.pause();m02TerraceTrial?.runtime?.pause();m07DistributionTrial?.runtime?.pause();onfootTrial?.runtime?.pause();m04Trial?.runtime?.pause();if(world?.isM09Observatory&&world.m09OptionalActive)world.storyFlow.setPaused(true);if(world?.isM13Chart&&world.m13OptionalActive)world.chartFlow.setPaused(true);if(world?.isM16LastGate&&world.m16OptionalActive)world.lastGateFlow.setPaused(true);
   missionLab?.pause(missionIdx,runToken);
   state = 'paused';
+  if(typeof releaseSkillInput==='function')releaseSkillInput();
   input.clearHeld();
   audio.setRadioDuck(false);
   input.exitLock();
@@ -5701,6 +5703,7 @@ function openPause() {
   updateTouchVisibility();
 }
 function closePause() {
+  input.clearSkillControls?.();
   if(typeof run!=='undefined'&&run.m08Access){run.m08Access.resume();clearDockInput();groundHandoffGuard=true;}
   if(typeof world!=='undefined'&&(world?.m14WorkerRescue||world?.m14RelayPulse)){(world.m14WorkerRescue||world.m14RelayPulse).resume();clearDockInput();groundHandoffGuard=true;}
   if(typeof world!=='undefined'&&world?.m12TerraceSurvey){world.m12TerraceSurvey.resume();clearDockInput();groundHandoffGuard=true;}
@@ -6107,11 +6110,13 @@ async function boot() {
   if(new URLSearchParams(location.search).has('debug')){
     window.combatStatus=()=>({
       refit:skills[resonance.selected].id,active:resonance.pose?.id,skillTime:resonance.pose?.t,
-      guarding:resonance.guarding,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
+      guarding:resonance.guarding,dome:resonance.dome,guardResult:resonance.feedback,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
       flight:hero.flight,altitude:hero.pos.y-world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y),
       energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
+        state:e.state,warning:e.sentinelDuel?.label,move:e.sentinelDuel?.move?.move,
+        wave:e.sentinelDuel?.wave,remaining:e.stateT,mark:e.sentinelDuel?.mark.toArray(),
         kind:e.kind,actor:e.model.sentinel??e.role??e.variant??e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
       }))
     });

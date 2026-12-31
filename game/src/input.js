@@ -254,7 +254,15 @@ export class Input {
     window.addEventListener('devicemotion',this.motion);
     return true;
   }
+  clearSkillControls(){
+    // A held key will send repeat events only. Wait for a fresh keydown.
+    this.keys.delete('KeyB');
+    for(const edge of ['block','castSkill','cycleSkill'])this.pressed.delete(edge);
+    if(this.padBlock)this.waitForBlockUp=true;
+    this.padBlock=false;
+  }
   clearHeld(){
+    this.clearSkillControls();
     this.resetStick();this.resetTouchLook();this._dragLook=false;this.cruise=this.sprint=false;
     this.resetTouchActions();this._heavyKeyHeld=false;
     this.fireHeld=this.heavyHeld=this.aimHeld=false;
@@ -348,7 +356,9 @@ export class Input {
         if(B(i)&&!this.padPrev[i])this.pressed.add(name);
         this.padPrev[i]=B(i);
       }
-      this.padBlock=B(2);this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);
+      if(!B(2))this.waitForBlockUp=false;
+      if(this.waitForBlockUp)this.pressed.delete('block');
+      this.padBlock=B(2)&&!this.waitForBlockUp;this.padFire=B(7);this.padAim=B(6);this.padHeavy=B(4);
     }else{
       this.padBlock=this.padSprint=this.padFire=this.padHeavy=this.padAim=this.stickFlick=false;
       this.padPrev=[];

@@ -292,3 +292,13 @@ test('polearm spans both palms, retracts only the obstructed end and restores it
   assert.ok(tight.min.y>=0&&tight.min.y<.3);
   assert.ok(tight.max.y<2.3&&tight.max.y>2);
 });
+
+test('a broken shield cannot charge an automatic Cyclone from a stale hold',()=>{
+ const {s,h,step}=setup();
+ s.pressed=true;step(30);s.block(v(0,1,1),h,200);
+ assert.ok(s.lockout);
+ s.pressed=true;step(260);
+ assert.equal(s.guarding,false);
+ s.pressed=false;step(3);assert.equal(s.action,null);
+ s.pressed=true;step(2);assert.equal(s.guarding,true);
+});

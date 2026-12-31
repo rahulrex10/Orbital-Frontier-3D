@@ -57,7 +57,7 @@ export function poseAt(id,t){
 export class Resonance {
   constructor(){this.selected=0;this.reset();}
   reset(){
-    this.action=null;this.ward=60;this.capacity=60;this.lockout=0;this.held=0;
+    this.waitForRelease=false;this.feedback=null;this.action=null;this.ward=60;this.capacity=60;this.lockout=0;this.held=0;
     this.guarding=false;this.eye=null;this.cool=skills.map(()=>0);this.time=0;
     this.flash=0;this.broken=0;this.travel=0;this.strafe=0;this.pose=null;this.cancelInput();
   }
@@ -83,6 +83,8 @@ export class Resonance {
     this.flash=.19;
     this.ward=Math.max(0,this.ward-damage*(parry?.35:1));
     if(this.ward<=0){this.lockout=3;this.broken=.55;this.cancelInput();}
+    this.waitForRelease=this.ward<=0;
+    this.feedback=parry?'Parry':'Blocked';
     return parry?'parry':'block';
   }
   step(dt,ctx){
@@ -93,10 +95,12 @@ export class Resonance {
     const cap=60+level.hp*8;
     if(this.capacity!==cap){this.ward*=cap/this.capacity;this.capacity=cap;}
     const free=this.canAct(h);
+    // Do not rebuild a new dome under a thumb still held after shattering.
+    if(!this.pressed)this.waitForRelease=false;
     const release=this.guarding&&!this.pressed&&this.held>=.95;
     // A deliberate cast can interrupt a completed tap, never a held block.
     if(!free||this.request||this.lockout)this.tapTime=0;
-    this.guarding=free&&(this.pressed||this.tapTime>0)&&!this.lockout&&this.ward>0;
+    this.guarding=free&&!this.waitForRelease&&(this.pressed||this.tapTime>0)&&!this.lockout&&this.ward>0;
     this.tapTime=Math.max(0,this.tapTime-dt);
     this.held=this.guarding?this.held+dt:0;
     if(!this.guarding&&!this.lockout&&!this.dome)this.ward=Math.min(cap,this.ward+dt*12);

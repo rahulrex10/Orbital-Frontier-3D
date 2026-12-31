@@ -119,3 +119,25 @@ test('block captures a fast keyboard tap and gamepad skills use discrete presses
  assert.equal(input.padBlock,false);assert.deepEqual([...input.pressed],['castSkill']);
  input.postUpdate();input.poll(.016);assert.equal(input.pressed.size,0);
 });
+
+test('leaving combat drops held Block and pending refit edges until a fresh press',()=>{
+ const {input,win,dispatch}=setup();
+ for(const code of ['KeyB','KeyG','KeyV'])dispatch(win,'keydown',{code});
+ assert.ok(input.keys.has('KeyB'));
+ input.clearHeld();
+ assert.equal(input.keys.has('KeyB'),false);
+ for(const k of ['block','cycleSkill','castSkill'])assert.equal(input.pressed.has(k),false);
+ dispatch(win,'keyup',{code:'KeyB'});dispatch(win,'keydown',{code:'KeyB'});
+ assert.ok(input.keys.has('KeyB')&&input.pressed.has('block'));
+});
+test('holding gamepad Block through a menu cannot start charging on resume',()=>{
+ const {input}=setup();
+ const button={pressed:true};
+ input.gamepad=()=>({axes:[0,0,0,0],buttons:[{},{},button]});
+ input.padDevice=()=>{};
+ input.poll(1/60);assert.ok(input.padBlock);
+ input.clearHeld();input.postUpdate();input.poll(1/60);
+ assert.equal(input.padBlock,false);
+ button.pressed=false;input.poll(1/60);
+ button.pressed=true;input.poll(1/60);assert.ok(input.padBlock&&input.pressed.has('block'));
+});
