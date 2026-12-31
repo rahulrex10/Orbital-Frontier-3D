@@ -232,8 +232,12 @@ test('matching avatar tracks combat joints, resumes its clip and releases all so
   const {model,pose,load}=await pilotFixture(),avatar=await load();
   const idle=new T.VectorKeyframeTrack('Hips.position',[0,1],[0,1.04,0,0,1.04,0]);
   avatar.animations=[new T.AnimationClip('Guard',1,[idle])];
-  installAvatar(model,avatar,true);
   const bone=name=>avatar.scene.getObjectByName(name);
+  const suit=bone('FlightSuit').material;
+  installAvatar(model,avatar,true);
+  assert.equal(bone('FlightSuit').material,suit);
+  assert.ok(!suit.userData.celPatched);
+  avatar.scene.traverse(o=>assert.ok(!o.userData.isOutline));
   for(const options of [{blocking:true},{aiming:true,aimPoint:v(0,1,10)},{weapon:2},{meleeT:.43},
     ...[.56,1.2,2.04,2.95,3.18].map(t=>({special:poseAt('staff',t)}))]){
     pose(options);

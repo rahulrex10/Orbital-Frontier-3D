@@ -168,8 +168,11 @@ export function installAvatar(model,gltf,bundled=false){
   const hipsRest=bones.Hips.position.clone();
   let influence=0;
   model.removeSkin?.();
-  applyCelToTree(scene,{preservePbrMapsIfPresent:true,rimColor:0x7ce6ff,rimStrength:.32});
-  if(!shared)addInkOutlines(scene,.018,0x0b0d14);
+  // Like the default pilot, the bundled rig uses its authored PBR materials.
+  if(!shared){
+    applyCelToTree(scene,{preservePbrMapsIfPresent:true,rimColor:0x7ce6ff,rimStrength:.32});
+    addInkOutlines(scene,.018,0x0b0d14);
+  }
   model.group.add(root);
   // Optional game-feel candidate reads the rendered contact joint; stock pose and rig unchanged.
   model.avatarContactFoot=bones.ToeL||bones.FootL;
