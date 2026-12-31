@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-encounter-variety-01",
-  "checkpointPath": "production/checkpoints/v063-encounter-variety-01.md",
+  "checkpointId": "v063-camera-01",
+  "checkpointPath": "production/checkpoints/v063-camera-01.md",
   "recordedDate": "2026-12-31",
   "transportParent": {
-    "commit": "cd04aa7f1534da62db94048ae0cbb459d475c38f",
-    "tree": "f9d12d871a83274adc6ae210bf5deca8c0fabca0"
+    "commit": "2ab70f35efb1a287c616cf43981cab5ad3b75c04",
+    "tree": "6019b91152512d5c9da9da1dfb8c897a6630420b"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,29 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-camera-01",
+    "branch": "development",
+    "sourceCommit": "af42318f1ef729f586d352f06731e92f33b43469",
+    "gameTree": "6233bbf066106b8ccc049f1b6cd1dcd00456f193",
+    "scope": [
+      "Dialogue framing and reduced motion",
+      "M01 Dock Three guides, approach and latch",
+      "Compact combat HUD clearance"
+    ],
+    "status": "local development review",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "candidateNodeSuite": 1064,
+      "focused": 39,
+      "shipping": 10,
+      "androidLaunchBuilt": 1,
+      "webFileReadback": 127
+    },
+    "browser": "Chromium 156.0.8078.79 SwiftShader. Temporary QA M04 HUD, M01 dialogue and Dock Three with Assist on and off. Synthetic touch, keyboard and mouse. No full mission clears.",
+    "android": "Launch checks only. No APK or device acceptance for this change."
+  },
+  "previousCandidate": {
     "version": "v063-encounter-variety-01",
     "branch": "development",
     "sourceCommit": "d493969ad8fa26a5764df3e47c36cd9c02b42688",
@@ -84,33 +107,11 @@
     "browser": "Chromium 156.0.8078.79, SwiftShader. Six temporary QA phase entries and M04 hit confirmation. No mission clears claimed.",
     "android": "Compiled launch boundary only. No new APK or device test."
   },
-  "previousCandidate": {
-    "version": "v063-verrin-motion-01",
-    "branch": "development",
-    "sourceCommit": "7ff560484ee40796a7dd6f6d44c393b6703f840c",
-    "gameTree": "81b20d525cc34ce5a8fe630e288a01eff133b313",
-    "scope": [
-      "Verrin combat pose and holster",
-      "Polearm proximity to surfaces",
-      "Bundled pilot materials"
-    ],
-    "status": "local development review",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "shipping": 7,
-      "androidLaunchBuilt": 1,
-      "additionalNodeTests": 25,
-      "simulatedCorridorFrames": 767
-    },
-    "browser": "Chromium 156.0.8078.79 SwiftShader. See checkpoint for staged poses and M01 temporary QA input.",
-    "android": "Only entry checks for this change. No new APK or physical test."
-  },
   "remaining": [
     {
       "owner": "HUD",
-      "scope": "M04 P02, 432 × 243 landscape. Keep the radio message clear of the left joystick while aiming.",
-      "status": "reproduced"
+      "scope": "Compact Relay Warden and Dock Three clearance verified at 432 × 243 in Chromium. Check real phone insets, long radio lines and sustained touch.",
+      "status": "device review"
     },
     {
       "owner": "combat QA",
@@ -134,7 +135,7 @@
     },
     {
       "owner": "campaign QA",
-      "scope": "Dock Three manual alignment, cold start on phone and uninterrupted M01 playthrough",
+      "scope": "Human touch alignment, cold start on phone and uninterrupted M01 playthrough. Synthetic Assist-off docking reached the crossing in QA.",
       "status": "pending"
     },
     {

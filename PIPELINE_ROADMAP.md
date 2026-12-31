@@ -1,9 +1,13 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Docking, dialogue and compact controls](production/checkpoints/v063-camera-01.md)
+
+Local development review. M01 Dock Three has three alignment guides, a matching band and a continuous approach to the latch. The existing opening dialogue uses a wider establishing shot and speaker reverses. M04 radio and boss status clear the controls at 432 × 243. The browser checks used temporary QA entry. Uninterrupted campaign and device acceptance remain open.
+
 ### [Enemy and drone variety](production/checkpoints/v063-encounter-variety-01.md)
 
-Local development review. The original Relay Warden, Gate Sentinel and Choir Warden GLBs now animate in their existing fights. M01, M03, M04, M05, M07, M13 and M14 use distinct patrol rosters. The new shipping check compares each packaged boss file with the production library. The M04 boss took damage in Chromium. At 432 × 243, radio text overlaps the left joystick and needs a HUD fix. Full fight balance, other enemy families, cinematics and Android testing remain open.
+Local development review. The original Relay Warden, Gate Sentinel and Choir Warden GLBs now animate in their existing fights. M01, M03, M04, M05, M07, M13 and M14 use distinct patrol rosters. The new shipping check compares each packaged boss file with the production library. The M04 boss took damage in Chromium. The compact radio overlap was reproduced here and resolved in the camera checkpoint. Full fight balance, other enemy families, additional cinematics and Android testing remain open.
 
 ### [Verrin combat animation](production/checkpoints/v063-verrin-motion-01.md)
 
@@ -33,7 +37,7 @@ The local build includes the Dock Three fixes. Web regression, focused controls 
 
 M01.C03 now keeps the Kestrel in frame on narrow screens. The HUD shows directional corrections and only the relevant touch actions. Hold either roll button and release to stop. Assist can centre the ship. Confirm the latch, view or skip Jora’s archive, then confirm departure.
 
-Chromium assisted entry through the return to flight and the signed local QA package were checked. Manual alignment, phone testing, the uninterrupted mission and the separate physical boarding integration remain open.
+Chromium assisted entry through the return to flight and the signed local QA package were checked. The camera checkpoint adds Assist-off alignment using synthetic keyboard and mouse inputs. Human touch steering, phone testing, the uninterrupted mission and the separate physical boarding integration remain open.
 
 ### Android QA download
 
@@ -100,7 +104,7 @@ The production-assets branch incorporates main through PR #14. Arena Explore, sh
 - **Worlds and assets — verified bounded scope:** 18 distinct native chapter ground geographies shipped; runtime flight/vehicle owners may display other geometry. Preserve editable/source asset library and provenance ([manifest](production/asset_manifest.csv)). Remaining: richer traversal, chapter landmarks, environmental consequences, visuals and asset performance.
 - **Mission variety — partial:** v061 contains M03 physical ground convoy, M10 physical airlift, M11 Prism Relay / Masswright, M13 binary moon survey and previously integrated distinct objectives. v062 adds M14 worker rescue and timed relay, M16 mirror pursuit/Choir, M17 core stabilization, and HUD clearance. M15 cabin remains explicit QA-only. v063 integrates the native M13 C01 four-wheel race, preserving original chart and binary-moon survey handoff. Read [historical phase matrix](production/design/v061_phase_status.csv) and [chapter detail](production/design/Implementation_Addendum_v061.md); a source test or visual capture is not mission acceptance.
 - **Human movement and camera — partial:** reusable human movement/rig adapters, verified bounded poses and normal/QA input safety; alien motion remains separate. Remaining: all-character anatomy/expressions/contact, camera obstruction, human animation feel and real touch/gamepad confirmation.
-- **Rendering and package — partial:** current web shipping verified; historical real-browser visuals v060 only. Remaining: v063 actual browser retest, APK compile, newer visual routes, portrait/landscape, real mobile device acceptance, loading/frame-time/resource growth measurement, cinematic/HUD polish.
+- **Rendering and package — partial.** Earlier v063 checkpoints cover Android packages. The current camera review covers the web build, Chromium M01 and M04 samples and compiled launch checks. Remaining work includes a new APK, physical phone testing, other routes, loading and frame-time measurements, resource growth and further cinematic review.
 - **Final gate — pending:** complete every real source objective, branch, fail/retry/pause and handoff continuously through ordinary campaign; compare QA entries without writing to normal storage; record versioned screenshots/video, device conditions and measured performance.
 
 ## Mission groups and priority
