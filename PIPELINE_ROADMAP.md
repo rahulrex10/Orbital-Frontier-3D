@@ -1,6 +1,10 @@
 # Shattered Orbit — living production roadmap
 **[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
+### [Verrin combat animation](production/checkpoints/v063-verrin-motion-01.md)
+
+Local development review. Animated Verrin now follows the combat pose during the polearm vault, block, aim and sabre cuts. The polearm retracts against obstacles. The checkpoint separates browser evidence, simulated clearance tests and pending device work.
+
 ### [Development verification](production/checkpoints/v063-development-verify-01.md)
 
 M14 now guides the pilot around the west launch pad between listening stations. The choice panel cleared eight phone layouts. M09 keeps boost but disables weapons inside its quiet crossing. Three local Android packages passed signing and asset checks. Hosted checks, physical Android and the full campaign remain open.
@@ -56,9 +60,9 @@ The first six chapters now request their native maps on an ordinary launch. Each
 
 | Combat work | State | Acceptance still needed |
 |---|---|---|
-| Verrin's arm swing, sight alignment, drawn sabre and shield stance | Implemented. GLB transform tests cover walk, reverse, run, strafe, pistols and sword. | Check the optional animated skin and real device input. |
+| Verrin's arm swing, sight alignment, drawn sabre and shield stance | Implemented. GLB transform tests cover walk, reverse, run, strafe, pistols and sword. | Bundled animated skin checked in Chromium. Custom rigs and physical phone input remain open. |
 | Ember Ward, parry, charging dome, Cyclone and Overdrive | Playable in ordinary wave, defend and boss combat. | Balance energy costs and crowd control against late waves. |
-| Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Review clipping on stairs, near walls and in tight interiors. |
+| Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Clearance tests passed for steps, overhead cover and a narrow corridor. Review live stair fights and tight cameras on device. |
 | Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
 | S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
 
