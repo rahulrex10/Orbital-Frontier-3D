@@ -78,12 +78,22 @@ export function dockReadout(h,touch){
   'depart-ready':'Confirm to unlatch and fly out'
  }[h.stage]??h.objective;
  const slide=axis=>correction(axis,'LEFT','RIGHT');
- const marks=approach?
-  [slide(h.horizontal),correction(h.vertical,'DOWN','UP'),'ROLL '+correction(h.rotation,'−','+'),h.approach.mark+'%'].join('   ·   '):
-  match?slide(h.movement)+'   ·   HOLD '+Math.floor(100*h.movement.stableTicks/h.movement.requiredTicks)+'%':'';
+ // A diamond shows the signed error. The label gives the correction, even
+ // when colour cues are unavailable. Rotation wraps at half a revolution.
+ const rail=(axis,label,limit,span=100)=>({
+  label,aligned:axis.aligned,offset:50+50*axis.errorMarks/span,band:100*limit/span
+ });
+ const rails=approach?[
+  rail(h.horizontal,'H · '+slide(h.horizontal),8),
+  rail(h.vertical,'V · '+correction(h.vertical,'DOWN','UP'),8),
+  rail(h.rotation,'ROLL '+correction(h.rotation,'−','+'),10,180)
+ ]:match?[rail(h.movement,slide(h.movement),6)]:[];
+ const progress=approach?h.approach.mark+'%':match?
+  'HOLD '+Math.floor(100*h.movement.stableTicks/h.movement.requiredTicks)+'%':'';
+ const marks=rails.map(r=>r.label).concat(progress).join('   ·   ');
  const title=h.stage==='memory'?'ARCHIVE   /   EARLIER TRAINING':'DOCK THREE   /   '+(h.stage==='memory-optional'?'LOG':h.stage.replace('-ready','').toUpperCase());
  const keys=touch?'':(approach||match?'WASD steer · Fire advance · Aim/F roll · Q assist':'E confirm · Space skip log')+' · Shift skip dock';
- return {title,instruction:h.releaseControls?'Release controls to continue':instruction,marks,keys};
+ return {title,rails,progress,instruction:h.releaseControls?'Release controls to continue':instruction,marks,keys};
 }
 export function makeDockingView(assets){
  const scene=new T.Scene();scene.background=new T.Color(0x172833);scene.fog=new T.FogExp2(0x172833,.012);
@@ -103,19 +113,30 @@ export function makeDockingView(assets){
   // Kestrel's local nose is at -3.10 and the latch faces are +2.46
   // from the collar. Keep the nose outside that plane while matching.
   const progress=s.approachMark/100, gap=5.6;
-  const z=gap+10.4*(1-progress)+(s.stage==='match'?Math.abs(s.matchMark)*.014:0);
+  // Reserve the last stretch for the matching band. The controller starts
+  // match at 52 and accepts errors up to 6. Avoid a backward jump on entry.
+  const clearance = error => Math.max(0,Math.abs(error)-6)*.014;
+  const standOff = clearance(52);
+  const z = s.stage==='approach'||s.stage==='recover'
+    ? gap+standOff+(10.4-standOff)*(1-progress)
+    : gap+(s.stage==='match'?clearance(s.matchMark):0);
   shipGroup.position.set(center.x+s.xMark*.025,center.y+s.yMark*.025,center.z+z);
   shipGroup.rotation.z=reduced?0:s.rollMark*Math.PI/180;
   const memory=s.stage==='memory';
   key.color.set(memory?0xffcb83:0xc3dbef);fill.color.set(memory?0xffd9ac:0x8bb9de);
-  // Stay on the approach axis while steering. Ease out to a three-quarter
-  // view as the player closes in. Keep the same shot across the archive cut.
-  const t=reduced?0:progress*progress*(3-2*progress);
+  // Delay the orbit until the player has a clear straight-in sightline.
+  // At capture, show nose-to-latch clearance in profile. The shot depends
+  // only on the marks, so a pause, replay or archive cannot drift the camera.
+  const u=reduced?0:Math.max(0,(progress-.22)/.78);
+  const t=u*u*(3-2*u);
   camera.aspect=Number.isFinite(aspect)&&aspect>0?aspect:1;
   const portrait=camera.aspect<1;
-  camera.fov=2*Math.atan(Math.max(.46,.46/camera.aspect))*180/Math.PI;
-  camera.position.set(center.x+10*t,center.y+2.5+3.5*t,center.z+35-14*t);
-  camera.lookAt(center.x,center.y+(portrait?-.6:1.45),center.z+7-4*t);
+  const edge=Math.max(Math.abs(s.xMark),Math.abs(s.yMark))/100;
+  // Allow for a rolled wing at the outer stops. Keep a fixed lens in reduced motion.
+  const aperture = reduced ? .58 : .455 + .085*edge + .75*Math.max(0,edge-.5)**2;
+  camera.fov=2*Math.atan(aperture/Math.min(1,camera.aspect))*180/Math.PI;
+  camera.position.set(center.x+13.4*t,center.y+2.5+2.2*t,center.z+35-20*t);
+  camera.lookAt(center.x,center.y+(portrait?-.45:1.55),center.z+7-2.3*t);
   camera.updateProjectionMatrix();
  },dispose(){if(disposed)return;disposed=true;scene.clear();geo.dispose();mat.dispose();}};
 }

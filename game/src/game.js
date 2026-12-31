@@ -8,7 +8,8 @@ import {m12SurveyGate,mountM12TerraceSurvey} from './m12TerraceSurvey.js';
 // Orbital Frontier 3D — Shattered Orbit: PS2-style third-person action game.
 // Boot, renderer, camera, combat, enemies, missions, UI. See README.
 import * as T from 'three';
-import {portraitCutsceneShot,portraitCutsceneRatio} from './portraitCutscene.js';
+import {dialogueShot} from './dialogueCamera.js';
+import {portraitCutsceneRatio} from './portraitCutscene.js';
 import {orbitStep,travelFacing} from './groundOrbit.js';
 import {createGraphicsRenderer,loadRequiredAssets,showStartupFailure} from '../startup-panel.mjs';
 import {toggleJet,jetStep,WINDUP} from './hover.js';
@@ -630,6 +631,24 @@ function clearDockTrial(){
   for(const [button,text,aria] of old.labels){button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);}
   document.body.classList.remove('inDockTrial','inDockThree');clearDockInput();
 }
+function renderDockGuide(guide,hud){
+  guide.hidden=!hud.rails.length;
+  if(guide.hidden)return;
+  if(guide.childElementCount!==hud.rails.length){
+    guide.replaceChildren(...hud.rails.map(()=>{
+      const cell=document.createElement('span');
+      cell.append(document.createElement('b'),document.createElement('i'));
+      return cell;
+    }));
+  }
+  for(const [i,rail] of hud.rails.entries()){
+    const cell=guide.children[i];
+    if(cell.firstChild.textContent!==rail.label)cell.firstChild.textContent=rail.label;
+    cell.classList.toggle('aligned',rail.aligned);
+    cell.style.setProperty('--mark',rail.offset+'%');
+    cell.style.setProperty('--band',rail.band+'%');
+  }
+}
 function enterDockTrial(opts,ph){
   if(!canStartDockTrial(previewSearch,missionIdx,run.phaseIdx,ph.type,dockAssets,dockSourceReceipts))return false;
   let view,panel,labels=[];
@@ -638,6 +657,7 @@ function enterDockTrial(opts,ph){
     const controller=new DockTrialController({runToken,receipts:dockSourceReceipts,opts});
     panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Optional Dock Three alignment');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
+    marks.id='dockGuide';
     panel.append(caption,objective,marks,controls);document.body.append(panel);
     const names={fire:'ADVANCE',aim:'ROLL −',heavy:'ROLL +',lock:'ASSIST',melee:'CONFIRM',jump:'SKIP LOG',dash:'SKIP DOCK'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const label=names[button.dataset.btn],span=button.querySelector('span');if(label&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=label;button.setAttribute('aria-label',label);}}
@@ -662,9 +682,9 @@ function tickDockTrial(dt){
     }
     const h=d.controller.indicators(), hud=dockReadout(h,input.isTouch);
     document.body.dataset.dockStep=h.stage;
-    d.caption.textContent=hud.title;
+    d.caption.textContent=hud.progress?hud.title+'  ·  '+hud.progress:hud.title;
     d.objective.textContent=hud.instruction;
-    d.marks.textContent=hud.marks;
+    renderDockGuide(d.marks,hud);
     d.controls.textContent=hud.keys;
     // The ground HUD may refresh lock and jet captions during a phase change.
     for(const [button] of d.labels){
@@ -5344,30 +5364,10 @@ function updateCutscene(dt) {
   const target = Math.min(cs.full.length, Math.floor(cs.t * 42));
   if (target > cs.chars) { cs.chars = target; $('csText').textContent = cs.full.slice(0, cs.chars); }
   const other=guest && !cs.lines[cs.i][0].startsWith('VERRIN');
-  const two=cs.i===0;
-  const focus=other?guest.position:hero.pos;
-  const side=other?-1:1;
-  if(camera.aspect<1){
-    const shot=portraitCutsceneShot({aspect:camera.aspect,two:two&&!!guest,focusX:focus.x,focusZ:hero.pos.z,baseY:hero.pos.y,heroX:hero.pos.x,guestX:guest?.position.x??hero.pos.x,guestScale:(two||other)&&guest?guest.scale.y:1,side,tight:!two&&(cs.i%2===1||cs.i===cs.lines.length-1),t:cs.t});
-    if(Math.abs(camera.fov-shot.fov)>.05){camera.fov=shot.fov;camera.updateProjectionMatrix();}
-    camera.position.set(...shot.position);camera.lookAt(...shot.target);
-  }else{
-  const portrait = camera.aspect < 1;
-  const portraitPull = portrait ? 1.55 : 1;
-  // Subtle 50mm -> 85mm lens cut: establishing beat uses 50mm-equivalent FOV, reaction/solo shots tighten to 85mm-equivalent FOV
-  const tightShot = !two && (cs.i % 2 === 1 || cs.i === cs.lines.length - 1);
-  const wantFov = tightShot ? (portrait ? 44 : 34) : (portrait ? 56 : 46);
-  if (Math.abs(camera.fov - wantFov) > 0.05) {
-    camera.fov = wantFov;
-    camera.updateProjectionMatrix();
-  }
-  const lensPush = tightShot ? 1.38 : 1.15;
-  const dolly=Math.min(.35,cs.t*.109);
-  camera.position.set(two?hero.pos.x+.69:focus.x+side*(.84-dolly)*portraitPull*lensPush,
-    hero.pos.y+(two?1.38:1.58)+Math.sin(cs.t*.57)*.071,
-    hero.pos.z+(two?2.23*portraitPull*lensPush:(1.15*portraitPull*lensPush)-dolly));
-  camera.lookAt(two?hero.pos.x+.78:focus.x,hero.pos.y+(two?1.29:1.42*(other?guest.scale.y:1)),hero.pos.z);
-  }
+  const shot=dialogueShot({aspect:camera.aspect,hero:hero.pos,guest,speaker:cs.lines[cs.i][0],
+    index:cs.i,last:cs.i===cs.lines.length-1,time:cs.t,reduced:motionReduced()});
+  if(Math.abs(camera.fov-shot.fov)>.05){camera.fov=shot.fov;camera.updateProjectionMatrix();}
+  camera.position.set(...shot.position);camera.lookAt(...shot.target);
   heroModel.group.rotation.y = .76;
   if(guest){
     const face=guest.getObjectByName(guest.name+'Head');

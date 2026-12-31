@@ -979,3 +979,30 @@ body.inDockThree #dockTrialHUD {
   body:has(#resonance:not([hidden])) #stickBase {width:clamp(66px,17vw,80px)}
   body:has(#resonance:not([hidden])) #hud #bossWrap {width:28vw}
 }
+
+/* Signed alignment error and capture band for Dock Three only. */
+.inDockThree #dockTrialHUD #dockGuide:not([hidden]) {
+  display:flex;gap:16px;margin:3px 4px 2px;white-space:nowrap;
+  font-size:clamp(11px,1.9vw,14px);font-variant-numeric:tabular-nums;
+}
+#dockGuide span {flex:1 1 0;min-width:0}
+#dockGuide .aligned {color:#90f9df}
+#dockGuide i {
+  display:block;position:relative;margin-top:4px;height:4px;
+  border-radius:2px;background:#486579;
+}
+#dockGuide i::before,#dockGuide i::after {content:"";position:absolute;top:50%}
+#dockGuide i::before {
+  left:50%;transform:translate(-50%,-50%);width:var(--band);height:8px;
+  background:#6ae0ef66;border-inline:1px solid #94f5ff;
+}
+#dockGuide i::after {
+  left:var(--mark);transform:translate(-50%,-50%) rotate(45deg);
+  width:7px;height:7px;background:currentColor;box-shadow:0 0 0 1px #09161d;
+}
+@media (orientation:landscape) and (max-height:300px) {
+  body.inDockThree #dockTrialHUD {
+    left:var(--sa-left);transform:none;width:calc(100vw - var(--sa-left) - var(--sa-right) - 150px);
+    padding:3px 7px;
+  }
+}

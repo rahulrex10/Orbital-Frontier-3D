@@ -29,11 +29,11 @@ test('Dock Three guidance follows wrapped roll and switches to the live band',()
 test('The Kestrel and collar centre stay framed at phone aspect ratios',()=>{
  const d=create(),v=makeDockingView(assets);
  try{
-  for(const aspect of [360/800,390/844,1,16/9,21/9]){
+  for(const aspect of [.4,360/800,390/844,1,16/9,21/9]){
    for(const reduced of [true,false]){
-    for(const approachMark of [0,20,50,80,100]){
-     for(const xMark of [-100,100]){
-      v.pose({...d.state,xMark,approachMark},aspect,reduced);
+    for(const approachMark of [0,20,50,70,80,90,100]){
+     for(const xMark of [-100,0,100])for(const yMark of [-100,-36,100])for(const rollMark of [0,36,90]){
+      v.pose({...d.state,xMark,yMark,rollMark,approachMark},aspect,reduced);
       v.camera.updateMatrixWorld();
       const bounds=new T.Box3().setFromObject(v.shipGroup,true);
       for(const x of [bounds.min.x,bounds.max.x]){
@@ -41,7 +41,7 @@ test('The Kestrel and collar centre stay framed at phone aspect ratios',()=>{
         for(const z of [bounds.min.z,bounds.max.z]){
          const pt=new T.Vector3(x,y,z).project(v.camera);
          assert.ok(Math.max(Math.abs(pt.x),Math.abs(pt.y),Math.abs(pt.z))<1,
-          JSON.stringify({aspect,reduced,approachMark,xMark,pt}));
+          JSON.stringify({aspect,reduced,approachMark,xMark,yMark,rollMark,pt}));
         }
        }
       }
@@ -51,5 +51,54 @@ test('The Kestrel and collar centre stay framed at phone aspect ratios',()=>{
     }
    }
   }
+ }finally{v.dispose();}
+});
+
+test('Guide rails show the signed error, alignment bounds and stable hold',()=>{
+ const d=create();tick(d);
+ for(const [key,limit,span,index] of [['xMark',8,100,0],['yMark',8,100,1],['rollMark',10,180,2],['matchMark',6,100,0]]){
+  if(key==='matchMark')d.state.stage='match';
+  for(const value of [-span+1,-limit-1,-limit,0,limit,limit+1,span-1]){
+   d.state[key]=key==='rollMark'?(360+value)%360:value;
+   const r=dockReadout(d.indicators(),true).rails[index];
+   assert.equal(r.aligned,Math.abs(value)<=limit);
+   assert.equal(r.offset,50+50*value/span);
+   assert.equal(r.band,100*limit/span);
+   assert.equal(r.label.includes('OK'),r.aligned);
+  }
+ }
+ d.state.stableTicks=12;
+ assert.equal(dockReadout(d.indicators(),true).progress,'HOLD 48%');
+ d.state.stage='memory';
+ assert.deepEqual(dockReadout(d.indicators(),true).rails,[]);
+});
+
+test('Latch and archive share a steady shot. Reduced motion keeps a fixed viewpoint',()=>{
+ const d=create(),v=makeDockingView(assets);
+ function pose(stage,approachMark,reduced){
+  v.pose({...d.state,stage,approachMark,xMark:0,yMark:0},16/9,reduced);
+  v.camera.updateMatrixWorld();
+  return [v.camera.fov,...v.camera.matrixWorld.elements];
+ }
+ try{
+  assert.deepEqual(pose('latch',100,false),pose('memory',100,false));
+  assert.deepEqual(pose('approach',0,true),pose('latch',100,true));
+  assert.notDeepEqual(pose('approach',0,false),pose('latch',100,false));
+ }finally{v.dispose();}
+});
+
+test('Approach never backs away at the live match or latch transitions',()=>{
+ const d=create(),v=makeDockingView(assets);
+ try{
+  tick(d);edge(d,'assist');
+  let previous=Infinity;
+  for(let i=0;i<200&&d.state.stage!=='latch';i++){
+   tick(d);
+   v.pose(d.state,16/9);
+   const separation=v.shipGroup.position.z-v.collar.position.z;
+   assert.ok(separation<=previous && separation>=5.56);
+   previous=separation;
+  }
+  assert.equal(d.state.stage,'latch');
  }finally{v.dispose();}
 });
