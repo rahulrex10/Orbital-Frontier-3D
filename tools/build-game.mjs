@@ -1,5 +1,6 @@
 // Build the standalone third-person game into game/dist/ (single bundle + assets).
 // Output is fully self-contained: index.html, bundle.js, style.css, barlow.ttf, frontier.glb
+import {sentinelFiles} from '../game/src/ancientSentinels.js';
 import * as esbuild from 'esbuild';
 import { readFileSync, writeFileSync, unlinkSync, copyFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -54,6 +55,10 @@ for (const file of ['draco_wasm_wrapper.js', 'draco_decoder.wasm']) {
   copyFileSync(join(root, 'node_modules/three/examples/jsm/libs/draco/gltf', file), join(out, file));
 }
 copyIfExists(join(root, 'web/DRACO-LICENSE.txt'));
+// The ordinary web package is also the offline Android payload.
+for(const name of Object.values(sentinelFiles)){
+  copyFileSync(join(root,'production/assets/Shattered_Orbit_Ancient_Sentinel_Character_Bases_v001',name),join(out,name));
+}
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 for (const name of ['startup.mjs','startup-panel.mjs']) copyFileSync(join(root,'game',name),join(out,name));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));

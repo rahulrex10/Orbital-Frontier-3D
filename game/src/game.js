@@ -126,6 +126,7 @@ import { equipPilot, styleCast } from './wayfinder.js';
 import { buildHero } from './hero.js'; // procedural fallback pilot when vanguard.glb is unavailable
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
+import {buildSentinel,loadSentinels} from './ancientSentinels.js';
 import {dressEnemy,react} from './sentinels.js';
 import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
@@ -597,6 +598,7 @@ const marker = new T.Group();
 // ---------------- game state ----------------
 let state = 'loading'; // title|brief|shop|settings|help|missions|cutscene|playing|paused|dead|results
 let templates = null;
+let sentinelPacks;
 let course = null;
 let training = false;
 let courseOpts = {};
@@ -2136,8 +2138,9 @@ function spawnEnemy(kind, x, z) {
   if (statKind === 'drone') model = buildDrone();
   else if (statKind === 'walker') model = buildWalker();
   else if (statKind === 'turret') model = buildTurret();
+  else if(statKind==='brute')model=buildSentinel(MISSIONS[missionIdx].phases[run.phaseIdx]?.name,sentinelPacks)??buildBrute();
   else model = buildBrute(statKind === 'boss');
-  dressEnemy(model,kind);
+  if(!model.sentinel)dressEnemy(model,kind);
   model.group.traverse((o) => {
     if (!o.isMesh) return;
     if (o.userData?.isOutline === true) { o.castShadow = false; return; }
@@ -2190,7 +2193,7 @@ function spawnEnemy(kind, x, z) {
   return e;
 }
 function removeEnemy(e) {
-  scene.remove(e.model.group); disposeModel(e.model.group);
+  scene.remove(e.model.group); e.model.dispose?.(); disposeModel(e.model.group);
   if (e.blob) { scene.remove(e.blob); e.blob.material.dispose(); }
   const i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1);
   if (lockedTarget === e) lockedTarget = null;
@@ -4858,7 +4861,7 @@ function updateEnemy(e, dt) {
     speed: hSpeed, velF: fwdComp, velR: rightComp, vy: e.vel.y,
     charging: e.charging, hurtT: e.hurtT, deadT: -1,
     aimPitch: e.animState.aimPitch, pitch: e.animState.pitch || 0,
-    attack: e.attack, attackT: e.attackT, enraged: e.enraged,
+    attack: e.attack, attackT: e.attackT, enraged: e.enraged, stunned:e.state==='stunned',
     lungeT: e.animState.lungeT || 0, yaw: 0,
   };
   react(e,dt);
@@ -6091,7 +6094,7 @@ async function boot() {
       energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,
       kills:run.kills,targets:enemies.filter(e=>!e.dead).map(e=>({
-        kind:e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
+        kind:e.kind,actor:e.model.sentinel??e.variant??e.kind,hp:e.hp,distance:e.pos.distanceTo(hero.pos),stagger:e.stagger,lift:e.vortexLift||0
       }))
     });
   }
@@ -6116,6 +6119,7 @@ async function boot() {
     try { const g = await makeLoader().loadAsync(url); packStatus[url] = true; return g; }
     catch (err) { packStatus[url] = false; console.warn(`asset pack unavailable: ${url} (procedural fallback)`, err); return null; }
   };
+  const sentinelsReady=loadSentinels(new GLTFLoader());
   let gltf = await loadPack('frontier-opt.glb');
   if (!gltf) gltf = await loadPack('frontier.glb');
   if (gltf) {
@@ -6137,6 +6141,7 @@ async function boot() {
     const o = explorationPack.scene.getObjectByName('ArchiveObelisk');
     if (o) templates.ArchiveObelisk = o;
   }
+  sentinelPacks=await sentinelsReady;
   // Campaign and QA require the reviewed cast. Standalone Explore can
   // still launch with procedural scenery and the built-in pilot.
   const requireCast=qaMissionSelect||productionCampaignEnabled(previewSearch)||new URLSearchParams(previewSearch).get('shatteredOrbitPreview')==='1';
