@@ -100,7 +100,7 @@ function poseLayer(){
   };
 }
 
-function install(model,gltf){
+export function installAvatar(model,gltf,bundled=false){
   const bones=humanoid(gltf),source=model.bones;
   const root=new T.Group(),scene=gltf.scene;
   root.add(scene);
@@ -152,12 +152,28 @@ function install(model,gltf){
       }
     }
   }
+  // Only the shipped Verrin shares the pilot's bind axes and proportions.
+  // Store mixer output separately so a combat override never leaks into a
+  // sparse clip (Three may skip writing an unchanged track next frame).
+  const joints=[];
+  if(bundled&&model.pilotRoot){
+    scene.traverse(b=>{
+      if(b.isBone&&source[b.name]?.isBone)joints.push({
+        bone:b,reference:source[b.name],rotation:b.quaternion.clone(),
+        finger:/^(Index|Middle|Ring|Little)/.test(b.name)
+      });
+    });
+  }
+  const shared=joints.length>0&&joints.length===Object.values(source).filter(o=>o.isBone).length;
+  const hipsRest=bones.Hips.position.clone();
+  let influence=0;
   model.removeSkin?.();
   applyCelToTree(scene,{preservePbrMapsIfPresent:true,rimColor:0x7ce6ff,rimStrength:.32});
-  addInkOutlines(scene,.018,0x0b0d14);
+  if(!shared)addInkOutlines(scene,.018,0x0b0d14);
   model.group.add(root);
   // Optional game-feel candidate reads the rendered contact joint; stock pose and rig unchanged.
   model.avatarContactFoot=bones.ToeL||bones.FootL;
+  model.avatarHands=bones;
   const mounts=[];
   for(const name of ['Sabre','Sidearm','Offhand']){
     const key=name==='Sidearm'?'HandR':'HandL';
@@ -184,7 +200,27 @@ function install(model,gltf){
     const torso=actions[state]?.upper||base?.upper;
     lower(legs,dt,s.speed);
     upper(torso,dt,s.speed);
+    if(shared){
+      bones.Hips.position.copy(hipsRest);
+      for(const j of joints)j.bone.quaternion.copy(j.rotation);
+    }
     mixer.update(dt);
+    if(shared){
+      const combat=s.special||s.blocking||s.aiming||s.fireNow||s.charging||
+        s.meleeT>=0||s.weapon===2||s.finish>0||s.showcase;
+      influence=combat?1:Math.max(0,influence-dt*9);
+      root.scale.copy(model.pilotRoot.scale);
+      root.position.copy(model.pilotRoot.position);
+      root.quaternion.copy(model.pilotRoot.quaternion);
+      hipsRest.copy(bones.Hips.position);
+      bones.Hips.position.lerp(source.Hips.position,influence);
+      for(const j of joints){
+        j.rotation.copy(j.bone.quaternion);
+        j.bone.quaternion.slerp(j.reference.quaternion,j.finger?1:influence);
+      }
+      // Mounted props inherit the visible palm's rotation even in locomotion.
+      return;
+    }
     if(!torso)bones.Head.quaternion.copy(headRest).multiply(source.Head.quaternion);
     if(!legs){
       bones.Hips.position.y=hipsY+(source.Hips.position.y-.939)/root.scale.x;
@@ -213,6 +249,7 @@ function install(model,gltf){
     root.removeFromParent();
     dispose(scene);
     for(const n of stock)if(source[n])source[n].visible=true;
+    model.avatarContactFoot=model.avatarHands=null;
     model.removeSkin=model.skinUpdate=null;
   };
   return Object.keys(actions).length;
@@ -235,7 +272,7 @@ export function bindAvatar(model){
   const file=document.getElementById('avatarFile'),label=document.getElementById('avatarStatus');
   const helmet=document.getElementById('setHelmet');
   let request=0;
-  async function load(data,name,id){
+  async function load(data,name,id,bundled=false){
     if(data.byteLength>64*1024*1024)throw Error('Choose a file under 64 MB');
     const view=new DataView(data);
     if(view.getUint32(0,true)!==0x46546c67)throw Error('Choose a binary GLB or VRM');
@@ -248,7 +285,7 @@ export function bindAvatar(model){
       const gltf=await loader.parseAsync(data,'');
       if(id!==request){dispose(gltf.scene);return;}
       let count;
-      try{count=install(model,gltf);}catch(e){dispose(gltf.scene);throw e;}
+      try{count=installAvatar(model,gltf,bundled);}catch(e){dispose(gltf.scene);throw e;}
       label.textContent=name+' · '+count+' matched clips';
       helmet.disabled=true;
     }finally{draco.dispose();}
@@ -268,7 +305,7 @@ export function bindAvatar(model){
   };
   if(document.querySelector('meta[name="verrin"]')){
     const id=++request;
-    return fetch('verrin.glb').then(r=>r.arrayBuffer()).then(data=>load(data,'verrin.glb',id))
+    return fetch('verrin.glb').then(r=>r.arrayBuffer()).then(data=>load(data,'verrin.glb',id,true))
       .catch(e=>{if(id===request)label.textContent=e.message;});
   }
   // Bundled animated Verrin (assets/characters/Verrin-Draco.glb shipped as
@@ -283,7 +320,7 @@ export function bindAvatar(model){
       try{
         const res=await fetch('verrin.glb');
         if(!res.ok)throw Error('Bundled pilot unavailable ('+res.status+')');
-        await load(await res.arrayBuffer(),'verrin.glb',id);
+        await load(await res.arrayBuffer(),'verrin.glb',id,true);
       }catch(e){if(id===request)label.textContent=e.message;}
       finally{bundledBtn.disabled=false;}
     };

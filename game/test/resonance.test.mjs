@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {equipPilot} from '../src/wayfinder.js';
+import {installAvatar} from '../src/avatar.js';
 import {Resonance,skills,poseAt,clearance} from '../src/resonance.js';
 import {makeResonanceView} from '../src/resonanceView.js';
 
@@ -185,4 +186,68 @@ test('holding past the dome threshold releases one Cyclone and respects cooldown
   s.tapBlock();s.pressed=true;step(60);s.pressed=false;step(2);
   assert.equal(events.filter(([kind])=>kind==='cast').length,1);
   assert.equal(events.at(-1)[0],'denied');assert.equal(h.energy,55);
+});
+
+async function pilotFixture(){
+  globalThis.self=globalThis;
+  globalThis.createImageBitmap=async()=>({width:1,height:1});
+  const raw=readFileSync(new URL('../../web/vanguard.glb',import.meta.url));
+  const load=()=>new GLTFLoader().parseAsync(Uint8Array.from(raw).buffer,'');
+  const model={group:new T.Group(),parts:{}};
+  equipPilot(model,(await load()).scene);
+  const pose=options=>model.animate(1/60,{grounded:true,speed:0,deadT:-1,meleeT:-1,weapon:0,...options});
+  return {load,model,pose};
+}
+
+test('holster clears both hands, guard curls the fingers and only the firing index pulls',async()=>{
+  const {model,pose}=await pilotFixture(),b=model.bones;
+  for(const weapon of [0,1,2]){
+    pose({weapon,holstered:true,showcase:true});
+    for(const item of [b.Sidearm,b.Offhand,b.Sabre])assert.equal(item.visible,false);
+  }
+  const loose=b.Middle2L.rotation.z;
+  pose({blocking:true});
+  assert.ok(b.Middle2L.rotation.z>loose+.45);
+  for(const offhand of [true,false]){
+    pose({weapon:1,fireNow:true,offhand});
+    assert.equal(b.Index2L.rotation.z>Math.abs(b.Index2R.rotation.z),offhand);
+  }
+  pose({special:poseAt('staff',1.87)});
+  assert.ok(Math.abs(b.Middle2R.rotation.z)<.1);
+  pose({special:poseAt('staff',2.36)});
+  assert.ok(Math.abs(b.Middle2R.rotation.z)>.5);
+});
+
+test('sabre enters and exits the cut without snapping away from the carry pose',async()=>{
+  const {model,pose}=await pilotFixture();
+  for(const meleeT of [-1,0,1,-1]){
+    const old=model.parts.tip.getWorldPosition(v());
+    const drawn=model.bones.Sabre.visible;
+    pose({weapon:2,meleeT});
+    if(drawn&&meleeT>=0)assert.ok(model.parts.tip.getWorldPosition(v()).distanceTo(old)<.025);
+  }
+});
+
+test('matching avatar tracks combat joints, resumes its clip and releases all sockets on reset',async()=>{
+  const {model,pose,load}=await pilotFixture(),avatar=await load();
+  const idle=new T.VectorKeyframeTrack('Hips.position',[0,1],[0,1.04,0,0,1.04,0]);
+  avatar.animations=[new T.AnimationClip('Guard',1,[idle])];
+  installAvatar(model,avatar,true);
+  const bone=name=>avatar.scene.getObjectByName(name);
+  for(const options of [{blocking:true},{aiming:true,aimPoint:v(0,1,10)},{weapon:2},{meleeT:.43},
+    ...[.56,1.2,2.04,2.95,3.18].map(t=>({special:poseAt('staff',t)}))]){
+    pose(options);
+    for(const name of ['HandL','HandR','Hips','Middle2L']){
+      const a=bone(name),b=model.bones[name];
+      assert.ok(a.getWorldPosition(v()).distanceTo(b.getWorldPosition(v()))<1e-5,name);
+      assert.ok(a.getWorldQuaternion(new T.Quaternion()).angleTo(b.getWorldQuaternion(new T.Quaternion()))<1e-5);
+    }
+  }
+  for(let i=0;i<24;i++)pose({});
+  assert.ok(Math.abs(bone('Hips').position.y-1.04)<1e-5);
+  model.removeSkin();
+  assert.equal(model.avatarContactFoot,null);
+  assert.equal(model.avatarHands,null);
+  assert.equal(model.bones.Sidearm.parent,model.bones.HandR);
+  assert.equal(model.bones.Sabre.parent,model.bones.HandL);
 });

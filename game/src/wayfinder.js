@@ -26,6 +26,7 @@ export function equipPilot(model,root){
     return p;
   }
   model.bones=rig;
+  model.pilotRoot=root;
   const second=rig.Sidearm.clone();
   second.name='Offhand';
   rig.HandL.add(second);
@@ -175,11 +176,11 @@ export function equipPilot(model,root){
     const progress=s.meleeT>=0?s.meleeT:0,strike=s.meleeT>=0;
     const fx=s.special,staff=fx?.id==='staff',storm=fx?.id==='storm',burst=fx?.id==='burst';
     const cutting=fx?.id==='cleave'||burst&&fx.t>=1.94&&fx.t<2.72;
-    const idle=!!s.showcase,dual=!fx&&!s.blocking&&s.weapon===1&&!strike&&!s.charging;
-    const armed=s.weapon!==2||s.charging;
+    const idle=!!s.showcase,dual=!s.holstered&&!fx&&!s.blocking&&s.weapon===1&&!strike&&!s.charging;
+    const armed=!s.holstered&&(s.weapon!==2||s.charging);
     second.visible=dual;
-    rig.Sidearm.visible=fx?!!(burst||storm):!!armed;
-    rig.Sabre.visible=fx?!!cutting:!s.blocking&&!s.holstered&&(idle||strike||s.weapon===2||s.weapon===undefined);
+    rig.Sidearm.visible=!s.holstered&&(fx?!!(burst||storm):!!armed);
+    rig.Sabre.visible=!s.holstered&&(fx?!!cutting:!s.blocking&&(idle||strike||s.weapon===2||s.weapon===undefined));
     rig.Helmet.visible=model.helmet;
     rig.Crown.visible=rig.Unmasked.visible=!model.helmet;
     // The contact interval scales with stride so a planted boot travels back
@@ -337,16 +338,17 @@ export function equipPilot(model,root){
           angle=lerp(angle,pi/2+pitch+.12*recoil,weight);
           yaw=lerp(yaw,look,weight);
         }
-        if(k<0&&!dual&&(strike||rig.Sabre.visible)){
-          const arc=(2*swing-1)*sign;
-          armTarget.lerp(V(-.182-.414*Math.sin(arc*1.77),1.36-.29*arc,-.508+.369*arc*arc),power);
-          angle=lerp(1.19,pi/2-.61*arc,power);
-          yaw=lerp(1.26,1.61*arc,power);
-          roll=power*pi*.5;
-          if(!strike&&rig.Sabre.visible){
+        if(k<0&&rig.Sabre.visible){
+          // Wind up from the actual carry pose and recover to that same pose.
+          if(idle||s.weapon===2||s.weapon===undefined){
             if(!idle)armTarget.lerp(V(-.37+.035*sway,1.09+breath,-.34+.085*pull),.82);
             angle=1.18;yaw=1.26;roll=.84;
           }
+          const arc=(2*swing-1)*sign;
+          armTarget.lerp(V(-.182-.414*Math.sin(arc*1.77),1.36-.29*arc,-.508+.369*arc*arc),power);
+          angle=lerp(angle,pi/2-.61*arc,power);
+          yaw=lerp(yaw,1.61*arc,power);
+          roll=lerp(roll,pi*.5,power);
         }
         if(s.blocking&&k<0){
           armTarget.set(.085,1.38,-.442);angle=1.36;yaw=-.46;roll=.94;
@@ -405,10 +407,14 @@ export function equipPilot(model,root){
         const delta=new T.Quaternion().setFromUnitVectors(bore,goal.normalize());
         hand.quaternion.slerp(arm.invert().multiply(delta).multiply(wrist),blend);
       }
-      const grip=staff?1-fx.throwT:(k<0?rig.Sabre.visible||dual:rig.Sidearm.visible)?1:0;
+      const grip=staff?1-fx.throwT:(k<0?rig.Sabre.visible||dual||s.blocking:rig.Sidearm.visible)?1:0;
+      const fired=s.fireNow&&(!dual||(s.offhand?-1:1)===k);
       for(const finger of ['Index','Middle','Ring','Little']){
         const trigger=finger==='Index'&&gun&&!staff;
-        rig[finger+'1'+side].rotation.z=-k*(.11+grip*(trigger?.09+.1*aim:.29));
+        const curl=grip*(trigger?(fired?.82:.31+.16*aim):1);
+        rig[finger+'1'+side].rotation.z=-k*(.11+.29*curl);
+        rig[finger+'2'+side].rotation.z=-k*(.07+.58*curl);
+        rig[finger+'3'+side].rotation.z=-k*(.04+.34*curl);
       }
     }
     model.skinUpdate?.(dt,s);
