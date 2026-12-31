@@ -1,9 +1,13 @@
 # Shattered Orbit — living production roadmap
-**[Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### [S-9 Vayan rig, full patrol variety and CI cache](production/checkpoints/v063-vayan-patrols-ci-01.md)
+
+Development branch update. M17 P4 now animates the original authored `S9_Vayan_Skyshackle_Base.glb` rig (`Vayan_Idle_Base_2s`, independent skeletons, `MagRing_A`/`MagRing_B` spin without duplicate torus meshes, procedural fallback) and ships byte-verified in `game/dist/`. Distinct patrol role rosters now cover all **15** ground-combat chapters (`M01`–`M18`). CI upgrades `actions/cache` to `v5` (Node 24 native, clearing the Node 20 deprecation warning) and adds Gradle caching to `qa-apk.yml`. Verified locally (`1,066/1,066` pre-cleanup, `20/20` post-fix targeted, `11/11` shipping, `1/1` compiled Android launch) and in headless Chrome SwiftShader (`M17 P04`, `M17 P01`, `M18 P01`, 0 errors). `main` remains untouched. Physical Android, full 49-phase campaign, M01 physical boarding, and boss balance remain open.
 
 ### [Docking, dialogue and compact controls](production/checkpoints/v063-camera-01.md)
 
-Local development review. M01 Dock Three has three alignment guides, a matching band and a continuous approach to the latch. The existing opening dialogue uses a wider establishing shot and speaker reverses. M04 radio and boss status clear the controls at 432 × 243. The browser checks used temporary QA entry. Uninterrupted campaign and device acceptance remain open.
+Local development review (hosted CI runs `52976148495` and `52976148601` succeeded at `701d2ec`). M01 Dock Three has three alignment guides, a matching band and a continuous approach to the latch. The existing opening dialogue uses a wider establishing shot and speaker reverses. M04 radio and boss status clear the controls at 432 × 243. The browser checks used temporary QA entry. Uninterrupted campaign and device acceptance remain open.
 
 ### [Enemy and drone variety](production/checkpoints/v063-encounter-variety-01.md)
 

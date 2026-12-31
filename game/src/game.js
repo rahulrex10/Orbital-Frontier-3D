@@ -129,6 +129,7 @@ import { buildHero } from './hero.js'; // procedural fallback pilot when vanguar
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import {patrolRole,droneSteering,walkerRange,turretShot} from './patrols.js';
 import {buildSentinel,loadSentinels} from './ancientSentinels.js';
+import {buildVayan,loadVayan} from './vayanActor.js';
 import {dressEnemy,react} from './sentinels.js';
 import { Effects } from './effects.js';
 import { GameAudio } from './audio.js';
@@ -600,7 +601,7 @@ const marker = new T.Group();
 // ---------------- game state ----------------
 let state = 'loading'; // title|brief|shop|settings|help|missions|cutscene|playing|paused|dead|results
 let templates = null;
-let sentinelPacks;
+let sentinelPacks,vayanPack;
 let course = null;
 let training = false;
 let courseOpts = {};
@@ -2160,9 +2161,10 @@ function spawnEnemy(kind, x, z, slot) {
   else if (statKind === 'walker') model = buildWalker();
   else if (statKind === 'turret') model = buildTurret();
   else if(statKind==='brute')model=buildSentinel(MISSIONS[missionIdx].phases[run.phaseIdx]?.name,sentinelPacks)??buildBrute();
+  else if(statKind==='boss'&&MISSIONS[missionIdx].phases[run.phaseIdx]?.skyshackle)model=buildVayan(vayanPack)??buildBrute(true);
   else model = buildBrute(statKind === 'boss');
   const role=patrolRole(missionIdx+1,run.phaseIdx,run.groupIdx,slot,statKind);
-  if(!model.sentinel)dressEnemy(model,kind,role);
+  if(!model.sentinel&&!model.vayan)dressEnemy(model,kind,role);
   model.group.traverse((o) => {
     if (!o.isMesh) return;
     if (o.userData?.isOutline === true) { o.castShadow = false; return; }
@@ -3375,11 +3377,13 @@ function startStockBoss(ph){
     if (boss.skyshackle) {
       boss.magCd = 4; boss.model.group.scale.setScalar(1.18);
       const gear = new T.Group();
-      const ringM = new T.MeshStandardMaterial({ color: 0x2a3542, emissive: 0x35c8ff, emissiveIntensity: 1.6, metalness: 0.85, roughness: 0.3 });
-      const r1 = new T.Mesh(new T.TorusGeometry(2.7, 0.13, 10, 40), ringM);
-      const r2 = new T.Mesh(new T.TorusGeometry(3.3, 0.09, 10, 40), ringM);
-      r2.rotation.x = Math.PI / 2.4;
-      gear.add(r1, r2);
+      if (!boss.model.vayan) {
+        const ringM = new T.MeshStandardMaterial({ color: 0x2a3542, emissive: 0x35c8ff, emissiveIntensity: 1.6, metalness: 0.85, roughness: 0.3 });
+        const r1 = new T.Mesh(new T.TorusGeometry(2.7, 0.13, 10, 40), ringM);
+        const r2 = new T.Mesh(new T.TorusGeometry(3.3, 0.09, 10, 40), ringM);
+        r2.rotation.x = Math.PI / 2.4;
+        gear.add(r1, r2);
+      }
       gear.position.y = boss.centerY;
       gear.add(new T.PointLight(0x66ccff, 40, 20, 2));
       boss.model.group.add(gear);
@@ -6118,6 +6122,7 @@ async function boot() {
     catch (err) { packStatus[url] = false; console.warn(`asset pack unavailable: ${url} (procedural fallback)`, err); return null; }
   };
   const sentinelsReady=loadSentinels(new GLTFLoader());
+  const vayanReady=loadVayan(new GLTFLoader());
   let gltf = await loadPack('frontier-opt.glb');
   if (!gltf) gltf = await loadPack('frontier.glb');
   if (gltf) {
@@ -6139,7 +6144,7 @@ async function boot() {
     const o = explorationPack.scene.getObjectByName('ArchiveObelisk');
     if (o) templates.ArchiveObelisk = o;
   }
-  sentinelPacks=await sentinelsReady;
+  [sentinelPacks,vayanPack]=await Promise.all([sentinelsReady,vayanReady]);
   // Campaign and QA require the reviewed cast. Standalone Explore can
   // still launch with procedural scenery and the built-in pilot.
   const requireCast=qaMissionSelect||productionCampaignEnabled(previewSearch)||new URLSearchParams(previewSearch).get('shatteredOrbitPreview')==='1';

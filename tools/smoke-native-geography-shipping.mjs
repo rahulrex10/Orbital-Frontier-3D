@@ -8,6 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sentinelFiles} from '../game/src/ancientSentinels.js';
+import {VAYAN_FILE} from '../game/src/vayanActor.js';
 
 for(const [actor,file] of Object.entries(sentinelFiles)){
   test(actor+' ships the original GLB',async()=>{
@@ -17,3 +18,9 @@ for(const [actor,file] of Object.entries(sentinelFiles)){
     assert.ok(output.equals(original),file+' differs from its production source');
   });
 }
+test('S-9 VAYAN ships the original GLB',async()=>{
+  const source=new URL('../production/assets/S9_Vayan_Skyshackle_Character_Base_v001/'+VAYAN_FILE,import.meta.url);
+  const shipped=new URL('../game/dist/'+VAYAN_FILE,import.meta.url);
+  const [original,output]=await Promise.all([readFile(source),readFile(shipped)]);
+  assert.ok(output.equals(original),VAYAN_FILE+' differs from its production source');
+});

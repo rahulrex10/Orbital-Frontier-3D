@@ -2,12 +2,20 @@
 // mounted armour over the existing district variant, stats and reward rules.
 const patrols={
   1: { drone:['dart','sail'] },
+  2: { drone:['sail','dart'],walker:['sentry'] },
   3: { drone:['dart','anchor','sail'],walker:['vanguard','sentry'] },
   4: { drone:['sail','anchor'],turret:['fan'] },
   5: { drone:['fork','dart'],turret:['tracker','fan','tracker'] },
+  6: { drone:['anchor','dart'],walker:['vanguard'] },
   7: { drone:['anchor','sail','fork'],walker:['sentry'],turret:['tracker'] },
+  8: { drone:['fork','anchor'],walker:['sentry','vanguard'] },
+  9: { drone:['sail','anchor'],walker:['sentry'] },
+  10:{ drone:['dart','fork','anchor'],walker:['vanguard'] },
+  12:{ drone:['sail','anchor','dart'],walker:['vanguard','sentry'],turret:['fan'] },
   13:{ drone:['sail','fork','dart'],walker:['vanguard'],turret:['fan','tracker'] },
-  14:{ drone:['fork','anchor','sail'],walker:['sentry','vanguard'],turret:['tracker'] }
+  14:{ drone:['fork','anchor','sail'],walker:['sentry','vanguard'],turret:['tracker'] },
+  17:{ drone:['fork','dart','anchor'],walker:['vanguard','sentry'],turret:['tracker','fan'] },
+  18:{ drone:['anchor','fork','sail'],walker:['sentry','vanguard'],turret:['fan','tracker'] }
 };
 
 export function patrolRole(mission,phase,wave,slot,kind){

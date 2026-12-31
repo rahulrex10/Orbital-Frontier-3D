@@ -81,11 +81,12 @@ test('authored patrols replay by phase, wave and slot and leave other branches a
     }));
     if(roles.length){changed.push(i+1);signatures.add(roles.join(','));}
   });
-  assert.deepEqual(changed,[1,3,4,5,7,13,14]);
+  assert.deepEqual(changed,[1,2,3,4,5,6,7,8,9,10,12,13,14,17,18]);
   assert.equal(signatures.size,changed.length);
   assert.equal(patrolRole(1,0,0,0,'walker'),null,'tutorial guard');
   assert.equal(patrolRole(7,0,0,undefined,'drone'),null,'ambient spawn');
   assert.notEqual(patrolRole(14,1,0,0,'drone'),patrolRole(14,1,2,0,'drone'));
+  assert.notEqual(patrolRole(17,0,0,0,'drone'),patrolRole(18,0,0,0,'drone'));
 });
 
 test('role armour changes actual geometry without new batches or moving the muzzle',()=>{

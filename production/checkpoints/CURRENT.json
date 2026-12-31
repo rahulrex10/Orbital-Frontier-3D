@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-camera-01",
-  "checkpointPath": "production/checkpoints/v063-camera-01.md",
+  "checkpointId": "v063-vayan-patrols-ci-01",
+  "checkpointPath": "production/checkpoints/v063-vayan-patrols-ci-01.md",
   "recordedDate": "2026-12-31",
   "transportParent": {
-    "commit": "2ab70f35efb1a287c616cf43981cab5ad3b75c04",
-    "tree": "6019b91152512d5c9da9da1dfb8c897a6630420b"
+    "commit": "701d2ec7541b179b923f5f44cbdbc381e653a40e",
+    "tree": "19a83c76103616c8461b48681d694741eaccf499"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -54,7 +54,7 @@
     },
     "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
-    "currentApkCompilation": "blocked by Codex quota; signed APK compilation still pending",
+    "currentApkCompilation": "verified on GitHub Actions development branch (runs 52976148495 and 52976148601)",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
@@ -62,6 +62,29 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-vayan-patrols-ci-01",
+    "branch": "development",
+    "gameTree": "dd122e7f6f435019c560f16c4deb64184d3ecb7a",
+    "scope": [
+      "Authored S-9 Vayan — The Skyshackle GLB actor in M17 P4",
+      "Distinct patrol rosters across all 15 ground-combat chapters",
+      "CI cache upgrade to actions/cache@v5 (Node 24) and QA Gradle caching"
+    ],
+    "status": "development branch update (pending post-push CI verification)",
+    "live": false,
+    "tests": {
+      "candidateNodeSuite": 1066,
+      "candidateNote": "1066/1066 passed prior to removing stray line in boot(); post-fix CI runs full suite",
+      "targetedPostFix": 20,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128,
+      "bundleSHA256": "e941ef9ad7f0f252150e3361f36d4d6a51c4e186c3328d65c8e8100735a79ad0"
+    },
+    "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, 0 errors, empty localStorage. Verified live Boss:S-9 Vayan in M17 P04 and new patrol roles in M17 P01 and M18 P01.",
+    "android": "Compiled launch check passed; hosted Android QA APK & Build game + APK triggered on push to development."
+  },
+  "previousCandidate": {
     "version": "v063-camera-01",
     "branch": "development",
     "sourceCommit": "af42318f1ef729f586d352f06731e92f33b43469",
@@ -71,7 +94,7 @@
       "M01 Dock Three guides, approach and latch",
       "Compact combat HUD clearance"
     ],
-    "status": "local development review",
+    "status": "verified on GitHub Actions (runs 52976148495 and 52976148601)",
     "live": false,
     "tests": {
       "game": "passed",
@@ -82,30 +105,7 @@
       "webFileReadback": 127
     },
     "browser": "Chromium 156.0.8078.79 SwiftShader. Temporary QA M04 HUD, M01 dialogue and Dock Three with Assist on and off. Synthetic touch, keyboard and mouse. No full mission clears.",
-    "android": "Launch checks only. No APK or device acceptance for this change."
-  },
-  "previousCandidate": {
-    "version": "v063-encounter-variety-01",
-    "branch": "development",
-    "sourceCommit": "d493969ad8fa26a5764df3e47c36cd9c02b42688",
-    "gameTree": "1c536aa508d705945f0b33eb4effe4d0751f443d",
-    "shippingCheckCommit": "e7914ed81af638540b0f37edced4c880d2489de8",
-    "scope": [
-      "Authored M04, M07 and M14 sentinel actors",
-      "Seven patrol rosters",
-      "Web asset parity gate"
-    ],
-    "status": "local development review",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "encounters": 9,
-      "shipping": 10,
-      "androidLaunchBuilt": 1,
-      "nativeAndProfile": 141
-    },
-    "browser": "Chromium 156.0.8078.79, SwiftShader. Six temporary QA phase entries and M04 hit confirmation. No mission clears claimed.",
-    "android": "Compiled launch boundary only. No new APK or device test."
+    "android": "Hosted QA build #4 and Build game + APK succeeded at 701d2ec."
   },
   "remaining": [
     {
