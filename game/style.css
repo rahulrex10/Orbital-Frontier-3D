@@ -1006,3 +1006,10 @@ body.inDockThree #dockTrialHUD {
     padding:3px 7px;
   }
 }
+
+/* Replace the boss name in place so the warning never covers an input. */
+#hud #bossName:is(.incoming,.vulnerable) {
+  color:#fff5d6;background:#54212de8;text-shadow:none;
+  letter-spacing:.45px;white-space:nowrap;border-radius:3px;
+}
+#hud #bossName.vulnerable {color:#adfff0;background:#0e464bea}

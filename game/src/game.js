@@ -128,6 +128,8 @@ import { buildHero } from './hero.js'; // procedural fallback pilot when vanguar
 
 import { buildDrone, buildWalker, buildTurret, buildBrute } from './enemies.js';
 import {patrolRole,droneSteering,walkerRange,turretShot} from './patrols.js';
+import {sentinelDuel} from './sentinelDuel.js';
+import {sentinelSignal} from './sentinelSignal.js';
 import {buildSentinel,loadSentinels} from './ancientSentinels.js';
 import {buildVayan,loadVayan} from './vayanActor.js';
 import {dressEnemy,react} from './sentinels.js';
@@ -2199,6 +2201,11 @@ function spawnEnemy(kind, x, z, slot) {
     centerY: statKind === 'drone' ? 2.6 : base.height * 0.55, hitR: base.radius + 0.35,
     animState: {},
   };
+  if(statKind==='brute'){
+    const phase=MISSIONS[missionIdx].phases[run.phaseIdx];
+    if(phase.type==='boss')e.sentinelDuel=sentinelDuel(phase.name);
+    if(e.sentinelDuel)e.signal=sentinelSignal(scene);
+  }
   e.maxHp = e.hp;
   model.group.traverse((o) => {
     if (!o.isMesh || o.userData?.isOutline === true || !o.material) return;
@@ -2218,6 +2225,7 @@ function spawnEnemy(kind, x, z, slot) {
   return e;
 }
 function removeEnemy(e) {
+  e.signal?.dispose();
   scene.remove(e.model.group); e.model.dispose?.(); disposeModel(e.model.group);
   if (e.blob) { scene.remove(e.blob); e.blob.material.dispose(); }
   const i = enemies.indexOf(e); if (i >= 0) enemies.splice(i, 1);
@@ -2276,6 +2284,7 @@ function damageEnemy(e, dmg, hitPos, dir, opts = {}) {
   }
 }
 function killEnemy(e, crit, hitPos) {
+  e.signal?.dispose();
   e.dead = true; e.deadT = 0; e.hp = 0;
   run.kills++;
   hero.energy = Math.min(hero.stats.maxEnergy, hero.energy + 15);
@@ -3391,6 +3400,7 @@ function startStockBoss(ph){
       boss.magRings = gear;
     }
     $('bossName').textContent = ph.name;
+    $('bossName').classList?.remove?.('incoming','vulnerable');
     show($('bossWrap'), true);
     banner(ph.name, ph.text, 2600, 3);
     audio.sfx('boss');
@@ -3832,7 +3842,7 @@ function damageHero(dmg, fromPos,attacker=null) {
         damageEnemy(attacker,dmg,target,target.clone().sub(point).normalize(),{blade:true});
       }
     }
-    return;
+    return blocked;
   }
   const hpBefore=hero.hp;hero.hp -= dmg; run.damageTaken += dmg;
   hero.hitSide=fromPos?Math.sign((hero.pos.x-fromPos.x)*Math.cos(hero.yaw)-(hero.pos.z-fromPos.z)*Math.sin(hero.yaw)):0;
@@ -3861,6 +3871,7 @@ function damageHero(dmg, fromPos,attacker=null) {
       }
     }, 1250);
   }
+  return 'hurt';
 }
 
 // ---------------- combat helpers ----------------
@@ -4541,6 +4552,17 @@ function navSteerDir(e, tx, tz, dt) {
   const dx = wp.x - e.pos.x, dz = wp.z - e.pos.z, d = Math.hypot(dx, dz);
   return d < 0.05 ? null : { x: dx / d, z: dz / d };
 }
+const sentinelFx={
+  warn(){audio.sfx('boss',{v:.55});},
+  rush(){audio.sfx('dash',{v:1.15});},
+  hit(power,boss){return damageHero(power,boss.pos,boss);},
+  impact(mark,move){
+    const at=mark.clone();at.y+=.22;
+    effects.shockwave(at,move.radius,move.tint);
+    effects.burst(at,{count:16,colors:[move.tint,0xfff7e8],speed:6,life:.38,size:5,grav:-8});
+    audio.sfx('slam');
+  }
+};
 function updateEnemy(e, dt) {
   if(e.vortexLift)e.vortexLift=Math.max(0,e.vortexLift-dt*3.6);
   e.hurtT = Math.max(0, e.hurtT - dt * 3);
@@ -4688,6 +4710,15 @@ function updateEnemy(e, dt) {
     const dy = (hero.pos.y + 1.2) - (e.pos.y + 1.7);
     e.animState.pitch = clamp(-Math.atan2(dy, Math.max(2, dh)), -0.7, 0.7);
     e.animState.charging = e.charging;
+  } else if(e.sentinelDuel){
+    const chase=e.sentinelDuel.step(e,hero,world,dt,grace,sentinelFx);
+    if(e.state==='chase')faceToward(e,hero.pos.x,hero.pos.z,dt,4);
+    if(chase){
+      const route=navSteerDir(e,hero.pos.x,hero.pos.z,dt);
+      moveX=route?.x??dx/Math.max(.001,dh);
+      moveZ=route?.z??dz/Math.max(.001,dh);
+      speedNow=e.speed*1.85;
+    }
   } else { // brute / boss
     const isBoss = e.kind === 'boss';
     if (e.shieldT > 0) {
@@ -4825,7 +4856,10 @@ function updateEnemy(e, dt) {
   // --- integrate movement + knockback decay
   // Drones used to converge to 2.5x their authored speed, outrunning
   // both the targeting cone and the available projectile lead.
-  if(e.kind==='drone'){
+  if(e.sentinelDuel&&e.state==='charging'){
+    e.vel.set(0,0,0);
+    if(!paired&&!e.stagger&&!grace&&hero.deadT<0)e.sentinelDuel.rush(e,hero,world,dt,sentinelFx);
+  }else if(e.kind==='drone'||e.sentinelDuel){
     e.vel.x=damp(e.vel.x,moveX*speedNow,7,dt);
     e.vel.z=damp(e.vel.z,moveZ*speedNow,7,dt);
   }else{
@@ -4863,7 +4897,7 @@ function updateEnemy(e, dt) {
       triggerHitStop(.04,.03);e.stateT=0;effects.sparks(enemyCenter(e,V()),null,12);
     }else damageHero(12*e.dmgMul,e.pos);
   }
-  if ((e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && reach && e.touchCd <= 0 && hero.deadT < 0) {
+  if (!e.sentinelDuel && (e.kind === 'brute' || e.kind === 'boss') && e.state === 'charging' && reach && e.touchCd <= 0 && hero.deadT < 0) {
     e.touchCd = 0.9; damageHero(20 * e.dmgMul, e.pos);
   }
   // Keep the contact hull outside the pilot after lunges or a parry.
@@ -4875,6 +4909,13 @@ function updateEnemy(e, dt) {
       e.pos.z=hero.pos.z+min*(d>.001?z/d:Math.cos(hero.yaw));
       world.resolveXZ(e.pos,e.radius*.8,e.pos.y);
     }
+  }
+  if(e.sentinelDuel){
+    e.signal.draw(e,motionReduced());
+    const label=$('bossName'),d=e.sentinelDuel;
+    if(label.textContent!==d.label)label.textContent=d.label;
+    label.classList.toggle('incoming',!!d.move);
+    label.classList.toggle('vulnerable',e.state==='stunned');
   }
   // --- pose model
   e.model.group.position.set(e.pos.x, e.pos.y + (e.kind === 'drone' ? 2.6 : 0)+(e.vortexLift||0), e.pos.z);
