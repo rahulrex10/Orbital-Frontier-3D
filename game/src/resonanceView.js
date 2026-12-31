@@ -73,18 +73,38 @@ function makeEye(root){
   g.scale.setScalar(1.26);
   return {g,iris,plates,beams};
 }
+// The plasma tips retract independently. Only the visual span changes. Keep
+// attack distance, cover checks for damage and the simulation clock untouched.
+const halfSpan=2.11,tipRadius=.125;
+function extension(center,axis,sign,world,feetY){
+  const end=center.clone().addScaledVector(axis,sign*halfSpan);
+  const limit=Math.min(1,cover(center,end,world,null,false,tipRadius).t);
+  // Raised steps and slopes can be walkable without any cover volume.
+  if(limit>0&&world.groundHeight&&Math.min(center.y,end.y)<feetY+.6+tipRadius){
+    const sample=center.clone();
+    const steps=Math.ceil(limit*halfSpan/.14);
+    for(let i=0;i<=steps;i++){
+      sample.lerpVectors(center,end,limit*i/steps);
+      if(sample.y<=world.groundHeight(sample.x,sample.z,feetY)+tipRadius)
+        return halfSpan*limit*Math.max(0,i-1)/steps;
+    }
+  }
+  return halfSpan*limit;
+}
+
 export function makeResonanceView(scene){
   const root=group(scene);root.name='Verrin • Resonance';root.visible=false;
   const dome=lattice(root,true),guard=lattice(root,false);
   const bronze=mesh(root,new T.OctahedronGeometry(.13),0xbf7841,true);
   const debris=Array.from({length:11},()=>{const o=bronze.clone();root.add(o);return o;});
   debris.push(bronze);
-  const shaft=group(root),core=rod(shaft,.035,0x405771,true);core.scale.y=2.85;
+  const shaft=group(root),span=group(shaft);shaft.name='PlasmaPolearm';
+  const core=rod(span,.035,0x405771,true);core.scale.y=2.85;
   for(const k of [-1,1]){
-    const band=rod(shaft,.06,0xf4b878,true);band.scale.y=.2;band.position.y=k*1.19;
-    const edge=mesh(shaft,new T.ConeGeometry(.122,.78,5),cyan);
+    const band=rod(span,.06,0xf4b878,true);band.scale.y=.2;band.position.y=k*1.19;
+    const edge=mesh(span,new T.ConeGeometry(.122,.78,5),cyan);
     edge.position.y=k*1.72;edge.rotation.z=k<0?Math.PI:0;edge.scale.z=.38;
-    const rail=rod(shaft,.014,ice);rail.scale.y=2.68;rail.position.x=k*.038;
+    const rail=rod(span,.014,ice);rail.scale.y=2.68;rail.position.x=k*.038;
   }
   const winds=Array.from({length:8},(_,i)=>ribbon(root,i%2?cyan:ice));
   const cut=ribbon(root,cyan),lip=ribbon(root,ice);
@@ -146,8 +166,10 @@ export function makeResonanceView(scene){
     });
     shaft.visible=id==='staff';
     if(shaft.visible){
-      const l=model.bones?.HandL?.getWorldPosition(V())??pivot;
-      const r=model.bones?.HandR?.getWorldPosition(V())??pivot.clone().add(V(.4,0,0));
+      const hands=model.avatarHands??model.bones;
+      // Both stock weapons have their handle 67 mm below the wrist.
+      const l=hands?.HandL?.localToWorld(V(0,-.067,0))??pivot;
+      const r=hands?.HandR?.localToWorld(V(0,-.067,0))??pivot.clone().add(V(.4,0,0));
       const axis=r.clone().sub(l).normalize();
       shaft.position.copy(l).lerp(r,.5);
       shaft.quaternion.setFromUnitVectors(up,axis);
@@ -156,7 +178,13 @@ export function makeResonanceView(scene){
         const max=Math.max(0,Math.min(1,cover(pivot,goal,world).t)-.05);
         shaft.position.lerp(pivot.clone().lerp(goal,max),p.throwT);
         shaft.rotateZ(tau*2*smoothstep(t,1.54,2.35));
+        axis.copy(up).applyQuaternion(shaft.quaternion);
       }
+      const left=extension(shaft.position,axis,-1,world,h.pos.y);
+      const right=extension(shaft.position,axis,1,world,h.pos.y);
+      span.position.y=(right-left)*.5;
+      span.scale.y=(left+right)/(2*halfSpan);
+      span.visible=left+right>.01;
     }
     winds.forEach((m,i)=>{
       m.visible=id==='storm'&&t>.08&&t<3.88;if(!m.visible)return;

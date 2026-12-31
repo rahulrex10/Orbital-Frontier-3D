@@ -251,3 +251,40 @@ test('matching avatar tracks combat joints, resumes its clip and releases all so
   assert.equal(model.bones.Sidearm.parent,model.bones.HandR);
   assert.equal(model.bones.Sabre.parent,model.bones.HandL);
 });
+
+test('polearm spans both palms, retracts only the obstructed end and restores its reach',()=>{
+  const {ctx,h,s}=setup(),view=makeResonanceView(new T.Scene());
+  const camera=new T.PerspectiveCamera(),world=ctx.world;
+  const model={avatarHands:{HandL:new T.Group(),HandR:new T.Group()}};
+  const {HandL,HandR}=model.avatarHands;
+  h.pos.x=20;s.pose=poseAt('staff',0);
+  const bounds=()=>{
+    view.draw(s,h,model,camera,world,1/60,false);
+    const shaft=view.root.getObjectByName('PlasmaPolearm');
+    for(const hand of [HandL,HandR]){
+      const palm=hand.localToWorld(v(0,-.067,0));
+      const local=shaft.worldToLocal(palm);
+      assert.ok(Math.hypot(local.x,local.z)<1e-5);
+    }
+    return new T.Box3().setFromObject(shaft,true);
+  };
+  HandL.position.set(19.7,.52,0);HandR.position.set(20.3,.52,0);
+  const open=bounds();
+  assert.ok(Math.abs(open.max.x-22.11)<1e-5);
+  world.boxes.push({minX:21,maxX:22,minZ:-1,maxZ:1,top:4});
+  const wall=bounds();
+  assert.ok(wall.max.x<21&&wall.max.x>20.8);
+  assert.ok(Math.abs(wall.min.x-open.min.x)<1e-5);
+  world.boxes=[];
+  world.groundHeight=x=>x<18.9?.5:0;
+  const step=bounds();
+  assert.ok(step.min.x>=18.9&&step.min.x<19.1);
+  assert.ok(Math.abs(step.max.x-open.max.x)<1e-5);
+  world.groundHeight=()=>0;
+  assert.ok(bounds().min.distanceTo(open.min)<1e-5);
+  HandL.position.set(20,.83,0);HandR.position.set(20,1.37,0);
+  world.overhead=[{minX:18,maxX:22,minZ:-1,maxZ:1,bottom:2.3,top:3}];
+  const tight=bounds();
+  assert.ok(tight.min.y>=0&&tight.min.y<.3);
+  assert.ok(tight.max.y<2.3&&tight.max.y>2);
+});
