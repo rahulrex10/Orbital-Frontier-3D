@@ -1002,7 +1002,7 @@ body.inDockThree #dockTrialHUD {
 }
 @media (orientation:landscape) and (max-height:300px) {
   body.inDockThree #dockTrialHUD {
-    left:var(--sa-left);transform:none;width:calc(100vw - var(--sa-left) - var(--sa-right) - 150px);
+    right:calc(var(--sa-right) + 134px);
     padding:3px 7px;
   }
 }

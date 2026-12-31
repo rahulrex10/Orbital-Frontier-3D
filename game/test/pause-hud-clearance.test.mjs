@@ -38,3 +38,14 @@ test('native ground/flight and cinematic ownership are not changed by optional l
  assert.match(css,/\.inFlight #hud > :not\(#btnPauseTouch\)/);assert.match(css,/#pauseMenu, #deadScreen, #resultScreen/);assert.match(css,/#btnSkipCut/);
 
 });
+
+test('Compact Dock Three reserves room for both roll controls beside the alignment panel',()=>{
+ const panel=rule('body.inDockThree #dockTrialHUD');
+ const buttons=rule('.inDockThree #touchBtns');
+ const columns=buttons['grid-template-columns'].match(/^repeat\(2,clamp\((\d+)px,([\d.]+)vw,(\d+)px\)\)$/);
+ assert.ok(columns);
+ for(const width of [432,480,540,568]){
+  const w=Math.max(+columns[1],Math.min(+columns[3],+columns[2]*width/100));
+  assert.ok(number(panel.right)>=2*w+px(buttons.gap)+12);
+ }
+});
