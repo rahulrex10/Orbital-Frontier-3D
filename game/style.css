@@ -940,3 +940,42 @@ body.inDockThree #dockTrialHUD {
     font-size:11px;line-height:1.2;text-wrap:balance;
   }
 }
+
+/* Combat radio shares a short status column with the objective and meters.
+   Keep the lower half free for stick travel and the three skill buttons. */
+@media (orientation:landscape) and (max-height:355px) {
+  body:has(#resonance:not([hidden])) #hud {
+    --status-width:min(31vw,208px);gap:2px;
+  }
+  body:has(#resonance:not([hidden])) #hud :is(#topLeft,#bottomLeft,#radioBox) {
+    margin:0;padding:2px 5px;line-height:1.08;
+  }
+  body:has(#resonance:not([hidden])) #hud #topLeft {
+    width:min(var(--status-width),calc(34vw - var(--sa-left) - 4px));
+  }
+  body:has(#resonance:not([hidden])) #hud #radioBox {
+    width:min(40vw,224px);max-width:none;
+  }
+  #hud #radioBody {font-size:11px;line-height:1.08}
+  #hud #radioBody #radioName {display:inline;margin-right:5px;font-size:10px;letter-spacing:.6px}
+  #hud #radioBody #radioText {display:inline;font-size:11px;line-height:inherit}
+  #hud #radioBody {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body:has(#resonance:not([hidden])) #hud #heroName {display:none}
+  #hud #bottomLeft .barRow {gap:3px;line-height:10px}
+  #hud #bottomLeft .barRow label {width:34px;font-size:9px;letter-spacing:.5px}
+  #hud #bottomLeft .barRow>span {width:20px;font-size:10px}
+  #hud #bottomLeft #dashRow {margin:1px 0 0;gap:2px}
+  #hud #dashRow .pipLabel {letter-spacing:.35px;font-size:9px}
+  #hud #dashRow i {width:9px;height:6px}
+  #hud #bossWrap {width:29vw}
+}
+@media (orientation:landscape) and (max-height:299px) {
+  body:has(#resonance:not([hidden])) #hud #missionTag {display:none}
+  body:has(#resonance:not([hidden])) #hud:has(#radioBox:not(.hidden)) #objText {display:none}
+  body:has(#resonance:not([hidden])) #hud #objTitle {margin:0;line-height:1}
+  body:has(#resonance:not([hidden])) #hud #objSub {line-height:1.05}
+  body:has(#resonance:not([hidden])) #hud #radioBody {font-size:10px;line-height:1.03}
+  body:has(#resonance:not([hidden])) #hud #radioText {font-size:10px}
+  body:has(#resonance:not([hidden])) #stickBase {width:clamp(66px,17vw,80px)}
+  body:has(#resonance:not([hidden])) #hud #bossWrap {width:28vw}
+}
