@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-systems-bulk-01",
-  "checkpointPath": "production/checkpoints/v063-systems-bulk-01.md",
+  "checkpointId": "v063-sentinels-01",
+  "checkpointPath": "production/checkpoints/v063-sentinels-01.md",
   "recordedDate": "2026-12-31",
   "transportParent": {
-    "commit": "8d43795f57f6e5ea3081ed7773155376282ece61",
-    "tree": "ecaeb95a2e70d4d01be54751c70902951ad49baf"
+    "commit": "b6b249e622d79795bdd30e9285111222e1c2d3d0",
+    "tree": "a7f6046d42c28117f894f2f71c6d969d885103d8"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,30 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-sentinels-01",
+    "branch": "development",
+    "sourceCommit": "cf78f54c84172b51188b2dec6130be69a36a857c",
+    "gameTree": "67d3d3d9639b9dbfec57fdaa7c8f9cd3d99e7dbb",
+    "scope": [
+      "M04 Relay Warden pulse, M07 Gate Sentinel lane and M14 Choir Warden echoes",
+      "Guard, parry, interruption and shield break recovery",
+      "Warning HUD, reduced motion and effect cleanup"
+    ],
+    "status": "local verification complete, hosted runs tracked separately",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 79,
+      "chapterChecks": 57,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128,
+      "webArchiveSha256": "ae4ef87fb48b5ecb961ec0b84c30b993c731697f56add4503d1490197afe4d69"
+    },
+    "browser": "Chromium 156 SwiftShader, temporary QA selector and synthetic inputs. M04 shield absorbed a pulse and Cyclone started. M07 and M14 parries opened the core for 1.85 s. See the checkpoint for individual runs and initial timeouts.",
+    "android": "Local compiled launch checks only. No physical device tested."
+  },
+  "previousCandidate": {
     "version": "v063-systems-bulk-01",
     "branch": "development",
     "gameTree": "6fa23aa4c1956ac9d30c737a6569add4cc37b86b",
@@ -72,7 +96,7 @@
       "Adaptive audio (ShuffleBag SFX variation, intensity hysteresis combat layer, suspend/resume, single music timer)",
       "Local Android QA APK compilation & verification (no android CLI binary, /dev/kvm, or attached device on VM)"
     ],
-    "status": "development branch update (pending post-push CI verification)",
+    "status": "GitHub development builds passed at b6b249e (52988492720 and 52988492717).",
     "live": false,
     "tests": {
       "candidateNodeSuite": 1074,
@@ -83,30 +107,8 @@
       "bundleSHA256": "f15626c283fe5f91f1d9f84576bf4842e0071b54b4778666430c438e1708f663"
     },
     "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, #btnContinue -> #btnStartMission + visibilitychange suspend/resume, has_scene=True, localStorage=0, 0 errors.",
-    "android": "Local :app:assembleStockQa succeeded (64,969,084 bytes, SHA-256 b320da8c17ba7273f19d5e4b8185ee077f39322057709cc37cd0902b0cb0d4d5, v2 signed, zipaligned, 128/128 assets byte-matched via verify-qa.py). No android CLI binary, emulator, /dev/kvm, or adb device available on this VM. Hosted CI triggered on push to development."
-  },
-  "previousCandidate": {
-    "version": "v063-vayan-patrols-ci-01",
-    "branch": "development",
-    "sourceCommit": "8d43795f57f6e5ea3081ed7773155376282ece61",
-    "gameTree": "dd122e7f6f435019c560f16c4deb64184d3ecb7a",
-    "scope": [
-      "Authored S-9 Vayan — The Skyshackle GLB actor in M17 P4",
-      "Distinct patrol rosters across all 15 ground-combat chapters",
-      "CI cache upgrade to actions/cache@v5 (Node 24) and QA Gradle caching"
-    ],
-    "status": "verified on GitHub Actions (runs 52984937524 and 52984937615, 0 annotations)",
-    "live": false,
-    "tests": {
-      "candidateNodeSuite": 1066,
-      "targetedPostFix": 20,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128,
-      "bundleSHA256": "e941ef9ad7f0f252150e3361f36d4d6a51c4e186c3328d65c8e8100735a79ad0"
-    },
-    "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, 0 errors, empty localStorage. Verified live Boss:S-9 Vayan in M17 P04 and new patrol roles in M17 P01 and M18 P01.",
-    "android": "Hosted QA build #5 (64,967,512 B) and Build game + APK succeeded at 8d43795 (debug 64,966,948 B, preview-debug 64,966,972 B)."
+    "android": "Local :app:assembleStockQa succeeded (64,969,084 bytes, SHA-256 b320da8c17ba7273f19d5e4b8185ee077f39322057709cc37cd0902b0cb0d4d5, v2 signed, zipaligned, 128/128 assets byte-matched via verify-qa.py). No android CLI binary, emulator, /dev/kvm, or adb device available on this VM. Hosted CI triggered on push to development.",
+    "sourceCommit": "b6b249e622d79795bdd30e9285111222e1c2d3d0"
   },
   "remaining": [
     {
@@ -116,7 +118,7 @@
     },
     {
       "owner": "combat QA",
-      "scope": "Complete the three sentinel fights, tune long-range patrols in live chapters, check mobile frame times and Android controls",
+      "scope": "Verify human clears of the three revised sentinel fights from ordinary campaign entry. Check attack timing, long-range patrols, frame times and Android controls.",
       "status": "pending"
     },
     {
@@ -164,6 +166,11 @@
       "owner": "campaign QA",
       "scope": "full 49-phase human campaign, physical Android and performance",
       "status": "untested"
+    },
+    {
+      "owner": "loading QA",
+      "scope": "Repeat the 18-map load with realistic concurrent workloads. Three simultaneous SwiftShader runs caused optional asset deadlines during a local shipping test. Isolated rerun passed.",
+      "status": "investigate under load"
     }
   ],
   "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately.",

@@ -1,5 +1,9 @@
 # Shattered Orbit — living production roadmap
-**[Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### [Sentinel attacks, shield control and parries](production/checkpoints/v063-sentinels-01.md)
+
+M04 marks a pulse, M07 commits to a rush lane and M14 sends three successive echoes. Successful guards prevent slam knockback. Timed parries extend the exposed core window. Keyboard and gamepad Block now require fresh input after a pause, and a broken shield cannot charge a new Cyclone from the previous hold. Local game, chapter, shipping and compiled Android launch checks passed. The checkpoint separates browser samples from outstanding human playthroughs, mobile performance and loading under heavy CPU contention.
 
 ### [Bulk systems upgrade: procgen, navigation AI, physics & adaptive audio](production/checkpoints/v063-systems-bulk-01.md)
 
@@ -80,6 +84,7 @@ The first six chapters now request their native maps on an ordinary launch. Each
 | Ember Ward, parry, charging dome, Cyclone and Overdrive | Playable in ordinary wave, defend and boss combat. | Balance energy costs and crowd control against late waves. |
 | Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Clearance tests passed for steps, overhead cover and a narrow corridor. Review live stair fights and tight cameras on device. |
 | Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
+| M04 Relay, M07 Gate and M14 Choir | Distinct pulse, rush and echo attacks. Chromium captured a block and both parry counters. | Check ordinary campaign entry and timing on a phone. |
 | S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
 
 This source update keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
