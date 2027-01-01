@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-grid-overdrive-01",
-  "checkpointPath": "production/checkpoints/v063-grid-overdrive-01.md",
+  "checkpointId": "v063-world-tron-joystick-01",
+  "checkpointPath": "production/checkpoints/v063-world-tron-joystick-01.md",
   "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "e4b7233fcd35aef7f7ba4d4c2a37a1cdb8247d1f",
-    "tree": "6893041f6bec9195d46ca712e9fb7847db173a2f"
+    "commit": "5fc313b31d078005743b10028159eae980f2de4b",
+    "tree": "e7a7c2c61253b63319cbb5583248913b184eecdf"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -54,7 +54,7 @@
     },
     "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
-    "currentApkCompilation": "verified on GitHub Actions main (runs 53161380247 and 53161380355 at e4b7233, 0 annotations)",
+    "currentApkCompilation": "verified on GitHub Actions main & development (runs 53165963273, 53165963306, 53165963187, 53165963464 at 5fc313b, 0 annotations)",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
@@ -62,8 +62,32 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-world-tron-joystick-01",
+    "branch": "main",
+    "gameTree": "76419e0ca3dfa32933472969b892ca2a0c8a6b48",
+    "scope": [
+      "Dynamic environment-aware joystick & touch HUD across combat, racing, flight, explore, side, and rescue (controlContext.js, input.js, style.css)",
+      "Bounded-concurrency pre-render asset loader, renderable validation, and safeAttach exception guards (levelPreloader.js)",
+      "15 compact authored production GLBs (~1.25 MB total) packaged, SHA-256-verified, animated, and disposed per chapter (worldProps.js, build-game.mjs)",
+      "Grid Overdrive Tron/pixel-car tracks with dual light-walls, scrolling chevrons, boost pads, AI rivals, light trails, destructible arena barrels, interactive scan/relay terminals, skyline monoliths, streetlamps, sky traffic, and live 2D radar minimap"
+    ],
+    "status": "Synced main/development update (pending post-push CI verification)",
+    "live": false,
+    "tests": {
+      "candidateNodeSuite": 1094,
+      "candidateNote": "1094/1094 passed pre-polish; post-polish 22/22 focused, 26/26 shipping, 1/1 compiled Android launch passed; hosted CI runs full 1094/1094",
+      "shipping": 26,
+      "androidLaunchBuilt": 1,
+      "webFiles": 143,
+      "bundleSHA256": "7369d8e4df2a7a7af70177a160329a6366178df14bb0aecd9243628d3503c143"
+    },
+    "browser": "Chromium SwiftShader captures (0 errors): grid_overdrive_roam.png (hero-framed pixel car, Tron light-walls, gantry arch, skyline, live #gridRadar), grid_overdrive_touch_mobile.png (844x390 zero overlap, ROAM joystick pill), world_props_m01.png (Firewing, AegisOne, ArchiveDataSeal HTTP 200 & mounted in live scene, m01_ctx='combat', localStorage=0).",
+    "android": "Compiled launch profile and QA zero-save-read boundary passed; hosted main & development APK workflows triggered on push."
+  },
+  "previousCandidate": {
     "version": "v063-grid-overdrive-01",
     "branch": "main",
+    "sourceCommit": "5fc313b31d078005743b10028159eae980f2de4b",
     "gameTree": "30600afcfe107ea31f2fc4bf62f566d02386825f",
     "scope": [
       "Review fixes for e4b7233 Grid Overdrive: opt-in button hidden by default, input.poll & Escape pause, guarded title cleanup, single .menuList restart button",
@@ -71,11 +95,10 @@
       "buildGridWorld full GPU resource disposal, active drop marker sync, reducedMotion camera/spin respect",
       "Registered game/test/grid-overdrive.test.mjs in CI test:candidate and expanded regressions"
     ],
-    "status": "Synced main/development update (pending post-push CI verification)",
+    "status": "Verified on GitHub Actions main (53165963273, 53165963306) and development (53165963187, 53165963464) with 0 annotations.",
     "live": false,
     "tests": {
       "candidateNodeSuite": 1086,
-      "candidateNote": "1084/1086 passed pre-guard; both VM-sandbox failures fixed and passed post-guard; hosted CI runs full 1086/1086",
       "gridFocusedSuite": 21,
       "shipping": 11,
       "androidLaunchBuilt": 1,
@@ -83,30 +106,7 @@
       "bundleSHA256": "555ac8cc88c0ee982b258d686ee74812c97ac4c61aed3ec52e27d62b0d972d44"
     },
     "browser": "Chromium SwiftShader 1280x720: default /?debug=1 hides #btnGridOverdrive (0 errors); /?gridOverdrive=1&debug=1 shows button, enters FREE ROAM (SHARDS 14 · SCORE 0), accepts KeyW, Escape opens #pauseMenu with GRID OVERDRIVE — FREE ROAM (0 errors).",
-    "android": "Compiled launch profile and QA zero-save-read boundary passed; hosted main & development APK workflows triggered on push."
-  },
-  "previousCandidate": {
-    "version": "v063-elemental-01",
-    "branch": "main",
-    "sourceCommit": "6fea231ea5000f4bd64382837471b44b30505d7a",
-    "gameTree": "8c87310d49ff66c60e6544f4b3d6a71d642dbddc",
-    "scope": [
-      "Solar Lance and Ashfall cast clearance, target selection and timing",
-      "Cinder frontal priority and 180-degree effect",
-      "Skills activation without tap-through, touch skill descriptions, countdown, impact diagnostics and regression tests"
-    ],
-    "status": "Verified on GitHub Actions development (53126742910, 53126742954) and main (53151103204, 53151103211). Superseded by e4b7233 (53161380247, 53161380355).",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 93,
-      "elementalAndTouch": 24,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128
-    },
-    "browser": "Chromium 156 with Vulkan SwiftShader, DPR 1, M01 P01 temporary QA entry and synthetic touch. The landscape Solar Lance sample at 480 × 270 showed 0.3 s to impact. At 320 × 568 the corrected Skills menu stayed open at 100 energy until a separate tap selected Ashfall. Its counter advanced through all three drops. These checks cover the encounter controls. Full mission playthrough and physical Android testing remain open.",
-    "android": "Compiled launch profile and storage checks using the HTTP and null WebGL harness. Hosted APK workflows succeeded."
+    "android": "Hosted main QA build #15 (64,987,524 B) and public apk-main (64,986,960 B) succeeded at 5fc313b."
   },
   "remaining": [
     {

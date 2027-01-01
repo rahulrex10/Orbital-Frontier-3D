@@ -117,6 +117,7 @@ test('combat supports CUT, PULSE, WITHDRAW and reset clears terminal delivery co
   s.enemies=[{x:s.px+5,z:s.pz,hp:2,flash:0}];
   s.step(GRID_FIXED_STEP,{moveX:0,moveY:0,actions:new Set(['melee'])});
   assert.equal(s.enemies.length,0,'CUT defeats nearby drone');
+  s.barrels=[];
   s.enemies=[{x:s.px+10,z:s.pz,hp:2,flash:0}];
   s.step(GRID_FIXED_STEP,{moveX:0,moveY:0,actions:new Set(['heavy'])});
   assert.equal(s.enemies[0].hp,1,'PULSE damages nearby drone');

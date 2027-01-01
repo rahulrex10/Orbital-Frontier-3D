@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sentinelFiles} from '../game/src/ancientSentinels.js';
 import {VAYAN_FILE} from '../game/src/vayanActor.js';
+import {WORLD_PROP_MANIFEST} from '../game/src/worldProps.js';
 
 for(const [actor,file] of Object.entries(sentinelFiles)){
   test(actor+' ships the original GLB',async()=>{
@@ -24,3 +25,11 @@ test('S-9 VAYAN ships the original GLB',async()=>{
   const [original,output]=await Promise.all([readFile(source),readFile(shipped)]);
   assert.ok(output.equals(original),VAYAN_FILE+' differs from its production source');
 });
+for(const [key,meta] of Object.entries(WORLD_PROP_MANIFEST)){
+  test(`WorldProp ${key} ships original ${meta.file}`,async()=>{
+    const source=new URL(`../${meta.dir}/${meta.file}`,import.meta.url);
+    const shipped=new URL(`../game/dist/${meta.file}`,import.meta.url);
+    const [original,output]=await Promise.all([readFile(source),readFile(shipped)]);
+    assert.ok(output.equals(original),`${meta.file} differs from its production source`);
+  });
+}

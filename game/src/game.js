@@ -33,7 +33,10 @@ import {loadM06NativeAssets,createM06NativeGantry} from './m06ChapterWorld.js';
 import {loadM05ChapterAssets,createM05ChapterWorld,restoredM05Choice} from './m05ChapterWorld.js';
 import {loadM03GroundAssets,createM03GroundOperation,m03GroundGate,takeM03GroundAction,recordM03GroundCrossing,carryM03GroundCrossingOnRetry} from './m03GroundOperations.js';
 let m03GroundAssets=null,m03GroundTrial=null,m03GroundCommittedToken=null,m03GroundCrossingReceipt=null;
-import {GridSession,buildGridWorld,GRID_SCHEMES,schemeForZone} from './gridOverdrive.js';
+import {GridSession,buildGridWorld,GRID_SCHEMES,schemeForZone,drawGridRadar} from './gridOverdrive.js';
+import {resolveControlContext,applyControlContextDom} from './controlContext.js';
+import {preloadLevelAssets,safeAttach} from './levelPreloader.js';
+import {propsForChapter,loadWorldProp,disposeProp} from './worldProps.js';
 import {loadM14ChapterAssets,createM14VaultWorld,restoredM14Choice} from './m14ChapterWorld.js';
 import {loadM10ChapterAssets,createM10DepotWorld} from './m10ChapterWorld.js';
 import {loadM04ChapterAssets,createM04GateWorld,restoredM04Choice} from './m04ChapterWorld.js';
@@ -972,10 +975,48 @@ function clearGridTrial(){
   if(!gridTrial)return;
   const d=gridTrial;gridTrial=null;
   const safe=f=>{try{f();}catch(err){console.warn('Grid Overdrive cleanup',err);}};
-  safe(()=>d.view.dispose());safe(()=>d.panel.remove());
+  safe(()=>d.view.dispose());safe(()=>d.panel.remove());safe(()=>d.radar?.remove());
   for(const [button,text,aria] of d.labels)safe(()=>{const sp=button.querySelector('span');if(sp)sp.textContent=text;button.setAttribute('aria-label',aria);});
   safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
+  if(typeof input!=='undefined')input.ctrlCtx='combat';
+  if(typeof applyControlContextDom==='function')applyControlContextDom('combat',document);
   const restart=document.getElementById('gridRestart');safe(()=>restart?.remove());
+}
+// Bounded-concurrency authored chapter prop loader (flyby, capital skyline, landmark).
+let chapterPropsGroup=null,chapterPropsToken=0,chapterPropsAbort=null;
+function clearChapterProps(){
+  chapterPropsToken++;
+  if(chapterPropsAbort){try{chapterPropsAbort.abort();}catch(_){/* ignore */}chapterPropsAbort=null;}
+  if(chapterPropsGroup){disposeProp(chapterPropsGroup);chapterPropsGroup=null;}
+}
+function loadChapterProps(idx){
+  if(typeof scene==='undefined'||!scene||typeof propsForChapter!=='function'||typeof GLTFLoader!=='function')return;
+  clearChapterProps();
+  const tok=chapterPropsToken,abort=new AbortController();chapterPropsAbort=abort;
+  const loader=new GLTFLoader();
+  if(typeof MeshoptDecoder!=='undefined')loader.setMeshoptDecoder?.(MeshoptDecoder);
+  const grp=new T.Group();grp.name='ChapterWorldProps:M'+String(idx+1).padStart(2,'0');
+  const keys=propsForChapter(idx);
+  const items=keys.map((key,slot)=>({
+    key,
+    required:false,
+    load:()=>loadWorldProp(key,loader,'./').then((obj)=>{if(!obj)throw new Error('prop load returned null');return {key,slot,obj};}),
+  }));
+  preloadLevelAssets(items,{maxConcurrent:3,timeoutMs:12000,retries:1,signal:abort.signal}).then((res)=>{
+    if(tok!==chapterPropsToken||abort.signal.aborted||!scene){res.loaded.forEach((v)=>disposeProp(v?.obj));return;}
+    let mounted=0;
+    for(const {key,slot,obj} of res.loaded.values()){
+      if(slot===0){obj.position.set(62,36,-48);obj.userData.propRole='flyby';}
+      else if(slot===1){obj.position.set(-140,86,-220);obj.rotation.y=0.55;obj.userData.propRole='skyline';}
+      else{
+        const gx=34,gz=-26,gy=(typeof world!=='undefined'&&world?.groundHeight)?world.groundHeight(gx,gz,0):0;
+        obj.position.set(gx,Number.isFinite(gy)?gy:0,gz);obj.userData.propRole='landmark';
+      }
+      obj.name=`AuthoredProp:${key}`;
+      if(safeAttach(grp,obj).ok)mounted++;
+    }
+    if(mounted>0){chapterPropsGroup=grp;scene.add(grp);}
+  }).catch((err)=>{console.warn('[chapterProps]',err);});
 }
 function gridInputSnapshot(){
   const actions=new Set();
@@ -992,12 +1033,17 @@ function enterGridTrial(){
   const panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Grid Overdrive open world');
   const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
   panel.append(caption,objective,marks,controls);document.body.append(panel);
+  const radar=document.createElement('canvas');radar.id='gridRadar';radar.width=128;radar.height=128;radar.setAttribute('aria-label','District radar minimap');
+  document.body.append(radar);
   const roles=['fire','aim','jump','dash','lock','melee','heavy','swap'];
   const labels=[];
   const safe2=f=>{try{f();}catch(err){console.warn('Grid Overdrive label',err);}};
-  gridTrial={session,view,panel,caption,objective,marks,controls,labels,lastZone:'explore',lastState:'running'};
+  gridTrial={session,view,panel,radar,caption,objective,marks,controls,labels,lastZone:'explore',lastState:'running'};
   gridTrial.applyLabels=()=>{
     const scheme=schemeForZone(session.zone);
+    const ctx=resolveControlContext({gridZone:session.zone});
+    input.ctrlCtx=ctx.id;
+    applyControlContextDom(ctx,document,{updateButtons:false});
     for(const role of roles){
       for(const el of document.querySelectorAll(`#touchUI button[data-btn="${role}"]`)){
         if(!labels.some(l=>l[0]===el))labels.push([el,el.querySelector('span')?.textContent??'',el.getAttribute('aria-label')??'']);
@@ -1027,14 +1073,16 @@ function tickGridTrial(dt){
   d.view.applyZone(s.zone);
   d.view.sync(snap,state==='playing'?dt:0);
   d.view.frame(snap);
+  if(d.radar)d.radar.style.display=state==='playing'?'':'none';
   if(state!=='playing'){d.panel.style.display='none';renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);return;}
   d.panel.style.display='';
+  drawGridRadar(d.radar,s,snap);
   if(s.state==='running'){
     d.lastState='running';
     d.caption.textContent=snap.label;
     d.objective.textContent=snap.hint;
     const bits=[];
-    if(snap.zone==='race')bits.push(`LAP ${snap.lap}/${s.laps}`,`GATE ${snap.gate}/4`,`${snap.speed.toFixed(0)} U/S`,`${snap.raceTime.toFixed(1)}s`);
+    if(snap.zone==='race')bits.push(`POS ${snap.rank}/3`,`LAP ${snap.lap}/${s.laps}`,`GATE ${snap.gate}/4`,`${snap.speed.toFixed(0)} U/S`,snap.boostActive?'BOOST!':`${snap.raceTime.toFixed(1)}s`);
     else if(snap.zone==='combat')bits.push(`WAVE ${snap.wave}/3`,`HP ${Math.max(0,snap.hp).toFixed(0)}`,`DRONES ${snap.enemies}`);
     else if(snap.zone==='side')bits.push(`CARGO ${s.cargo?.delivered??0}/2`,`${Math.max(0,snap.sideTimer).toFixed(0)}s`);
     else bits.push(`SHARDS ${snap.shardsLeft}`,`SCORE ${snap.score}`);
@@ -3815,6 +3863,7 @@ function startMission(idx, skipCutscene = false, qaPhase = 0, fixture = null) {
   runToken++;
   missionIdx = idx;
   loadMissionWorld(idx);
+  if(typeof loadChapterProps==='function')loadChapterProps(idx);
   resetHero(SPAWN.clone(),true);
   hero.pos.y = world.groundHeight(hero.pos.x, hero.pos.z, 999);
   run.score = 0; run.combo = 0; run.maxCombo = 0; run.comboT = 0; run.kills = 0; run.shots = 0; run.hits = 0;
@@ -3934,6 +3983,7 @@ function failMissionToTitle() {
   // Post-result proposal may be abandoned; unfinished nonlethal scene is discarded without award.
   if(finalEncounter)settleFinalEncounter();
   if(typeof clearGridTrial==='function')clearGridTrial();
+  if(typeof clearChapterProps==='function')clearChapterProps();
   missionLab?.abandon(missionIdx,runToken);
   exitCourse();
   exploring = false; clearNpcs(); show($('shardText'), false);
@@ -5978,7 +6028,7 @@ function bindUI() {
   click('btnBriefBack', () => { audio.sfx('uiBack'); state = 'title'; loadMenuScene(); showScreen($('titleScreen')); refreshTitle(); });
   click('btnStartMission', () => { audio.sfx('ui'); if(qaConsole)qaConsole.start(missionIdx,0,false);else startMission(missionIdx); });
   click('btnResume', () => { audio.sfx('ui'); closePause(); });
-  click('btnRestart', () => { audio.sfx('ui'); if((typeof run!=='undefined'&&(run.m04Gate||run.m08Access))||(typeof world!=='undefined'&&(world?.m12TerraceSurvey||world?.m14WorkerRescue||world?.m14RelayPulse))||(typeof m15CabinTrial!=='undefined'&&m15CabinTrial)){closePause();restartPhase();}else if(m07DistributionTrial){m07DistributionTrial.runtime?.retry();m07DistributionTrial.dialogue.textContent='';clearDockInput();clearRadio();closePause();}else if(finalEncounter){finalEncounter.interaction?.retry();clearDockInput();closePause();}else if(moonTrial){moonTrial.runtime?.retry();clearDockInput();closePause();}else if(typeof m17CoreTrial!=='undefined'&&m17CoreTrial){if(m17CoreTrial.runtime&&!m17CoreTrial.failed){m17CoreTrial.runtime.retry();clearDockInput();closePause();}else{clearM17CoreTrial();m17CoreUsed=null;closePause();restartPhase();}}else if(m09QuietTrial){if(m09QuietTrial.runtime&&!m09QuietTrial.failed){m09QuietTrial.runtime.recover();clearDockInput();closePause();}else{clearM09QuietTrial();m09QuietUsedToken=null;closePause();restartPhase();}}else if(missionIdx===15&&run.phaseIdx===2&&run.bossRef?.choirEcho?.token===runToken){closePause();restartPhase();}else if(m04Trial){m04Trial.runtime?.retry();clearDockInput();closePause();}else if(onfootTrial){onfootTrial.runtime?.retry();clearDockInput();closePause();}else if(m02TerraceTrial){m02TerraceTrial.runtime?.retry();if(m02TerraceTrial.surveyReadT===null)m02TerraceTrial.dialogue.textContent='';clearDockInput();closePause();}else if(workshopTrial){workshopTrial.runtime?.retry();if(workshopTrial.recovery&&workshopTrial.dialogue)workshopTrial.dialogue.textContent='';clearDockInput();closePause();}else if(shelterTrial){shelterTrial.runtime?.retry();clearDockInput();closePause();}else if(bikeTrial||carTrial||variantTrial||masswrightTrial){(bikeTrial||carTrial||variantTrial||masswrightTrial).runtime.retry();clearDockInput();closePause();}else if(dockTrial||anomalyTrial){(dockTrial||anomalyTrial).controller.retry();clearDockInput();closePause();}else if(course)launchCourse(training, courseOpts,false,!!flightInputGuard?.active);else if(qaConsole?.matches(missionIdx))qaConsole.restart();else startMission(missionIdx, true,qaMissionSelect?qaEntryPhase:0); });
+  click('btnRestart', () => { audio.sfx('ui'); if((typeof run!=='undefined'&&(run.m04Gate||run.m08Access))||(typeof world!=='undefined'&&(world?.m12TerraceSurvey||world?.m14WorkerRescue||world?.m14RelayPulse))||(typeof m15CabinTrial!=='undefined'&&m15CabinTrial)){closePause();restartPhase();}else if(m07DistributionTrial){m07DistributionTrial.runtime?.retry();m07DistributionTrial.dialogue.textContent='';clearDockInput();clearRadio();closePause();}else if(finalEncounter){finalEncounter.interaction?.retry();clearDockInput();closePause();}else if(moonTrial){moonTrial.runtime?.retry();clearDockInput();closePause();}else if(typeof m17CoreTrial!=='undefined'&&m17CoreTrial){if(m17CoreTrial.runtime&&!m17CoreTrial.failed){m17CoreTrial.runtime.retry();clearDockInput();closePause();}else{clearM17CoreTrial();m17CoreUsed=null;closePause();restartPhase();}}else if(m09QuietTrial){if(m09QuietTrial.runtime&&!m09QuietTrial.failed){m09QuietTrial.runtime.recover();clearDockInput();closePause();}else{clearM09QuietTrial();m09QuietUsedToken=null;closePause();restartPhase();}}else if(missionIdx===15&&run.phaseIdx===2&&run.bossRef?.choirEcho?.token===runToken){closePause();restartPhase();}else if(m04Trial){m04Trial.runtime?.retry();clearDockInput();closePause();}else if(onfootTrial){onfootTrial.runtime?.retry();clearDockInput();closePause();}else if(m02TerraceTrial){m02TerraceTrial.runtime?.retry();if(m02TerraceTrial.surveyReadT===null)m02TerraceTrial.dialogue.textContent='';clearDockInput();closePause();}else if(workshopTrial){workshopTrial.runtime?.retry();if(workshopTrial.recovery&&workshopTrial.dialogue)workshopTrial.dialogue.textContent='';clearDockInput();closePause();}else if(shelterTrial){shelterTrial.runtime?.retry();clearDockInput();closePause();}else if(typeof gridTrial!=='undefined'&&gridTrial){closePause();clearGridTrial();enterGridTrial();}else if(bikeTrial||carTrial||variantTrial||masswrightTrial){(bikeTrial||carTrial||variantTrial||masswrightTrial).runtime.retry();clearDockInput();closePause();}else if(dockTrial||anomalyTrial){(dockTrial||anomalyTrial).controller.retry();clearDockInput();closePause();}else if(course)launchCourse(training, courseOpts,false,!!flightInputGuard?.active);else if(qaConsole?.matches(missionIdx))qaConsole.restart();else startMission(missionIdx, true,qaMissionSelect?qaEntryPhase:0); });
   click('btnPauseSettings', () => { audio.sfx('ui'); openSettings('pause'); });
   click('btnQuitTitle', () => { audio.sfx('uiBack'); failMissionToTitle(); });
   click('btnRespawn', () => { audio.sfx('ui'); show($('deadScreen'), false); state = 'playing'; showScreen(null); show($('hud'), true); restartPhase(); input.requestLock(); });
@@ -6109,6 +6159,37 @@ function frame(timestamp) {
   if(suspended){
     if(state==='paused'){releaseSkillInput();skillBar.hidden=true;}
     else if(skillPhase)clearSkills();
+  }
+  if(state==='playing'&&typeof resolveControlContext==='function'){
+    const phType=(typeof MISSIONS!=='undefined'&&MISSIONS[missionIdx]?.phases?.[run.phaseIdx]?.type)||null;
+    const ctrlCtx=resolveControlContext({
+      gridZone:(typeof gridTrial!=='undefined'&&gridTrial)?gridTrial.session.zone:null,
+      inFlight:!!course,
+      inCarOrBike:!!(bikeTrial||carTrial),
+      exploring:typeof exploring!=='undefined'&&exploring,
+      inRescue:!!(shelterTrial?.physicalM06||world?.m14WorkerRescue),
+      phaseType:phType,
+    });
+    if(typeof input!=='undefined')input.ctrlCtx=ctrlCtx.id;
+    applyControlContextDom(ctrlCtx,document,{updateButtons:false});
+  }
+  if(typeof chapterPropsGroup!=='undefined'&&chapterPropsGroup&&state==='playing'){
+    safeStep('chapterProps',()=>{
+      const rm=typeof motionReduced==='function'?motionReduced():false;
+      if(rm)return;
+      for(const c of chapterPropsGroup.children){
+        if(c.userData.propRole==='flyby'){
+          const a=elapsed*0.22+1.2;
+          c.position.set(Math.cos(a)*84,38+Math.sin(a*2.5)*3,Math.sin(a)*84);
+          c.rotation.y=-a;
+        }else if(c.userData.propRole==='skyline'){
+          c.position.y=86+Math.sin(elapsed*0.18)*2.5;
+          c.rotation.y=0.55+Math.sin(elapsed*0.08)*0.08;
+        }else if(c.userData.propRole==='landmark'){
+          c.rotation.y+=dt*0.45;
+        }
+      }
+    });
   }
   if(moonTrial){input.groundOrbit=false;tickMoonTrial(dt);input.postUpdate();return;}
   input.groundOrbit=state==='playing'&&!course&&!dockTrial&&!anomalyTrial&&(!finalEncounter||!!finalEncounter.escapeMode||!!finalEncounter.physicalFinale)&&!bikeTrial&&!carTrial&&!variantTrial&&!masswrightTrial&&(!shelterTrial||shelterTrial.physical)&&(!workshopTrial||workshopTrial.physical&&!workshopTrial.roverFlight)&&(!!finalEncounter?.escapeMode||!!finalEncounter?.physicalFinale||!!shelterTrial?.physical||!!workshopTrial?.physical||!!m02TerraceTrial||!!m07DistributionTrial||!!onfootTrial||!!m04Trial||!!m09QuietTrial||!!m17CoreTrial||!!hero.grounded&&!hero.flight);

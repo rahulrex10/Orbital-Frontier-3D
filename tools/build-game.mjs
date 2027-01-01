@@ -2,6 +2,7 @@
 // Output is fully self-contained: index.html, bundle.js, style.css, barlow.ttf, frontier.glb
 import {sentinelFiles} from '../game/src/ancientSentinels.js';
 import {VAYAN_FILE} from '../game/src/vayanActor.js';
+import {WORLD_PROP_MANIFEST} from '../game/src/worldProps.js';
 import * as esbuild from 'esbuild';
 import { readFileSync, writeFileSync, unlinkSync, copyFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -61,6 +62,9 @@ for(const name of Object.values(sentinelFiles)){
   copyFileSync(join(root,'production/assets/Shattered_Orbit_Ancient_Sentinel_Character_Bases_v001',name),join(out,name));
 }
 copyFileSync(join(root,'production/assets/S9_Vayan_Skyshackle_Character_Base_v001',VAYAN_FILE),join(out,VAYAN_FILE));
+for(const meta of Object.values(WORLD_PROP_MANIFEST)){
+  copyFileSync(join(root,meta.dir,meta.file),join(out,meta.file));
+}
 copyFileSync(join(root, 'game', 'style.css'), join(out, 'style.css'));
 for (const name of ['startup.mjs','startup-panel.mjs']) copyFileSync(join(root,'game',name),join(out,name));
 if (existsSync(join(root, 'assets', 'barlow.ttf'))) copyFileSync(join(root, 'assets', 'barlow.ttf'), join(out, 'barlow.ttf'));

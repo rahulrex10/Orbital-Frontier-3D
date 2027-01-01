@@ -1,4 +1,5 @@
 import {touchOrbitDelta} from './groundOrbit.js';
+import {shapeStickInput} from './controlContext.js';
 // Unified input: keyboard + pointer-lock mouse + gamepad + touch.
 const fin = (v, fb = 0) => (typeof v === 'number' && Number.isFinite(v)) ? v : fb;
 // Game polls each frame: input.poll(dt) -> reads axes/flags -> input.postUpdate() clears edges.
@@ -18,6 +19,7 @@ export class Input {
     this.fireHeld = false; this.aimHeld = false; this.heavyHeld = false;
     this._heavyKeyHeld = false; this._heavyTouchIds = new Set();
     this.moveX = 0; this.moveY = 0; // strafe right+, forward+
+    this.ctrlCtx = 'combat';
     this.sensitivity = 1; this.invertY = false;
     this.locked = false;
     this.isTouch = ('ontouchstart' in window) || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
@@ -136,7 +138,8 @@ export class Input {
       const d=Math.max(1,Math.hypot(x,y));
       this.sprint=!document.body.dataset.dockStep&&y<-(this.sprint?.96:1.23)&&Math.abs(x)<-y;
       base.classList.toggle('boost',this.sprint);
-      st.x=x/d;st.y=y/d;
+      const [sx,sy]=shapeStickInput(this.ctrlCtx,x/d,y/d);
+      st.x=sx;st.y=sy;
       knob.style.transform='translate(calc(-50% + '+(st.x*r)+'px),calc(-50% + '+(st.y*r)+'px))';
     });
     const end=e=>{
