@@ -1,5 +1,11 @@
 # Shattered Orbit — living production roadmap
-**[Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Tri-Eye counters](production/checkpoints/v063-tri-eye-01.md) · [Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### [Warden Prime and S-9 Vayan shield counters](production/checkpoints/v063-tri-eye-01.md)
+
+M08 P02 and M17 P04 now show how many beams can reach the mark. Move when the ring turns amber, use cover, hold Block or time a parry in the last 180 ms. A clear return path opens the boss core for 1.4 seconds. Interrupted volleys must warn again. A guarded slam no longer launches the pilot.
+
+Chromium 156 with SwiftShader, direct temporary QA entry. Warden Prime at 480 × 270 took 30 reflected damage and entered stun. The pilot kept 100 HP and 49.5 shield. Against Vayan at 320 × 568, a synthetic touch hold blocked all three rays, leaving 100 HP and 30 shield. Release triggered Cyclone. These are encounter checks. Full story routes and phone balance remain open.
 
 ### [Meridian and Prism dogfights](production/checkpoints/v063-intercepts-01.md)
 
@@ -91,7 +97,7 @@ The first six chapters now request their native maps on an ordinary launch. Each
 | Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Clearance tests passed for steps, overhead cover and a narrow corridor. Review live stair fights and tight cameras on device. |
 | Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
 | M04 Relay, M07 Gate and M14 Choir | Distinct pulse, rush and echo attacks. Chromium captured a block and both parry counters. | Check ordinary campaign entry and timing on a phone. |
-| S-9 Vayan and Warden Prime | Tri-Eye attack implemented. S-9 block sampled in Chromium. | Play through both fights and validate difficulty on Android. |
+| S-9 Vayan and Warden Prime | Shared Tri-Eye warning, cover, interruptions and parry opening tested. See the [checkpoint](production/checkpoints/v063-tri-eye-01.md) for browser scope. | Complete both story routes on a physical phone and assess difficulty. |
 
 This source update keeps the original mission structure, assets and reward rules. No release or deployment has occurred. Progress on the remaining story, docking and device work is tracked separately.
 
