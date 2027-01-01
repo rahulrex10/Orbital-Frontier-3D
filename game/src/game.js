@@ -33,6 +33,7 @@ import {loadM06NativeAssets,createM06NativeGantry} from './m06ChapterWorld.js';
 import {loadM05ChapterAssets,createM05ChapterWorld,restoredM05Choice} from './m05ChapterWorld.js';
 import {loadM03GroundAssets,createM03GroundOperation,m03GroundGate,takeM03GroundAction,recordM03GroundCrossing,carryM03GroundCrossingOnRetry} from './m03GroundOperations.js';
 let m03GroundAssets=null,m03GroundTrial=null,m03GroundCommittedToken=null,m03GroundCrossingReceipt=null;
+import {GridSession,buildGridWorld,GRID_SCHEMES,schemeForZone} from './gridOverdrive.js';
 import {loadM14ChapterAssets,createM14VaultWorld,restoredM14Choice} from './m14ChapterWorld.js';
 import {loadM10ChapterAssets,createM10DepotWorld} from './m10ChapterWorld.js';
 import {loadM04ChapterAssets,createM04GateWorld,restoredM04Choice} from './m04ChapterWorld.js';
@@ -964,6 +965,89 @@ function clearCarTrial(){
   safe(()=>d.adapter.stop('source race handoff'));safe(()=>d.view.dispose());safe(()=>d.panel.remove());
   for(const [button,text,aria] of d.labels)safe(()=>{button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);});
   safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
+}
+// ---------------- Grid Overdrive: opt-in open-world district --------------------
+let gridTrial=null;
+function clearGridTrial(){
+  if(!gridTrial)return;
+  const d=gridTrial;gridTrial=null;
+  const safe=f=>{try{f();}catch(err){console.warn('Grid Overdrive cleanup',err);}};
+  safe(()=>d.view.dispose());safe(()=>d.panel.remove());
+  for(const [button,text,aria] of d.labels)safe(()=>{button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);});
+  safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
+  const restart=document.getElementById('gridRestart');safe(()=>restart?.remove());
+}
+function gridInputSnapshot(){
+  const actions=new Set();
+  if(input.fireHeld||input.pressed.has('fire'))actions.add('fire');
+  if(input.aimHeld)actions.add('aim');
+  for(const a of ['jump','dash','lock','melee','heavy','swap'])if(input.pressed.has(a))actions.add(a);
+  return {moveX:input.moveX,moveY:input.moveY,actions};
+}
+function enterGridTrial(){
+  if(!gridOverdriveEnabled)return false;
+  clearCarTrial();clearBikeTrial();clearGridTrial();
+  const session=new GridSession({reducedMotion:gridMotionReduced()});
+  const view=buildGridWorld(session,{accent:0x00e5ff});
+  const panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','Grid Overdrive open world');
+  const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');
+  panel.append(caption,objective,marks,controls);document.body.append(panel);
+  const roles=['fire','aim','jump','dash','lock','melee','heavy','swap'];
+  const labels=[];
+  const safe2=f=>{try{f();}catch(err){console.warn('Grid Overdrive label',err);}};
+  gridTrial={session,view,panel,caption,objective,marks,controls,labels,lastZone:'explore',lastState:'running'};
+  gridTrial.applyLabels=()=>{
+    const scheme=schemeForZone(session.zone);
+    for(const role of roles){
+      for(const el of document.querySelectorAll(`#touchUI button[data-btn="${role}"]`)){
+        if(!labels.some(l=>l[0]===el))labels.push([el,el.querySelector('span')?.textContent??'',el.getAttribute('aria-label')??'']);
+        const text=scheme.buttons[role]??'—';
+        safe2(()=>{const sp=el.querySelector('span');if(sp)sp.textContent=text;el.setAttribute('aria-label',text);});
+      }
+    }
+  };
+  gridTrial.applyLabels();
+  state='playing';
+  showScreen(null);
+  $('hud')?.classList.remove('hidden');$('touchUI')?.classList.remove('hidden');
+  document.body.classList.add('inDockTrial');
+  audio.sfx('ui');
+  return true;
+}
+function tickGridTrial(dt){
+  const d=gridTrial;if(!d)return;
+  const s=d.session;
+  const snap=state==='playing'?s.step(dt,gridInputSnapshot()):s.snapshot();
+  if(s.zone!==d.lastZone){d.lastZone=s.zone;d.applyLabels();audio.sfx('ui');}
+  d.view.applyZone(s.zone);
+  d.view.sync(snap);
+  d.view.frame(snap);
+  if(state!=='playing'){d.panel.style.display='none';renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);return;}
+  d.panel.style.display='';
+  if(s.state==='running'){
+    d.caption.textContent=snap.label;
+    d.objective.textContent=snap.hint;
+    const bits=[];
+    if(snap.zone==='race')bits.push(`LAP ${snap.lap}/${s.laps}`,`GATE ${snap.gate}/4`,`${snap.speed.toFixed(0)} U/S`,`${snap.raceTime.toFixed(1)}s`);
+    else if(snap.zone==='combat')bits.push(`WAVE ${snap.wave}/3`,`HP ${Math.max(0,snap.hp).toFixed(0)}`,`DRONES ${snap.enemies}`);
+    else if(snap.zone==='side')bits.push(`CARGO ${s.cargo?.delivered??0}/2`,`${Math.max(0,snap.sideTimer).toFixed(0)}s`);
+    else bits.push(`SHARDS ${snap.shardsLeft}`,`SCORE ${snap.score}`);
+    d.marks.textContent=bits.join('  ·  ');
+    d.controls.textContent=(snap.prompt||'')+(snap.prompt?'  ·  ':'')+(input.device==='touch'?'Touch stick adapts per mode':'WASD move · mouse aim');
+  }else{
+    d.caption.textContent=s.state==='complete'?'GRID CLEARED':'RUN FAILED';
+    d.objective.textContent=s.state==='complete'?`All districts complete — score ${s.score}.`:'The grid consumed this run.';
+    d.marks.textContent='Press RE-ENTER THE GRID for a fresh run.';
+  const restartBtn=document.createElement('button');
+  restartBtn.id='gridRestart';restartBtn.className='menuBtn';restartBtn.innerHTML='<b>↻</b>RE-ENTER THE GRID';
+  restartBtn.onclick=()=>{audio.sfx('ui');clearGridTrial();enterGridTrial();};
+  const titleScreenEl=$('titleScreen');
+  titleScreenEl.querySelector('.menu')?.append(restartBtn);
+  showScreen(titleScreenEl);
+  }
+  d.panel.style.display=state==='playing'?'':'none';
+  d.view.camera.aspect=camera.aspect;d.view.camera.updateProjectionMatrix();
+  renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);
 }
 function enterCarTrial(opts,ph){
   const gate=carGate(previewSearch,missionIdx,run.phaseIdx,ph,runToken,run.finished);
@@ -1999,6 +2083,9 @@ let hiddenFor=0,focus=null;
 const weapons=['PISTOL','DUAL','SWORD'];
 let shakeMag = 0, hitStopT = 0, hitStopScale = 1, frameRealDt = 0, elapsed = 0;
 const combatFeelEnabled = enabledRuntimeFlag('combatFeel',previewSearch);
+const gridOverdriveEnabled = enabledRuntimeFlag('gridOverdrive',previewSearch);
+const gridMotionQuery = gridOverdriveEnabled ? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
+const gridMotionReduced = () => !!gridMotionQuery?.matches;
 // Explicit local observer only. No V2 storage writes or mission-state ownership transfer.
 const missionLab = enabledRuntimeFlag('missionLab',previewSearch) ? new MissionLabBridge() : null;
 const impactClock = new HitStopClock();
@@ -5844,6 +5931,7 @@ function bindUI() {
   click('btnCrossing', () => { audio.sfx('ui'); state = 'missions'; showScreen($('flightScreen')); });
   click('btnFlightBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   click('btnExplore', () => { audio.sfx('ui'); state = 'missions'; renderExploreGrid(); showScreen($('exploreScreen')); });
+  click('btnGridOverdrive', () => { if(!enterGridTrial())renderExploreGrid(); });
   click('btnExploreBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   document.querySelectorAll('#flightModeGrid .fCard').forEach((card) => {
     card.addEventListener('click', () => {
@@ -6013,6 +6101,7 @@ function frame(timestamp) {
   if(finalEncounter){tickFinalEncounter(dt);input.postUpdate();return;}
   if(bikeTrial){tickBikeTrial(dt);input.postUpdate();return;}
   if(carTrial){tickCarTrial(dt);input.postUpdate();return;}
+  if(gridTrial){tickGridTrial(dt);input.postUpdate();return;}
   if(variantTrial){tickVariantTrial(dt);input.postUpdate();return;}
   if(masswrightTrial){tickMasswrightTrial(dt);input.postUpdate();return;}
   if(shelterTrial){tickShelterTrial(dt);input.postUpdate();return;}
@@ -6542,6 +6631,8 @@ async function boot() {
   state = 'title';
   showScreen($('titleScreen'));
   show($('loading'), false);
+  // runtime opt-in: the query flag boots straight into the Grid Overdrive district
+  if(gridOverdriveEnabled)enterGridTrial();
   // start renders behind menus
   timer.reset();
   requestAnimationFrame(frame);

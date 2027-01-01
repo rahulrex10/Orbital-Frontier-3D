@@ -19,6 +19,7 @@ export const PROTOTYPES=Object.freeze({
  kestrelVisual:Object.freeze({mode:'runtime-opt-in',flag:'kestrelVisual',preset:false,phase:null,type:'source-flight-visual-only',assets:['Kestrel_base_v001.glb'],module:'kestrelVisual.mjs'}),
  verrinRecoil:Object.freeze({mode:'runtime-opt-in',flag:'verrinRecoil',preset:false,phase:null,type:'accepted-hit-render-only',module:'verrinRecoil.mjs'}),
  combatFeel:Object.freeze({mode:'runtime-opt-in',flag:'combatFeel',phase:null,type:'ground-combat',module:'impactfeel.js'}),
+ gridOverdrive:Object.freeze({mode:'runtime-opt-in',flag:'gridOverdrive',phase:null,preset:false,type:'open-world-district-circuit-arena',module:'gridOverdrive.js'}),
  missionLab:Object.freeze({mode:'runtime-opt-in',flag:'missionLab',phase:null,type:'in-memory-shadow-observer',module:'missionLabBridge.js'}),
  m01Dock:Object.freeze({mode:'runtime-opt-in',flag:'m01Dock',phase:'M01.C03',type:'crossing-prelude',assets:['m01_dock_station.glb','m01_dock_kestrel.glb'],module:'dockingRuntime.js'}),
  docking:Object.freeze({mode:'staged-test-only',phase:'M01.C03',module:'prototypes/docking/docking_state.mjs'}),
