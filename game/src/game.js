@@ -464,7 +464,10 @@ function bindSkills(){
       input.pressed.delete('pause');closePause();
     }
   });
-  for(const id of ['ward','castSkill','nextSkill']){
+  // Opening on pointerdown can send the synthetic touch click to a choice
+  // underneath the thumb when the new menu replaces the Skills button.
+  $('nextSkill').addEventListener('click',openSkillMenu);
+  for(const id of ['ward','castSkill']){
     const b=$(id);
     b.addEventListener('pointerdown',event=>{
       if(state!=='playing'||skillBar.hidden)return;
@@ -472,8 +475,7 @@ function bindSkills(){
       if(id==='ward'){
         if(wardPointer!==null)return;
         b.setPointerCapture(event.pointerId);wardPointer=event.pointerId;resonance.tapBlock();
-      }else if(id==='nextSkill')openSkillMenu();
-      else resonance.request=true;
+      }else resonance.request=true;
     });
   }
   $('ward').addEventListener('pointerup',e=>{if(e.pointerId===wardPointer)wardPointer=null;});

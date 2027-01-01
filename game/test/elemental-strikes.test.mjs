@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,Scene,PerspectiveCamera} from 'three';
@@ -160,4 +161,30 @@ test('the Cinder cue points forward, then gives way to the swing on contact',()=
   assert.equal(arc.geometry.parameters.arc,Math.PI);
   assert.ok(v(0,1,0).applyQuaternion(arc.quaternion).distanceTo(v(1,0,0))<.001);
   a.step(.12);draw();assert.equal(arc.visible,false);view.dispose();
+});
+
+test('Skills opens once on activation, never on touch-down or a cancelled touch',()=>{
+  // At 320 x 568 the Overdrive choice occupies the old Skills coordinates.
+  // Revealing it before the generated click lets the first tap buy a cast.
+  const host=readFileSync(new URL('../src/game.js',import.meta.url),'utf8');
+  const code=host.slice(host.indexOf('function bindSkills('),host.indexOf('function updateSkills('));
+  const buttons=new Map();
+  const get=id=>{
+    if(!buttons.has(id))buttons.set(id,new EventTarget());
+    return buttons.get(id);
+  };
+  let opens=0;
+  const resonance={request:false,tapBlock(){this.block=true;}};
+  const env={$:get,window:new EventTarget(),document:new EventTarget(),state:'playing',
+    skillBar:{hidden:false},wardPointer:null,resonance,openSkillMenu:()=>opens++,releaseSkillInput(){}};
+  Function(...Object.keys(env),code+';bindSkills()')(...Object.values(env));
+  const tap=(id,event)=>get(id).dispatchEvent(new Event(event));
+  tap('nextSkill','pointerdown');tap('nextSkill','pointercancel');
+  tap('nextSkill','pointerdown');tap('nextSkill','pointerup');
+  assert.equal(opens,0);
+  tap('nextSkill','click');
+  assert.equal(opens,1);assert.equal(resonance.request,false);
+  tap('castSkill','pointerdown');assert.equal(resonance.request,true);
+  get('ward').setPointerCapture=()=>{};
+  tap('ward','pointerdown');assert.equal(resonance.block,true);
 });
