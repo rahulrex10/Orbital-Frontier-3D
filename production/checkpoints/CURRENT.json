@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-elemental-01",
-  "checkpointPath": "production/checkpoints/v063-elemental-01.md",
+  "checkpointId": "v063-main-elemental-01",
+  "checkpointPath": "production/checkpoints/v063-main-elemental-01.md",
   "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "6dcbec73ccff2628bc344f5d1b413a13e323fc50",
-    "tree": "8b6a79ce662c864c2083ad72e2e6c248b582fd5c"
+    "commit": "b6b249e622d79795bdd30e9285111222e1c2d3d0",
+    "tree": "a7f6046d42c28117f894f2f71c6d969d885103d8"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -63,7 +63,7 @@
   },
   "candidate": {
     "version": "v063-elemental-01",
-    "branch": "development",
+    "branch": "main",
     "sourceCommit": "ea5d41bb5c2a55b26906449780a16a2acbeadebc",
     "gameTree": "8c87310d49ff66c60e6544f4b3d6a71d642dbddc",
     "scope": [
@@ -71,7 +71,7 @@
       "Cinder frontal priority and 180-degree effect",
       "Skills activation without tap-through, touch skill descriptions, countdown, impact diagnostics and regression tests"
     ],
-    "status": "Local verification complete for the listed cases. Hosted workflows tracked separately.",
+    "status": "Merged source matches tested development b5e2b27. Main workflows pending.",
     "live": false,
     "tests": {
       "game": "passed",
@@ -189,7 +189,7 @@
   ],
   "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately.",
   "mergedSource": {
-    "commit": "2cd6714aa7635d72bbe780ac8607e28ce3f042cc",
-    "tree": "29e89cc732a56f1a9a28afecfc957c06c37dcf07"
+    "commit": "b5e2b2732e77900c4ac6719a25107c0bf2e20e54",
+    "tree": "387d41c8b074872af76b29d89340cbfcb3f3ffb1"
   }
 }

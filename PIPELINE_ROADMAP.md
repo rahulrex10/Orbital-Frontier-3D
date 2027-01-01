@@ -1,4 +1,6 @@
 # Shattered Orbit — living production roadmap
+
+Main integration includes tested development b5e2b27. See [integration evidence](production/checkpoints/v063-main-elemental-01.md). Main build verification is pending.
 **[Elemental strikes](production/checkpoints/v063-elemental-01.md) · [Tri-Eye counters](production/checkpoints/v063-tri-eye-01.md) · [Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
 
 ### [Elemental strikes and cover](production/checkpoints/v063-elemental-01.md)
