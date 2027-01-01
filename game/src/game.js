@@ -553,7 +553,7 @@ function combatContext(){
       damageEnemy(e,power,point,dir,{blade:true,knock:big?10:2});
       skillImpact(point,dir,big);
     },
-    beam(dmg,boss){damageHero(dmg,boss.pos,boss);}
+    beam(dmg,boss){return damageHero(dmg,boss.pos,boss);}
   };
 }
 function resolveSkills(dt){
@@ -562,8 +562,12 @@ function resolveSkills(dt){
   resonance.resolve(ctx,dt);
   resonance.triEye(dt,boss?.skyshackle||skillPhase.name?.includes('WARDEN PRIME')?boss:null,ctx);
   const eye=resonance.eye;
-  $('eyeWarn').hidden=!eye||eye.t<0||eye.t>=1.4;
-  if(!$('eyeWarn').hidden)$('eyeWarn').textContent=eye.t>=1.02?'LOCKED · DASH':'TRI-EYE · TAKE COVER';
+  const warning=$('eyeWarn'),cue=eye?.cue||'';
+  warning.hidden=!cue;
+  if(cue){
+    if(warning.textContent!==cue)warning.textContent=cue;
+    warning.dataset.phase=eye.outcome||(eye.clear===0?'cover':eye.locked?'lock':'track');
+  }
   combatFx.draw(resonance,hero,heroModel,camera,world,dt,motionReduced());
 }
 const heroBlob = makeBlobShadow(2.7, 0.55);
@@ -4770,7 +4774,13 @@ function updateEnemy(e, dt) {
         }
       }
     }
-    if (e.state === 'chargeTele') {
+    const volley=hero.resonance?.eye;
+    if(volley?.boss===e&&volley.busy&&e.state==='chase'){
+      // Keep melee, rush, ranged and magnetic attacks out of a live volley.
+      e.charging=!volley.outcome;
+      if(!volley.locked)faceToward(e,hero.pos.x,hero.pos.z,dt,3.2);
+      e.attack='idle';e.attackT=-1;
+    } else if (e.state === 'chargeTele') {
       e.stateT -= dt; faceToward(e, hero.pos.x, hero.pos.z, dt, 3);
       e.attackT = 0; e.attack = 'charge';
       if (Math.random() < dt * 22) effects.puff(_v1.set(e.pos.x, e.pos.y + 0.2, e.pos.z), 0xcfc4b0, 1);
@@ -4860,10 +4870,11 @@ function updateEnemy(e, dt) {
         effects.burst(V(e.pos.x, e.pos.y + 0.4, e.pos.z), { count: 26, colors: [0xffb13c, 0xc8a06a, 0xffffff], speed: 8, life: 0.6, size: 6, grav: -9 });
         shakeMag = Math.min(0.65, shakeMag + 0.3);
         if (dh < 4.6 && Math.abs(hero.pos.y-e.pos.y)<2.2 && cover(enemyCenter(e,V()),V(hero.pos.x,hero.pos.y+1,hero.pos.z),world).t>1 && hero.deadT < 0) {
-          damageHero(24 * e.dmgMul, e.pos);
-          hero.vel.y = Math.max(hero.vel.y, 7);
-          hero.vel.x += (hero.pos.x - e.pos.x) / Math.max(1, dh) * 9;
-          hero.vel.z += (hero.pos.z - e.pos.z) / Math.max(1, dh) * 9;
+          if(damageHero(24 * e.dmgMul, e.pos)==='hurt'){
+            hero.vel.y = Math.max(hero.vel.y, 7);
+            hero.vel.x += (hero.pos.x - e.pos.x) / Math.max(1, dh) * 9;
+            hero.vel.z += (hero.pos.z - e.pos.z) / Math.max(1, dh) * 9;
+          }
         }
       }
       if (e.stateT <= 0) { e.state = 'chase'; e.attack = 'idle'; e.attackT = -1; e.slamDone = false; }
@@ -6189,6 +6200,8 @@ async function boot() {
     window.combatStatus=()=>({
       refit:skills[resonance.selected].id,active:resonance.pose?.id,skillTime:resonance.pose?.t,
       guarding:resonance.guarding,dome:resonance.dome,guardResult:resonance.feedback,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
+      volley:resonance.eye&&{locked:resonance.eye.locked,clear:resonance.eye.clear,
+        result:resonance.eye.outcome,mark:resonance.eye.target.toArray(),cue:resonance.eye.cue},
       flight:hero.flight,altitude:hero.pos.y-world.groundHeight(hero.pos.x,hero.pos.z,hero.pos.y),
       energy:hero.energy,shots:run.shots,boom:boom.length,grounded:hero.grounded,
       sight:aimPoint.toArray(),yaw:hero.yaw,state,combo:hero.combo,swing:hero.meleeT,finish:hero.duel?.t??-1,

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {TriEye} from './triEye.js';
 import {cover} from './combat.js';
 const V=(...a)=>new T.Vector3(...a);
 const {smoothstep,clamp}=T.MathUtils;
@@ -174,31 +175,8 @@ export class Resonance {
     }
   }
   triEye(dt,boss,ctx){
-    if(!boss||boss.dead){this.eye=null;return;}
-    const {h,world,emit,beam}=ctx;
-    if(this.eye?.boss!==boss)this.eye={boss,t:-2,origins:[V(),V(),V()],ends:[],target:V()};
-    const eye=this.eye;eye.t+=dt;
-    if(eye.t>1.96){eye.t=-4.5;eye.ends=[];}
-    if(eye.t<0&&boss.state!=='chase')eye.t=Math.min(eye.t,-.25);
-    const side=V(Math.cos(boss.yaw),0,-Math.sin(boss.yaw));
-    if(!eye.ends.length){
-      eye.origins.forEach((o,i)=>{
-        const r=i*2*Math.PI/3+.12*Math.sin(this.time);
-        o.copy(center(boss)).addScaledVector(side,Math.sin(r)*2.45);
-        o.y+=1.85+Math.cos(r)*1.48+.12*Math.sin(3*this.time+i);
-      });
-      if(eye.t<1.02)eye.target.copy(chest(h));
-      if(eye.t>=1.4){
-        let clear=0;
-        eye.ends=eye.origins.map(o=>{
-          const t=cover(o,eye.target,world).t;
-          if(t>1)clear++;
-          return o.clone().lerp(eye.target,clamp(t,0,1));
-        });
-        const connected=clear&&chest(h).distanceTo(eye.target)<.98&&h.iframesT<=0&&h.dashT<=0;
-        if(connected)beam(10*clear,boss);
-        eye.impact=(clear?eye.target:eye.ends[0]).clone();emit('eclipse',eye.impact);
-      }
-    }
+    if(!boss||boss.dead||ctx.h.deadT>=0){this.eye=null;return;}
+    if(this.eye?.boss!==boss)this.eye=new TriEye(boss);
+    this.eye.step(dt,this.time,chest(ctx.h),ctx);
   }
 }

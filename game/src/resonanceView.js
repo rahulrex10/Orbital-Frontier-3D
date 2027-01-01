@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {FIRE,FADE,RADIUS} from './triEye.js';
 import {cover} from './combat.js';
 const V=(...v)=>new T.Vector3(...v),tau=2*Math.PI;
 const {clamp,smoothstep}=T.MathUtils;
@@ -125,6 +126,8 @@ export function makeResonanceView(scene){
     return {g,ring,rock,column,light};
   });
   const eyes=[makeEye(root),makeEye(root),makeEye(root)];
+  const sight=group(root),edge=hoop(sight,RADIUS,.035,pink),timer=hoop(sight,1,.018,ice);
+  sight.rotation.x=Math.PI/2;
   const eclipse=group(root),voidOrb=orb(eclipse,.64,0x130924);
   const halo=hoop(eclipse,.65,.055,pink),flare=orb(eclipse,.36,0xffd8fe);
   flare.scale.set(7,.18,.12);
@@ -221,8 +224,16 @@ export function makeResonanceView(scene){
       }
     });
     const eye=s.eye;
+    sight.visible=!!eye?.busy&&!eye.outcome;
+    if(sight.visible){
+      const {x,y,z}=eye.target;
+      sight.position.set(x,world.groundHeight(x,z,y)+.06,z);
+      edge.material.color.set(!eye.clear?cyan:eye.locked?fire:pink);
+      timer.visible=!reduced&&eye.clear>0;
+      timer.scale.setScalar(RADIUS+.85*(1-eye.t/FIRE));
+    }
     eyes.forEach(({g,iris,plates,beams},i)=>{
-      g.visible=!!eye&&eye.t<1.96;
+      g.visible=!!eye&&eye.t<FADE;
       if(g.visible){
         g.position.copy(eye.origins[i]);g.lookAt(eye.target);
         const open=smoothstep(eye.t,.69,.82),charge=smoothstep(eye.t,0,1.35);
@@ -230,20 +241,23 @@ export function makeResonanceView(scene){
         plates.forEach((m,j)=>{const k=j?1:-1;m.position.set(k*(.14+.31*open),0,.26);m.rotation.z=k*(.25+open);});
       }
       beams.forEach((m,j)=>{
-        m.visible=g.visible&&eye.t>.22&&eye.t<1.61&&(!j||eye.ends.length>0);
+        m.visible=g.visible&&eye.t>.22&&eye.t<FIRE+.21&&(!j||eye.ends.length>0);
         if(!m.visible)return;
-        const end=eye.ends[i]||g.position.clone().lerp(eye.target,Math.min(1,cover(g.position,eye.target,world).t));
+        const end=eye.ends[i]||eye.preview[i];
         connect(m,g.position,end);
         m.scale.x=m.scale.z=eye.ends.length?1:.095;
         m.material.opacity=eye.ends.length?[.67,1,.17][j]:.53;
       });
     });
-    eclipse.visible=!!eye?.ends.length;
+    eclipse.visible=!!eye?.busy&&eye.ends.length>0;
     if(eclipse.visible){
-      const u=clamp((eye.t-1.4)/.56,0,1);
+      const u=clamp((eye.t-FIRE)/(FADE-FIRE),0,1);
+      const defended=['block','parry','deflect'].includes(eye.outcome);
+      halo.material.color.set(defended?cyan:pink);
+      flare.material.color.set(defended?ice:0xffd8fe);
       eclipse.position.copy(eye.impact);eclipse.quaternion.copy(camera.quaternion);
       eclipse.scale.setScalar(Math.sin(Math.PI*Math.sqrt(u))*(reduced?.65:1.36));
-      voidOrb.material.color.set(u<.18?0xffedff:0x130924);halo.material.opacity=1-u;flare.visible=u<.4;
+      voidOrb.material.color.set(!reduced&&u<.18?0xffedff:0x130924);halo.material.opacity=1-u;flare.visible=!reduced&&u<.4;
     }
   }
   return {root,draw,clear,beat,ray:(a,b)=>{
