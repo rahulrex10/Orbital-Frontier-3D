@@ -1013,3 +1013,43 @@ body.inDockThree #dockTrialHUD {
   letter-spacing:.45px;white-space:nowrap;border-radius:3px;
 }
 #hud #bossName.vulnerable {color:#adfff0;background:#0e464bea}
+
+/* Dogfight instruments leave the firing axis clear, including at 432 × 243. */
+body.inIntercept #routeTop {
+  gap:2px;letter-spacing:.04em;padding:3px 7px;border-left:2px solid #ffbd66;
+  background:linear-gradient(90deg,#07152cda,#07152c99 80%,transparent);
+}
+body.inIntercept #routeBadge {font-size:10px;letter-spacing:.12em;padding:1px 6px}
+body.inIntercept #routeCount {font-size:clamp(14px,2.7vh,20px)}
+body.inIntercept #routeMeter {font-size:clamp(11px,1.7vh,14px);white-space:nowrap;line-height:1.25}
+body.inIntercept #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);width:44px;height:44px}
+body.inIntercept #routeGuide,body.inIntercept #routeSling {
+  left:auto;right:calc(var(--sa-right) + 54px);top:calc(var(--sa-top) + 9px);
+  transform:none;text-align:right;font-size:clamp(11px,2.1vh,16px);
+  line-height:1.15;letter-spacing:.045em;white-space:nowrap;
+}
+body.inIntercept #routeSling {top:calc(var(--sa-top) + 29px);padding:2px 8px}
+body.inIntercept #routeHUD #routeHint {
+  top:auto;bottom:var(--sa-bottom);width:auto;max-width:none;white-space:nowrap;
+  font:inherit;font-size:clamp(12px,2.2vh,16px);line-height:1.3;
+  background:#07162aeb;border-bottom:2px solid currentColor;color:#9aebff;
+  padding:4px 10px;letter-spacing:.065em;
+}
+body.inIntercept #routeHint[data-cue="attack"] {color:#ffe9ca;background:#7d2318ed}
+body.inIntercept #routeHint[data-cue="lock"] {color:#ffda90}
+.wingSight {
+  position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;
+  border:1.5px solid #81f3ff;box-shadow:0 0 5px #001227a8; border-radius:50%;
+}
+.wingSight.primary {
+  width:34px;height:34px;border:2px solid #ffdb6c;border-radius:30%;
+  clip-path:polygon(0 0,35% 0,35% 32%,65% 32%,65% 0,100% 0,100% 35%,65% 35%,65% 65%,100% 65%,100% 100%,65% 100%,65% 68%,35% 68%,35% 100%,0 100%,0 65%,35% 65%,35% 35%,0 35%);
+}
+.wingSight.mine {border-color:#ff7450;transform:translate(-50%,-50%) rotate(45deg);border-radius:0}
+@media (orientation:portrait) {
+  body.inIntercept #routeGuide,body.inIntercept #routeSling {
+    right:var(--sa-right);top:calc(var(--sa-top) + 62px);max-width:none;
+  }
+  body.inIntercept #routeSling {top:calc(var(--sa-top) + 81px)}
+  body.inIntercept #routeHUD #routeHint {top:calc(var(--sa-top) + 109px);bottom:auto}
+}

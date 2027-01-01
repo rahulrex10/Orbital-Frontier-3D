@@ -156,3 +156,52 @@ test('original hulls load into separate formations and scene cleanup leaves sour
   }
   assert.equal(freed,0);
 });
+
+const host=await readFile(new URL('../src/game.js',import.meta.url),'utf8');
+const runFrame=Function('ctx','with(ctx){'+host.slice(host.indexOf('function fly(dt){'),host.indexOf('let world = null;'))+';fly(1/30);}');
+function cockpit(route,steer){
+  const sim=fly(route),noop=()=>{},els={},run={score:0,kills:0,slingshots:0};
+  const input={poll:noop,pressed:new Set(),firing:true,heavyHeld:true,moveX:0,moveY:0};
+  let exits=0,clears=0,handoffs=0,retries=0,guard=false;
+  const ctx={
+    course:{sim,draw:noop,projectLocks:()=>({locks:[],gate:null})},courseOpts:{mode:'dogfight'},
+    flightInputGuard:null,groundHandoffGuard:false,training:false,state:'playing',input,run,
+    save:{settings:{shake:false}},MISSIONS:{[route]:{district:1}},missionIdx:route,
+    shakeMag:0,frameRealDt:1/30,renderer:{},camera:{aspect:1},interceptGuide,
+    window:{innerWidth:480,innerHeight:270},show:noop,toast:noop,
+    clamp:(v,l,h)=>Math.max(l,Math.min(h,v)),audio:{sfx:noop,setMood:noop,setEngine:noop},
+    $:id=>els[id]??={style:{},dataset:{}},exitCourse(){exits++;ctx.course=null},
+    clearDockInput(){clears++;input.firing=input.heavyHeld=false},
+    completePhase(){handoffs++},launchCourse(free,opts,again,quarantine){retries++;guard=quarantine}
+  };
+  for(let n=0;n<1500&&ctx.course;n++){
+    if(steer){
+      const g=sim.gates.find(e=>e.s>sim.s)||sim.gates.at(-1);
+      input.moveX=ctx.clamp(.42*(g.x-sim.x)-.075*sim.vx,-1,1);
+      input.moveY=ctx.clamp(.42*(g.y-sim.y)-.075*sim.vy,-1,1);
+    }
+    runFrame(ctx);
+  }
+  return {sim,ctx,els,exits,clears,handoffs,retries,guard};
+}
+
+test('the flight host drops held weapons before handing off and awards earned score once',()=>{
+  for(const route of [4,10]){
+    const {sim,ctx,els,exits,clears,handoffs,retries}=cockpit(route,true);
+    assert.ok(sim.won);
+    assert.deepEqual([exits,handoffs,retries],[1,1,0]);
+    assert.equal(ctx.run.score,sim.kills*95+sim.captured*120);
+    assert.equal(ctx.run.kills,sim.kills);
+    assert.equal(clears,1);
+    assert.ok(!ctx.input.firing&&!ctx.input.heavyHeld&&ctx.groundHandoffGuard);
+    assert.equal(els.routeCount.textContent,sim.kills+' KILLS · 100%');
+  }
+});
+
+test('the flight host restarts a failed intercept with neutral controls and no reward',()=>{
+  const {sim,ctx,exits,handoffs,retries,guard,clears}=cockpit(4,false);
+  assert.ok(sim.done&&!sim.won);
+  assert.deepEqual([exits,handoffs,retries],[1,0,1]);
+  assert.equal(ctx.run.score+ctx.run.kills,0);
+  assert.ok(guard&&clears===1);
+});

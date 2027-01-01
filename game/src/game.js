@@ -47,6 +47,7 @@ import { createM02GliderWorld, useM02Glider, loadM02GliderBundle } from './m02Gl
 import { m02TerraceGate, mountM02Terrace, m02TerraceInput, claimM02QuietSurvey } from './m02TerraceRuntime.js';
 import { dockReadout, DockTrialController, loadDockingAssets, makeDockingView, canStartDockTrial, recordDockSourcePhase, dockInput, sourceElapsedDelta } from './dockingRuntime.js';
 import { AnomalyTrialController, loadAnomalyAssets, makeAnomalyView, canStartAnomalyTrial, m05PhaseReceipt, anomalyInput } from './anomalyRuntime.js';
+import { interceptGuide } from './interceptWing.js';
 import { FlightInputQuarantine } from './flightInputQuarantine.js';
 import { createM09ObservatoryWorld, useM09Observatory, loadM09ObservatoryBundle } from './m09Observatory.js';
 import { recordM09SourcePhase, stepM09BeforeHero, stepM09AfterHero } from './m09Runtime.js';
@@ -1773,7 +1774,7 @@ function exitCourse(){
   course?.dispose();
   course=null;
   document.body.classList.remove('inBinarySurvey');
-  document.body.classList.remove('inQuietTransit','inOuterSector');
+  document.body.classList.remove('inQuietTransit','inOuterSector','inIntercept');
   document.body.classList.remove('inFlight');
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'ground',false,false);
   document.querySelector('.tbtn.heavy span').textContent='PULSE';
@@ -1806,6 +1807,8 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
   audio.setMood(4);
   state='playing';
   document.body.classList.add('inFlight');
+  document.body.classList.toggle('inIntercept',!!sim.wing);
+  if(sim.wing)$('routeBadge').textContent=course.biome.name;
   document.body.classList.toggle('inQuietTransit',!!sim.sector?.quiet);
   document.body.classList.toggle('inOuterSector',!!sim.sector?.sky);
   updateTouchLockLabel(document.querySelector('.tbtn.lock'),'flight');
@@ -1826,6 +1829,7 @@ function launchCourse(free, opts = {}, sourceRelaunch = false, quarantine = fals
     sim.mode === 'binarySurvey' ? 'THRUST · STEER · STOP AT RECEIVER · HOLD SCAN' :
     sim.sector?.quiet ? 'CHART THREE RINGS · FOLLOW THE LUNAR ARC' :
     sim.mode === 'race' ? 'PLACE TOP 2 OR CROSS FIVE RINGS' :
+    sim.wing ? 'STEER TO LOCK · FIRE · BOOST TO EVADE' :
     sim.mode === 'dogfight' ? 'AUTO-LOCK ACTIVE · FIRE MISSILES (F / MSL)' :
     sim.mode === 'escort' ? 'PROTECT THE CONVOY FREIGHTER' : 'CROSS THREE RINGS TO ESCAPE', 2400);
 }
@@ -1866,6 +1870,14 @@ function fly(dt){
     $('routePlace').innerHTML = sim.place + _ord(sim.place) + '<span>/' + sim.totalRacers + '</span>';
     $('routeCount').textContent = Math.round(sim.speed) + ' M/S   ·   ' + progress + '%   ·   RINGS ' + sim.captured;
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + (sim.slingshotChain > 0 ? '   /   SLING ×' + sim.slingshotChain : '');
+  } else if (sim.wing) {
+    const cue=interceptGuide(sim);
+    const tally=sim.kills>=sim.targetKills?sim.kills+' KILLS':'KILLS '+sim.kills+'/'+sim.targetKills;
+    $('routeCount').textContent=tally+' · '+progress+'%';
+    const missiles=mslReady!=='READY'?'CHRG':sim.lockedTargets.length?'×'+sim.lockedTargets.length:'SEEK';
+    $('routeMeter').textContent='HULL '+sim.hull+' · BOOST '+Math.floor(sim.cells)+' · MSL '+missiles;
+    $('routeHint').textContent=cue.text;
+    $('routeHint').dataset.cue=cue.type;
   } else if (sim.mode === 'dogfight') {
     $('routeCount').textContent = 'KILLS ' + sim.kills + ' / ' + sim.targetKills + '   ·   ' + progress + '%';
     $('routeMeter').textContent = 'HULL ' + sim.hull + '   /   BOOST ' + Math.floor(sim.cells) + '   /   MSL ' + mslReady + '   /   LOCKS ' + sim.lockedTargets.length;
@@ -1881,6 +1893,7 @@ function fly(dt){
   show($('routeSling'), sim.slingshotTimer > 0);
   if (sim.slingshotTimer > 0) $('routeSling').textContent = '⚡ GRAVITY SLINGSHOT ×' + sim.slingshotChain + '  +' + Math.round(sim.slingshotSpeed) + ' M/S';
   $('routeGuide').textContent = sim.mode==='binarySurvey'?sim.hint:next ? Math.round(next.s - sim.s) + ' M  ' + (Math.abs(next.x - sim.x) > 4 ? (next.x > sim.x ? '▶' : '◀') : '') + (Math.abs(next.y - sim.y) > 3 ? (next.y > sim.y ? '▲' : '▼') : '') + (next.kind === 'boost' ? '  BOOST' : next.kind === 'finish' ? '  FINISH' : '') : 'FINAL APPROACH';
+  if(sim.wing&&sim.slingshotTimer>0)$('routeSling').textContent='SLING ×'+sim.slingshotChain;
   show($('routeGuide'),!sim.escortRelay||sim.escortRelay.status==='secured');
   if(sim.escortRelay){
     const r=sim.escortRelay;
@@ -1915,12 +1928,20 @@ function fly(dt){
     };
     let html = '';
     for (const lk of locks) {
+      // Don't move a weapon sight away from its actual target to fit a label.
+      if(sim.wing){
+        if(lk.sx<0||lk.sy<0||lk.sx>window.innerWidth||lk.sy>window.innerHeight)continue;
+        const style='left:'+lk.sx.toFixed(1)+'px;top:'+lk.sy.toFixed(1)+'px';
+        const kind=lk.kind==='mine'?' mine':'';
+        html+='<div class="wingSight'+kind+(lk.primary?' primary':'')+'" style="'+style+'"></div>';
+        continue;
+      }
       const p = declutter(lk.sx, lk.sy);
       const cls = 'fLock' + (lk.primary ? ' primary' : '') + (lk.kind === 'rival' ? ' rival' : lk.kind === 'mine' ? ' mine' : '');
       html += '<div class="' + cls + '" style="left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px"><span>' + lk.label + '</span><em>' + lk.dist + 'm</em></div>';
     }
     if (gate && gate.dist < 160) {
-      const gp = declutter(gate.sx, gate.sy);
+      const gp = sim.wing ? {x:gate.sx,y:gate.sy} : declutter(gate.sx, gate.sy);
       const gcls = 'fGateMark' + (gate.kind === 'boost' ? ' boost' : gate.kind === 'finish' ? ' finish' : '');
       html += '<div class="' + gcls + '" style="left:' + gp.x.toFixed(1) + 'px;top:' + gp.y.toFixed(1) + 'px"></div>';
     }
@@ -1930,12 +1951,19 @@ function fly(dt){
   if(sim.done){
     const wasTraining=training;
     const prevOpts = courseOpts;
-    const quarantine=!!flightInputGuard?.active;
+    const quarantine=!!sim.wing||!!flightInputGuard?.active;
     exitCourse();
+    // A held flight trigger should not fire a ground weapon on landing,
+    // or drain the first missile of the next attempt.
+    if(sim.wing){
+      clearDockInput();
+      if(sim.won)groundHandoffGuard=true;
+    }
     if(!sim.won){
       audio.sfx('defeat');
       launchCourse(wasTraining, prevOpts, true, quarantine);
-      const retryMsg = sim.mode === 'race' ? 'RETRY · PLACE TOP 2 OR HIT 5 RINGS' :
+      const retryMsg = sim.wing ? (sim.hull<=0?'RETRY · MOVE OR BOOST WHEN WARNED':'RETRY · STEER TO LOCK · DESTROY '+sim.targetKills+' SHIPS') :
+        sim.mode === 'race' ? 'RETRY · PLACE TOP 2 OR HIT 5 RINGS' :
         sim.mode === 'dogfight' ? 'RETRY · DESTROY ' + sim.targetKills + ' RAIDERS' :
         sim.mode === 'escort' ? (sim.escortRelay?.status==='missed'?'RETRY · CROSS THE WHITE CONVOY RELAY':'RETRY · PROTECT THE CONVOY') : 'RETRY · CROSS THREE RINGS AND SURVIVE';
       toast(retryMsg, 2600);
@@ -6149,6 +6177,15 @@ async function boot() {
     }).catch(()=>{});
   }
   if(new URLSearchParams(location.search).has('debug')){
+    window.interceptStatus=()=>{
+      const s=course?.sim;
+      if(!s?.wing)return null;
+      const next=s.gates.find(g=>g.s>s.s);
+      return {wing:s.wing,t:s.t,x:s.x,y:s.y,vx:s.vx,vy:s.vy,s:s.s,hull:s.hull,kills:s.kills,
+        gate:next&&{x:next.x,y:next.y,s:next.s},cells:s.cells,missileCd:s.missileCd,
+        locks:s.lockedTargets.map(e=>e.id),cue:interceptGuide(s),
+        ace:s.raiders.at(-1).life,shots:s.raiders.reduce((sum,e)=>sum+e.volley,0)};
+    };
     window.combatStatus=()=>({
       refit:skills[resonance.selected].id,active:resonance.pose?.id,skillTime:resonance.pose?.t,
       guarding:resonance.guarding,dome:resonance.dome,guardResult:resonance.feedback,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
