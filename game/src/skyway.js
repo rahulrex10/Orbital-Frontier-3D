@@ -413,10 +413,30 @@ export function skyway(assets, env, route = 0, opts = {}) {
   const raiders = sim.raiders.map((e) => {
     const tpl = e.kind === 'ace' ? 'Dreadnought' : e.kind === 'heavy' ? 'Nightjar' : 'Firewing';
     const sc = e.kind === 'ace' ? 1.55 : e.kind === 'heavy' ? 1.05 : 0.74;
-    const ship = model(tpl, e.x, e.y, e.s, sc);
+    const type = e.template && assets?.[e.template] ? e.template : tpl;
+    const ship = model(type, e.x, e.y, e.s, sc);
+    if(sim.wing){
+      ship.name='Wing / '+type+' / '+e.id;
+      // Centre the imported hull on the same coordinates as the hit sphere.
+      const box=new T.Box3().setFromObject(ship);
+      if(!box.isEmpty()){
+        const offset=box.getCenter(new T.Vector3()).sub(ship.position).divideScalar(sc);
+        ship.children.forEach(child=>child.position.sub(offset));
+      }
+    }
     ship.rotation.y = -Math.PI / 2;
     return ship;
   });
+
+  // One shared warning geometry per flight. The shrinking aperture follows
+  // the source ship while its shot stays aimed at the recorded position.
+  const chargeRings=[];
+  if(sim.wing){
+    const shape=keep(new T.RingGeometry(.89,1,36));
+    const glow=plain(sim.wing==='meridian'?0xff713c:0xf194ff,
+      {transparent:true,opacity:.9,depthWrite:false,side:T.DoubleSide});
+    for(const e of sim.raiders)chargeRings.push(mesh(shape,glow,e.x,e.y,e.s));
+  }
 
   // Convoy escort ship (with shield halo in escort mode)
   const escort = model(bio.convoy, 0, 0, 0, sim.mode === 'escort' ? 1.75 : 1.36);
@@ -553,9 +573,18 @@ export function skyway(assets, env, route = 0, opts = {}) {
     for (const [i, ship] of raiders.entries()) {
       const e = sim.raiders[i];
       ship.visible = e.life > 0 && e.s - s < 165 && e.s > s - 5;
+      const ring=chargeRings[i];
+      if(ring){
+        ring.visible=ship.visible&&!!e.windup;
+        if(ring.visible){
+          ring.position.set(e.x,e.y,-e.s+1);
+          ring.scale.setScalar(1.4+4*e.windup.left/e.windup.duration);
+        }
+      }
       if (!ship.visible) continue;
       ship.position.set(e.x, e.y, -e.s);
-      ship.rotation.z = Math.sin(t * 1.8 + i) * 0.28;
+      if(sim.wing)ship.rotation.x=e.bank;
+      else ship.rotation.z = Math.sin(t * 1.8 + i) * 0.28;
     }
 
     // Gates

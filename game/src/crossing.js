@@ -1,6 +1,7 @@
 // Orbital flight, gravitational slingshot racing, dogfight & convoy escort.
 // Positive s is distance along the course path. Lateral thrusters work against
 // drag and softened gravity in a bounded 3D corridor. Pure JS, node-testable.
+import { deployWing, advanceWing, withinSight } from './interceptWing.js';
 import { applyFlightSector } from './flightSectors.js';
 import { sphere } from './combat.js';
 import { clamp, mulberry } from './tuning.js';
@@ -241,6 +242,7 @@ export class Crossing {
       }));
     }
 
+    if(this.mode==='dogfight')deployWing(this);
     this.escortRelay=createEscortRelay(this,opts.escortRelay);
     this.step = 1 / 120;
     this.lag = 0;
@@ -294,7 +296,7 @@ export class Crossing {
       const ds = e.s - this.s;
       if (ds < 4 || ds > maxRange) continue;
       const lat = Math.hypot(e.x - this.x, e.y - this.y);
-      if (lat > maxLateral) continue;
+      if (lat > maxLateral || !withinSight(this,e,ds,lat)) continue;
       if (this.wells.some((w) => sphere({ x: this.x, y: this.y, z: this.s }, { x: e.x, y: e.y, z: e.s }, { x: w.x, y: w.y, z: w.s }, 5) <= 1)) continue;
       const priority = ds + lat * 2.1 - (e.kind === 'ace' ? 35 : e.kind === 'heavy' ? 12 : 0);
       candidates.push({ obj: e, priority });
@@ -313,7 +315,7 @@ export class Crossing {
       const ds = m.s - this.s;
       if (ds < 4 || ds > 82) continue;
       const lat = Math.hypot(m.x - this.x, m.y - this.y);
-      if (lat > 12) continue;
+      if (lat > 12 || !withinSight(this,m,ds,lat)) continue;
       candidates.push({ obj: m, priority: ds + lat * 2.5 + 14 });
     }
     candidates.sort((a, b) => a.priority - b.priority);
@@ -357,6 +359,7 @@ export class Crossing {
   fireSalvo() {
     if (this.missileCd > 0 || this.cells < 22) return false;
     this.updateAutoLock();
+    if(this.wing&&!this.lockedTargets.length)return false;
     const targets = this.lockedTargets.length ? this.lockedTargets : [null];
     this.cells -= 22;
     this.missileCd = 0.9;
@@ -588,12 +591,13 @@ export class Crossing {
       }
     }
 
+    if(this.wing)advanceWing(this,dt);
     // Update auto-lock detection
     this.updateAutoLock();
     const target = this.primaryLock;
 
-    // Raider AI movement & firing
-    for (const e of this.raiders) {
+    // Legacy encounters retain their existing movement and fire timing.
+    if(!this.wing)for (const e of this.raiders) {
       if (e.life <= 0) continue;
       const ds = e.s - this.s;
       if (this.mode === 'dogfight' && ds < 60 && ds > 10) {
@@ -740,6 +744,8 @@ export class Crossing {
       if (b.s - this.s < -4 || b.s - this.s > 130) return false;
       return true;
     });
+
+    if(this.wing&&this.lockedTargets.some(e=>e.life===0||e.alive===false))this.updateAutoLock();
 
     // The optional native convoy relay must actually be crossed. A miss uses
     // the existing retry/result path immediately instead of waiting at finish.
