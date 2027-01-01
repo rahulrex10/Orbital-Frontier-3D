@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {DROP_HEIGHT} from './strikePlan.js';
 import {FIRE,FADE,RADIUS} from './triEye.js';
 import {cover} from './combat.js';
 const V=(...v)=>new T.Vector3(...v),tau=2*Math.PI;
@@ -109,8 +110,13 @@ export function makeResonanceView(scene){
   }
   const winds=Array.from({length:8},(_,i)=>ribbon(root,i%2?cyan:ice));
   const cut=ribbon(root,cyan),lip=ribbon(root,ice);
-  const marks=Array.from({length:3},()=>{
+  const cleave=mesh(root,new T.TorusGeometry(1,.009,5,48,Math.PI),fire);
+  cleave.name='CinderBoundary';
+  const marks=Array.from({length:3},(_,i)=>{
     const g=group(root),ring=hoop(g,1,.018,fire);ring.rotation.x=Math.PI/2;
+    ring.name='OrbitalBoundary'+i;
+    const timer=hoop(g,1,.012,0xffedac);
+    timer.rotation.x=Math.PI/2;
     const rock=group(g);
     const shell=mesh(rock,new T.IcosahedronGeometry(.46,1),0xae3215,true);
     shell.material.emissive.setHex(0xe34815);shell.material.emissiveIntensity=.38;
@@ -123,7 +129,7 @@ export function makeResonanceView(scene){
       belt.rotation.set(k*.45,k*1.04,0);belt.scale.y=.8;
     }
     const column=rod(g,.18,fire),light=rod(g,.072,ice);
-    return {g,ring,rock,column,light};
+    return {g,ring,timer,rock,column,light};
   });
   const eyes=[makeEye(root),makeEye(root),makeEye(root)];
   const sight=group(root),edge=hoop(sight,RADIUS,.035,pink),timer=hoop(sight,1,.018,ice);
@@ -132,17 +138,17 @@ export function makeResonanceView(scene){
   const halo=hoop(eclipse,.65,.055,pink),flare=orb(eclipse,.36,0xffd8fe);
   flare.scale.set(7,.18,.12);
   const tracers=Array.from({length:8},()=>rod(root,.031,fire));
-  let last=null,age=0,rayAge=0,origin=V(),rays=[],fractures=[];
+  let last=null,impactYaw=0,age=0,rayAge=0,origin=V(),rays=[],fractures=[];
   const cracks=Array.from({length:14},()=>rod(root,.037,fire));
   function clear(){root.visible=false;last=null;rays=[];fractures=[];}
   function beat(event,t,yaw){
-    last=event;age=0;origin.copy(event.point);rays=[];fractures=[];
+    last=event;impactYaw=yaw;age=0;origin.copy(event.point);rays=[];fractures=[];
     if(event.id==='solar'||event.id==='cleave'){
       for(let i=0;i<7;i++){
         const a=yaw+(event.id==='solar'?tau*i/7:(i-3)*.48);
         const endpoint=(r,b)=>origin.clone().add(V(Math.sin(b)*r,.09,Math.cos(b)*r));
         const joint=endpoint(1.6,a+.13);
-        fractures.push([endpoint(.46,a),joint],[joint,endpoint(event.id==='solar'?3:5,a-.09)]);
+        fractures.push([endpoint(.46,a),joint],[joint,endpoint(event.radius*.92,a-.09)]);
       }
     }
   }
@@ -203,24 +209,53 @@ export function makeResonanceView(scene){
       const heavy=last.radius>=5,half=last.id==='cleave'||last.id==='staff'&&last.i<2;
       const extent=half?Math.PI:tau;
       const r=last.radius*(.56+.44*smoothstep(age,0,.4));
-      m.position.copy(origin);m.rotation.y=yaw;
+      m.position.copy(origin);m.rotation.y=impactYaw;
       m.material.color.set(i?ice:['solar','ash','cleave'].includes(last.id)?fire:cyan);
       m.material.opacity=1-smoothstep(age,.032,.42);
       m.trace(-extent/2,extent,.13,half?1.35:.16,r,r,i?.065:heavy?.82:.29);
     }
     cracks.forEach((m,i)=>{m.visible=age<.82&&!!fractures[i];if(m.visible){connect(m,...fractures[i]);m.material.opacity=1-age/.82;}});
     tracers.forEach((m,i)=>{m.visible=rayAge<.17&&!!rays[i];if(m.visible){connect(m,...rays[i]);m.material.opacity=1-rayAge/.17;}});
-    marks.forEach(({g,ring,rock,column,light},i)=>{
-      g.visible=id==='ash'||id==='solar'&&!i;if(!g.visible)return;
-      const until=s.action.skill.beats[i][0]-t;
-      g.visible=until>-.47;g.position.copy(s.action.marks[i]);
-      ring.scale.setScalar(until>0?3-until*.55:3-until*4);
-      ring.material.opacity=clamp(1+until*2,0,1);
-      rock.position.y=id==='solar'?6:clamp(until*15,0,9);rock.rotation.set(t*3,t*2,i);
-      rock.visible=until>0;rock.scale.setScalar(id==='solar'?2-until*1.6:1);
+    // The semicircle faces the same forward half-plane as the contact test.
+    cleave.visible=id==='cleave'&&s.action.next===0;
+    if(cleave.visible){
+      cleave.position.copy(h.pos);cleave.position.y+=.09;
+      cleave.rotation.set(Math.PI/2,yaw,0,'YXZ');
+      cleave.scale.setScalar(s.action.skill.beats[0][1]);
+      cleave.material.opacity=.8;
+    }
+    marks.forEach(({g,ring,timer,rock,column,light},i)=>{
+      const a=s.action,point=a?.marks[i];
+      g.visible=!!point&&!a.intercepted?.[i];
+      if(!g.visible)return;
+      const [beat,radius]=a.skill.beats[i],until=beat-t;
+      g.visible=until>-.47;
+      if(!g.visible)return;
+      g.position.copy(point);
+      const solar=id==='solar',active=i===a.next;
+      // A single target may receive several Ashfall hits. Draw one countdown
+      // at that position and stagger the falling rocks instead of stacking.
+      const shared=a.marks.some((m,j)=>j!==i&&j>=a.next&&m.distanceToSquared(point)<.01&&
+        (i<a.next||j<i));
+      ring.visible=!shared;
+      ring.scale.setScalar(radius);
+      ring.material.opacity=until<0?clamp(1+until/.47,0,1):active?.95:.46;
+      ring.material.color.set(active?0xffb236:fire);
+      timer.visible=active&&!reduced&&until>0;
+      const interval=beat-(i?a.skill.beats[i-1][0]:0);
+      timer.scale.setScalar(radius*clamp(until/interval,.02,1));
+      rock.visible=until>0&&(solar||until<=.6);
+      rock.position.y=solar?6:clamp(until*15,0,DROP_HEIGHT);
+      if(!reduced)rock.rotation.set(t*3,t*2,i);
+      else rock.rotation.set(0,0,i);
+      rock.scale.setScalar(solar?2-until*1.6:1);
       for(const m of [column,light]){
-        m.visible=until<.2;m.material.opacity=clamp(1+until*2.3,0,1);
-        connect(m,V(0,rock.position.y*(until>0&&id==='ash'?1:0),0),V(0,id==='solar'?8:5,0));
+        m.visible=until<.2;
+        if(!m.visible)continue;
+        m.material.opacity=clamp(1+until*2.3,0,1)*(reduced?.55:1);
+        // Keep the charging lance above the mark until the damage beat.
+        const bottom=solar?6*smoothstep(until,0,.2):rock.position.y;
+        connect(m,V(0,bottom,0),V(0,solar?8:5,0));
       }
     });
     const eye=s.eye;

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {openColumn,planStrike} from './strikePlan.js';
 import {TriEye} from './triEye.js';
 import {cover} from './combat.js';
 const V=(...a)=>new T.Vector3(...a);
@@ -89,7 +90,7 @@ export class Resonance {
     return parry?'parry':'block';
   }
   step(dt,ctx){
-    const {h,enemies,world,focus,yaw,level,emit}=ctx;
+    const {h,level,emit}=ctx;
     this.time+=dt;this.flash=Math.max(0,this.flash-dt);this.broken=Math.max(0,this.broken-dt);
     this.lockout=Math.max(0,this.lockout-dt);
     this.cool.forEach((v,i)=>this.cool[i]=Math.max(0,v-dt));
@@ -112,19 +113,13 @@ export class Resonance {
       else {
         if(this.cool[i]>0||h.energy<skill.cost)emit('denied',this.cool[i]>0?'Refit cooling':'Need '+skill.cost+' energy');
         else {
-          this.cool[i]=skill.cd;h.energy-=skill.cost;
-          const origin=chest(h);
-          const visible=enemies.filter(e=>!e.dead&&e.pos.distanceTo(h.pos)<25&&cover(origin,center(e),world).t>1);
-          visible.sort((a,b)=>a.pos.distanceTo(h.pos)-b.pos.distanceTo(h.pos));
-          const first=visible.includes(focus)?focus:visible[0];
-          const dir=first?Math.atan2(first.pos.x-h.pos.x,first.pos.z-h.pos.z):yaw;
-          const targets=[first,...visible.filter(e=>e!==first)].filter(Boolean);
-          const marks=Array.from({length:3},(_,j)=>{
-            const p=targets[j%targets.length]?.pos.clone()||h.pos.clone().addScaledVector(facing(dir+j*.23),5);
-            p.y=world.groundHeight(p.x,p.z,p.y+.5)+.07;return p;
-          });
-          this.action={skill,t:0,next:0,yaw:dir,marks,damage:1+.09*level.heavy};
-          emit('cast',skill.id);
+          const plan=planStrike(skill,ctx,chest(h));
+          if(!plan)emit('denied','No clear strike zone · change aim');
+          else {
+            this.cool[i]=skill.cd;h.energy-=skill.cost;
+            this.action={skill,t:0,next:0,...plan,damage:1+.09*level.heavy};
+            emit('cast',skill.id);
+          }
         }
       }
     }
@@ -160,7 +155,13 @@ export class Resonance {
     }
     while(a.next<a.skill.beats.length&&a.t>=a.skill.beats[a.next][0]){
       const i=a.next++,[,radius,power,arc]=a.skill.beats[i];
-      const point=['ash','solar'].includes(id)?a.marks[i]:h.pos;
+      const point=a.marks[i]??h.pos;
+      // Cover can move into a marked lane while the strike charges.
+      if(a.marks[i]&&!openColumn(world,point)){
+        (a.intercepted??=[])[i]=true;
+        emit('denied','Strike intercepted by cover');
+        continue;
+      }
       const origin=point===h.pos?start:point.clone().add(V(0,.75,0));
       emit('beat',{id,i,point:point.clone(),radius});
       for(const e of [...enemies]){

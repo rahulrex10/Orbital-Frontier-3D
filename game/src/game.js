@@ -415,9 +415,9 @@ function clearSkills(){
 // Reuse the existing pause path so a phone player can read the options safely.
 const skillInfo={
   staff:['Polearm','Sweep, recall and dive'],
-  cleave:['Cinder Cleave','Cut a forward arc'],
-  solar:['Solar Lance','Strike a target from above'],
-  ash:['Ashfall','Mark three impact zones'],
+  cleave:['Cinder Cleave','6 m forward sweep'],
+  solar:['Solar Lance','3.5 m radius · open sky'],
+  ash:['Ashfall','3 strikes · 3 m radius'],
   burst:['Overdrive','Counter, fire and slam']
 };
 function openSkillMenu(){
@@ -514,7 +514,11 @@ function updateSkills(dt){
     resonance.guarding?Math.floor(meter*100)+'% · '+Math.ceil(resonance.ward):hints[0]+' · '+Math.ceil(resonance.ward);
   if(ward.getAttribute('aria-pressed')!==String(resonance.guarding))ward.setAttribute('aria-pressed',String(resonance.guarding));
   cast.firstChild.textContent=selected.name;
-  cast.lastChild.textContent=cool?cool.toFixed(1)+'s':hints[1]+' · '+selected.cost;
+  const action=resonance.action;
+  const beat=action?.skill===selected&&action.marks.length&&action.skill.beats[action.next];
+  cast.lastChild.textContent=beat?
+    (selected.id==='ash'?(action.next+1)+'/3 · ':'Hit ')+Math.max(0,beat[0]-action.t).toFixed(1)+'s':
+    cool?cool.toFixed(1)+'s':hints[1]+' · '+selected.cost;
   if(cast.dataset.skill!==selected.id){
     cast.dataset.skill=selected.id;
     cast.setAttribute('aria-label','Cast '+skillInfo[selected.id][0]+', '+selected.cost+' energy');
@@ -530,7 +534,7 @@ function skillImpact(point,dir,big){
   }
 }
 function combatContext(){
-  return {h:hero,world,enemies,focus:lockedTarget||autoLockTarget,yaw:camYaw,level:save.upgrades,
+  return {h:hero,world,enemies,focus:lockedTarget||autoLockTarget,aimed:lockedTarget||reticleHit.enemy,yaw:camYaw,level:save.upgrades,
     emit(type,data){
       if(type==='denied'){toast(data,850);return;}
       if(type==='cast'){audio.sfx('heavy');return;}
@@ -544,8 +548,8 @@ function combatContext(){
         const muzzle=heroModel.parts.muzzle.getWorldPosition(V());
         effects.burst(muzzle,{count:16,colors:[0xffb238,0xff5224,0xffe09a],speed:5,life:.34,size:4,grav:-2});
       }
-      if(data.id!=='staff'||data.i===5)effects.shockwave(data.point.clone().add(V(0,.12,0)),data.radius,
-        ignition||['solar','ash','cleave'].includes(data.id)?0xff8638:0x6dfaff);
+      if(data.id!=='cleave'&&(data.id!=='staff'||data.i===5))effects.shockwave(data.point.clone().add(V(0,.12,0)),data.radius,
+        ignition||['solar','ash'].includes(data.id)?0xff8638:0x6dfaff);
       audio.sfx('dash');
     },
     hit(e,power,point,dir,big,shoot){
@@ -6199,6 +6203,9 @@ async function boot() {
     };
     window.combatStatus=()=>({
       refit:skills[resonance.selected].id,active:resonance.pose?.id,skillTime:resonance.pose?.t,
+      strikes:resonance.action?.marks.map((mark,i)=>({point:mark.toArray(),
+        radius:resonance.action.skill.beats[i][1],at:resonance.action.skill.beats[i][0],
+        status:resonance.action.intercepted?.[i]?'blocked':i<resonance.action.next?'spent':i===resonance.action.next?'next':'queued'})),
       guarding:resonance.guarding,dome:resonance.dome,guardResult:resonance.feedback,ward:resonance.ward,charge:resonance.held,eye:resonance.eye?.t,hp:hero.hp,
       volley:resonance.eye&&{locked:resonance.eye.locked,clear:resonance.eye.clear,
         result:resonance.eye.outcome,mark:resonance.eye.target.toArray(),cue:resonance.eye.cue},
