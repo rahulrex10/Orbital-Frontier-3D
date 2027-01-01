@@ -1,5 +1,11 @@
 # Shattered Orbit — living production roadmap
-**[Tri-Eye counters](production/checkpoints/v063-tri-eye-01.md) · [Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Elemental strikes](production/checkpoints/v063-elemental-01.md) · [Tri-Eye counters](production/checkpoints/v063-tri-eye-01.md) · [Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### [Elemental strikes and cover](production/checkpoints/v063-elemental-01.md)
+
+Solar Lance and Ashfall check the firing line and overhead clearance before spending energy. The button shows time to impact. Ashfall prioritizes separate groups and shows the next strike number. Cinder Cleave favors a forward target and shows its half-circle sweep.
+
+Chromium 156 with Vulkan SwiftShader, DPR 1, M01 P01 temporary QA entry and synthetic touch. The landscape Solar Lance sample at 480 × 270 showed 0.3 s to impact. At 320 × 568 the corrected Skills menu stayed open at 100 energy until a separate tap selected Ashfall. Its counter advanced through all three drops. These checks cover the encounter controls. Full mission playthrough and physical Android testing remain open.
 
 ### [Warden Prime and S-9 Vayan shield counters](production/checkpoints/v063-tri-eye-01.md)
 
@@ -95,7 +101,7 @@ The first six chapters now request their native maps on an ordinary launch. Each
 | Verrin's arm swing, sight alignment, drawn sabre and shield stance | Implemented. GLB transform tests cover walk, reverse, run, strafe, pistols and sword. | Bundled animated skin checked in Chromium. Custom rigs and physical phone input remain open. |
 | Ember Ward, parry, charging dome, Cyclone and Overdrive | Playable in ordinary wave, defend and boss combat. | Balance energy costs and crowd control against late waves. |
 | Multi-tool polearm, recall and diving finish | Playable with collision-resolved footwork, hitstop and camera cuts. | Clearance tests passed for steps, overhead cover and a narrow corridor. Review live stair fights and tight cameras on device. |
-| Solar Lance, Cinder Cleave and Ashfall | Playable with Plating and Pulse Cannon refits. | Review targeting and effect readability on mobile. |
+| Solar Lance, Cinder Cleave and Ashfall | Cast clearance, impact boundaries and HUD timing tested. See the [checkpoint](production/checkpoints/v063-elemental-01.md). | Check phone readability, raised floors and late-wave balance. |
 | M04 Relay, M07 Gate and M14 Choir | Distinct pulse, rush and echo attacks. Chromium captured a block and both parry counters. | Check ordinary campaign entry and timing on a phone. |
 | S-9 Vayan and Warden Prime | Shared Tri-Eye warning, cover, interruptions and parry opening tested. See the [checkpoint](production/checkpoints/v063-tri-eye-01.md) for browser scope. | Complete both story routes on a physical phone and assess difficulty. |
 

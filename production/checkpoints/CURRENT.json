@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-tri-eye-01",
-  "checkpointPath": "production/checkpoints/v063-tri-eye-01.md",
+  "checkpointId": "v063-elemental-01",
+  "checkpointPath": "production/checkpoints/v063-elemental-01.md",
   "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "77c185dcaf1358e6a1802f1d32318b651ed71c92",
-    "tree": "19a08ff5ea5dbb41d1815efdc48b27d0ff8be23e"
+    "commit": "6dcbec73ccff2628bc344f5d1b413a13e323fc50",
+    "tree": "8b6a79ce662c864c2083ad72e2e6c248b582fd5c"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,29 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-elemental-01",
+    "branch": "development",
+    "sourceCommit": "ea5d41bb5c2a55b26906449780a16a2acbeadebc",
+    "gameTree": "8c87310d49ff66c60e6544f4b3d6a71d642dbddc",
+    "scope": [
+      "Solar Lance and Ashfall cast clearance, target selection and timing",
+      "Cinder frontal priority and 180-degree effect",
+      "Skills activation without tap-through, touch skill descriptions, countdown, impact diagnostics and regression tests"
+    ],
+    "status": "Local verification complete for the listed cases. Hosted workflows tracked separately.",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 93,
+      "elementalAndTouch": 24,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128
+    },
+    "browser": "Chromium 156 with Vulkan SwiftShader, DPR 1, M01 P01 temporary QA entry and synthetic touch. The landscape Solar Lance sample at 480 × 270 showed 0.3 s to impact. At 320 × 568 the corrected Skills menu stayed open at 100 energy until a separate tap selected Ashfall. Its counter advanced through all three drops. These checks cover the encounter controls. Full mission playthrough and physical Android testing remain open.",
+    "android": "Compiled launch profile and storage checks using the HTTP and null WebGL harness. No physical Android or hardware GPU test."
+  },
+  "previousCandidate": {
     "version": "v063-tri-eye-01",
     "branch": "development",
     "sourceCommit": "3ad2c978462a7b21d9338368be20c1736f1cff29",
@@ -70,7 +93,7 @@
       "Shared M08 P02 Warden Prime and M17 P04 S-9 Vayan Tri-Eye attacks, cover previews, shield counter and interruption",
       "Guarded slam knockback and small touch HUD clearance"
     ],
-    "status": "Local verification complete for the listed cases. Track hosted workflows separately.",
+    "status": "Development workflows 53081594225 and 53081594193 passed at 6dcbec7. Automated temporary QA boss runs reached the race from M08 and results from M17. One earlier M08 run ended in defeat.",
     "live": false,
     "tests": {
       "game": "passed",
@@ -85,28 +108,6 @@
     },
     "browser": "Chromium 156 with SwiftShader, direct temporary QA entry. Warden Prime at 480 × 270 took 30 reflected damage and entered stun. The pilot kept 100 HP and 49.5 shield. Against Vayan at 320 × 568, a synthetic touch hold blocked all three rays, leaving 100 HP and 30 shield. Release triggered Cyclone. These are encounter checks. Full story routes and phone balance remain open.",
     "android": "Compiled launch profile and storage boundary checked locally with a null WebGL harness. No physical Android or hardware GPU test."
-  },
-  "previousCandidate": {
-    "version": "v063-intercepts-01",
-    "branch": "development",
-    "sourceCommit": "07a9656a838201587023ee12c69f078b38e08d28",
-    "gameTree": "00e80d42e095cc01e2fdb1c6578ac9c2d78e37e3",
-    "scope": [
-      "M05 P02 and M11 P01 standard dogfight formations, distinct firing axes and approach paths",
-      "Steering-based locks, enemy charge rings, responsive instruments and clean flight handoff"
-    ],
-    "status": "Development workflows 53072152487 and 53072152551 passed at 77c185d. M05 and M11 standard crossings reached the following phase in browser QA.",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 77,
-      "interceptWing": 16,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128
-    },
-    "browser": "Chromium 156 SwiftShader, direct QA entry. Automated control runs reached M05 P03 and M11 P02. M05 pause and rotation verified at seven viewport sizes in the layout run.",
-    "android": "Compiled launch profiles checked locally. No physical Android or hardware GPU test."
   },
   "remaining": [
     {
@@ -178,6 +179,11 @@
     {
       "owner": "combat QA",
       "scope": "Human timing and full story transitions for Warden Prime and S-9 Vayan. Check long radio lines, real safe areas, blocked line of sight and sustained two-thumb control on phones.",
+      "status": "device review"
+    },
+    {
+      "owner": "combat QA",
+      "scope": "Evaluate real phone visibility of distant marks, high and low platforms, aim changes around moving cover and late-wave costs. Verify the optional chapter routes independently.",
       "status": "device review"
     }
   ],
