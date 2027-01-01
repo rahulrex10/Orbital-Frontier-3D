@@ -644,10 +644,11 @@ body:is([data-device=xbox],[data-device=ps]) :is(button,input):focus {outline:3p
 @media (orientation:portrait) {
   #hud :is(#topLeft,#bottomLeft) {width:min(53vw,248px);padding:4px 6px}
   #hud #objArrowWrap {top:calc(var(--sa-top) + min(20vw,86px) + 66px)}
-  #hud:has(#targetWrap:not(.hidden)) {padding-top:calc(var(--sa-top) + 36px)}
+  /* A boss replaces the lock bar. Reserve space only for a visible lock bar. */
+  #hud:has(#targetWrap:not(.hidden)):not(:has(#bossWrap:not(.hidden))) {padding-top:calc(var(--sa-top) + 36px)}
   #hud #targetWrap {width:44vw}
-  #hud:has(#targetWrap:not(.hidden)) :is(#topRight,#btnPauseTouch) {top:calc(var(--sa-top) + 36px)}
-  #hud:has(#targetWrap:not(.hidden)) #objArrowWrap {top:calc(var(--sa-top) + min(20vw,86px) + 102px);left:auto}
+  #hud:has(#targetWrap:not(.hidden)):not(:has(#bossWrap:not(.hidden))) :is(#topRight,#btnPauseTouch) {top:calc(var(--sa-top) + 36px)}
+  #hud:has(#targetWrap:not(.hidden)):not(:has(#bossWrap:not(.hidden))) #objArrowWrap {top:calc(var(--sa-top) + min(20vw,86px) + 102px);left:auto}
   #hud #choiceHud {position:static;order:3;transform:none;width:100%;padding:3px 6px}
   #hud:has(#choiceHud:not(.hidden)) #objArrowWrap {left:auto;right:calc(var(--sa-right) + min(20vw,86px) + 27px);top:calc(var(--sa-top) + 82px)}
   #hud:has(#choiceHud:not(.hidden)) #radioBox {position:absolute;top:auto;left:var(--sa-left);width:44vw;
