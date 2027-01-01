@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-main-elemental-01",
-  "checkpointPath": "production/checkpoints/v063-main-elemental-01.md",
+  "checkpointId": "v063-grid-overdrive-01",
+  "checkpointPath": "production/checkpoints/v063-grid-overdrive-01.md",
   "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "b6b249e622d79795bdd30e9285111222e1c2d3d0",
-    "tree": "a7f6046d42c28117f894f2f71c6d969d885103d8"
+    "commit": "e4b7233fcd35aef7f7ba4d4c2a37a1cdb8247d1f",
+    "tree": "6893041f6bec9195d46ca712e9fb7847db173a2f"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -54,7 +54,7 @@
     },
     "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
-    "currentApkCompilation": "verified locally (:app:assembleStockQa) and on GitHub Actions development branch (runs 52984937524 and 52984937615 for parent 8d43795)",
+    "currentApkCompilation": "verified on GitHub Actions main (runs 53161380247 and 53161380355 at e4b7233, 0 annotations)",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
@@ -62,16 +62,40 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-grid-overdrive-01",
+    "branch": "main",
+    "gameTree": "30600afcfe107ea31f2fc4bf62f566d02386825f",
+    "scope": [
+      "Review fixes for e4b7233 Grid Overdrive: opt-in button hidden by default, input.poll & Escape pause, guarded title cleanup, single .menuList restart button",
+      "GridSession fixes: closed circuit loop, shard footprint clearance, world-relative movement, two-drop side mission rotation, arena centering, exit cooldown/nudge, combat CUT/PULSE/WITHDRAW, accumulator epsilon",
+      "buildGridWorld full GPU resource disposal, active drop marker sync, reducedMotion camera/spin respect",
+      "Registered game/test/grid-overdrive.test.mjs in CI test:candidate and expanded regressions"
+    ],
+    "status": "Synced main/development update (pending post-push CI verification)",
+    "live": false,
+    "tests": {
+      "candidateNodeSuite": 1086,
+      "candidateNote": "1084/1086 passed pre-guard; both VM-sandbox failures fixed and passed post-guard; hosted CI runs full 1086/1086",
+      "gridFocusedSuite": 21,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128,
+      "bundleSHA256": "555ac8cc88c0ee982b258d686ee74812c97ac4c61aed3ec52e27d62b0d972d44"
+    },
+    "browser": "Chromium SwiftShader 1280x720: default /?debug=1 hides #btnGridOverdrive (0 errors); /?gridOverdrive=1&debug=1 shows button, enters FREE ROAM (SHARDS 14 · SCORE 0), accepts KeyW, Escape opens #pauseMenu with GRID OVERDRIVE — FREE ROAM (0 errors).",
+    "android": "Compiled launch profile and QA zero-save-read boundary passed; hosted main & development APK workflows triggered on push."
+  },
+  "previousCandidate": {
     "version": "v063-elemental-01",
     "branch": "main",
-    "sourceCommit": "ea5d41bb5c2a55b26906449780a16a2acbeadebc",
+    "sourceCommit": "6fea231ea5000f4bd64382837471b44b30505d7a",
     "gameTree": "8c87310d49ff66c60e6544f4b3d6a71d642dbddc",
     "scope": [
       "Solar Lance and Ashfall cast clearance, target selection and timing",
       "Cinder frontal priority and 180-degree effect",
       "Skills activation without tap-through, touch skill descriptions, countdown, impact diagnostics and regression tests"
     ],
-    "status": "Merged source matches tested development b5e2b27. Main workflows pending.",
+    "status": "Verified on GitHub Actions development (53126742910, 53126742954) and main (53151103204, 53151103211). Superseded by e4b7233 (53161380247, 53161380355).",
     "live": false,
     "tests": {
       "game": "passed",
@@ -82,32 +106,7 @@
       "webFiles": 128
     },
     "browser": "Chromium 156 with Vulkan SwiftShader, DPR 1, M01 P01 temporary QA entry and synthetic touch. The landscape Solar Lance sample at 480 × 270 showed 0.3 s to impact. At 320 × 568 the corrected Skills menu stayed open at 100 energy until a separate tap selected Ashfall. Its counter advanced through all three drops. These checks cover the encounter controls. Full mission playthrough and physical Android testing remain open.",
-    "android": "Compiled launch profile and storage checks using the HTTP and null WebGL harness. No physical Android or hardware GPU test."
-  },
-  "previousCandidate": {
-    "version": "v063-tri-eye-01",
-    "branch": "development",
-    "sourceCommit": "3ad2c978462a7b21d9338368be20c1736f1cff29",
-    "gameTree": "a255e16ab5fe1e3dcb5819cd80e5725f594cf242",
-    "scope": [
-      "Shared M08 P02 Warden Prime and M17 P04 S-9 Vayan Tri-Eye attacks, cover previews, shield counter and interruption",
-      "Guarded slam knockback and small touch HUD clearance"
-    ],
-    "status": "Development workflows 53081594225 and 53081594193 passed at 6dcbec7. Automated temporary QA boss runs reached the race from M08 and results from M17. One earlier M08 run ended in defeat.",
-    "live": false,
-    "tests": {
-      "game": "passed",
-      "focused": 86,
-      "triEye": 12,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128,
-      "hudFixtureSizes": 12,
-      "hudFixtureStates": 24,
-      "finalHudChecks": 29
-    },
-    "browser": "Chromium 156 with SwiftShader, direct temporary QA entry. Warden Prime at 480 × 270 took 30 reflected damage and entered stun. The pilot kept 100 HP and 49.5 shield. Against Vayan at 320 × 568, a synthetic touch hold blocked all three rays, leaving 100 HP and 30 shield. Release triggered Cyclone. These are encounter checks. Full story routes and phone balance remain open.",
-    "android": "Compiled launch profile and storage boundary checked locally with a null WebGL harness. No physical Android or hardware GPU test."
+    "android": "Compiled launch profile and storage checks using the HTTP and null WebGL harness. Hosted APK workflows succeeded."
   },
   "remaining": [
     {

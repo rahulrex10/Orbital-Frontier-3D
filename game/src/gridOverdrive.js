@@ -42,6 +42,8 @@ export function makeCircuit(opts={}){
   pts.push({x:Math.cos(t)*r,z:Math.sin(t)*r});
   if(i>0){const a=pts[i-1],b=pts[i];length+=Math.hypot(b.x-a.x,b.z-a.z);segs.push(length);}
  }
+ // Close the last segment back to pts[0] so wrap-around has no teleport jump.
+ if(samples>1){const a=pts[samples-1],b=pts[0];length+=Math.hypot(b.x-a.x,b.z-a.z);segs.push(length);}
  const pose=(s,lateral=0)=>{
   const ss=((s%length)+length)%length;let i=segs.findIndex((v)=>ss<=v);if(i<0)i=segs.length-1;
   const a=pts[i],b=pts[(i+1)%samples],prev=segs[i-1]??0,seg=segs[i]-prev,u=seg>0?(ss-prev)/seg:0;
@@ -67,16 +69,18 @@ export function makeDistrict(seed=20270101){
  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;shards.push({x:Math.cos(a)*ring*(0.6+((i%3)+1)/4.2),z:Math.sin(a)*ring*(0.6+((i%4)+1)/5.1)});}
  for(let i=0;i<3;i++){const a=(i/3)*Math.PI*2+0.5;terminals.push({x:Math.cos(a)*(GRID_DISTRICT_RADIUS*0.45),z:Math.sin(a)*(GRID_DISTRICT_RADIUS*0.45),kind:['cargo','scan','relay'][i]});}
  for(let i=0;i<3;i++){const a=(i/3)*Math.PI*2+2.2;drops.push({x:Math.cos(a)*(GRID_DISTRICT_RADIUS*0.78),z:Math.sin(a)*(GRID_DISTRICT_RADIUS*0.78)});}
- // nudge terminals and drop points out of any building footprint so
- // deliveries and interactions are always reachable on foot
+ // Nudge interactive points and shards out of building footprints and clamp inside radius.
  const clearOf=(p,pad=8)=>{
   for(let step=0;step<80;step++){
    const hit=blocks.some((b)=>Math.abs(p.x-b.x)<b.w/2+pad&&Math.abs(p.z-b.z)<b.d/2+pad);
    if(!hit)break;
    const d=Math.hypot(p.x,p.z)||1;p.x+=p.x/d*4;p.z+=p.z/d*4;
   }
+  const r=Math.hypot(p.x,p.z);if(r>GRID_DISTRICT_RADIUS-8){const k=(GRID_DISTRICT_RADIUS-8)/r;p.x*=k;p.z*=k;}
  };
- terminals.forEach((t)=>{t.delivered=0;clearOf(t);});drops.forEach((d)=>clearOf(d));
+ terminals.forEach((t)=>{t.delivered=0;clearOf(t);});
+ drops.forEach((d)=>clearOf(d));
+ shards.forEach((sh)=>clearOf(sh,5));
  return {blocks,shards,terminals,drops,arena:{x:0,z:0,r:26},raceEntry:{x:GRID_DISTRICT_RADIUS*0.5,z:-GRID_DISTRICT_RADIUS*0.5},radius:GRID_DISTRICT_RADIUS};
 }
 
@@ -93,35 +97,42 @@ export class GridSession{
  reset(){
   this.zone='explore';this.px=this.layout.raceEntry.x;this.pz=this.layout.raceEntry.z+18;this.heading=0;
   this.speed=0;this.s=0;this.lateral=0;this.lap=1;this.nextGate=0;this.raceTime=0;
-  this.hp=100;this.wave=0;this.enemies=[];this.waveTimer=0;this.fireCooldown=0;this.invuln=0;
-  this.shardsLeft=this.layout.shards.length;this.sideActive=false;this.cargo=null;this.sideTimer=0;
+  this.hp=100;this.wave=0;this.enemies=[];this.waveTimer=0;this.fireCooldown=0;this.cutCooldown=0;this.pulseCooldown=0;this.invuln=0;
+  this.shardsLeft=this.layout.shards.length;this.sideActive=false;this.cargo=null;this.sideTimer=0;this.dropTargetIdx=0;
   this.score=0;this.time=0;this.state='running';this.prompt='';this.acc=0;this.events=[];
-  this.input={steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,boost:false,drift:false,drop:false};
-  this.layout.shards.forEach((sh,i)=>{sh.taken=false;});
-  this.faceDir=0;this._useLatch=false;this.raceDone=false;this.sideDone=false;
+  this.zoneCooldown=0;
+  this.input={steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,heavy:false,boost:false,drift:false,drop:false};
+  this.layout.shards.forEach((sh)=>{sh.taken=false;});
+  this.layout.terminals.forEach((t)=>{t.delivered=0;});
+  this.faceDir=0;this._useLatch=false;this._dropLatch=false;this.raceDone=false;this.sideDone=false;
   // keep the circuit clear of buildings (and their collision) end to end
   this.layout.blocks=this.layout.blocks.filter((b)=>!this.track.points.some((p)=>dist2(p.x,p.z,b.x,b.z)<(this.track.width/2+12)**2));
  }
  event(type,data={}){this.events.push({type,time:this.time,zone:this.zone,...data});if(this.events.length>160)this.events.shift();}
  takeEvents(){const e=this.events.slice();this.events.length=0;return e;}
- clearInput(){this.input={steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,boost:false,drift:false,drop:false};}
+ clearInput(){this.input={steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,heavy:false,boost:false,drift:false,drop:false};}
  // Map raw controls through the active scheme so the same stick and buttons
  // mean different things per zone (the mode-aware joystick contract).
  sample(raw={}){
   const scheme=schemeForZone(this.zone),st=scheme.stick.mode;
   const moveX=clean(raw.moveX,-1,1),moveY=clean(raw.moveY,-1,1);
   const b=raw.actions instanceof Set?raw.actions:new Set();
-  const i={fire:b.has('fire'),use:b.has('melee'),boost:b.has('dash')||b.has('jump'),drift:b.has('dash'),drop:b.has('swap'),lock:b.has('lock')};
+  const i={fire:b.has('fire'),use:b.has('melee'),heavy:b.has('heavy'),boost:b.has('dash')||b.has('jump'),drift:b.has('dash'),drop:b.has('swap'),lock:b.has('lock')};
   if(st==='steer'){i.steer=moveX;i.throttle=Math.max(0,moveY);i.forward=0;i.strafe=0;}
   else{i.forward=moveY;i.strafe=moveX;i.steer=0;i.throttle=0;}
-  if(this.state!=='running')return {...i,steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,boost:false,drift:false,drop:false};
+  if(this.state!=='running')return {...i,steer:0,throttle:0,forward:0,strafe:0,fire:false,use:false,heavy:false,boost:false,drift:false,drop:false};
   return i;
+ }
+ activeDrop(){
+  const drops=this.layout.drops;
+  return drops[(this.dropTargetIdx||0)%drops.length];
  }
  enterZone(zone,reason){
   if(this.zone===zone||!GRID_SCHEMES[zone])return;
   const from=this.zone;this.zone=zone;
+  this.sideActive=(zone==='side');
   if(zone==='race'){this.s=0;this.lateral=0;this.lap=1;this.nextGate=0;this.raceTime=0;this.speed=0;}
-  if(zone==='combat'){this.wave=0;this.waveTimer=0.8;}
+  if(zone==='combat'){const a=this.layout.arena;this.px=a.x;this.pz=a.z;this.wave=0;this.waveTimer=0.8;this.enemies=[];}
   if(from==='race'&&zone!=='race')this.speed=0;
   this.clearInput();this.event('zone',{from,to:zone,reason});
  }
@@ -129,10 +140,17 @@ export class GridSession{
  startCombat(){if(this.zone!=='combat')this.enterZone('combat','entry');}
  startSide(terminal){
   if(this.zone==='side')return;
-  this.enterZone('side','terminal');this.cargo=terminal;this.sideTimer=90;
+  this.enterZone('side','terminal');this.cargo=terminal;this.cargo.delivered=0;this.dropTargetIdx=0;this.sideTimer=90;
   this.event('side-start',{terminal:terminal.kind});
  }
- exitZone(reason){this.enterZone('explore',reason||'exit');}
+ exitZone(reason){
+  const from=this.zone;
+  this.zoneCooldown=2.5;
+  // Place player safely outside entry triggers so exiting doesn't immediately re-enter.
+  if(from==='combat'){const a=this.layout.arena;this.px=a.x;this.pz=a.z+a.r+8;}
+  else if(from==='race'){const re=this.layout.raceEntry;this.px=re.x;this.pz=re.z+RACE_ENTER_RADIUS+6;}
+  this.enterZone('explore',reason||'exit');
+ }
  // Circle vs AABB push-out keeps the walk zone honest without a physics engine.
  collideBlocks(x,z,r=1.4){
   for(const b of this.layout.blocks){
@@ -145,18 +163,16 @@ export class GridSession{
   const d=Math.hypot(x,z);if(d>GRID_DISTRICT_RADIUS){x*=GRID_DISTRICT_RADIUS/d;z*=GRID_DISTRICT_RADIUS/d;}
   return [x,z];
  }
- stepExplore(dt,i){
-  const sp=GRID_SCHEMES.explore.speed*(i.boost?1.7:1);
+ _moveWorld(dt,i,speed){
   const mf=Math.hypot(i.forward,i.strafe);
-  let vx=0,vz=0;
-  if(mf>0.06){
-   const f=clean(i.forward,-1,1)/Math.max(1,mf),st=clean(i.strafe,-1,1)/Math.max(1,mf);
-   const ang=this.reducedMotion?this.faceDir:Math.atan2(i.strafe,i.forward);
-   this.faceDir=this.reducedMotion?this.faceDir:ang;
-   vx=Math.sin(ang)*sp*f+Math.cos(ang)*sp*st;vz=Math.cos(ang)*sp*f-Math.sin(ang)*sp*st;
-   const m=Math.hypot(vx,vz);if(m>sp){vx*=sp/m;vz*=sp/m;}
-  }
-  [this.px,this.pz]=this.collideBlocks(this.px+vx*dt,this.pz+vz*dt);
+  if(mf<=0.06)return;
+  const nx=i.strafe/Math.max(1,mf),nz=i.forward/Math.max(1,mf);
+  if(!this.reducedMotion)this.faceDir=Math.atan2(nx,nz);
+  [this.px,this.pz]=this.collideBlocks(this.px+nx*speed*dt,this.pz+nz*speed*dt);
+ }
+ stepExplore(dt,i){
+  if(this.zoneCooldown>0)this.zoneCooldown=Math.max(0,this.zoneCooldown-dt);
+  this._moveWorld(dt,i,GRID_SCHEMES.explore.speed*(i.boost?1.7:1));
   this.prompt='';
   // shard pickup
   for(const sh of this.layout.shards){
@@ -171,10 +187,12 @@ export class GridSession{
    }
   }
   if(!i.use)this._useLatch=false;
-  const a=this.layout.arena;
-  if(dist2(this.px,this.pz,a.x,a.z)<ARENA_ENTER_RADIUS*ARENA_ENTER_RADIUS){this.prompt='Entering combat arena…';this.startCombat();}
-  const re=this.layout.raceEntry;
-  if(dist2(this.px,this.pz,re.x,re.z)<RACE_ENTER_RADIUS*RACE_ENTER_RADIUS){this.prompt='Joining circuit race…';this.startRace();}
+  if(this.zoneCooldown<=0){
+   const a=this.layout.arena;
+   if(dist2(this.px,this.pz,a.x,a.z)<ARENA_ENTER_RADIUS*ARENA_ENTER_RADIUS){this.prompt='Entering combat arena…';this.startCombat();return;}
+   const re=this.layout.raceEntry;
+   if(dist2(this.px,this.pz,re.x,re.z)<RACE_ENTER_RADIUS*RACE_ENTER_RADIUS){this.prompt='Joining circuit race…';this.startRace();return;}
+  }
   if(this.shardsLeft===0&&this.raceDone&&this.sideDone){this.state='complete';this.clearInput();this.event('complete',{score:this.score});}
  }
  stepRace(dt,i){
@@ -185,7 +203,7 @@ export class GridSession{
   this.lateral+=i.steer*latRate*clamp(this.speed/12,0,1)*dt;
   const limit=this.track.width/2-1.5;
   if(Math.abs(this.lateral)>limit+2){this.lateral=clamp(this.lateral,-limit-2,limit+2);this.speed*=0.985;}
-  const prev=this.s;this.s+=this.speed*dt;
+  this.s+=this.speed*dt;
   const cps=this.track.checkpoints;
   while(this.nextGate<cps.length&&this.s>=cps[this.nextGate].s){
    this.nextGate++;this.score+=100;this.event('gate',{gate:this.nextGate});
@@ -196,10 +214,10 @@ export class GridSession{
     this.lap++;this.nextGate=0;this.event('lap',{lap:this.lap});
    }
   }
-  void prev;
   const p=this.track.pose(this.s,this.lateral);this.px=p.x;this.pz=p.z;this.heading=p.heading;
   if(i.use){this.event('race-reset');const p0=this.track.pose(this.s,0);this.lateral=0;this.px=p0.x;this.pz=p0.z;}
-  if(i.drop){this.exitZone('quit-race');return;}
+  if(i.drop&&!this._dropLatch){this._dropLatch=true;this.exitZone('quit-race');return;}
+  if(!i.drop)this._dropLatch=false;
  }
  spawnWave(){
   this.wave++;const n=2+this.wave;this.enemies=[];
@@ -207,14 +225,17 @@ export class GridSession{
   this.event('wave',{wave:this.wave,enemies:n});
  }
  stepCombat(dt,i){
+  if(i.drop&&!this._dropLatch){this._dropLatch=true;this.exitZone('withdraw');return;}
+  if(!i.drop)this._dropLatch=false;
   const a=this.layout.arena;
-  // drift back to the arena floor if knocked out of it
-  if(dist2(this.px,this.pz,a.x,a.z)>(a.r+6)**2){const d=Math.hypot(this.px-a.x,this.pz-a.z);this.px=a.x+(this.px-a.x)/d*(a.r+6);this.pz=a.z+(this.pz-a.z)/d*(a.r+6);}
   const sp=GRID_SCHEMES.combat.speed*(i.boost?1.6:1);
   const mf=Math.hypot(i.forward,i.strafe);
-  if(mf>0.06){const ang=Math.atan2(i.strafe,i.forward);this.faceDir=ang;this.px+=Math.sin(ang)*sp*i.forward/mf*dt+Math.cos(ang)*sp*i.strafe/mf*dt;this.pz+=Math.cos(ang)*sp*i.forward/mf*dt-Math.sin(ang)*sp*i.strafe/mf*dt;}
+  if(mf>0.06){this.px+=i.strafe/Math.max(1,mf)*sp*dt;this.pz+=i.forward/Math.max(1,mf)*sp*dt;}
+  if(dist2(this.px,this.pz,a.x,a.z)>(a.r+6)**2){const d=Math.hypot(this.px-a.x,this.pz-a.z);this.px=a.x+(this.px-a.x)/d*(a.r+6);this.pz=a.z+(this.pz-a.z)/d*(a.r+6);}
   if(this.invuln>0)this.invuln-=dt;
   if(this.fireCooldown>0)this.fireCooldown-=dt;
+  if(this.cutCooldown>0)this.cutCooldown-=dt;
+  if(this.pulseCooldown>0)this.pulseCooldown-=dt;
   // nearest enemy drives facing and lock
   let near=null,nd=Infinity;
   for(const e of this.enemies){const d=dist2(this.px,this.pz,e.x,e.z);if(d<nd){nd=d;near=e;}}
@@ -222,6 +243,24 @@ export class GridSession{
   if(i.fire&&this.fireCooldown<=0&&near&&nd<45*45){
    this.fireCooldown=0.28;near.hp--;near.flash=0.15;this.score+=10;this.event('hit');
    if(near.hp<=0){this.enemies.splice(this.enemies.indexOf(near),1);this.score+=40;this.event('kill',{left:this.enemies.length});}
+  }
+  // CUT (melee): short-range cleave that knocks drones back and deals 2 damage.
+  if(i.use&&this.cutCooldown<=0){
+   this.cutCooldown=0.45;let hits=0;
+   for(let k=this.enemies.length-1;k>=0;k--){
+    const e=this.enemies[k],dx=e.x-this.px,dz=e.z-this.pz,d=Math.hypot(dx,dz);
+    if(d<=12){hits++;e.hp-=2;e.flash=0.2;if(d>0.1){e.x+=dx/d*6;e.z+=dz/d*6;}this.score+=15;if(e.hp<=0){this.enemies.splice(k,1);this.score+=40;this.event('kill',{left:this.enemies.length});}}
+   }
+   if(hits)this.event('cut',{hits});
+  }
+  // PULSE (heavy): radial shockwave pushing back drones within 16 u.
+  if(i.heavy&&this.pulseCooldown<=0){
+   this.pulseCooldown=2.5;let hits=0;
+   for(let k=this.enemies.length-1;k>=0;k--){
+    const e=this.enemies[k],dx=e.x-this.px,dz=e.z-this.pz,d=Math.hypot(dx,dz);
+    if(d<=16){hits++;e.hp-=1;e.flash=0.25;if(d>0.1){e.x+=dx/d*10;e.z+=dz/d*10;}if(e.hp<=0){this.enemies.splice(k,1);this.score+=40;this.event('kill',{left:this.enemies.length});}}
+   }
+   this.event('pulse',{hits});
   }
   for(const e of this.enemies){
    if(e.flash>0)e.flash-=dt;
@@ -237,25 +276,23 @@ export class GridSession{
  }
  stepSide(dt,i){
   this.sideTimer-=dt;
-  const sp=GRID_SCHEMES.side.speed*(i.boost?1.6:1);
-  const mf=Math.hypot(i.forward,i.strafe);
-  if(mf>0.06){const ang=Math.atan2(i.strafe,i.forward);this.faceDir=ang;this.px+=Math.sin(ang)*sp*i.forward/mf*dt+Math.cos(ang)*sp*i.strafe/mf*dt;this.pz+=Math.cos(ang)*sp*i.forward/mf*dt-Math.sin(ang)*sp*i.strafe/mf*dt;}
-  [this.px,this.pz]=this.collideBlocks(this.px,this.pz);
-  const drop=this.layout.drops[0];
+  this._moveWorld(dt,i,GRID_SCHEMES.side.speed*(i.boost?1.6:1));
+  const drop=this.activeDrop();
   this.prompt=dist2(this.px,this.pz,drop.x,drop.z)<INTERACT_RADIUS*INTERACT_RADIUS?'Deliver the cargo here':'Carry the cargo to the marked drop';
-  if(i.drop){this.exitZone('side-abandoned');return;}
+  if(i.drop&&!this._dropLatch){this._dropLatch=true;this.exitZone('side-abandoned');return;}
+  if(!i.drop)this._dropLatch=false;
   if(this.sideTimer<=0){this.state='failed';this.clearInput();this.event('failed',{zone:'side'});return;}
   if(dist2(this.px,this.pz,drop.x,drop.z)<INTERACT_RADIUS*INTERACT_RADIUS){
-   this.score+=200;this.cargo.delivered=(this.cargo.delivered||0)+1;this.event('side-delivered',{score:this.score});
+   this.score+=200;this.cargo.delivered=(this.cargo.delivered||0)+1;this.event('side-delivered',{score:this.score,delivered:this.cargo.delivered});
    if(this.cargo.delivered>=2){this.sideDone=true;this.event('side-complete');this.exitZone('side-complete');}
-   else this.sideTimer=90;
+   else{this.dropTargetIdx=(this.dropTargetIdx+1)%this.layout.drops.length;this.sideTimer=90;}
   }
  }
  step(dt,raw){
   if(this.state!=='running')return this.snapshot();
   this.acc+=Math.min(Math.max(dt,0),0.1);
-  while(this.acc>=GRID_FIXED_STEP){
-   this.acc-=GRID_FIXED_STEP;this.time+=GRID_FIXED_STEP;
+  while(this.acc+1e-12>=GRID_FIXED_STEP){
+   this.acc=Math.max(0,this.acc-GRID_FIXED_STEP);this.time+=GRID_FIXED_STEP;
    const i=typeof raw==='object'&&raw!==null&&!(raw instanceof Set)&&'moveX' in raw?this.sample(raw):{...this.input};
    if('moveX' in (raw??{}))this.input=i;
    const zone=this.zone;
@@ -269,14 +306,14 @@ export class GridSession{
  }
  restart(){this.reset();}
  snapshot(){
-  const scheme=schemeForZone(this.zone),p=this.track.pose(this.s,this.lateral);
+  const scheme=schemeForZone(this.zone);
   return {
    zone:this.zone,state:this.state,label:scheme.label,hint:scheme.hint,scheme,
    x:this.px,z:this.pz,heading:this.zone==='race'?this.heading:this.faceDir,speed:this.zone==='race'?this.speed:0,
    lap:this.lap,gate:this.nextGate,raceTime:this.raceTime,trackLength:this.track.length,
    hp:this.hp,wave:this.wave,enemies:this.enemies.length,shardsLeft:this.shardsLeft,
-   sideTimer:this.sideTimer,sideActive:this.zone==='side',prompt:this.prompt,score:this.score,
-   time:this.time,accent:scheme.accent,reducedMotion:this.reducedMotion,
+   sideTimer:this.sideTimer,sideActive:this.zone==='side',dropTargetIdx:this.dropTargetIdx,
+   prompt:this.prompt,score:this.score,time:this.time,accent:scheme.accent,reducedMotion:this.reducedMotion,
   };
  }
 }
@@ -310,7 +347,16 @@ export function buildGridWorld(session,opts={}){
  const root=new T.Group();scene.add(root);
  const handle={root,meshes:[],droneMeshes:[],pickupMeshes:new Map(),terminalMeshes:new Map(),
   markerMesh:null,dropMesh:null,car:pixelVehicle('car',accent),bike:pixelVehicle('bike',0xffd166),
-  dispose(){root.removeFromParent();this.meshes.length=0;}};
+  lastZone:null,
+  dispose(){
+   const geos=new Set(),mats=new Set(),texs=new Set();
+   root.traverse((o)=>{
+    if(o.geometry)geos.add(o.geometry);
+    if(o.material){for(const m of Array.isArray(o.material)?o.material:[o.material]){mats.add(m);if(m.map)texs.add(m.map);}}
+   });
+   geos.forEach((g)=>g.dispose?.());texs.forEach((t)=>t.dispose?.());mats.forEach((m)=>m.dispose?.());
+   root.removeFromParent();this.meshes.length=0;this.droneMeshes.length=0;this.pickupMeshes.clear();this.terminalMeshes.clear();
+  }};
  // ground
  const ground=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshBasicMaterial({map:gridTexture('#00e5ff')}));
  ground.rotation.x=-Math.PI/2;root.add(ground);
@@ -357,7 +403,7 @@ export function buildGridWorld(session,opts={}){
   m.position.set(t.x,1.7,t.z);root.add(m);handle.terminalMeshes.set(t,m);
  }
  handle.dropMesh=new T.Mesh(new T.CylinderGeometry(2,2,0.4,16),new T.MeshBasicMaterial({color:0xffd166}));
- const d0=session.layout.drops[0];handle.dropMesh.position.set(d0.x,0.4,d0.z);root.add(handle.dropMesh);
+ const d0=session.activeDrop();handle.dropMesh.position.set(d0.x,0.4,d0.z);root.add(handle.dropMesh);
  // marker for objectives
  handle.markerMesh=new T.Mesh(new T.ConeGeometry(1.4,2.4,4),new T.MeshBasicMaterial({color:0x00e5ff}));
  handle.markerMesh.rotation.x=Math.PI;root.add(handle.markerMesh);
@@ -368,26 +414,31 @@ export function buildGridWorld(session,opts={}){
  }
  handle.root.add(handle.car);handle.root.add(handle.bike);handle.bike.visible=false;
  handle.scene=scene;handle.camera=camera;
- handle.sync=(snap)=>{
+ handle.sync=(snap,dt=1/60)=>{
   handle.car.visible=snap.zone!=='race'&&snap.zone!=='side';
   handle.bike.visible=snap.zone==='race'||snap.zone==='side';
-  const v=snap.zone==='race'?handle.bike:handle.car;
+  const v=snap.zone==='race'||snap.zone==='side'?handle.bike:handle.car;
   v.position.set(snap.x,snap.zone==='race'?0.55:0.4,snap.z);
   v.rotation.y=snap.heading;
+  const drop=session.activeDrop();
+  if(drop)handle.dropMesh.position.set(drop.x,0.4,drop.z);
   handle.dropMesh.material.color.setHex(snap.zone==='side'?0x00e5ff:0xffd166);
-  for(const [sh,m] of handle.pickupMeshes){m.visible=!sh.taken;m.rotation.y+=0.03;}
+  const spin=snap.reducedMotion?0:dt*1.8;
+  for(const [sh,m] of handle.pickupMeshes){m.visible=!sh.taken;if(spin>0)m.rotation.y+=spin;}
   let di=0;
   for(const e of session.enemies){const m=handle.droneMeshes[di++];if(!m)break;m.visible=true;m.position.set(e.x,2,e.z);m.material.color.setHex(e.flash>0?0xffffff:0xff4d6d);}
   for(;di<handle.droneMeshes.length;di++)handle.droneMeshes[di].visible=false;
   // objective marker
   let mk=null;
-  if(snap.zone==='side')mk=session.layout.drops[0];
+  if(snap.zone==='side')mk=drop;
   else if(snap.zone==='combat'&&snap.enemies>0)mk=session.enemies[0];
-  else{const t=session.layout.shards.find((s)=>!s.taken);mk=t;}
+  else{mk=session.layout.shards.find((s)=>!s.taken)||null;}
   if(mk)handle.markerMesh.position.set(mk.x,7,mk.z);
   handle.markerMesh.visible=!!mk&&snap.zone!=='race'&&snap.zone!=='combat';
  };
  handle.applyZone=(zone)=>{
+  if(handle.lastZone===zone)return;
+  handle.lastZone=zone;
   scene.fog.color.setHex(zone==='combat'?0x12060a:0x05060f);
   scene.background.setHex(zone==='combat'?0x12060a:0x05060f);
   scene.fog.density=zone==='race'?0.0042:0.0058;
@@ -395,7 +446,8 @@ export function buildGridWorld(session,opts={}){
  handle.frame=(snap)=>{
   const back=snap.zone==='race'?11:9,height=snap.zone==='race'?5.2:4.6;
   const hx=Math.sin(snap.heading),hz=Math.cos(snap.heading);
-  camera.position.lerp(new T.Vector3(snap.x-hx*back,height,snap.z-hz*back),0.16);
+  const target=new T.Vector3(snap.x-hx*back,height,snap.z-hz*back);
+  if(snap.reducedMotion)camera.position.copy(target);else camera.position.lerp(target,0.16);
   camera.lookAt(snap.x+hx*8,1.6,snap.z+hz*8);
  };
  return handle;

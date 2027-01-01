@@ -973,7 +973,7 @@ function clearGridTrial(){
   const d=gridTrial;gridTrial=null;
   const safe=f=>{try{f();}catch(err){console.warn('Grid Overdrive cleanup',err);}};
   safe(()=>d.view.dispose());safe(()=>d.panel.remove());
-  for(const [button,text,aria] of d.labels)safe(()=>{button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);});
+  for(const [button,text,aria] of d.labels)safe(()=>{const sp=button.querySelector('span');if(sp)sp.textContent=text;button.setAttribute('aria-label',aria);});
   safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
   const restart=document.getElementById('gridRestart');safe(()=>restart?.remove());
 }
@@ -1009,7 +1009,8 @@ function enterGridTrial(){
   gridTrial.applyLabels();
   state='playing';
   showScreen(null);
-  $('hud')?.classList.remove('hidden');$('touchUI')?.classList.remove('hidden');
+  $('hud')?.classList.remove('hidden');
+  updateTouchVisibility();
   document.body.classList.add('inDockTrial');
   audio.sfx('ui');
   return true;
@@ -1017,14 +1018,19 @@ function enterGridTrial(){
 function tickGridTrial(dt){
   const d=gridTrial;if(!d)return;
   const s=d.session;
+  if(state==='playing'){
+    input.poll(dt);
+    if(input.pressed.has('pause')){openPause();return;}
+  }
   const snap=state==='playing'?s.step(dt,gridInputSnapshot()):s.snapshot();
   if(s.zone!==d.lastZone){d.lastZone=s.zone;d.applyLabels();audio.sfx('ui');}
   d.view.applyZone(s.zone);
-  d.view.sync(snap);
+  d.view.sync(snap,state==='playing'?dt:0);
   d.view.frame(snap);
   if(state!=='playing'){d.panel.style.display='none';renderer.setRenderTarget(null);renderer.render(d.view.scene,d.view.camera);return;}
   d.panel.style.display='';
   if(s.state==='running'){
+    d.lastState='running';
     d.caption.textContent=snap.label;
     d.objective.textContent=snap.hint;
     const bits=[];
@@ -1033,17 +1039,21 @@ function tickGridTrial(dt){
     else if(snap.zone==='side')bits.push(`CARGO ${s.cargo?.delivered??0}/2`,`${Math.max(0,snap.sideTimer).toFixed(0)}s`);
     else bits.push(`SHARDS ${snap.shardsLeft}`,`SCORE ${snap.score}`);
     d.marks.textContent=bits.join('  ·  ');
-    d.controls.textContent=(snap.prompt||'')+(snap.prompt?'  ·  ':'')+(input.device==='touch'?'Touch stick adapts per mode':'WASD move · mouse aim');
-  }else{
+    d.controls.textContent=(snap.prompt||'')+(snap.prompt?'  ·  ':'')+(input.device==='touch'?'Touch stick adapts per mode':'WASD move · Esc pause');
+  }else if(d.lastState!==s.state){
+    d.lastState=s.state;
     d.caption.textContent=s.state==='complete'?'GRID CLEARED':'RUN FAILED';
     d.objective.textContent=s.state==='complete'?`All districts complete — score ${s.score}.`:'The grid consumed this run.';
     d.marks.textContent='Press RE-ENTER THE GRID for a fresh run.';
-  const restartBtn=document.createElement('button');
-  restartBtn.id='gridRestart';restartBtn.className='menuBtn';restartBtn.innerHTML='<b>↻</b>RE-ENTER THE GRID';
-  restartBtn.onclick=()=>{audio.sfx('ui');clearGridTrial();enterGridTrial();};
-  const titleScreenEl=$('titleScreen');
-  titleScreenEl.querySelector('.menu')?.append(restartBtn);
-  showScreen(titleScreenEl);
+    document.getElementById('gridRestart')?.remove();
+    const restartBtn=document.createElement('button');
+    restartBtn.id='gridRestart';restartBtn.className='menuBtn';restartBtn.innerHTML='<b>↻</b>RE-ENTER THE GRID';
+    restartBtn.onclick=()=>{audio.sfx('ui');clearGridTrial();enterGridTrial();};
+    const titleScreenEl=$('titleScreen');
+    titleScreenEl?.querySelector('.menuList')?.append(restartBtn);
+    state='title';
+    showScreen(titleScreenEl);
+    updateTouchVisibility();
   }
   d.panel.style.display=state==='playing'?'':'none';
   d.view.camera.aspect=camera.aspect;d.view.camera.updateProjectionMatrix();
@@ -3923,6 +3933,7 @@ function failMissionToTitle() {
   try { qaConsole?.clear(); } catch (err) { console.warn('Optional QA diagnostics cleanup',err); }
   // Post-result proposal may be abandoned; unfinished nonlethal scene is discarded without award.
   if(finalEncounter)settleFinalEncounter();
+  if(typeof clearGridTrial==='function')clearGridTrial();
   missionLab?.abandon(missionIdx,runToken);
   exitCourse();
   exploring = false; clearNpcs(); show($('shardText'), false);
@@ -5868,9 +5879,11 @@ function openPause() {
   input.clearHeld();
   audio.setRadioDuck(false);
   input.exitLock();
-  $('pauseMission').textContent = typeof exploring !== 'undefined' && exploring
-    ? 'EXPLORE — ' + DISTRICTS[exploreDistrict].name.toUpperCase()
-    : 'MISSION ' + (missionIdx + 1) + ' — ' + MISSIONS[missionIdx].title.toUpperCase();
+  $('pauseMission').textContent = typeof gridTrial!=='undefined'&&gridTrial
+    ? 'GRID OVERDRIVE — ' + schemeForZone(gridTrial.session.zone).label
+    : (typeof exploring !== 'undefined' && exploring
+      ? 'EXPLORE — ' + DISTRICTS[exploreDistrict].name.toUpperCase()
+      : 'MISSION ' + (missionIdx + 1) + ' — ' + MISSIONS[missionIdx].title.toUpperCase());
   try { qaConsole?.refresh(); } catch (err) { console.warn('Optional QA diagnostics unavailable',err); }
   showScreen($('pauseMenu'));
   updateTouchVisibility();
@@ -5931,6 +5944,7 @@ function bindUI() {
   click('btnCrossing', () => { audio.sfx('ui'); state = 'missions'; showScreen($('flightScreen')); });
   click('btnFlightBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   click('btnExplore', () => { audio.sfx('ui'); state = 'missions'; renderExploreGrid(); showScreen($('exploreScreen')); });
+  show($('btnGridOverdrive'), gridOverdriveEnabled);
   click('btnGridOverdrive', () => { if(!enterGridTrial())renderExploreGrid(); });
   click('btnExploreBack', () => { audio.sfx('uiBack'); state = 'title'; showScreen($('titleScreen')); refreshTitle(); });
   document.querySelectorAll('#flightModeGrid .fCard').forEach((card) => {
