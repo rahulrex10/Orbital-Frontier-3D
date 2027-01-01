@@ -1,5 +1,11 @@
 # Shattered Orbit — living production roadmap
-**[Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+**[Flight intercepts](production/checkpoints/v063-intercepts-01.md) · [Sentinel fights](production/checkpoints/v063-sentinels-01.md) · [Bulk systems upgrade](production/checkpoints/v063-systems-bulk-01.md) · [S-9 Vayan, patrols & CI](production/checkpoints/v063-vayan-patrols-ci-01.md) · [Android QA build](production/checkpoints/v063-qa-actions-01.md) · [Main integration 01](production/checkpoints/v063-main-integration-01.md) · [Opening sectors 01](production/checkpoints/v063-opening-sectors-01.md) · [Resonance 01](production/checkpoints/v063-resonance-01.md) · [Machine-readable status](production/checkpoints/CURRENT.json) · [PR #10 base](production/checkpoints/v063-pr10-sync-01.md)**
+
+### [Meridian and Prism dogfights](production/checkpoints/v063-intercepts-01.md)
+
+M05 P02 uses staggered interceptor pairs between towers. M11 P01 sends vertical groups through the fractured anchors. Steer toward the indicated target to acquire a lock. Move across the warning or boost to evade. Held weapons clear at landing and retry. The seven-kill threshold and scoring rules stay intact.
+
+Automated Chromium runs reached the next ground phase in both standard crossings. The checkpoint records flight controls, pause, rotation, retry and score checks. Ordinary campaign playthroughs, optional mission branches and physical Android balance remain separate acceptance checks.
 
 ### [Sentinel attacks, shield control and parries](production/checkpoints/v063-sentinels-01.md)
 
@@ -71,7 +77,7 @@ The first six chapters now request their native maps on an ordinary launch. Each
 | M02 | West irrigation bank, looking across the terraces | Sunstone canyon slalom |
 | M03 | Switchback overlook toward the relay | Low Atlas freight line |
 | M04 | South landing on the Prism Gate causeway | No flight phase |
-| M05 | West market street with split sentries | Meridian tower climb |
+| M05 | West market street with split sentries | Meridian tower climb and paired interceptors |
 | M06 | West transfer bridge toward the rescue area | No flight phase |
 
 **Verified in the simulation** — all four routes can be cleared at 30 and 60 Hz. Checkpoint tests restore the six ground starts and camera bearings. Physical Android, human playthroughs with the optional chapter encounters, and difficulty tuning remain open. The enemy update above adds ground patrol roles. Free-flight training still uses existing assets.

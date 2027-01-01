@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-sentinels-01",
-  "checkpointPath": "production/checkpoints/v063-sentinels-01.md",
-  "recordedDate": "2026-12-31",
+  "checkpointId": "v063-intercepts-01",
+  "checkpointPath": "production/checkpoints/v063-intercepts-01.md",
+  "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "b6b249e622d79795bdd30e9285111222e1c2d3d0",
-    "tree": "a7f6046d42c28117f894f2f71c6d969d885103d8"
+    "commit": "bea2d1217d036a3ab9a94e6a645416e6bd9dc7c6",
+    "tree": "a09e88c15eede4b25944ebc7c2c1b9625259fc8b"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -62,6 +62,28 @@
     "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
   },
   "candidate": {
+    "version": "v063-intercepts-01",
+    "branch": "development",
+    "sourceCommit": "07a9656a838201587023ee12c69f078b38e08d28",
+    "gameTree": "00e80d42e095cc01e2fdb1c6578ac9c2d78e37e3",
+    "scope": [
+      "M05 P02 and M11 P01 standard dogfight formations, distinct firing axes and approach paths",
+      "Steering-based locks, enemy charge rings, responsive instruments and clean flight handoff"
+    ],
+    "status": "Local verification complete. Hosted workflows tracked separately.",
+    "live": false,
+    "tests": {
+      "game": "passed",
+      "focused": 77,
+      "interceptWing": 16,
+      "shipping": 11,
+      "androidLaunchBuilt": 1,
+      "webFiles": 128
+    },
+    "browser": "Chromium 156 SwiftShader, direct QA entry. Automated control runs reached M05 P03 and M11 P02. M05 pause and rotation verified at seven viewport sizes in the layout run.",
+    "android": "Compiled launch profiles checked locally. No physical Android or hardware GPU test."
+  },
+  "previousCandidate": {
     "version": "v063-sentinels-01",
     "branch": "development",
     "sourceCommit": "cf78f54c84172b51188b2dec6130be69a36a857c",
@@ -71,7 +93,7 @@
       "Guard, parry, interruption and shield break recovery",
       "Warning HUD, reduced motion and effect cleanup"
     ],
-    "status": "local verification complete, hosted runs tracked separately",
+    "status": "Development workflows 53028237265 and 53028237304 passed at bea2d12. Automated QA boss phases reached results in M04, M07 and M14.",
     "live": false,
     "tests": {
       "game": "passed",
@@ -84,31 +106,6 @@
     },
     "browser": "Chromium 156 SwiftShader, temporary QA selector and synthetic inputs. M04 shield absorbed a pulse and Cyclone started. M07 and M14 parries opened the core for 1.85 s. See the checkpoint for individual runs and initial timeouts.",
     "android": "Local compiled launch checks only. No physical device tested."
-  },
-  "previousCandidate": {
-    "version": "v063-systems-bulk-01",
-    "branch": "development",
-    "gameTree": "6fa23aa4c1956ac9d30c737a6569add4cc37b86b",
-    "scope": [
-      "Deterministic procedural utilities (SplitMix64, childSeed, weightedPick, ShuffleBag, validateArenaLayout)",
-      "Navigation AI connected-component O(1) region rejection, per-frame A* budget, dynamic arrival radius, stuck recovery",
-      "Physics tuning (FIXED_DT 1/120, symmetric collision matrix, sweptSlabCheck, stepBodyFixed, terrain-backed debris floor)",
-      "Adaptive audio (ShuffleBag SFX variation, intensity hysteresis combat layer, suspend/resume, single music timer)",
-      "Local Android QA APK compilation & verification (no android CLI binary, /dev/kvm, or attached device on VM)"
-    ],
-    "status": "GitHub development builds passed at b6b249e (52988492720 and 52988492717).",
-    "live": false,
-    "tests": {
-      "candidateNodeSuite": 1074,
-      "focusedSystemsAndActors": 19,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128,
-      "bundleSHA256": "f15626c283fe5f91f1d9f84576bf4842e0071b54b4778666430c438e1708f663"
-    },
-    "browser": "Headless Chrome SwiftShader 1280x720, ?qaMissionSelect=1&debug=1, #btnContinue -> #btnStartMission + visibilitychange suspend/resume, has_scene=True, localStorage=0, 0 errors.",
-    "android": "Local :app:assembleStockQa succeeded (64,969,084 bytes, SHA-256 b320da8c17ba7273f19d5e4b8185ee077f39322057709cc37cd0902b0cb0d4d5, v2 signed, zipaligned, 128/128 assets byte-matched via verify-qa.py). No android CLI binary, emulator, /dev/kvm, or adb device available on this VM. Hosted CI triggered on push to development.",
-    "sourceCommit": "b6b249e622d79795bdd30e9285111222e1c2d3d0"
   },
   "remaining": [
     {
@@ -171,6 +168,11 @@
       "owner": "loading QA",
       "scope": "Repeat the 18-map load with realistic concurrent workloads. Three simultaneous SwiftShader runs caused optional asset deadlines during a local shipping test. Isolated rerun passed.",
       "status": "investigate under load"
+    },
+    {
+      "owner": "flight QA",
+      "scope": "Human M05 and M11 runs from campaign entry, touch aim and missile spacing on small phones, Ace difficulty and optional branch transitions.",
+      "status": "device review"
     }
   ],
   "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately.",
