@@ -16,3 +16,11 @@ test('actual resource failure cannot stop per-resource retirement, borrowed GLBs
  const mat=T.Material.prototype.dispose,geo=T.BufferGeometry.prototype.dispose;let m=0,g=0;try{T.Material.prototype.dispose=function(){m++;if(m===1)throw Error('forced material disposal');return mat.call(this);};T.BufferGeometry.prototype.dispose=function(){g++;return geo.call(this);};assert.throws(()=>makeBinarySurveyCourse({...templates,Kestrel:null},null,chart.moons),/named asset missing/);assert(m>=3&&g>=1);}finally{T.Material.prototype.dispose=mat;T.BufferGeometry.prototype.dispose=geo;}
 });
 test('fresh neutral after actual collision rejects held lateral, thrust, scan or brake without movement or duplicate local evidence',()=>{const sim=new ChapterFlight();for(let i=0;i<60*4&&!sim.recoveries;i++)sim.advance(1/60,-1,0,true,false,false);for(let i=0;i<60*10&&!sim.recoveries;i++)sim.advance(1/60,clamp((-22-sim.x)*.6-sim.vx*.1),clamp((4-sim.y)*.6-sim.vy*.1),true,false,false);assert(sim.recoveries>0&&sim.awaitNeutral);const frozen=sim.snapshot;for(const c of [[1,1,false,false,false],[0,0,true,false,false],[0,0,false,true,false],[0,0,false,false,true]])for(let i=0;i<60;i++)sim.advance(1/60,...c);assert.deepEqual(sim.snapshot,frozen);assert.match(sim.hint,/Release flight controls/);sim.advance(1/60,0,0,false,false,false);assert(!sim.awaitNeutral);for(let i=0;i<60;i++)sim.advance(1/60,0,0,true,false,false);assert(sim.s>frozen.s);assert.equal(sim.scans.length,0);});
+
+test('survey Kestrel faces its actual negative-Z flight axis at rest',async()=>{
+ const {chart,templates}=await sample(),course=makeBinarySurveyCourse(templates,null,chart.moons);
+ try{course.draw({setRenderTarget(){},render(){}},1.78);course.scene.updateMatrixWorld(true);
+ const ship=course.scene.getObjectByName('M13_Survey_Kestrel');assert(ship);
+ assert(new T.Vector3(1,0,0).transformDirection(ship.matrixWorld).distanceTo(new T.Vector3(0,0,-1))<1e-6);
+ }finally{course.dispose();chart.dispose?.();}
+});

@@ -30,6 +30,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-pil
           npm run build:game
           npm run test:game
+          npm run test:flight-guidance
           npm run test:shipping-geography
           node --test game/test/android-launch-profile.test.mjs game/test/android-launch-built.test.mjs game/test/qa-console-owner.test.mjs
       - uses: actions/setup-java@v5

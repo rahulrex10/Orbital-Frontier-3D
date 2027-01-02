@@ -1152,3 +1152,75 @@ body:has(#gridRadar) #dockTrialHUD {
     padding: 8px 12px;
   }
 }
+/* Native relay flight: compact objective, only controls this runtime consumes. */
+body.inPrismFlight #dockTrialHUD {
+  top:max(20px,var(--sa-top));max-width:480px;padding:7px 10px;
+  text-align:left;font-size:13px;line-height:1.25;background:#0c2233e8;
+}
+.inPrismFlight #dockTrialHUD h2 {font-size:14px;margin:0 0 3px;color:#9ee7f2}
+.inPrismFlight #dockTrialHUD p {margin:2px 0}
+.inPrismFlight #dockTrialHUD small {font-size:11px;color:#c6d8e5}
+.inPrismFlight #touchBtns {
+  width:auto;height:auto;transform:none;display:grid;gap:6px;
+  grid-template-columns:repeat(2,clamp(56px,9vw,74px));
+}
+.inPrismFlight #touchUI .tbtn {
+  position:static;display:none!important;width:100%;height:48px;opacity:1;
+  border-radius:12px;font:700 11px/1 Barlow,sans-serif;letter-spacing:.3px;
+  background:#102b41e6;border:1px solid #72a0ba;
+}
+.inPrismFlight #touchBtns :is(.fire,.heavy,.aim,.lock,.dash) {display:flex!important}
+.inPrismFlight #touchBtns svg {display:none}
+.inPrismFlight #touchBtns .lock {grid-column:1/-1;color:#9ee7f2;order:1}
+.inPrismFlight #touchBtns .fire {order:2;background:#5b4229e8}
+.inPrismFlight #touchBtns .heavy {order:3}
+.inPrismFlight #touchBtns .aim {order:4}
+.inPrismFlight #touchBtns .dash {order:5;color:#b8cedd}
+.inPrismFlight #fireLeft {display:none!important}
+
+/* Survey instructions flow below actual wrapped status instead of a guessed vh. */
+body.inBinarySurvey #routeHUD {
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+  padding-top:max(20px,var(--sa-top));padding-right:calc(var(--sa-right) + 56px);
+}
+body.inBinarySurvey #routeTop {position:static;max-width:480px;width:100%;gap:3px}
+body.inBinarySurvey #routeGuide {
+  position:static;transform:none;width:100%;max-width:480px;text-align:left;
+  white-space:normal;font-size:13px;line-height:1.25;letter-spacing:.04em;
+  padding:5px 8px;background:#071222d9;border-left:2px solid #75ebdb;
+  box-sizing:border-box;
+}
+body.inBinarySurvey #routeSling {position:static;transform:none;font-size:11px;max-width:100%;box-sizing:border-box}
+body.inBinarySurvey #routeBadge {max-width:100%;box-sizing:border-box;white-space:normal}
+body.inBinarySurvey #hud #btnPauseTouch {top:var(--sa-top);right:var(--sa-right);width:44px;height:44px}
+@media (orientation:landscape) and (max-height:520px) {
+  body.inPrismFlight #dockTrialHUD {right:calc(var(--sa-right) + 2 * clamp(56px,9vw,74px) + 18px)}
+  body.inBinarySurvey #routeHint {max-width:44vw;width:360px}
+}
+@media (orientation:landscape) and (max-width:600px) {
+  .inPrismFlight #dockTrialHUD small {display:none}
+  .inPrismFlight #dockTrialHUD h2 {font-size:12px}
+  body.inPrismFlight #dockTrialHUD {font-size:12px}
+}
+
+/* The peaceful terrace owner consumes only interact, guide and skip.
+   Its panel owns this presentation; removing it restores the normal controls. */
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchBtns {
+  width:auto;height:auto;transform:none;display:grid;grid-template-columns:110px;gap:7px;
+}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchUI .tbtn {
+  position:static;width:100%;height:48px;border-radius:12px;opacity:1;
+  font:700 11px/1.2 Barlow,sans-serif;letter-spacing:.3px;background:#102b41e6;
+}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchUI .tbtn:not(.melee,.lock,.dash) {display:none!important}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchBtns svg {display:none}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchBtns .melee {order:0;color:#a6f0d2}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchBtns .lock {order:1}
+body:has(#dockTrialHUD[aria-label*="M02"]) #touchBtns .dash {order:2}
+body:has(#dockTrialHUD[aria-label*="M02"]) #dockTrialHUD {
+  top:max(20px,var(--sa-top));max-width:480px;padding:7px 10px;text-align:left;
+  font-size:13px;line-height:1.25;
+}
+body:has(#dockTrialHUD[aria-label*="M02"]) #dockTrialHUD h2 {font-size:14px;margin:0 0 3px}
+body:has(#dockTrialHUD[aria-label*="M02"]) #dockTrialHUD p {margin:2px 0}
+body:has(#dockTrialHUD[aria-label*="M02"]) #dockTrialHUD small {font-size:11px}

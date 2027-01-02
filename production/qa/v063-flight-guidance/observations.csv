@@ -1,0 +1,34 @@
+capture,viewport,browser,backend,calls,triangles,geometryCount,textureCount,pageErrors,failedRequests,blockedButtonCenters,localStorageKeys
+before/11-1-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",210,47560,not sampled,not sampled,0,0,0,0
+before/11-1-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",73,34959,not sampled,not sampled,0,0,0,0
+before/11-1-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",209,47500,not sampled,not sampled,0,0,0,0
+before/13-3-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",36,22220,not sampled,not sampled,0,0,0,0
+before/13-3-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",36,22220,not sampled,not sampled,0,0,0,0
+before/13-3-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",36,22220,not sampled,not sampled,0,0,0,0
+final/11-1-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",213,48712,208,7,0,0,0,0
+final/11-1-missed,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",210,43024,209,7,0,0,0,0
+final/11-1-paused,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",212,43048,211,7,0,0,0,0
+final/11-1-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",152,41250,209,7,0,0,0,0
+final/11-1-resumed,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",212,43048,211,7,0,0,0,0
+final/11-1-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",214,48712,209,7,0,0,0,0
+final/11-1-touch-relay,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",212,43048,211,7,0,0,0,0
+final/13-3-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+final/13-3-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+final/13-3-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+final/2-3-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",379,186231,492,11,0,0,0,0
+final/2-3-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",322,168642,492,11,0,0,0,0
+final/2-3-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",379,186231,492,11,0,0,0,0
+terrace/2-3-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",379,186231,492,11,0,0,0,0
+terrace/2-3-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",322,168642,492,11,0,0,0,0
+terrace/2-3-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",379,186231,492,11,0,0,0,0
+terrace/2-3-talked-to-taro,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",379,186231,492,11,0,0,0,0
+profile/13-3-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+profile/13-3-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+profile/13-3-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",47,25740,125,7,0,0,0,0
+verified/11-1-landscape,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",213,48712,208,7,0,0,0,0
+verified/11-1-missed,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",210,43024,209,7,0,0,0,0
+verified/11-1-paused,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",211,43036,211,7,0,0,0,0
+verified/11-1-portrait,405x720x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",144,40988,209,7,0,0,0,0
+verified/11-1-resumed,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",202,42805,211,7,0,0,0,0
+verified/11-1-rotated,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",214,48712,209,7,0,0,0,0
+verified/11-1-touch-relay,720x405x1,156.0.8078.79,"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",212,43048,211,7,0,0,0,0

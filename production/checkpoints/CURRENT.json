@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkpointId": "v063-world-tron-joystick-01",
-  "checkpointPath": "production/checkpoints/v063-world-tron-joystick-01.md",
+  "checkpointId": "v063-flight-guidance-01",
+  "checkpointPath": "production/checkpoints/v063-flight-guidance-01.md",
   "recordedDate": "2027-01-01",
   "transportParent": {
-    "commit": "5fc313b31d078005743b10028159eae980f2de4b",
-    "tree": "e7a7c2c61253b63319cbb5583248913b184eecdf"
+    "commit": "d6dd3db5a78fc27b0ad91df4616509b58d67b2ad",
+    "tree": "79ec15c9ddaafc3507af7b5233663818b998ac1e"
   },
   "repositoryRuntime": {
     "version": "v063",
@@ -52,16 +52,50 @@
       "captured": 18,
       "total": 18
     },
-    "currentBrowserVisuals": "untested; CUA WebGL unavailable, Codex quota blocked",
+    "currentBrowserVisuals": "See candidate.browser for current M02/M11/M13 Chromium scope; historical 18-map visual captures are not current full campaign acceptance.",
     "androidSourceEntrySaveBoundary": "verified compiled web entry/save boundary; no APK/device acceptance",
-    "currentApkCompilation": "verified on GitHub Actions main & development (runs 53165963273, 53165963306, 53165963187, 53165963464 at 5fc313b, 0 annotations)",
+    "currentApkCompilation": "Prior d6dd3db main/development hosted builds succeeded; APK for this corrective commit requires post-push CI readback.",
     "physicalAndroid": "untested",
     "fullHumanCampaign": "untested",
     "devicePerformance": "untested",
     "finalPackageReadback": "verified",
-    "scope": "Historical v063 baseline only. The integration checks are recorded under candidate."
+    "scope": "Historical baseline counts retained here. Current correction tests and runtime tree are under candidate."
   },
   "candidate": {
+    "version": "v063",
+    "targetBranch": "main",
+    "gameTree": "2d2c656442cc0286251eef2152211254c3f39576",
+    "scope": "Native M11/M13 ship-axis alignment, route/receiver guidance, M11 tune window/buffer/braking, compact mission-owned controls and disposal-exception recovery. Preserve d6dd3db concurrent work.",
+    "status": "Final local regression, build, shipping and Chromium checks passed; hosted CI and remote head are verified separately after push.",
+    "live": false,
+    "tests": {
+      "focusedFlight": 40,
+      "presentationAndM02": 22,
+      "shipping": 26,
+      "compiledAndroidEntry": 1,
+      "webFiles": 143,
+      "bundleSHA256": "5406d51f3f0dd2b185a05ce6cc2a019fbc44c7b36c99d366f31b2e68bb2cef43",
+      "candidateMissionSuite": 1096,
+      "guidanceSuite": 8,
+      "allNodeHarnessTests": 1229,
+      "failed": 0
+    },
+    "browser": "Chromium 156 SwiftShader, synthetic touch, DPR 1, 720x405 and 405x720. M11 first physical relay after miss/retry and pause/resume; M13 native survey rendering/HUD; M02 Talk to Taro -> OUTBOUND. Zero sampled page errors, failed requests, blocked button centres or localStorage keys. Not full campaign or physical Android acceptance.",
+    "missionLedger": "production/checkpoints/v063-flight-guidance-missions.csv",
+    "baselineCI": {
+      "commit": "d6dd3db5a78fc27b0ad91df4616509b58d67b2ad",
+      "main": [
+        53168354757,
+        53168354728
+      ],
+      "development": [
+        53168354591,
+        53168354585
+      ],
+      "conclusion": "success"
+    }
+  },
+  "previousCandidate": {
     "version": "v063-world-tron-joystick-01",
     "branch": "main",
     "gameTree": "76419e0ca3dfa32933472969b892ca2a0c8a6b48",
@@ -84,34 +118,10 @@
     "browser": "Chromium SwiftShader captures (0 errors): grid_overdrive_roam.png (hero-framed pixel car, Tron light-walls, gantry arch, skyline, live #gridRadar), grid_overdrive_touch_mobile.png (844x390 zero overlap, ROAM joystick pill), world_props_m01.png (Firewing, AegisOne, ArchiveDataSeal HTTP 200 & mounted in live scene, m01_ctx='combat', localStorage=0).",
     "android": "Compiled launch profile and QA zero-save-read boundary passed; hosted main & development APK workflows triggered on push."
   },
-  "previousCandidate": {
-    "version": "v063-grid-overdrive-01",
-    "branch": "main",
-    "sourceCommit": "5fc313b31d078005743b10028159eae980f2de4b",
-    "gameTree": "30600afcfe107ea31f2fc4bf62f566d02386825f",
-    "scope": [
-      "Review fixes for e4b7233 Grid Overdrive: opt-in button hidden by default, input.poll & Escape pause, guarded title cleanup, single .menuList restart button",
-      "GridSession fixes: closed circuit loop, shard footprint clearance, world-relative movement, two-drop side mission rotation, arena centering, exit cooldown/nudge, combat CUT/PULSE/WITHDRAW, accumulator epsilon",
-      "buildGridWorld full GPU resource disposal, active drop marker sync, reducedMotion camera/spin respect",
-      "Registered game/test/grid-overdrive.test.mjs in CI test:candidate and expanded regressions"
-    ],
-    "status": "Verified on GitHub Actions main (53165963273, 53165963306) and development (53165963187, 53165963464) with 0 annotations.",
-    "live": false,
-    "tests": {
-      "candidateNodeSuite": 1086,
-      "gridFocusedSuite": 21,
-      "shipping": 11,
-      "androidLaunchBuilt": 1,
-      "webFiles": 128,
-      "bundleSHA256": "555ac8cc88c0ee982b258d686ee74812c97ac4c61aed3ec52e27d62b0d972d44"
-    },
-    "browser": "Chromium SwiftShader 1280x720: default /?debug=1 hides #btnGridOverdrive (0 errors); /?gridOverdrive=1&debug=1 shows button, enters FREE ROAM (SHARDS 14 · SCORE 0), accepts KeyW, Escape opens #pauseMenu with GRID OVERDRIVE — FREE ROAM (0 errors).",
-    "android": "Hosted main QA build #15 (64,987,524 B) and public apk-main (64,986,960 B) succeeded at 5fc313b."
-  },
   "remaining": [
     {
       "owner": "HUD",
-      "scope": "Compact Relay Warden and Dock Three clearance verified at 432 × 243 in Chromium. Check real phone insets, long radio lines and sustained touch.",
+      "scope": "Compact Relay Warden and Dock Three clearance verified at 432 \u00d7 243 in Chromium. Check real phone insets, long radio lines and sustained touch.",
       "status": "device review"
     },
     {
@@ -126,7 +136,7 @@
     },
     {
       "owner": "campaign QA",
-      "scope": "Play the M07–M18 campaign continuously, including native and alternate activities. Check M09 score and rank balance, real touch escort pacing, loading and stage retries.",
+      "scope": "Play the M07\u2013M18 campaign continuously, including native and alternate activities. Check M09 score and rank balance, real touch escort pacing, loading and stage retries.",
       "status": "pending"
     },
     {
@@ -141,12 +151,12 @@
     },
     {
       "owner": "HUD",
-      "scope": "Escort layout cleared the initial target at 480×270 and 720×405. Verify edge cases during sustained play on a physical phone.",
+      "scope": "Escort layout cleared the initial target at 480\u00d7270 and 720\u00d7405. Verify edge cases during sustained play on a physical phone.",
       "status": "device review"
     },
     {
       "owner": "campaign QA",
-      "scope": "M01–M06 Android playthrough, including optional route transitions and enemy balance",
+      "scope": "M01\u2013M06 Android playthrough, including optional route transitions and enemy balance",
       "status": "pending"
     },
     {
@@ -184,6 +194,16 @@
       "owner": "combat QA",
       "scope": "Evaluate real phone visibility of distant marks, high and low platforms, aim changes around moving cover and late-wave costs. Verify the optional chapter routes independently.",
       "status": "device review"
+    },
+    {
+      "owner": "animation / M02 owner",
+      "scope": "Original native terrace sword tip penetrates the support plane by about 0.45 m at spawn. Correct carry pose without lifting the grounded actor; assess other peaceful routes.",
+      "status": "reproduced, open"
+    },
+    {
+      "owner": "flight / race QA",
+      "scope": "Complete native M11 all-relay plus VX route and both M13 survey branches from ordinary campaign; original race-course art and hardware touch feel are not accepted by this scoped correction.",
+      "status": "open"
     }
   ],
   "updateRule": "Every production transport, code or documentation push must update PIPELINE_ROADMAP.md and CURRENT.json, append a new immutable unique checkpoint entry, record parent/source tree, evidence, changes and remaining work, and verify post-push remote head separately.",

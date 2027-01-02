@@ -1640,7 +1640,7 @@ function clearMoonTrial(){
   const safe=f=>{try{f();}catch(err){console.warn('Optional moon survey cleanup',err);}};
   safe(()=>d.abort.abort());safe(()=>d.runtime?.close());safe(()=>d.panel.remove());
   for(const [button,text,aria] of d.labels)safe(()=>{button.querySelector('span').textContent=text;button.setAttribute('aria-label',aria);});
-  safe(()=>document.body.classList.remove('inDockTrial'));safe(clearDockInput);
+  safe(()=>document.body.classList.remove('inDockTrial','inPrismFlight'));safe(clearDockInput);
 }
 function enterPrismTrial(opts,ph){
   const gate=prismGate(previewSearch,missionIdx,run.phaseIdx,ph,runToken,qaMissionSelect,run.finished);
@@ -1648,10 +1648,10 @@ function enterPrismTrial(opts,ph){
   try{
     panel=document.createElement('section');panel.id='dockTrialHUD';panel.setAttribute('aria-label','M11 Prism relay intercept');
     const caption=document.createElement('h2'),objective=document.createElement('p'),marks=document.createElement('p'),controls=document.createElement('small');panel.append(caption,objective,marks,controls);document.body.append(panel);
-    const names={fire:'FIRE',aim:'BRAKE',heavy:'MSL',lock:'TUNE RELAY',melee:'—',jump:'TUNE / RETRY',dash:'SKIP RELAYS'};
+    const names={fire:'FIRE',aim:'BRAKE',heavy:'MSL',lock:'TUNE / RETRY',melee:'—',jump:'—',dash:'SKIP RELAYS'};
     for(const button of document.querySelectorAll('#touchUI .tbtn[data-btn]')){const text=names[button.dataset.btn],span=button.querySelector('span');if(text&&span){labels.push([button,span.textContent,button.getAttribute('aria-label')||span.textContent]);span.textContent=text;button.setAttribute('aria-label',text);}}
     const d={gate,opts,phase:ph,token:runToken,qa:qaMissionSelect,panel,caption,objective,marks,controls,labels,abort,prism:true,runtime:null,mounted:null,failed:false};moonTrial=d;
-    document.body.classList.add('inDockTrial');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
+    document.body.classList.add('inDockTrial','inPrismFlight');clearDockInput();clearRadio();clearHitArcs();state='playing';showScreen(null);show($('hud'),true);show($('routeHUD'),false);updateTouchVisibility();input.requestLock();
     const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
     mountPrismRelay({gate,signal:abort.signal,loader,fetchAsset:async(name,signal)=>{const r=await fetch(name,{signal});if(!r.ok)throw Error('Prism HTTP '+r.status);return r.arrayBuffer();}}).then(m=>{
       if(moonTrial!==d||abort.signal.aborted||runToken!==d.token||run.finished||missionIdx!==10||run.phaseIdx!==0||MISSIONS[10].phases[0]!==d.phase){m.detach?.();return;}
@@ -1668,9 +1668,9 @@ function tickPrismTrial(d,dt){
     if(!fallback){input.poll(dt);const c=prismInput(input);if(c.pause){openPause();return;}if(d.runtime)result=d.runtime.step(dt,c,runToken);else if(c.skip)fallback=true;}
     if(!result&&!fallback){
       const s=d.runtime?.snapshot(),relay=M11_PRISM_RELAYS[s?.index??0];d.caption.textContent='THREE ROADS · PRISM RELAY INTERCEPT';
-      d.objective.textContent=!s?'Preparing shattered ring…':s.awaitNeutral?'Release controls':s.status==='retry'?s.reason+' · TUNE / RETRY':s.status==='arrival'?'Third route blocked by drifting stones. CONFIRM to approach on foot.':s.index===3?'Relays oriented. Keep clear of the gravity stones.':s.tuned?'Fly through the tuned '+relay.name+' relay':s.near?'TUNE the '+relay.name+' relay now, then cross.':'Steer to '+relay.name+' drifting relay. Avoid visible gravity stones.';
+      d.objective.textContent=!s?'Preparing shattered ring…':s.awaitNeutral?'Release controls':s.status==='retry'?s.reason+' · TUNE / RETRY':s.status==='arrival'?'Third route blocked by drifting stones. CONFIRM to approach on foot.':s.index===3?'Relays oriented. Keep clear of the gravity stones.':s.tuned?'Fly through the tuned '+relay.name+' relay':s.near?'TUNE the '+relay.name+' relay now, then cross.':'Follow the cyan route to '+relay.name+' · '+Math.max(0,Math.round(s.markers[s.index].s-s.s))+' m';
       d.marks.textContent=s?'RELAYS '+s.index+'/3 · VX '+s.rival.life+'/'+s.rival.max+' · HULL '+s.hull+(s.well?' · GRAVITY FIELD':''):'PREPARING INTERCEPT';
-      d.controls.textContent=input.isTouch?'Stick steer · FIRE/MSL · BRAKE · TUNE · SKIP':'WASD steer · fire/F MSL · aim brake · Q/Space tune · Shift skip';d.panel.style.display='';
+      d.controls.textContent=input.isTouch?'Steer · brake to line up · tune, then cross':'WASD steer · fire/F MSL · aim brake · Q/Space tune · Shift skip';d.panel.style.display='';
       if(d.mounted&&s){const v=d.mounted.view;v.pose(s,camera.aspect);renderer.setRenderTarget(null);renderer.render(v.scene,v.camera);}
     }
   }catch(err){console.warn('Optional prism runtime fallback',err);fallback=true;}
@@ -1923,8 +1923,8 @@ function exitCourse(){
   clearMoonTrial();clearM09QuietTrial();clearDockTrial();
   if(typeof clearM04Calibration==='function')clearM04Calibration();clearAnomalyTrial();clearBikeTrial();clearCarTrial();clearVariantTrial();clearMasswrightTrial();clearShelterTrial();clearWorkshopTrial();clearM02TerraceTrial();clearM07DistributionTrial();clearOnfootTrial();clearM04Trial();groundHandoffGuard=false;flightInputGuard=null;
   if(course?.sim?.mode==='binarySurvey')for(const [el,label,aria] of course.surveyLabels||[]){try{const span=el.querySelector('span');if(span)span.textContent=label;el.setAttribute('aria-label',aria);}catch(err){console.warn('M13 survey label cleanup',err);}}
-  course?.dispose();
-  course=null;
+  const retiringCourse=course;course=null;
+  try{retiringCourse?.dispose();}catch(err){console.warn('Flight scene cleanup',err);}
   document.body.classList.remove('inBinarySurvey');
   document.body.classList.remove('inQuietTransit','inOuterSector','inIntercept');
   document.body.classList.remove('inFlight');

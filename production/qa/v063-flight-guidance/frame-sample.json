@@ -1,0 +1,24 @@
+{
+  "scope": "Stationary M13 survey, 60 RAF intervals after rotation; software rendering under concurrent regression workload; not a hardware benchmark",
+  "samples": 60,
+  "medianMs": 241.6999999999971,
+  "p95Ms": 750,
+  "minMs": 16.699999999982538,
+  "maxMs": 983.1999999999825,
+  "viewport": [
+    720,
+    405,
+    1
+  ],
+  "render": {
+    "frame": 188,
+    "calls": 47,
+    "triangles": 25740,
+    "points": 500,
+    "lines": 64
+  },
+  "resources": {
+    "geometries": 125,
+    "textures": 7
+  }
+}

@@ -101,3 +101,12 @@ test('Independent native C01 prior receipt rejects forged/copied source or phase
 test('Independent stale prism owner tick does not retire a newer flight owner',()=>{
  const h=host(),c=h.ctx;const stale={token:token-1};const newer={marker:true};c.moonTrial=newer;c.tickPrismTrial(stale,1/60);assert.equal(c.moonTrial,newer);assert.equal(h.counts.fallback,0);
 });
+
+test('authored ship +X nose faces flight -Z and the hostile faces the approaching pilot',async()=>{
+ const m=await mountPrismRelay({gate:gate(),loader:new GLTFLoader(),fetchAsset});assert(m.active,m.reason);
+ try{m.view.pose(m.runtime.snapshot(),1.78);m.view.scene.updateMatrixWorld(true);
+ const pilot=m.view.scene.getObjectByName('M11_Prism_Kestrel'),rival=m.view.scene.getObjectByName('M11_Actual_VXShip');
+ assert(new T.Vector3(1,0,0).transformDirection(pilot.children[0].matrixWorld).distanceTo(new T.Vector3(0,0,-1))<1e-6);
+ assert(new T.Vector3(1,0,0).transformDirection(rival.matrixWorld).distanceTo(new T.Vector3(0,0,1))<1e-6);
+ }finally{m.detach();}
+});
